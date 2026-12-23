@@ -61,3 +61,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-6431/` — PC-6431 (failure of domain monotonicity for Bartnik mass under the exterior no-horizon condition, full solution)
 - `pc-90592/` — PC-90592 (h_top ≤ 117/250 = 0.468 for the classical Hénon map, all four milestones)
 - `pc-90672/` — PC-90672 (Poisson level statistics of the Quantum Sun model for every α < 1/√2)
+- `pc-7744/` — PC-7744 (explicit tree-level unitary, Regge-bounded four-graviton amplitudes with nonzero cubic Lovelock contact, D = 7..11, full solution)
