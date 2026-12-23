@@ -1,0 +1,9 @@
+PC-13657 exact verifier (Python 3.13.18, SymPy 1.14.0)
+[PASS] 1. Euler, pressure, stress-tensor, div(V_w), straightening, and non-contractible flux identities
+[PASS] 2. 2D Kapitza WKB residual, harmonic split, pointwise rho_v, variational, and Killing identities
+[PASS] 3. Simple-saddle M'(s) and rho_{v,A_+-}(s) exact asymptotics (4 moving-curve cross-checks)
+[PASS] 4. Distributional H^1 -> H^{-1} Holder exponents and rho^{2 beta} ball-scaling identities
+[PASS] 5. Wavelet kernel K(t), B-spline support, moment/tail bounds, and lacunary Diophantine checks
+[PASS] 6. Odd polynomial jet-matching (m=1..6), I_m parity, and phi_eta bounds
+[PASS] 7. Theorem 5 geometry, Hessians, convexity, covering, spectral gaps, and Theorem 4 exponents
+ALL 7 CHECK GROUPS PASSED (352 exact checks)
