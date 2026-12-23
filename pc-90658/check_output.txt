@@ -1,0 +1,66 @@
+[1] Parsing certificate (python-flint 0.9.0, prec=128, threads=2)
+    cert_sha256=b2e9934c274257ab34c8cbd7dde81d3efcdf0791aa5e87ca0f96c185e6841b03
+    iv_hpp_sha256=0c1c8bf5739ac6c74516009f6c7b78e3d3d034028580bbcfc1e143d9b25444a5
+    verify_pde_cpp_sha256=280ecce9b27b65c62884f5fda327f479d2e2fc0f180fb5fadf6d42afe2f4b495
+    H=2 lam_G=3/20 s=30 xi_claim=89/100 gamma_max=400 npts=5 nsol=80
+[2] Checking iv.hpp constants and Taylor-remainder bounds (exact int + 256-bit arb)
+    OK (LN2, 48 reciprocal brackets, exp(1/2)<2, pi^2>8, 5 remainder bounds, asinh(s)/s series)
+[3] Building certified R(d, c) upper-bound table (256x256, Lcut=60, 160-bit arb)
+    rtab_sha256=342683764ff92d9974339a7cfb0313d4935c776d6cc33f5c7c02d24cc0d4b49c gmax=[0.208158594261 +/- 2.80e-13] (2.26s)
+[4] Checking exact z=0 derivative BCs, z=0/2 BCs, 1D pole slack, and integrating Z(alpha, beta) in arb
+    min_pole_rel_slack >= [9.264913388e-7 +/- 4.04e-17] (8.57s)
+    Z_ub(2, 9/2) <= [0.463070299318 +/- 9.17e-14]
+    Z_ub(7/2, 21/2) <= [0.120160516073 +/- 1.68e-13]
+    Z_ub(5, 19) <= [0.0246383977112 +/- 2.24e-14]
+    Z_ub(7, 34) <= [0.00247398389468 +/- 3.83e-15]
+    Z_ub(9, 54) <= [0.000168392541932 +/- 3.50e-16]
+[5] Compiling and running C++17 FE_UPWARD Jet3 3D PDE verifier (r_cut=1/2, max_boxes=50000000)
+    compiled cleanly (-Wall -Wextra -Werror); self-test 44/44 verified in 256-bit arb
+    RTAB 256x256 Lcut=60 gmax=0.208158594261 (0x1.aa4f0d95d95ap-3)
+    POINT 0 alpha=2/1 beta=9/2 nseg=8 bc=80 near=2027086 far=3103666 max_depth=30 min_u=6.891282e-09 min_near_rel=4.753256e-08 min_far_rel=1.522354e-07
+    POINT 1 alpha=7/2 beta=21/2 nseg=8 bc=1242 near=3989592 far=3951574 max_depth=30 min_u=7.315344e-11 min_near_rel=6.647944e-08 min_far_rel=2.160194e-08
+    POINT 2 alpha=5/1 beta=19/1 nseg=8 bc=618 near=5455642 far=3690668 max_depth=29 min_u=1.163985e-10 min_near_rel=5.297013e-07 min_far_rel=1.232998e-06
+    POINT 3 alpha=7/1 beta=34/1 nseg=8 bc=1480 near=7953110 far=2263442 max_depth=42 min_u=7.149488e-11 min_near_rel=9.705189e-08 min_far_rel=1.644212e-06
+    POINT 4 alpha=9/1 beta=54/1 nseg=8 bc=362 near=16623892 far=1469458 max_depth=30 min_u=2.451424e-13 min_near_rel=2.428808e-07 min_far_rel=3.244663e-06
+    TOTAL nsol=80 bc=3782 near=36049322 far=14478808 boxes=50528130 max_depth=42 min_u=2.451424e-13 min_near_rel=4.753256e-08 min_far_rel=2.160194e-08
+    PDE_VERIFIED
+    C++ PDE time: 1059.54s (compile+run 1069.36s)
+[6] Independently re-verifying all 160 tightest leaf boxes in 128-bit arb
+    OK (160/160 tightest leaf boxes verified in arb, 16.72s)
+[7] Computing 1D transfer-matrix bounds for Z(0, beta) and E[exp(-400 T_w)] (M=512)
+    E[exp(-400 T_w)] <= [9.25583028787e-20 +/- 2.42e-32] (15 Z(0, beta) points, 0.14s)
+    Z_ub(0, 0) <= [1.70240264479 +/- 3.26e-12]
+    Z_ub(0, 1/4) <= [0.957367551006 +/- 1.67e-13]
+    Z_ub(0, 1/2) <= [0.599518003681 +/- 9.66e-14]
+    Z_ub(0, 1) <= [0.283661627988 +/- 1.41e-13]
+    Z_ub(0, 2) <= [0.0936410371155 +/- 4.95e-14]
+    Z_ub(0, 4) <= [0.0197077122801 +/- 3.79e-14]
+    Z_ub(0, 8) <= [0.00230750489619 +/- 7.09e-16]
+    Z_ub(0, 15) <= [0.000166781348285 +/- 1.98e-16]
+    Z_ub(0, 25) <= [1.04351885955e-5 +/- 1.85e-17]
+    Z_ub(0, 40) <= [4.23946276221e-7 +/- 1.39e-19]
+    Z_ub(0, 65) <= [6.71526829313e-9 +/- 2.48e-21]
+    Z_ub(0, 100) <= [6.93941452248e-11 +/- 1.27e-23]
+    Z_ub(0, 160) <= [1.41441448443e-13 +/- 2.55e-25]
+    Z_ub(0, 250) <= [9.16573325984e-17 +/- 9.3e-31]
+    Z_ub(0, 400) <= [5.80995010431e-21 +/- 9.43e-34]
+[8] Computing P(E > e) on [2, 30] (1120 steps) and final xi_3(1, 1) bound
+    P(E >  3) <= 1.000000000
+    P(E >  4) <= [0.9562965169 +/- 1.19e-11]
+    P(E >  5) <= [0.4754774135 +/- 3.82e-11]
+    P(E >  6) <= [0.2448462124 +/- 3.48e-11]
+    P(E >  8) <= [0.05481271069 +/- 2.86e-12]
+    P(E > 10) <= [0.007282837398 +/- 4.17e-13]
+    P(E > 12) <= [0.001080548686 +/- 3.56e-13]
+    P(E > 15) <= [0.0002262002305 +/- 4.34e-14]
+    P(E > 20) <= [3.179351323e-5 +/- 3.19e-15]
+    P(E > 25) <= [6.543128270e-6 +/- 3.43e-16]
+    P(E > 30) <= [1.729367824e-6 +/- 1.30e-16]
+    consistency Lambda(2) >= [0.3246411043 +/- 1.9e-14] (must be <= 1)
+    E[exp(-2*s*psi(E))] <= [0.000274320404492 +/- 1.51e-16]
+    Lambda(30) >= [4.10060688764 +/- 2.03e-12]
+    delta >= [0.110735960273 +/- 7.07e-14]
+    xi_3(1, 1) <= [0.889264039727 +/- 7.07e-14]
+    xi_claim = 89/100 = [0.890000000000 +/- 3e-17], margin = xi_claim - xi_ub >= [0.000735960272929 +/- 4.05e-16] (0.72s)
+Total time: 1097.80s
+VERIFIED
