@@ -49,3 +49,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-4154/` — PC-4154 (almost-sure Hausdorff dimension 2 - xi(kappa) of the CLE_kappa thin gasket for all kappa in (4, 8), full solution)
 - `pc-90671/` — PC-90671 (Efimov geometric law for finite-range resonant pair potentials, full solution)
 - `pc-90606/` — PC-90606 (hard-core pressure of regular uniform hypergraphs at every fugacity, full solution with the equality case)
+- `pc-90591/` — PC-90591 (chaos for the Kuramoto–Sivashinsky equation at L = 22: relative periodic orbit, two-symbol shift, h_top(φ₁) ≥ 0.0143, full solution)
