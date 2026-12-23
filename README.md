@@ -20,7 +20,7 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90440/` — PC-90440 (radial-orbit instability of the Osipkov–Merritt Plummer sphere)
 - `pc-90640/` — PC-90640 (no infinite loops in the 3D random interchange process up to 1.027 p_c)
 - `pc-90425/` — PC-90425 (radial-orbit instability of generalized polytropes)
-- `pc-90593/` — PC-90593 (largest Lyapunov exponent of the classical Lorenz attractor, λ₁ ≥ 0.735)
+- `pc-90593/` — PC-90593 (largest Lyapunov exponent of the classical Lorenz attractor, 0.9015 ≤ λ₁ ≤ 0.9095)
 - `pc-90641/` — PC-90641 (stability of relativistic matter with magnetic fields, α_c ≥ 1/9)
 - `pc-8528/` — PC-8528 (exponential loop-length tails in the honeycomb loop O(n) model)
 - `pc-6253/` — PC-6253 (real-analytic Kupka–Smale dissipative counterexample on a punctured torus)

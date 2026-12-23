@@ -1,31 +1,35 @@
-spec.txt sha256: 71090c007862222c3d771c5acc93e047c09edbda1fa4c115172cdfd2b3502586
-iv.hpp sha256: eebe76dfbbd66be6d7f0ea86076e282b45e54ddc33a66de8764ff680848337bf
-lorenz_ode.hpp sha256: ac75efdacb7c97669815006ab9457ab9b82ff2e2d37ad7e440764f10aeb9f17a
-verify_lorenz.cpp sha256: 539b5254ff1ccb1e232f602f184e1d7bab220d21f31e8fc5db5928267067e40d
-crosscheck.py sha256: 35c6ef3877522898f2919e301de9976a9cdb070b63b0d75ecd4dc40e6cb3ca91
-verify.py sha256: 5b583c865fdca2e3aa1763de9c1241b8ebb521dfb220f6f6ca89059e97957159
-[Elementary] PASS: exact rational checks (C^+- discriminant -4220/9 < 0, 9*1201 = 10809 < 10816, 147/200 < 23/2 < lambda_1(0), Leonov hypotheses).
+spec.txt sha256: fac9e0129dd3f154a2c9519107ece34617d59c4b41bfdfe84fa9b3b7141628e0
+iv.hpp sha256: 4898a361196807eee2289c055f49868c9d6673e5b2e154587f2477d2a65115bc
+lorenz_xw.hpp sha256: 18783fe6d13741d013552b993f51ac8b9cbffd11f5d622dccca6c69f5f90bbfe
+verify_lorenz.cpp sha256: 4b9f01f624ccbeb65c529984dfabcf34d80c6243edc1bdf3bea4cadaecfadf3c
+crosscheck.py sha256: e0c969e67991315ca8bd1132b1e555eb600e78374779b9b392c42e3c2c0be3e5
+verify.py sha256: 0a536d962ee27cd0474d7c92022e8f3e6d16d70053450496d438758e0a2ef128
+[Elementary] PASS: exact rational checks (C^+- disc -4220/9 < 0, a0=3/4 < 23/2, width b-a=1/125 (0.008000) <= 1/100, lambda_3 in [-87457/6000, -87409/6000], iv.hpp K=18/22 bounds).
 [Build] g++ -O3 -std=c++17 -pthread -frounding-math -ffp-contract=off -fno-fast-math -fsigned-zeros -Wall -Wextra -Werror verify_lorenz.cpp -o <tmp>/verify_lorenz
-[Audit] PASS: no libm log/exp/pow/fma/sin/cos symbols linked.
-[Run] verify_lorenz spec.txt --threads 2 --target 147 200 --lw-tol 0.15 --ode-tol 1e-9
+[Audit] PASS: no libm log/exp/pow/fma/sin/cos/tan/hypot/llround symbols linked.
+[Run] verify_lorenz spec.txt --threads 2 --a0 3 4 --lower -3 20 1803 2000 --upper 3 20 1819 2000 --ode-tol 1e-10 --phi-pt-tol 0.00008 --phi-sub-tol 0.00005 --blur-tol 5e-7 --blur-cap 2e-5 --M 6400 --L-stop 6.0 --k-max 60 --seg-dx 0.0003 --max-bins 20000 --psi-stop -16.0
 [Check 0] PASS: IEEE-754 FE_UPWARD self-test and Df(0) eigenbasis identities.
-[SaddleTower] VERIFIED: r_u=0.5 rho_s=0.0078125 z in [-2.441e-04, 10] (z_bot=0.5) kap=(0.0078125, 0.015625)
-  slabs: m_up=240, m_bot=10 (total exit slices=250)
-  margins (display-rounded): de_hi=-1.289826e-01, du_lo=4.285967e+00, dz_up_hi=-7.729985e-01, dz_bot_lo=5.670711e-04, de1_hi=-1.438093e-01, dr3_hi=-8.194196e-02
-  gamma_min_lo=5.918206913419, gamma_bot_lo=9.007559207215, cz_bot_hi=8.397056e-05, u_rate_lo=11.53916852, s_rate_hi=-22.53916852
-[Check 1] PASS: Saddle tower T verified (240 upper slabs, 10 bottom slices).
-[Check 2] PASS: Ribbon N+ has K=2901 strictly convex quads (40 to tower); min_dxy_lo=0.6537111549, max_fz_hi=-16.9535397680.
-[Check 3] PASS: All 3151 jobs verified; subboxes: ribbon=59340, exit=13919 (total=73259, max_depth=6).
-  Graph: V=3152, reg_edges=70110, tower_edges=250, min_first_return_tau_lo=0.5522971857.
-  Bottom-box exit (contains W^u(0)+) lands in int(N), folded x enclosure (display-rounded): [-5.2390080683, -4.8810442394].
-[Check 4] Approx max certifiable a = 0.73549182
-  Tightest cycle length = 17: x6.99 x6.89 x6.77 x6.65 x6.50 x6.34 x6.16 x5.96 x5.71 x5.43 x5.07 x4.62 x3.98 x2.92 T_in T_out(z3.17) x-3.32 
-[Check 4] PASS: Certified lambda_1 >= 147/200 (0.7350000000), min_edge_slack_lo=9.999999997845e-06, h in [-8.611897, 0.000000].
-Elapsed: 90.71 s (threads=2)
-VERIFIED: lambda_1 >= 147/200
-cert.txt (generated) sha256: aa201f653cdf99e57d723ebbd8117a7a4a7651adfff46860768a16034f026b06
-[Exact Fraction] PASS: all 2901 ribbon quads strictly convex; min(x-y)=0.653711 > 0, max(xy-72)=-16.953540 < 0.
-[Exact Fraction] PASS: potential certificate for a = 147/200 (0.7350000000), V=3152, reg_edges=70110, tower_edges=250, min_slack=9.999999999143e-06 >= 0.
-[200-bit arb + 60-digit mpmath.iv] PASS: Saddle tower T (240 upper slabs, 10 bottom slices) and all 250 tower edges verified; gamma_min >= 5.91820691 (cert 5.91820691341893).
-[40-digit mpmath] PASS: 21 independent direct-ODE (x, w) spot checks match certified edges.
+[SaddleTower] VERIFIED: r_u=0.25 rho_s=0.000976562 z in [-6.103516e-05, 2] (z_bot=0.125) kap=(0.00195312, 0.0078125)
+  slabs: m_up=80, m_bot=7 (total exit slices=87)
+  margins (display-rounded): de_hi=-2.136522e-02, du_lo=2.809379e+00, dz_up_hi=-1.959979e-01, dz_bot_lo=1.614485e-04, de1_hi=-5.549785e-02, dr3_hi=-7.758524e-02
+  gamma_min_lo=8.570104930125, gamma_bot_lo=9.123093149565, alpha_tan_lo=10.925170697944, cz_bot_hi=1.311876e-06, u_rate_lo=11.75558472, s_rate_hi=-22.75558472
+[Check 1] PASS: Saddle tower T (T1)-(T6) verified (80 upper slabs, 7 bottom slices).
+[Check 2] PASS: K=9273 strictly convex quads (i_core=5736), 16578 non-adj overlap pairs separated; min_dxy_lo=0.6722935183, max_fz_hi=-17.3804787910, min_trans_lo=1.599385e-04, omega in [1.4141289697, 6.4822983109] (display-rounded).
+[Check 3] PASS: all 9360 jobs verified in 262.10 s; ODE leaves: rib=82633 core=32 exit=526 (total=83191, max_depth=2).
+  Sub-records: 504708 regular, 3002 exit; avg_phi_w=5.064e-05 max_phi_w=1.085e-04 max_blur=1.450e-05.
+  min_first_return_tau_lo=0.5526932889; core_phi_lo=8.120848 core_tau=[0.973977, 0.974517].
+  Bottom-box exit (contains W^u(0)+) lands in int(N+), x in [-5.2264067620, -5.1482384604] (display-rounded).
+[Check 4] PASS: Uniform lambda_1(nu) >= 3/4 (V=9361, E=27306, min_slack_lo=9.999999997845e-06).
+[Check 5a] PASS: lambda_1(mu) >= 1803/2000 (0.9015000000) at t=-3/20, M=6400, rho_hi=0.999286372525, branches=15348, max_k=48 (285.89 s).
+[Check 5b] PASS: lambda_1(mu) <= 1819/2000 (0.9095000000) at t=3/20, M=6400, rho_hi=0.999093393656, branches=15308, max_k=44 (238.83 s).
+Elapsed: 788.04 s (threads=2)
+VERIFIED: 1803/2000 <= lambda_1 <= 1819/2000
+cert.txt (generated) sha256: 9b902b132977aa2250c381d6e7820c86cbfa733833517b5ec96ac62096dea42b
+table.bin (generated) sha256: 596dd5a6e085f342e44b6c47a98691db8f406ece2b6a35f5d4b7dd9097a5cc0f
+[Exact Fraction] PASS: Condition (R) on K=9273 quads (i_core=5736), 16578 non-adj pairs separated; min_dxy=0.6722935183, max_fz=-17.3804787910, min_trans=1.599385e-04, omega in [1.4141289697, 6.4822983109] (display-rounded).
+[Exact Fraction] PASS: cert for a0=3/4 (V=9361, reg_edges=27219, tower_edges=87, min_slack=9.999999999039e-06 >= 0); enclosure 1803/2000 <= lambda_1 <= 1819/2000 (width 1/125 = 0.008000); M=6400, rho_lo_hi=0.999286372525 < 1, rho_hi_hi=0.999093393656 < 1.
+[Exact Fraction] PASS: table.bin (504708 regular leaves, 3002 exit recs): all 9272 regular cells tile [0, 1]^2 (disjoint, exact area = 1); collapsed graph (27219 regular edges) and min_tau_ret match cert.
+[200-bit arb + 60-digit mpmath.iv] PASS: Saddle tower (T1)-(T6) (80 upper slabs, 7 bottom slices) and all 87 tower edges verified; arb gamma_min_lo=8.57010493, alpha_tan_lo=10.92517069 (display-rounded).
+[128-bit arb rows] PASS: independently recomputed 12 lower rows (max_rt_hi=0.999733788020 < 1, max |diff vs cert|=4.474e-04) and 12 upper rows (max_rt_hi=0.999511825109 < 1, max |diff vs cert|=4.184e-04).
+[40-digit mpmath] PASS: 27 independent direct-ODE (x, w) spot checks match certified LeafRec, core, and ExitRec enclosures.
 VERIFIED

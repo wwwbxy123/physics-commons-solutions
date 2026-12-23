@@ -3,7 +3,7 @@
 // rounding mode: FE_UPWARD.
 //
 // Compile with:
-//   g++ -O2 -std=c++17 -frounding-math -ffp-contract=off -fno-fast-math
+//   g++ -O3 -std=c++17 -frounding-math -ffp-contract=off -fno-fast-math
 //       -fsigned-zeros -Wall -Wextra -Werror
 //
 // Every interval operation assumes std::fegetround() == FE_UPWARD.
@@ -139,13 +139,17 @@ struct IV {
     }
     // Rigorous upper bound on width (hi - lo).
     double width() const noexcept { return sub_up(hi, lo); }
-    // Rigorous upper bound on max(|lo|, |hi|).
+    // Rigorous upper bound on max(|lo|, |hi|) (propagates NaN).
     double mag() const noexcept {
+        if (std::isnan(lo) || std::isnan(hi))
+            return std::numeric_limits<double>::quiet_NaN();
         double a = std::fabs(lo), b = std::fabs(hi);
         return (a >= b) ? a : b;
     }
-    // Rigorous lower bound on |x| for x in [lo, hi].
+    // Rigorous lower bound on |x| for x in [lo, hi] (propagates NaN).
     double mig() const noexcept {
+        if (std::isnan(lo) || std::isnan(hi))
+            return std::numeric_limits<double>::quiet_NaN();
         if (lo > 0.0) return lo;
         if (hi < 0.0) return -hi;
         return 0.0;
@@ -242,15 +246,24 @@ inline IV& operator*=(IV& a, const IV& b) noexcept { a = a * b; return a; }
 inline IV& operator/=(IV& a, const IV& b) { a = a / b; return a; }
 
 inline IV hull(const IV& a, const IV& b) noexcept {
+    if (!a.is_valid() || !b.is_valid()) {
+        const double q = std::numeric_limits<double>::quiet_NaN();
+        return IV(q, q);
+    }
     return IV(a.lo < b.lo ? a.lo : b.lo, a.hi > b.hi ? a.hi : b.hi);
 }
 inline IV hull(const IV& a, double b) noexcept {
+    if (!a.is_valid() || !std::isfinite(b)) {
+        const double q = std::numeric_limits<double>::quiet_NaN();
+        return IV(q, q);
+    }
     return IV(a.lo < b ? a.lo : b, a.hi > b ? a.hi : b);
 }
 inline bool intersect(const IV& a, const IV& b, IV& out) noexcept {
+    if (!a.is_valid() || !b.is_valid()) return false;
     double l = a.lo > b.lo ? a.lo : b.lo;
     double h = a.hi < b.hi ? a.hi : b.hi;
-    if (l > h) return false;
+    if (!(l <= h)) return false;
     out = IV(l, h);
     return true;
 }
@@ -262,10 +275,11 @@ inline IV iv_ldexp(const IV& a, int e) {
     // Note: if underflow occurs (subnormal), ldexp could round; only use when
     // |a| stays strictly normal, or check and guard.
     if (e < 0) {
-        // Guard against subnormal rounding by checking minimum normal.
+        // Guard against subnormal rounding (including a subnormal rounding up to
+        // exactly min_norm under FE_UPWARD, so check <= min_norm).
         const double min_norm = std::numeric_limits<double>::min();
-        if ((a.lo != 0.0 && std::fabs(r.lo) < min_norm) ||
-            (a.hi != 0.0 && std::fabs(r.hi) < min_norm)) {
+        if ((a.lo != 0.0 && std::fabs(r.lo) <= min_norm) ||
+            (a.hi != 0.0 && std::fabs(r.hi) <= min_norm)) {
             r.lo = std::nextafter(r.lo, -std::numeric_limits<double>::infinity());
             r.hi = std::nextafter(r.hi, +std::numeric_limits<double>::infinity());
         }
@@ -302,7 +316,7 @@ inline IV iv_sqrt(const IV& a) {
 
 // Rigorous 2 * atanh(t) = ln((1+t)/(1-t)) for |t| <= 0.5 (here |t| <= 1/3).
 inline IV iv_two_atanh(const IV& t) {
-    if (t.mag() > 0.5) fail("iv_two_atanh |t| > 0.5");
+    if (!t.is_valid() || !(t.mag() <= 0.5)) fail("iv_two_atanh |t| > 0.5");
     constexpr int K = 22; // (1/3)^45 < 4e-22, (1/2)^45 < 3e-14; for |t|<=1/3, < 1e-21
     IV t2 = sqr(t);
     // Horner evaluation in t^2 (sums smallest terms first for minimal rounding):
@@ -340,7 +354,7 @@ inline IV iv_log_point(double x) {
     if (!(x > 0.0) || !std::isfinite(x)) fail("iv_log_point domain");
     int e = 0;
     double m = std::frexp(x, &e); // exact: x = m * 2^e, m in [0.5, 1.0)
-    // Shift m into [2/3, 4/3] so |t| = |(m-1)/(m+1)| <= 1/5 (even faster!).
+    // Shift m into [0.707, 1.415] so |t| = |(m-1)/(m+1)| <= 0.172 < 1/3.
     if (m < 0.7071067811865475) {
         m *= 2.0; // exact (m in [0.5, 0.7072) -> [1.0, 1.4143))
         e -= 1;
@@ -368,20 +382,36 @@ inline IV iv_log(const IV& a) {
 inline IV iv_exp_point(double x) {
     if (!std::isfinite(x) || x > 700.0 || x < -700.0) fail("iv_exp_point domain");
     IV ln2 = iv_ln2();
-    int k = (int)std::llround(x / 0.6931471805599453);
+    double qk = x / 0.6931471805599453;
+    int k = (int)(qk >= 0.0 ? qk + 0.5 : qk - 0.5);
     IV r = IV(x) - ln2 * double(k);
-    if (r.mag() > 0.5) fail("iv_exp_point reduction");
-    constexpr int K = 20; // 0.5^20 / 20! < 4e-25
+    if (!r.is_valid() || !(r.mag() <= 0.5)) fail("iv_exp_point reduction");
+    constexpr int K = 18; // 0.5^18 / 18! < 6e-22
+    static const std::array<IV, K + 1> inv_j = []() {
+        assert_round_up();
+        std::array<IV, K + 1> a{};
+        for (int j = 1; j <= K; ++j) a[j] = IV(1.0) / double(j);
+        return a;
+    }();
+    static const double two_inv_kfact_up = []() {
+        assert_round_up();
+        double v = 2.0;
+        for (int j = 1; j <= K; ++j) v = div_up(v, double(j));
+        return v;
+    }();
     // Horner evaluation: 1 + r*(1 + (r/2)*(1 + ... (r/(K-1))))
     IV sum(1.0);
     for (int j = K - 1; j >= 1; --j) {
-        sum = IV(1.0) + (sum * r) / double(j);
+        sum = IV(1.0) + (sum * r) * inv_j[j];
     }
     double rm = r.mag();
-    double tp = 1.0;
-    for (int j = 1; j <= K; ++j) tp = div_up(mul_up(tp, rm), double(j));
-    // |sum_{j>=K} r^j/j!| <= (|r|^K / K!) * 1/(1 - |r|/(K+1)) <= 2 * tp
-    double rem = mul_up(2.0, tp);
+    double r2 = mul_up(rm, rm);
+    double r4 = mul_up(r2, r2);
+    double r8 = mul_up(r4, r4);
+    double r16 = mul_up(r8, r8);
+    double r18 = mul_up(r16, r2);
+    // |sum_{j>=K} r^j/j!| <= (|r|^K / K!) * 1/(1 - |r|/(K+1)) <= 2 * |r|^K / K!
+    double rem = mul_up(two_inv_kfact_up, r18);
     IV er = sum + IV(-rem, rem);
     return iv_ldexp(er, k);
 }
@@ -390,6 +420,20 @@ inline IV iv_exp(const IV& a) {
     a.check("iv_exp input");
     if (a.lo == a.hi) return iv_exp_point(a.lo);
     return IV(iv_exp_point(a.lo).lo, iv_exp_point(a.hi).hi);
+}
+
+// Rigorous upper bound on exp(x) for any finite x <= 700 (for x < -700 uses
+// monotonicity exp(x) <= exp(-700)).
+inline double exp_up_safe(double x) {
+    if (!std::isfinite(x) || x > 700.0) fail("exp_up_safe domain");
+    if (x < -700.0) {
+        static const double e_m700 = []() {
+            assert_round_up();
+            return iv_exp_point(-700.0).hi;
+        }();
+        return e_m700;
+    }
+    return iv_exp_point(x).hi;
 }
 
 // 3D vectors and 3x3 matrices.
@@ -451,6 +495,13 @@ inline IMat3 operator*(const IMat3& A, const DMat3& B) noexcept {
             r[i][j] = A[i][0] * B[0][j] + A[i][1] * B[1][j] + A[i][2] * B[2][j];
     return r;
 }
+inline IMat3 operator*(const DMat3& A, const IMat3& B) noexcept {
+    IMat3 r{};
+    for (int i = 0; i < 3; ++i)
+        for (int j = 0; j < 3; ++j)
+            r[i][j] = A[i][0] * B[0][j] + A[i][1] * B[1][j] + A[i][2] * B[2][j];
+    return r;
+}
 inline IMat3 operator*(const IMat3& A, const IMat3& B) noexcept {
     IMat3 r{};
     for (int i = 0; i < 3; ++i)
@@ -503,7 +554,10 @@ inline DMat3 approx_qr_Q(const DMat3& M, const std::array<int, 3>& perm = {0, 1,
     auto dot = [](const DVec3& a, const DVec3& b) {
         return a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
     };
-    auto norm = [&](const DVec3& a) { return std::sqrt(dot(a, a)); };
+    auto norm = [&](const DVec3& a) {
+        double d = dot(a, a);
+        return (d > 0.0) ? std::sqrt(d) : 0.0;
+    };
     for (int k = 0; k < 3; ++k) {
         DVec3 v = {M[0][perm[k]], M[1][perm[k]], M[2][perm[k]]};
         double orig_nv = norm(v);
@@ -577,6 +631,17 @@ inline void self_test() {
     for (int i = 0; i < 3; ++i)
         for (int j = 0; j < 3; ++j)
             if (!P[i][j].contains(i == j ? 1.0 : 0.0)) fail("self_test Ainv*A");
+    // Check hull/intersect NaN propagation and initialize exp_up_safe(-700).
+    {
+        const double q = std::numeric_limits<double>::quiet_NaN();
+        if (hull(IV(q, 3.0), IV(0.0, 1.0)).is_valid()) fail("self_test hull nan");
+        if (!std::isnan(IV(q, 1.0).mag()) || sqr(IV(q, 1.0)).is_valid())
+            fail("self_test mag/sqr nan");
+        IV tmp;
+        if (intersect(IV(0.0, 1.0), IV(q, q), tmp)) fail("self_test intersect nan");
+        double em = exp_up_safe(-1000.0);
+        if (!(em > 0.0 && em < 1e-300)) fail("self_test exp_up_safe");
+    }
 }
 
 } // namespace rig
