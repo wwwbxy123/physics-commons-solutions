@@ -30,3 +30,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-10881/` — PC-10881 (BKT transition of the 2D random-phase XY model on the Nishimori line)
 - `pc-90617/` — PC-90617 (golden invariant circle of the standard map at K = 0.9716354)
 - `pc-3979/` — PC-3979 (global Prandtl evolution near the error-function layer at fixed nonzero outer speed)
+- `pc-5860/` — PC-5860 (local uniqueness at rotating extremal Kerr–(A)dS horizons, partial result)

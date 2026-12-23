@@ -1,0 +1,14 @@
+PC-5860 verifier (python-flint 0.9.0, arb prec=300 bits)
+[PASS] 1. Exact 4D GNC Ricci formulas (R_rr, R_ra, R_vr, R_ab) on generic nonlinear 2-jet
+[PASS] 2. Carter outgoing Kerr-(A)dS Ric=lam*g and horizon data (all 4 regimes + flat)
+[PASS] 3. Exact 4D linearized GNC operator T_n (m=0, m!=0, spin-2 phase, R_vr, and trace)
+[PASS] 4. Exact polynomial/rational identities (fmpq_poly) and z=1 Legendre check
+[PASS] 5a. Nome bounds: s(1/14) < 1/100, q(15/22) < 2 - sqrt(3); alpha(4/5) > 8/7, alpha(6/5) < 6/7
+[PASS] 5b. z_{2,3} in (0.6968275698883117, 0.6968275698883118) (nu_2(lo) > 12 > nu_2(hi))
+[PASS] 5c. z_{3,2} in (1.6421035661491642, 1.6421035661491643) (nu_3(lo) > 6 > nu_3(hi))
+[PASS] 5d. nu_4(2186/1000) in (6.19, 6.20)
+[PASS] 5e. All 11 finite cases alpha=(q+1)/q (q=1..6) and (q-1)/q (q=2..6) are non-resonant
+[PASS] 5f. z_{2,3}: E_n=0 for all 4<=n<=2000 (gap > 0.63) and all n=3k, 2<=k<=5000 (gap > 0.66)
+[PASS] 5g. z_{3,2}: E_n=0 for all 3<=n<=150 (gap > 0.15) and all n=2k, 2<=k<=5000 (gap > 0.25)
+[PASS] 5h. Consistency check: 12 in I_2(z_{2,3}) and 6 in I_3(z_{3,2})
+ALL CHECKS PASSED
