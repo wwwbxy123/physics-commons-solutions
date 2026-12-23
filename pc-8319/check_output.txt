@@ -1,0 +1,28 @@
+=== PART 1: Group theory, representations, and genus-2 sectors ===
+  # 1 S3             |G|=  6 |Hom|=     486 LR=1 L=80 R=45 NONE=360 (c=1:198, c!=1:162, inN:0)
+  # 2 Q8 (rho1)      |G|=  8 |Hom|=    2176 LR=16 L=480 R=240 NONE=1440 (c=1:864, c!=1:576, inN:0)
+  # 3 Q8 (rho2)      |G|=  8 |Hom|=    2176 LR=16 L=480 R=240 NONE=1440 (c=1:864, c!=1:576, inN:0)
+  # 4 Q8 (rho3)      |G|=  8 |Hom|=    2176 LR=16 L=480 R=240 NONE=1440 (c=1:864, c!=1:576, inN:0)
+  # 5 Dic12 (I)      |G|= 12 |Hom|=    7776 LR=16 L=1280 R=720 NONE=5760 (c=1:3168, c!=1:2592, inN:0)
+  # 6 Dic12 (II)     |G|= 12 |Hom|=    7776 LR=16 L=1280 R=720 NONE=5760 (c=1:3168, c!=1:2592, inN:0)
+  # 7 D12            |G|= 12 |Hom|=    7776 LR=61 L=1640 R=675 NONE=5400 (c=1:2970, c!=1:2430, inN:0)
+  # 8 S3xZ3 (Z3+S3)  |G|= 18 |Hom|=   39366 LR=81 L=6480 R=3645 NONE=29160 (c=1:16038, c!=1:13122, inN:0)
+  # 9 S3xZ3 (Z6+S3)  |G|= 18 |Hom|=   39366 LR=126 L=6840 R=3600 NONE=28800 (c=1:15840, c!=1:12960, inN:0)
+  #10 Dic24 (I)      |G|= 24 |Hom|=   72576 LR=256 L=20480 R=5760 NONE=46080 (c=1:21888, c!=1:24192, inN:5760)
+  #11 Dic24 (II)     |G|= 24 |Hom|=   72576 LR=16 L=20720 R=1440 NONE=50400 (c=1:24480, c!=1:25920, inN:5760)
+  #12 S3xZ4          |G|= 24 |Hom|=  124416 LR=301 L=20840 R=11475 NONE=91800 (c=1:50490, c!=1:41310, inN:0)
+  #13 G7_36          |G|= 36 |Hom|=  279936 LR=1296 L=103680 R=19440 NONE=155520 (c=1:69984, c!=1:85536, inN:0)
+  #14 S3xZ6          |G|= 36 |Hom|=  629856 LR=1341 L=104040 R=58275 NONE=466200 (c=1:256410, c!=1:209790, inN:360)
+  #15 S3xQ8          |G|= 48 |Hom|= 1057536 LR=2221 L=174440 R=97875 NONE=783000 (c=1:316602, c!=1:466398, inN:46080)
+  #16 S3xDic12       |G|= 72 |Hom|= 3779136 LR=7821 L=622440 R=349875 NONE=2799000 (c=1:1026234, c!=1:1772766, inN:29160)
+  #17 S3xSL23        |G|=144 |Hom|=25940736 LR=53421 L=4270440 R=2401875 NONE=19215000 (c=1:5588154, c!=1:13626846, inN:0)
+  Mod(Sigma_2) orbits: S3=[1, 15, 15, 15, 80, 360], Q8=[1, 15, 240, 240, 240, 1440]; Q8 equiv, ext2, H^3 injectivity OK.
+=== PART 2: Lattices, automorphisms, shifts, and Gauss sums ===
+  Hermite, W(D4)/Aut(D4)/W(B4), #5, L_R/L_L, shifts (8, 12, 2), #8 Milgram, #10/#11/#15 OK.
+=== PART 3: Explicit CFT lifts and Q_8 eta invariants ===
+  Spin(8) Q8, shifted left Q8, X_Q8/X_i eta, SU(3)/SU(2)/SO(8) S3, #9 lifts OK.
+=== PART 4: Exact genus-1 modular engine and certified acb checks ===
+  Exact Q(z_288) spectra (Q8, Dic24, S3xQ8, #1/#5/#7/#9/#12) and 76 acb T^N checks OK.
+=== PART 5: Two-loop 5D SYM/SQED and genus-2 D'Hoker-Phong measure ===
+  R_xi, 10D Gamma, FT, F_5^{(2)} (-49/8, -49/32, -8281/864, -1225/2048), g=2 exact slice OK.
+ALL 47582 CHECKS PASSED.
