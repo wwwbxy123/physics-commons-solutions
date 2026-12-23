@@ -46,3 +46,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90617-upper/` — PC-90617 (no rotational invariant circle of the standard map for K ≥ 0.9716355)
 - `pc-3941/` — PC-3941 (counterexample to the full Lattice WGC for centerless F_4 in a 5D Z_6 CHL heterotic vacuum, full solution)
 - `pc-6430/` — PC-6430 (fill-in and involution-symmetric NNSC AF extensions, and axisymmetric obstruction to horizon-free extensions)
+- `pc-4154/` — PC-4154 (almost-sure Hausdorff dimension 2 - xi(kappa) of the CLE_kappa thin gasket for all kappa in (4, 8), full solution)
