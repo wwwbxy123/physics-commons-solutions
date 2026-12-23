@@ -1,0 +1,108 @@
+PC-90699 verify.py | prec=200 | python=3.13.18 | sympy=1.14.0 | flint=0.9.0
+[PASS] S2 1/e < 1/2 (for 1-t >= e^(-2t))
+[PASS] S2 e < 16 (for log 16 > 1)
+[PASS] S2 2000 < 2000*log(16)
+[PASS] S1 (1.1) v1' = (x1'-x1)/h - (h/2) g11 (residual=0)
+[PASS] S1 (1.1) v2' = (x2'-x2)/h - (h/2) g12 (residual=0)
+[PASS] S1 S-reversibility x1 (residual=0)
+[PASS] S1 S-reversibility x2 (residual=0)
+[PASS] S1 S-reversibility v1 (residual=0)
+[PASS] S1 S-reversibility v2 (residual=0)
+[PASS] S1 det(DPhi) = 1 (residual=0)
+[PASS] S1 DPhi symplectic (DPhi^T J DPhi = J)
+[PASS] L2.1(1) exact dH identity (2.1) (residual=0)
+[PASS] L2.1(2) IBP derivative identity (residual=0)
+[PASS] L2.1(2) IBP boundary term (residual=0)
+[PASS] L2.1(2) int_a^b ((a+b)/2 - t) dt = 0 (residual=0)
+[PASS] L2.1(2) quadratic dH = lam^2 h^2 (y'^2 - y^2)/8 (residual=0)
+[PASS] L2.1(2) trapezoidal identity on deg-5 polynomial (residual=0)
+[PASS] L2.1(3) short-step factorization (residual=0)
+[PASS] L2.2(1) int exp(-kap t^2/2) = sqrt(2 pi / kap) (residual=0)
+[PASS] L2.2(1) int t^2 exp(-t^2/2) = sqrt(2 pi) (residual=0)
+[PASS] L2.2(1) R >= 16 rational bounds
+[PASS] L2.2(2) P(G_N^c) <= 1/4 and TV >= 1/2
+[PASS] L2.2(3) q' formula (residual=0)
+[PASS] L2.2(3) ||(y', q')||_h^2 = ||(y, q)||_h^2 (residual=0)
+[PASS] L2.2(3) 1 - 1/4 = 3/4 > 1/4 and 16/8 = 2
+[PASS] S3 2 c0 kappa_* = 2000
+[PASS] L3.1(a) 1 - kap h^2/2 = -(1 + dh) (residual=0)
+[PASS] L3.1(a) (1 + dh/2)^2 - 1 (residual=0)
+[PASS] L3.1(b) x' = -x + h v (residual=0)
+[PASS] L3.1(b) v' = -v (residual=0)
+[PASS] L3.1(c) exp(-1e-3) <= 1 - 1e-3 + 0.5e-6
+[PASS] L3.1(c) rho_ub < 1 - 9/10^4
+[PASS] L3.1(c) 4/kappa_* = 4e-8 and (2e-4)^2 = 4e-8
+[PASS] L3.1(c) Cv + 1/20 + 1/2 <= 2001
+[PASS] L3.1(c) 2001*4 = 8004 and 8004/10^8 < 10^-4
+[PASS] L3.1(c) 1 + 10^-4 <= 101/100 and (1+101/100)/2 <= 101/100
+[PASS] L3.1(c) 16008 * 2e-5 = 0.32016 < 1/2
+[PASS] L3.1(c) v_lhs = 199931/100
+[PASS] L3.1(c) v_rhs = 199980/100
+[PASS] L3.1(c) v_lhs < v_rhs
+[PASS] S4 L = 6.08 and 2L = 304/25
+[PASS] S4 2L*4 = 1216/25 < 50
+[PASS] S4 50/10^8 = 5e-7
+[PASS] S4 1/(1 - 5e-7) < 1 + 1e-6
+[PASS] S4 tilde_delta < 13/(9e7) < 1e-6
+[PASS] L4.1 L - 1e-6 > 6
+[PASS] L4.1 chi_0(s) + chi_0(1-s) = 1 (residual=0)
+[PASS] L4.1 bump integral and bounds
+[PASS] S6 alpha_max / (1 - alpha_max) < 1
+[PASS] L4.1 p_k - p_{k-1} = L h^2 g_k (residual=0)
+[PASS] L4.2(1,4) (1 - 1e-6)/4 > 1/5
+[PASS] L4.2(2,3) (1-1e-6)/4 - 1/40 = 0.22499975 > 1/5
+[PASS] L4.2(5) 0.14 + 1e-6 < 0.141
+[PASS] L4.2(5) (1+1e-6)/4 = 0.25000025 < 0.251
+[PASS] L4.2(5) slope = 2.789
+[PASS] L4.2(5) const = 2.38336
+[PASS] L4.2(5) val = 0.391695 > 3/10
+[PASS] L4.2(5) t - (x+x')/2 = s/2 - (x-t) (residual=0)
+[PASS] P4.3 |z^(K)|/R_K < 2
+[PASS] P4.3 0.999 < exp(-1e-3)
+[PASS] P4.3 1 - 100 * 4e-5 = 0.996 >= 1/2
+[PASS] P4.3 (4.6) half u' bounds
+[PASS] P4.3 eps_N_max = 1e-4, zeta_max = 1e-5
+[PASS] P4.3 0.002 > eps_N_max and 3/10 > eps_N_max/5
+[PASS] P4.3 base case exact
+[PASS] P4.3 base case arb
+[PASS] P4.3 Case 1 exact
+[PASS] P4.3 Case 1 arb v_next < -0.496
+[PASS] P4.3 Case 1 arb B+ x' < 6
+[PASS] P4.3 Case 1 arb B- x' in [-L, 0.008]
+[PASS] P4.3 Case 1 arb B- d < 1/20
+[PASS] P4.3 Case 2 exact
+[PASS] P4.3 Case 2 arb reject v_next
+[PASS] P4.3 Case 2 arb accept v_next
+[PASS] P4.3 Case 3 exact
+[PASS] P4.3 Case 3 arb v_next
+[PASS] P4.3 Case 4 exact
+[PASS] P4.3 Case 4 arb x'
+[PASS] P4.3 Case 4 arb -d > 0.995
+[PASS] P4.3 Case 4 arb v_next > 0.495
+[PASS] P4.3 Cases 5-6 exact
+[PASS] P4.3 Cases 5-6 arb x'
+[PASS] P4.3 Cases 5-6 arb v_next
+[PASS] P4.3 Case 5 arb reject v_next > 0.495
+[PASS] P4.3 Case 7 exact
+[PASS] P4.3 Case 7 arb x'
+[PASS] P4.3 Case 7 arb v_next
+[PASS] P4.3 Case 8 exact
+[PASS] P4.3 Case 8 arb x'
+[PASS] P4.3 Case 8 arb v_next
+[PASS] P4.3 Case 8 arb rescaled x in B_{k-1}^+
+[PASS] P4.3 Case 8 arb rescaled v in B_{k-1}^+
+[PASS] Witness (a) kappa=100000000 h=3/sqrt(k) R=10^20
+[PASS] Witness (b) kappa=100000000 h=2/sqrt(k) R=10^20
+[PASS] Witness (c) kappa=100000000 h=1/sqrt(k) R=10^20
+[PASS] Witness (a) kappa=1000000000000 h=3/sqrt(k) R=10^20
+[PASS] Witness (b) kappa=1000000000000 h=2/sqrt(k) R=10^20
+[PASS] Witness (c) kappa=1000000000000 h=1/sqrt(k) R=10^20
+[PASS] Witness (d) kappa=100000000 h=1/sqrt(k) K=2000000000
+[PASS] Witness (d) kappa=100000000 h=1999/1000/sqrt(k) K=2000000000
+[PASS] Witness (d) kappa=100000000 h=1/100/sqrt(k) K=20000000000000
+[PASS] Witness (d) kappa=1000000000000 h=1/sqrt(k) K=20000000000000
+[PASS] Witness Cor 1.2 tau(10^12) < (c0/2)*10^12
+[PASS] Witness Cor 1.2 c0*kap*log(1+W2) > ceil(rhs)
+[PASS] L4.1 arb enclosure of int_0^1 chi_0 contains 1/2 and lies in [0, 1]
+Summary: 105 passed, 0 failed | elapsed=1.670 s
+VERIFIED

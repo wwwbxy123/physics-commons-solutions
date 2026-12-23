@@ -63,3 +63,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90672/` — PC-90672 (Poisson level statistics of the Quantum Sun model for every α < 1/√2)
 - `pc-7744/` — PC-7744 (explicit tree-level unitary, Regge-bounded four-graviton amplitudes with nonzero cubic Lovelock contact, D = 7..11, full solution)
 - `pc-90562/` — PC-90562 (a regular, horizonless rotating Einstein–Vlasov equilibrium with an ergoregion exists; computer-assisted proof)
+- `pc-90699/` — PC-90699 (standard Metropolized OBABO has no uniform sublinear cold-start mixing bound: option 1 for every step size and friction)

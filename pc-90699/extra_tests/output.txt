@@ -1,0 +1,14 @@
+bump: |F(1) - 1| = 1.19e-56, |G(1) - 1/2| = 5.96e-57
+part 1: 6000 points, 3 with both outcomes possible, 0 violations
+    ('B+', 'acc', 'B+') 1152
+    ('B+', 'acc', 'F0') 234
+    ('B+', 'rej', 'B+') 8970
+    ('B-', 'acc', 'F0') 2430
+    ('B-', 'acc', 'F1') 1740
+    ('B-', 'rej', 'B-') 6036
+    ('F0', 'acc', 'F1') 5244
+    ('F1', 'acc', 'F2') 5010
+    ('F2', 'acc', 'next cell') 5202
+part 2: kappa=1e8 h*sqrt(kappa)=1.0 gamma*h=9.9e-4 R=1e30: 6000 steps, 383 accepted, 2 cells passed, 0 violations, x/R=0.999999758483
+part 2: kappa=1e8 h*sqrt(kappa)=1.99 gamma*h=9.9e-4 R=1e30: 6000 steps, 383 accepted, 2 cells passed, 0 violations, x/R=0.999999043568
+RESULT no violation
