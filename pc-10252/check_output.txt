@@ -1,0 +1,8 @@
+PC-10252 exact verifier | Python 3.13.18 | SymPy 1.14.0
+[PASS] Section 2: rescaling, kernel, cluster identities, binary & vector bounds
+[PASS] Section 3: Lemma 3.1 (Graf convexity)
+[PASS] Section 4: Lemmas 4.1, 4.3, 4.4, 4.6 and Corollaries 4.2, 4.5
+[PASS] Section 5: Theorem 5.1 (helicity obstruction)
+[PASS] Section 6: Proposition 6.1 (Jacobi maps and volume bound)
+[PASS] Boundary checks: planar d = 2, N = 5 spectator, partitions of 4
+ALL CHECKS PASSED: 865 exact checks (0 rejected)
