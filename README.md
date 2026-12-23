@@ -38,3 +38,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-15534/` — PC-15534 (smooth 3D force-free non-uniqueness under conducting-wall line-tying and axisymmetric global uniqueness, partial result)
 - `pc-11205/` — PC-11205 (disproof of short-time weak existence for 2D deep gravity water waves in the raw scaling-regularity class)
 - `pc-90610/` — PC-90610 (no zero-energy flat band at nonzero same-sublattice tunnelling in the first-harmonic Bistritzer–MacDonald model)
+- `pc-13008/` — PC-13008 (C^{2,1/12} metric extendibility on the extremal threshold, GNC lifting/inextendibility, and sharp linear ERN regularity, partial result)
