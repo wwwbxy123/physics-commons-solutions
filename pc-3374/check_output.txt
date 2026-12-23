@@ -1,0 +1,41 @@
+PC-3374 certified verification (Python 3.13.18, SymPy 1.14.0, python-flint 0.9.0)
+=== PART 1: EXACT SYMBOLIC IDENTITIES (SymPy) ===
+  All 37 symbolic identity checks passed.
+=== PART 2: CERTIFIED THEOREM 1 (6-pt triangle, D = 4, arb/acb) ===
+  massive x0 < s_*^-: Im(L1+L2)/pi = [+/- 6.27e-50], Delta = [+/- 6.56e-51], |err| < 1e-30
+  massive s_*^- < x0 < s_*^+: Im(L1+L2)/pi = [2.0000000 +/- 3e-12], Delta = [1.47025310196 +/- 3.62e-12], |err| < 1e-30
+  massive s_*^+ < x0 < 0: Im(L1+L2)/pi = [2.0000000 +/- 3e-12], Delta = [1.13964375155 +/- 2.82e-12], |err| < 1e-30
+  equal-mass x0 < s_*^-: Im(L1+L2)/pi = [+/- 1.25e-50], Delta = [+/- 6.30e-51], |err| < 1e-30
+  m1=m2=0, m3=1/2, x0 < s_*^-: Im(L1+L2)/pi = [+/- 1.47e-49], Delta = [+/- 1.54e-50], |err| < 1e-30
+  m1=m2=0, m3=1/2, x0 > s_*^-: Im(L1+L2)/pi = [2.0000000 +/- 3e-12], Delta = [1.05472847027 +/- 2.40e-13], |err| < 1e-30
+  s_*^- > 0 (18/5), x0 = -1: Im(L1+L2)/pi = [+/- 2.36e-50], Delta = [+/- 2.63e-50], |err| < 1e-30
+  massless Eq. (6.50), R=40: Im(L1+L2)/pi = [2.0000000 +/- 3e-12], Delta = [1.47025310196 +/- 3.62e-12], |err| < 1e-30
+  massless Eq. (6.50), R=10000: Im(L1+L2)/pi = [2.0000000 +/- 3e-12], Delta = [0.00395219154506 +/- 2.28e-15], |err| < 1e-30
+  Euclidean Eq. (3.16) = [0.262888414153 +/- 3.89e-13], |diff| < 1e-22
+  Benchmark s13(+R_*) = [-15.30219184 +/- 2.78e-10] < s_*^- = [-4.166666667 +/- 3.34e-10]
+=== PART 3: CERTIFIED THEOREM 2 (1-loop, rational 6-pt, hexagons) ===
+  Rational 6-pt benchmark: L0 = [6.6846575 +/- 1.18e-8], K0 = [294.18371 +/- 3.63e-7], R_* (Eq. 3.1) = [28778678.96 +/- 1.64e-3]
+  6-pt phi^4 15 triangles by Type (0,1,2,3): {0: 0, 1: 9, 2: 0, 3: 6}
+  J_3 Stokes vs direct integral: |diff| < 1e-25
+  (s,u) box (1,26,45,3) (R=1.00000e+8, open 2D cuts=2): Cayley/arc-detY/5-factor certified, |cuts|=[1.7341469e-16 +/- 3.34e-24]
+  interleaved 6-gon (1,2,4,6,3,5) (R=1.00000e+8, open 2D cuts=0): Cayley/arc-detY/5-factor certified, |cuts|=0
+  6-gon (1,2,6,4,5,3) (R=1.00000e+8, open 2D cuts=2): Cayley/arc-detY/5-factor certified, |cuts|=[2.1651832e-24 +/- 3.50e-32]
+  t-channel 6-gon away (lx=2, s_B & s_D open): Eq. (3.9) = Cayley, |J_6| = [2.9014598e-17 +/- 4.75e-25]
+  t-channel 6-gon near mu_0=mu_3 (lx=1+10^-6): Eq. (3.9) = Cayley, |J_6| = [3.3749632e-17 +/- 2.80e-25]
+  t-channel 6-gon at exact mu_0 = mu_3 (lx=1): all 4 (*, l) gaps > 3 certified.
+  D=3 and D=4 bubble discontinuities certified.
+=== PART 4: CERTIFIED THEOREM 3 (all-loop heavy sector) ===
+  8-pt (2+2->2+2, M_phi=1, m=2): P1+P1-+P2+P2- = 31/3 < 16, R_*^1PI = 201/136, R_nf = 3
+  2-loop sunrise (L=2, E=3): min B = [2.851851852 +/- 1.49e-10] >= delta = [1.416666667 +/- 3.34e-10]
+  2-loop double-triangle (L=2, E=5): min B = [2.458333333 +/- 3.34e-10] >= delta = [1.416666667 +/- 3.34e-10]
+  3-loop K_4 (L=3, E=6): min B = [3.180555556 +/- 4.45e-10] >= delta = [1.416666667 +/- 3.34e-10]
+  4-loop nonplanar K_{3,3} (L=4, E=9): min B = [3.740483539 +/- 9.47e-11] >= delta = [1.416666667 +/- 3.34e-10]
+  Eq. (4.6) Kallen-Lehmann (s=10, eps=1/20): |lhs - rhs| < 1e-30
+  2-loop D=3 sunrise (s_AC(-20)=[137.20937 +/- 5.01e-6] > 36): Schwinger |diff| < 1e-10, cont = I^dag (|err| < 1e-30), Im = [-1.263860414 +/- 2.68e-10]
+  2-loop double-triangle Lemma 1.3 sector bound certified along arc.
+=== PART 5: CERTIFIED THEOREM 4 (U(N)^4 planar quiver, D = 3) ===
+  U(N)^4 unique pairing, r_Y/r_Z, 4 contiguous Z-channels, and Jordan alternation passed.
+  2-loop double-cut (O(lam^8)): |S_cont - RHS| < 1e-35, |t_11| = [7.9891584e-7 +/- 5.67e-16]
+  3-loop triple-active (O(lam^10)): |S_cont - RHS| < 1e-35, |t_11| = [1.7346081e-10 +/- 4.91e-18]
+  CRT invariance and ordering (I) Z-channel bounds certified.
+ALL CHECKS PASSED: 21708 certified checks.
