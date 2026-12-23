@@ -24,3 +24,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90641/` — PC-90641 (stability of relativistic matter with magnetic fields, α_c ≥ 1/9)
 - `pc-8528/` — PC-8528 (exponential loop-length tails in the honeycomb loop O(n) model)
 - `pc-6253/` — PC-6253 (real-analytic Kupka–Smale dissipative counterexample on a punctured torus)
+- `pc-6348/` — PC-6348 (fixed finite-dimensional quantum channel with no finite coherent-information saturation)
