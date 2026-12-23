@@ -67,3 +67,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-3977/` — PC-3977 (unsteady O(nu^{1/2}) Euler-Prandtl expansion for real-analytic axisymmetric and helical pipe flows, partial result)
 - `pc-3374/` — PC-3374 (sufficient conditions for loop-level multiparticle cluster crossing, partial result)
 - `pc-985/` — PC-985 (controlled O(ε²) and exact GSL violations in every proper HSMI, plus fixed-state proof, full solution)
+- `pc-12990/` — PC-12990 (quartic N=4 massive gravity classification, unique alpha_4 = 1/8 above Lambda_4, and two-derivative no-go, partial result)

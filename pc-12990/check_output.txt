@@ -1,0 +1,47 @@
+PC-12990 verify.py | Python 3.13.18 | sympy 1.14.0 | flint 0.9.0
+=== CHECK 1: dRGT potential and N=4 multiplet counting (exact Q) ===
+  PASS: beta_k(-1/2, 1/8) = [3, 0, -1, 0, 3]; 128B + 128F = 256
+  PASS: j=0 [1, 10, 20, 10, 1] (sum 42), j=1 [6, 15, 6] (sum 27), j=2 [1] (sum 1)
+=== CHECK 2: Theorem 1 — 3-point N=4 classification (exact Q(i, sqrt(3))) ===
+  PASS: S_3 algebra (R_cyc = M^-1, S_10 = -S_01, S_12 = S_01); z_i.z_j = (+1)<ij>[ij]
+  PASS: A_3^(1_0)(h,h,h) == 2 B_2 identically in (u0, u1, u2) (all 125 helicities)
+  PASS: c_phi = (1, 1/2, 1/2, 1/2, 1) for (1_4, 10_2, 20'_0, 10bar_-2, 1_-4); D4 == [01]
+  PASS: 10D Gram det G_5 = -(z_0.p_1)^2; 3-pt HE max deg_x(P_2) = 1 (A_3^(1_0) = O(E^2)) for both branches
+=== CHECK 3: Exact symbolic dRGT Lagrangian -> DC identity (flint fmpq_mpoly) ===
+  PASS: Gamma-Gamma 4-term EH identity verified (28 symbolic variables)
+  PASS: FP propagator K(q) P(q) = -I_10 verified symbolically in D=4
+  PASS: A_3^{dRGT}(a3) = 2 B_2 + 6 (a3 + 1/2) z01 z12 z20 identically
+  PASS: A_4^{dRGT}(-1/2, a4) == (1/4) DC - (3/4) E_2 + (a4 - 7/48) S_4 identically in Q[z_ij, zp_ij, s, t, a4]
+=== CHECK 4: Theorem 2 — exact 4-pt N=4 superamplitude in Q(x, r) ===
+  PASS: Q(xi)=(+1)delta, xi*P=(+1)<i|, W(S_ij) verified (6x16 in Q(w,r))
+  PASS: (p_i+p_j)^2 = (-1) <ij>[ji]; B105 dim=105, harmonic, E_{01}-annihilated
+  PASS: 1-line n_s == n_s^{mYM} identically in Q[w, r, u0, u1, u2, u3]
+  PASS: S_4 symmetry of A_4^{PM} verified on generators (01), (12), (23)
+  PASS: exact Q(x,r) max deg_x: d18=6 {'2222': 6, '3221': 6, '3311': 4, '3320': 4, '4211': 4, '4220': 2, '4310': 2, '4400': 2}
+  PASS: exact Q(x,r) max deg_x: s4=8, h22=8, h4=8, dc=8 (h22, h4 indep at E^8)
+  PASS: exact Q(x,r) max deg_x: E0=6 {'2222': -2, '3221': 0, '3311': 2, '3320': 2, '4211': 2, '4220': 2, '4310': 4, '4400': 6}
+  PASS: exact Q(x,r) max deg_x: E1=6 {'2222': 2, '3221': 4, '3311': 6, '3320': 2, '4211': 2, '4220': 2, '4310': 4, '4400': 2}
+  PASS: exact Q(x,r) max deg_x: E2=6 {'2222': 6, '3221': 4, '3311': 2, '3320': 2, '4211': 2, '4220': 2, '4310': 0, '4400': -2}
+  PASS: A_4(phibar,phibar,phi,phi) = -(s+2)(2s^2+6s+3)/(2(t+1)(u+1)); Res_{t=-1} = (3/2) P_2((2s+3)/3)
+  PASS: G_d18|_{E^6} == loc_2222 + loc_3221 and G_E2|_{E^6} == 2 * loc_2222 (all 126, exact Q(r))
+  PASS: S_4 E^8 g-g-g+g+ / (<01>^2 [23]^2) = (3/5) s^2 + (3/5) s t + (1/5) t^2
+  PASS: all 10 E^6 component amplitudes verified in Q(r); v+v-pi2/kf = 1/24
+  PASS: pi,pi,A15_0,A15b_0 = (1/180) s^3 + (-7/360) stu; pi,pi,P20,P20b = (-1/120) stu
+  PASS: S_4(0,0,0,0)|_{E^6} = (-8/3) stu; sqrt(6)*S_4(2,0,0,0)|_{E^6} = (-2) stu
+  PASS: rank(B105 -> C^625) = 105 at (w=3, r=1/2) and at s=-1; negative control B1xB2 rank = 106
+  PASS: s=-1 256-state Berezin gluing matches Res_{s=-1} G_d18 (126/126); Schwarz sign c_r >= 0 verified
+=== CHECK 5: Theorem 3 — w-shift no-contact lemma (exact Q(i, r)) ===
+  PASS: real (k_i, q_i) null, 2 k_i.q_i = -1, q_i pairwise non-collinear for all real r, 1+n_z >= 2/5
+  PASS: det(J_12(r)) == 262144 i (r-2)(2r+1)(r^2+1) / [625 (r-2i)^2 (2r+i)^2]
+  PASS: Gr(2,4) birationality det(M_g) = +-lam<02><13>, exact det(g)(lam), pole discs != 0, rank = 105/105
+=== CHECK 6: Theorem 4 — 2-deriv & 2nd-order-EOM obstructions (exact Q) ===
+  PASS: 126/126 S_1 tuples admit pure maximal-helicity 4-fermion {chi, psi} probes
+  PASS: massive p-form propagators (p=1,2,3) invert K_p and are O(E^0) symbolically
+  PASS: 6-deriv 4-scalar 2nd-order-EOM space has exact dim 1/56 (Gram det = (1/4) stu on-shell)
+  PASS: rank(span(s^3, t^3, u^3, stu)) = 3, with t u^2 -> 4
+=== CHECK 7: Supporting 5-pt E^{8-H} N=4 check (2 primes, p-adic) ===
+  PASS (Q=1000000009): 21/21 E^{8-H} match, E^7 exact, 00000=E^6, ctrl 20000=E^8, 32/32 <0k> residues, col-q ok
+  PASS (Q=1000000033): 21/21 E^{8-H} match, E^7 exact, 00000=E^6, ctrl 20000=E^8, 32/32 <0k> residues, col-q ok
+=== CHECK 8: Supporting 6-pt E^{10-H} scaling & collinear-q (p-adic) ===
+  PASS (Q=1000000009): 12/12 6-pt helicities obey E^{10-H}; ctrl (-1/2,0) (2,2,0,0,0,0)=E^10; col-q n0<=3 zero, n0=4 nonzero
+ALL CHECKS PASSED
