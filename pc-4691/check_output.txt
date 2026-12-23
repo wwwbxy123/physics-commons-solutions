@@ -1,0 +1,7 @@
+PC-4691 exact algebraic/combinatorial verification (stdlib only, zero floats)
+[PASS] 1. Basic, truncation, and Lemma 4.1 bounds: 3907 checks
+[PASS] 2. Whitney tiling (Lemma 4.2): 20435 checks
+[PASS] 3. Clustering, negative cycles, and weighted closing (batch merges=6): 27030 checks
+[PASS] 4. 2D linear algebra and cone persistence: 4054 checks
+[PASS] 5. Curvature, graph transform, and shadowing bounds: 1691 checks
+ALL 57117 EXACT CHECKS PASSED.
