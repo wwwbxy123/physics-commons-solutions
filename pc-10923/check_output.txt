@@ -1,0 +1,7 @@
+PC-10923 exact-arithmetic verification (Python stdlib, Z / Q / Q[i])
+[PASS] Section 1: Root systems, h^vee - 1, and Lemma 2.5 classification (13026 checks): 47 root systems (A_1..12, B_2..12, C_3..12, D_4..12, G_2, F_4, E_6, E_7, E_8) and D=4..100 candidate sweep verified
+[PASS] Section 2: so(D+1, C) irreps, so(1, D) spinor reality, and orbit bounds (4477 checks): so(D+1, C) irreps for D=4..14, Clifford spinor reality/duality for D=4,5,6,7,9, sp(1,2)/sp(1,3)/sp(2,2) and so(1,m) orbit bounds, and sl_2/sign identities verified
+[PASS] Section 3: Exact PBW U(so(2, D)) and Lemma 2.7 singleton classification (6282 checks): exact PBW identities in U(so(2, D)) for D=4,5,6 and singleton classification for all Spin(D) weights with f_1 <= 4, D=4..8 verified
+[PASS] Section 4: Lemma 2.8 odd-charge sl(2, R) identity and J_0-weights (238 checks): exact Q[j] identity 4j(2j-1){Q_0,Q_0^dag}+4(2j-1){Q_1,Q_1^dag}+{Q_2,Q_2^dag}=0, j=1/2 control, and so(2, D) J_0-weight-0 decomposition verified
+[PASS] Section 5: Lemmas 3.3-3.5 geometry/holonomy, parity-odd check, and Prop. 4 (4628 checks): 3D TT projector L_s (s=1..4), dS_D [div, Box] and TT PM equations, ambient Euler-Taylor and holonomy reconstruction, Cauchy bounds, D=4 parity-odd eigenvalue, and Prop. 4 Casimir/branching verified
+ALL 28651 CHECKS PASSED.
