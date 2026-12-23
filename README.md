@@ -34,3 +34,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-8279/` — PC-8279 (persistence of exterior cat's eyes on smooth rotating Euler patch branches)
 - `pc-90658/` — PC-90658 (three-dimensional Brownian intersection exponent, ξ₃(1,1) ≤ 0.89)
 - `pc-10079/` — PC-10079 (failure of finite-enstrophy uniqueness for damped 2D Euler on every flat two-torus)
+- `pc-2256/` — PC-2256 (mutual absolute continuity of the complete thermal FK–Ising interface with chordal SLE_{16/3})

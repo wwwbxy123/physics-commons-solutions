@@ -1,0 +1,7 @@
+PASS [1/6] arithmetic_constants: p_c margins, FE/log-odds, Geo/Geo', floors, annulus counts, Prop 4.6 recursion
+PASS [2/6] exploration_bijection: Q_1 exhaustive (56 arcs, 65024 configs); Q_2 (240 arcs x 4 configs)
+PASS [3/6] kl_renyi_and_fk: E(W) independence, exact KL/Renyi series (order 6), finite-h KL, cond FKG, Lemma 4.2
+PASS [4/6] cut_vertex_and_boundary: eq (2.2) (44544 checks), 2-block negative control (14205/31579 < 3/5), Lemma 5.2(2) (7424 configs), Z_0 FKG (6436/17875 >= 23884/80125 >= 73232/400625)
+PASS [5/6] half_annulus_geometry: 2736 parameter triples, 36 exact BFS separations
+PASS [6/6] functional_graph_and_dual_annulus: 1364 (psi, S) pairs (j=2,3,4), Lemma 4.3 midpoint check
+ALL 6 CHECKS PASSED (exact integer/Fraction arithmetic, zero floats).
