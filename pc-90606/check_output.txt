@@ -1,0 +1,10 @@
+PC-90606 verification (prec=200)
+  [a] 75 checks
+  [b] 51 checks
+  [c] 14 checks
+  [d] 1 checks
+  [e] 10 checks
+  [f] 3 checks
+  [g] 1 checks
+155 passed, 0 failed (elapsed 127.743 s)
+VERIFIED

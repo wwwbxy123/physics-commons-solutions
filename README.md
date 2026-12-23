@@ -48,3 +48,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-6430/` — PC-6430 (fill-in and involution-symmetric NNSC AF extensions, and axisymmetric obstruction to horizon-free extensions)
 - `pc-4154/` — PC-4154 (almost-sure Hausdorff dimension 2 - xi(kappa) of the CLE_kappa thin gasket for all kappa in (4, 8), full solution)
 - `pc-90671/` — PC-90671 (Efimov geometric law for finite-range resonant pair potentials, full solution)
+- `pc-90606/` — PC-90606 (hard-core pressure of regular uniform hypergraphs at every fugacity, full solution with the equality case)
