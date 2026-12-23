@@ -1,0 +1,9 @@
+[PASS] 1. Geometry, SL_3(Z) basis change, Eq. (5) match, metric bounds
+[PASS] 2. Majorana/Pauli algebra, W_p=+prod u_e, words={'0': 'xzyzyxzyzy', '12': 'yxzxzyxzxz', '13': 'yxzyzyxzyz', '23': 'xzxzyxzxzy'}, t_-/t_+ = +I
+[PASS] 3. Exact spin vs. parity-projected Majorana Tr(H^k) and Tr(W H^k) (PBC & OBC)
+[PASS] 4. Girth 6, m=6 coeff = -7/256 (counts n=5:10, n=6:12), L=4 Tr(X^n) exact, s4=4032, m8_exact_max=8139/4096 <= 27027/256
+[PASS] 5. Analytic bounds: err_k4=27027/1280000, err_k5=2431/498400, err_th=5625/20703084544, err_nc=1024/48828125, margin=24925939/19936000000, T0(1/100) in (2.48e-14, 2.49e-14), T0_open(1/100) in (9.86e-15, 9.87e-15), c_0=1/3600
+[PASS] 6. Dual homology (L=2,3,4), box/torus filling, and OBC boundary filling (L=3,4,5)
+[PASS] 7. 8-layer loop-cleaning partition, b^+ containment, OBC margin, L=13 simulation
+[PASS] 8. 2-loop Levin-Wen Pauli algebra (s=1,2,3,7) and N_R/N_{2R} geometry (R=0,1,2)
+ALL 8 VERIFICATION SUITES PASSED.
