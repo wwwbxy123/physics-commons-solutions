@@ -1,0 +1,12 @@
+[PASS] Check 1: GNC null constraints, cut PDE (D=4 sym/nondiag, D=5), and EW cut
+[PASS] Check 2: Symbolic-n gauge equivalence, lightcone invariance, and BNR Eq. (38)-(39) discrepancy
+[PASS] Check 3: Schwarzschild-Tangherlini-(A)dS Einstein eq. and Kruskal identities
+[PASS] Check 4: Symbolic-n O(eps^2) derivation and lightcone-cut branch asymmetry
+[PASS] Check 5: Binomial SOS positivity (symbolic and n=2..20) and exact rational table
+[PASS] Check 6: Explicit-coordinate 2-jet solver (144 single-mode, 6 multi-mode, 1 non-axisymmetric)
+[PASS] Check 7: D=4 Schwarzschild-(A)dS exact O(eps) shear restores A_2 = 0
+[PASS] Check 8: Printed D=4 BNR formula (SOS, 4 direct cases, discriminants, arb enclosures)
+[PASS] Check 9: Off-center totally umbilic sphere (A_4 = -6438933*pi/8028160, both charts)
+[PASS] Check 10 (kappa=0): eps=1/1000, delta_-=1/50000, delta_+=1/500000, F[S_+] < 0 < F[S_-] on [-1,1], A(S_+)/pi < 199997/50000 < 4
+[PASS] Check 10 (kappa=1): eps=1/1000, delta_-=1/50000000, delta_+=1/100000000, F[S_+] < 0 < F[S_-] on [-1,1], A(S_+)/pi < 7999999/2000000 < 4
+ALL CHECKS PASSED (17443 checks)
