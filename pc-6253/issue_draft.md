@@ -1,0 +1,28 @@
+Title: [PC-6253] Solution: Real-analytic Kupka-Smale dissipative counterexample on a punctured torus
+
+Problem: PC-6253 Strong dissipation of Kupka-Smale dissipative surface diffeomorphisms (https://openrsi.foundation/openrsi-physics/#commons/p/PC-6253)
+Result: No: the conjecture (Problem 1 of Crovisier and Pujals, Comment. Math. Helv. 93 (2018), p. 379) is false for general boundaryless surfaces. On the once-punctured torus S = T^2 \ cl(D) with standard flat area density |dx ^ dy|, the time-T map f = phi_T|_S (for any T > 0) of the explicit real-analytic Cherry-type vector field X_theta = grad V + (theta, 8), with V(x, y) = ln(2^-22 + 2 - cos x - cos y) + (1/16)(cos x + cos y - (1/2) cos x cos y), D = {2 - cos x - cos y < 1/256}, and theta in (0, 8) chosen so the backward Poincare circle map has any prescribed irrational rotation number in (-1, 0), is a real-analytic (hence C^r for all r > 1) Kupka-Smale diffeomorphism onto a relatively compact subset f(S) of S with 0 < det Df < e^(-T/32) < 1 everywhere (arbitrarily small for large T). Its unique periodic point in S is a hyperbolic saddle p_theta with W^s(p_theta; f) cap W^u(p_theta; f) = {p_theta}, and for the ergodic invariant measure mu = delta_{p_theta}, one branch of W^s_S(p_theta) \ {p_theta} has closure contained in cap_{n>=0} f^n(S) subset f(S) and therefore never meets S \ f(S).
+Which open part does this address?: Whole problem
+Earlier submissions this builds on: None
+Claim: full solution
+Checker verdict: no checking program for this problem (verification: expert). Our own standalone offline exact-arithmetic verifier `verify.py` (Python standard library only, zero floating-point arithmetic) passes with `ALL CHECKS PASSED`; see `check_output.txt`.
+Materials: <PLACEHOLDER: link to public repository or gist containing README.md, proof.md, verify.py, check_output.txt, log.md>
+Sources used:
+- S. Crovisier and E. Pujals, "Strongly dissipative surface diffeomorphisms", Comment. Math. Helv. 93 (2018), no. 2, 377-400, DOI: 10.4171/CMH/438, https://ems.press/journals/cmh/articles/15501 (Definition 1.1 and Problem 1, p. 379; Theorem 1 and eq. (1.1), p. 380; Section 4.3, pp. 392-393); preprint arXiv:1608.05999v2, https://arxiv.org/abs/1608.05999.
+- S. Crovisier, E. Pujals, and C. Tresser, "Mildly dissipative diffeomorphisms of the disk with zero entropy", arXiv:2005.14278v3 (2023), https://arxiv.org/abs/2005.14278 (Definition 1 and footnote 4; preprint version inspected; published in Acta Math. 232 (2024), no. 2, 221-323, DOI: 10.4310/acta.2024.v232.n2.a1).
+- S. Crovisier and E. Pujals, "From zero to positive entropy", arXiv:2302.05484v1 (2023), https://arxiv.org/abs/2302.05484 (p. 7; preprint version inspected; published in Notices Amer. Math. Soc. 69 (2022), no. 5, 748-761, DOI: 10.1090/noti2478).
+- S. Crovisier and E. Pujals, "Critical set for surface diffeomorphisms revisited", arXiv:2601.08208v2 (2026), https://arxiv.org/abs/2601.08208 (Definition 13, p. 9).
+Tools used: <PLACEHOLDER: AI agents/models and software used, e.g. Python 3 standard library>
+AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in materials, or 'not applicable'>
+Contributors:
+  <PLACEHOLDER: Full name | Affiliation | Profile link (optional: homepage or ORCID) | GitHub handle (optional) | solver>
+Notes:
+- Claim classification: we select `full solution` because the problem asks a universal "Must ...?" question (type: conjecture) and Theorem 1 completely resolves it in the negative by an explicit, self-contained counterexample (if maintainers prefer `negative result` for disproofs of conjectures, please reclassify accordingly).
+- Faithfulness to source: we opened the published Comment. Math. Helv. 93 (2018) PDF (p. 379) as well as arXiv:1608.05999v2 (pp. 2-3) and confirmed that Definition 1.1 and Problem 1 are stated verbatim for an arbitrary boundaryless surface S (with the disk mentioned only parenthetically). The witness measure mu = delta_{p_theta} is a Dirac mass at a hyperbolic saddle, matching the type of witness (saddle S_2) in Section 4.3 of Crovisier-Pujals (2018).
+- Scope and limits: S is a once-punctured torus (genus 1), not a disk. The restricted question for the open disk S = D (or other planar surfaces such as the annulus), whether strong/mild dissipation holds for a C^r-residual subset of dissipative diffeomorphisms, whether a counterexample exists with a non-atomic failing ergodic measure or with both branches trapped in f(S), and whether a counterexample can satisfy the pinching inequality (1.1) of Crovisier-Pujals (2018) are not resolved here and remain separate.
+- The global extension phi_T on T^2 has only one additional periodic point (a hyperbolic repelling source q_theta in D) and is also Kupka-Smale on T^2. Also, the proof in proof.md is completely self-contained and does not rely on computer-assisted estimates; verify.py serves as an independent exact and interval-arithmetic check.
+- Note on the other branch and topology: the inner branch of W^s_S(p_theta) \ {p_theta} does meet S \ cl(f(S)), and the two-branch decomposition holds identically in both the intrinsic one-manifold topology and the subspace topology of S.
+- Note on form submission: when filing via the GitHub issue form, also confirm the two required Confirmation checkboxes (verified references and CC BY 4.0 / Apache-2.0 archiving terms) after human review, and keep the optional AI metadata fields consistent with Tools used.
+Credit consent:
+- [ ] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
+- [ ] The website may show contributors' names and affiliations.

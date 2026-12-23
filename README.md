@@ -23,3 +23,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90593/` — PC-90593 (largest Lyapunov exponent of the classical Lorenz attractor, λ₁ ≥ 0.735)
 - `pc-90641/` — PC-90641 (stability of relativistic matter with magnetic fields, α_c ≥ 1/9)
 - `pc-8528/` — PC-8528 (exponential loop-length tails in the honeycomb loop O(n) model)
+- `pc-6253/` — PC-6253 (real-analytic Kupka–Smale dissipative counterexample on a punctured torus)
