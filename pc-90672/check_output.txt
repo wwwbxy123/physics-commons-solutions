@@ -1,0 +1,7 @@
+selftest: PASS (6/6)
+constants_and_clearances: PASS (60 checks, prec=128)
+interval_functions: PASS (311 certified arb boxes, prec=128)
+symbolic_identities: PASS (42 checks)
+finite_and_ball_cases: PASS (8 Case-B minors, 1568 (B,w) pairs, max_hits d=2:0/4 d=3:6/8, 3 baths, 2 symmetries, 4 acb Lemma-2.1 cases, 24 Lemma-4.1 H_K cases)
+elapsed_ms: 2485
+VERIFIED

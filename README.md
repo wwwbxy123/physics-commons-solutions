@@ -60,3 +60,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-4691/` — PC-4691 (C^1-generic coincidence of Milnor, statistical, and minimal attractors on closed surfaces, partial result)
 - `pc-6431/` — PC-6431 (failure of domain monotonicity for Bartnik mass under the exterior no-horizon condition, full solution)
 - `pc-90592/` — PC-90592 (h_top ≤ 117/250 = 0.468 for the classical Hénon map, all four milestones)
+- `pc-90672/` — PC-90672 (Poisson level statistics of the Quantum Sun model for every α < 1/√2)
