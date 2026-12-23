@@ -1,0 +1,19 @@
+[1] Checking Killing symmetry, harmonic-helical extension, and T identities...
+  OK
+[2] Checking exact O(1/eps) and O(1) NS residual cancellation (both classes)...
+  OK
+[3] Checking 4x4 recovery, grad_x V_r, x.omega_h, commutators, and Jacobian...
+  OK
+[4] Checking Prandtl Gaussian conjugation, complex-dilation bounds, and constants...
+  S_0 = 179989038320/6561 (floor = 27433171)
+  OK
+[5] Checking exact short-time profile F(eta) and integrals...
+  2*int F^2 = 8*(7 - 4*sqrt(2))/(15*sqrt(pi)) = [0.404154048865511 +/- 2.88e-16]
+  c_F       = [0.635731113652235 +/- 1.75e-16]
+  OK
+[6] Checking explicit nontrivial initial data in classes (a) and (b)...
+  (R=1, L=2pi): p2_a = [0.220367149097 +/- 4.09e-13], p2_b = [0.00633580990879 +/- 4.58e-15]
+  (R=1, L=1): p2_a = [0.0437592626201 +/- 2.39e-14], p2_b = [0.000706430420214 +/- 5.18e-17]
+  (R=2, L=pi): p2_a = [19.6624361779 +/- 8.60e-12], p2_b = [0.408860937881 +/- 4.44e-13]
+  OK
+ALL 1712 EXACT/CERTIFIED CHECKS PASSED.
