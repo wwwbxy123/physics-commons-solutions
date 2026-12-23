@@ -58,3 +58,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-10923/` — PC-10923 (no-go theorem for finite-spectrum gauge-charged partially massless interactions in de Sitter space, D >= 4, partial result)
 - `pc-90496/` — PC-90496 (the local Lieb–Thirring bound for complex potentials fails for d ≥ 2 and 0 < γ < 1/2; negative answer to Question 1 of Cuenin and Frank)
 - `pc-4691/` — PC-4691 (C^1-generic coincidence of Milnor, statistical, and minimal attractors on closed surfaces, partial result)
+- `pc-6431/` — PC-6431 (failure of domain monotonicity for Bartnik mass under the exterior no-horizon condition, full solution)

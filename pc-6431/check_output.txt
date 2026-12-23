@@ -1,0 +1,8 @@
+PASS: Suite 1 (Theorem 2.1 exponents, thresholds, dipole & barrier constants) [158 checks]
+PASS: Suite 2 (Stern/BKKS, Schwarzschild (S1)/(S2), conformal & ADM identities) [147 checks]
+PASS: Suite 3 (Mantoulidis-Schoen, Miao Fermi-collar & capping PDE) [127 checks]
+PASS: Suite 4 (Explicit fill-in ball (F, g_F) & smooth step chi) [70 checks]
+PASS: Suite 5 (Greedy 1D Jump Lemma: 3 adversarial + 300 seeded exact cases) [19357 checks]
+PASS: Suite 6 (Capped-off Schwarzschild (M_A, g_A), Omega_1 & R_iso) [61 checks]
+PASS: Suite 7 (Theorems 2 & 3: u-quadrature, G curvature, cap & joins) [139 checks]
+ALL 20059 EXACT AND CERTIFIED CHECKS PASSED.
