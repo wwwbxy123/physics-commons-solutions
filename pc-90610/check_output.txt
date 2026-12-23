@@ -1,0 +1,10 @@
+PC-90610 verify.py | Python 3.13.18 | sympy 1.14.0 | python-flint 0.9.0 | prec=200 bits
+[a] Sections 2, 3.2, 3.4: 39 checks passed
+[b] Sections 4, 5: 30 checks passed
+[c] Section 6: 36 checks passed
+[d] Section 7: 21 checks passed
+[e] Section 8: 34 checks passed
+[f] Section 9: 105 checks passed
+[g] Elementary inequalities & exponents: 40 checks passed
+Summary: 305 passed, 0 failed (elapsed 49.026 s)
+VERIFIED
