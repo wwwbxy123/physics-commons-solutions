@@ -1,0 +1,6 @@
+PC-11205 exact symbolic/rational verification (Theorem 1)
+PASS [1] kernel & flattening: ||k||_inf=35/32, ||k'||_inf^2=441/125, ||uk||_inf^2=18225/268912, ||(uk)'||_inf^2=1225/1024, ||k'||_L1=35/16, ||E||_F<=3/50<1/4, Q_tilde<=5/3, margin>=91/100>1/2
+PASS [2] differential & conformal identities: div(w)=0, div(phi w), div(S), ZCS, Q'=R Z', bulk/boundary O(a) signal = -B0^2 N a / 2 (V0 cancels), negative control (good-unknown u_good) = 0
+PASS [3] analytic constants: Gagliardo=2*pi, Poisson=2/pi, barrier=Re((i(z-z0))^(1/4)), int_{y<1/2}|grad Phi_*|^2=pi, Phi_{*,y}(1/4,0)=240/289>4/5, Phi_{0,y}>=3/4 eps/k^2 (k>=3), signal coeff 9/32>1/4, psi_0'(x_1+1)<=-eps/4, hole-filling=16*pi^2*Q^2
+PASS [4] A_gamma chain & exponents: s0=1/3<7/20, e_a=-38/25, e_tau=-7/5, e_vk=-29/25, e_sig=-13/25, e_err_max=-33/50 (margin +7/50), e_rhs=-48/25 vs e_lhs=-2 (margin +2/25), negative control (delta=1/2, eta_0 in H^2): no contradiction
+ALL CHECKS PASSED

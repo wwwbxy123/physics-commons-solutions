@@ -1,0 +1,28 @@
+Title: [PC-11205] Solution: Disproof of short-time weak existence in the raw scaling-regularity class
+
+Problem: PC-11205 Weak existence for two-dimensional deep gravity water waves at scaling regularity (https://openrsi.foundation/openrsi-physics/#commons/p/PC-11205)
+Result: We answer the exact stated question in the negative for every g > 0. For every epsilon in (0, 1], we construct an explicit initial datum (eta_0, psi_0) with eta_0 in L^1 cap H^s(R) for all s < 38/25 (hence in L^2 cap dot H^{3/2}(R) and C^1_0(R)), psi_0 in L^1 cap H^m(R) for all m >= 0 (real-analytic), ||eta_0||_{H^{3/2}} + ||psi_0||_{H^2} <= C epsilon, finite energy <= C(1 + g) epsilon^2, and finite horizontal momentum <= C epsilon^2, and prove unconditionally that no weak solution exists on any [0, T] (T > 0) in L^infty([0, T]; (L^2 cap dot H^{3/2})(R) x (dot H^{1/2} cap dot H^2)(R)) with bounded kinetic energy satisfying kinematic transport and the zero-surface-pressure Euler momentum identity. The proof is self-contained (explicit quasiconformal flattening of arbitrary H^{3/2} subgraphs, uniform H^{1/3} conformal-map bounds on the boundary fluxes, and a short-time high-frequency stream-function test at tau_k = N_k^{-7/5} yielding forcing >= (1/8) epsilon^3 k^{-4} N_k^{-48/25} against the O(K N_k^{-2}) bound from psi in L^infty_t dot H^2) and rules out all weak solutions in the stated class without assuming Lipschitz regularity of eta(t), strong time continuity, energy conservation, uniqueness, or any extra assumption on how (eta_0, psi_0) is attained at t = 0.
+Which open part does this address?: Whole problem (exact stated formulation in the raw Zakharov variables (eta, psi) in dot H^{3/2} x dot H^2; see Notes for what remains open under good-unknown or holomorphic-coordinate reformulations).
+Earlier submissions this builds on: None
+Claim: negative result
+Checker verdict: no checking program for this problem
+Materials: <PLACEHOLDER: link to public repository or gist containing proof.md, verify.py, check_output.txt, README.md, and log.md>
+Sources used:
+  - T. Alazard, M. Ifrim, D. Tataru, "A Morawetz inequality for water waves", arXiv:1806.08443v1 (2018), https://arxiv.org/abs/1806.08443 (Amer. J. Math. 2022, DOI 10.1353/ajm.2022.0013)
+  - A. Ai, M. Ifrim, D. Tataru, "Two dimensional gravity waves at low regularity I: Energy estimates", arXiv:1910.05323v3 (2023), https://arxiv.org/abs/1910.05323 (Ann. Inst. H. Poincare C 2024, DOI 10.4171/aihpc/142)
+  - A. Ai, M. Ifrim, D. Tataru, "Two dimensional gravity waves at low regularity II: Global solutions", arXiv:2009.11513v2 (2021), https://arxiv.org/abs/2009.11513 (Ann. Inst. H. Poincare C 2022, DOI 10.4171/aihpc/21)
+  - S. Wu, "The quartic integrability and long time existence of steep water waves in 2D", arXiv:2010.09117v2 (2021), https://arxiv.org/abs/2010.09117
+  - T. Alazard, N. Burq, C. Zuily, "On the Cauchy problem for gravity water waves", arXiv:1212.0626v2, https://arxiv.org/abs/1212.0626 (Invent. Math. 198 (2014), 71-163)
+  - M. Ifrim, B. Pineau, D. Tataru, "Rough global solutions for 3D gravity waves with nonlocalized data", arXiv:2611.36584v1 (2026), https://arxiv.org/abs/2611.36584
+Tools used: <PLACEHOLDER: AI agents/models and software used>
+AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in materials>
+Contributors:
+  <PLACEHOLDER: Full name | Affiliation | Profile link (optional) | GitHub handle (optional) | solver>
+Notes:
+  1. Scope and relation to arXiv:1806.08443v1: In 1806.08443v1, Section 1.3 defines the scaling-invariant homogeneous Sobolev spaces as eta in dot H^{3/2}(R) and psi in dot H^2(R), and Section 1.4 opens by remarking that weak existence is unknown when energy, momentum, and the scale-invariant norms are finite; immediately afterward in Sections 1.4-1.5, the authors pass to Alinhac's good unknown psi - T_{phi_y|_{y=eta}} eta (equivalently nabla phi|_{y=eta} in H^1_h) and an l^1-dyadic Besov norm X. Our counterexample uses the mismatch between raw psi in dot H^2 and the good unknown: for our datum, (V_0, B_0) = nabla phi_0|_{y=eta_0} is not in dot H^1(R). Theorem 1 does NOT settle weak existence when psi in dot H^2 is replaced by psi - T_B eta in dot H^2 or nabla phi|_{y=eta} in dot H^1, by the holomorphic-coordinate scaling space (W, R) in dot H^{1/2} x dot H^1, by a critical Besov space, or when the solution is only required to remain in the finite-energy space L^infty_t(L^2 x dot H^{1/2}).
+  2. Classification: This completely disproves the exact authoritative yes/no statement of PC-11205 in the stated class. We list Claim as "negative result"; if maintainers prefer to classify it as "full solution" (for resolving the exact stated question in the negative) or as a "partial result" / statement-refinement challenge (to keep the good-unknown / holomorphic-coordinate formulation open), please reclassify accordingly.
+  3. Standalone verifier: Because PC-11205 has verification = expert, there is no official checking program. Our accompanying offline script verify.py (output in check_output.txt) verifies all exact symbolic/differential identities, explicit constants, and rational exponent inequalities, plus two negative controls; the PDE/functional-analysis proof itself is in proof.md and is not mechanically formalized.
+  4. Note on prior-art search: Zenodo queries for "2010.09117" timed out on 2026-12-23 (all other Zenodo, arXiv, OpenAlex, Palomar, Hexagon, aiXiv, AIRR, LeftToSolve, and mathpreprints.org queries completed with no matching prior result; see log.md).
+Credit consent:
+- [ ] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
+- [ ] The website may show contributors' names and affiliations.
