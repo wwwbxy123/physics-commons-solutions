@@ -1,0 +1,11 @@
+=== Part A: Exact rational identities and consistency checks ===
+PASS: exact rational identities and prefactors (proof-critical).
+PASS: C(0), C(1), and 6x6 orbital-coordinate Jacobian sample checks (consistency).
+=== Part B: Certified Lane-Emden and ell = 2 growth-rate enclosures ===
+s = 0 (isotropic consistency check): R in [5.35522, 5.35547], m(R) in [2.18719, 2.18720], M_0 <= 4.3494, theta_0 <= 0.5210 < 1, gamma_+(0) = 0 (no real ell=2 growing mode)
+s = 2/3: R in [7.48828, 7.48853], m(R) in [1.73307, 1.73308], Omega_D in [0.04542, 0.04543], R_c in [4.0156, 4.0235], R_1 = 611/128, delta_0 >= 0.0001178, omega_0 >= 0.03212, r_2 = 3/4, delta = 1/8, c_1 >= 0.000729, c_2 <= 1800.14, gamma_* in (10^-26, 0.36874), gamma_+/Omega_D <= 8.1175
+s = 1/3: R in [6.17456, 6.17481], m(R) in [1.98761, 1.98762], Omega_D in [0.06497, 0.06498], R_c in [3.3671, 3.3750], R_1 = 33/8, delta_0 >= 0.0002100, omega_0 >= 0.04594, r_2 = 1, delta = 1/4, c_1 >= 0.001406, c_2 <= 350.43, gamma_* in (10^-46, 0.11459), gamma_+/Omega_D <= 1.7638
+s = 3/20: R in [5.68334, 5.68360], m(R) in [2.10303, 2.10304], Omega_D in [0.07567, 0.07569], R_c in [3.1250, 3.1329], R_1 = 497/128, delta_0 >= 0.0002586, omega_0 >= 0.05351, r_2 = 1, delta = 1/4, c_1 >= 0.001821, c_2 <= 338.54, gamma_* in (10^-98, 0.04692), gamma_+/Omega_D <= 0.6200
+s = 1/10: R in [5.56762, 5.56788], m(R) in [2.13203, 2.13204], Omega_D in [0.07858, 0.07860], R_c in [3.0703, 3.0782], R_1 = 245/64, delta_0 >= 0.0002698, omega_0 >= 0.05556, r_2 = 1, delta = 1/4, c_1 >= 0.001969, c_2 <= 335.01, gamma_* in (10^-145, 0.03079), gamma_+/Omega_D <= 0.3918
+s = 1/100: R in [5.37524, 5.37549], m(R) in [2.18184, 2.18185], Omega_D in [0.08380, 0.08382], R_c in [2.9687, 2.9766], R_1 = 477/128, delta_0 >= 0.0002946, omega_0 >= 0.05925, r_2 = 1, delta = 1/4, c_1 >= 0.002257, c_2 <= 329.34, gamma_* in (10^-1346, 0.00302), gamma_+/Omega_D <= 0.0360
+ALL CHECKS PASSED

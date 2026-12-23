@@ -19,3 +19,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-10560/` — PC-10560 (thermal long-range entanglement in the 3D hyperhoneycomb Kitaev model)
 - `pc-90440/` — PC-90440 (radial-orbit instability of the Osipkov–Merritt Plummer sphere)
 - `pc-90640/` — PC-90640 (no infinite loops in the 3D random interchange process up to 1.027 p_c)
+- `pc-90425/` — PC-90425 (radial-orbit instability of generalized polytropes)
