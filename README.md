@@ -1,0 +1,10 @@
+# Physics Commons Solutions
+
+Proofs, standalone verification scripts, recorded verification outputs, and work logs for submissions to [OpenRSI Physics Commons](https://openrsi.foundation/openrsi-physics/).
+
+Each directory corresponds to one problem; see the pinned commit linked from each submission issue for the exact submitted snapshot.
+
+- `pc-90635/` — PC-90635 (rotated surface code union-find decoder threshold)
+- `pc-90638/` — PC-90638 (3+1 fermionic system with point interactions)
+- `pc-90639/` — PC-90639 (nematic order of hard rods on the square lattice)
+- `pc-90645/` — PC-90645 (3D BCC toric code Sweep Decoder threshold)

@@ -1,0 +1,26 @@
+[1] Checking BCC <-> Freudenthal-Kuhn isomorphism and Delaunay cells
+  PASS: det(Phi)=4, |St_1|=14 (7 future, 7 past), |St_2|=36 (18 with r=2, 18 with r=3), |St_3|=24, 6 strict Delaunay disphenoids.
+[2] Checking k=2 supremum-cone Sweep Rule on all 63 trailing inputs
+  PASS: all 63 nonempty even subsets of P satisfy all conditions.
+[3] Checking single-face erasure and k=3 supremum-cone filling rule
+  PASS: all 12 single-face types erased in 1 step; all 63 nonempty local k=3 trailing 2-cycles cancelled.
+[4] Checking exact rational threshold inequalities (Taylor order N=10)
+  Eq. (D13) baseline: 1/2888816545234944 (in (3.46e-16, 3.47e-16))
+  q = 29/25000 = 0.00116, y = 119/100, h_0 = 119/1000, h_1 = 137/5000, eta = 213/250
+  S_1 = 137/740, 2*S_1 = 137/370, 2*(h_0+S_1) = 11253/18500
+  y^2 + y^3 = 3101259/1000000 = 3.101259
+  exp(2*S_1)       in [1.448125947, 1.448125948]
+  exp(2*(h_0+S_1)) in [1.837250701, 1.837250702]
+  exp(h_0) - 1     in [0.126369918, 0.126369919]
+  exp(h_1) - 1     in [0.027778832, 0.027778833]
+  (I1) LHS in [0.118969860, 0.118969861] < 0.119000000 (margin >= 0.000030139)
+  (I2) LHS in [0.027392902, 0.027392903] < 0.027400000 (margin >= 0.000007097)
+  (I3) LHS in [0.027778832, 0.027778833] < 0.027780312 (margin >= 0.000001479)
+  Prefactor C <= 0.314074730 < 1/3
+  Ratio q / p*_th = 10471959976476672/3125 (in (3.35e12, 3.36e12))
+  PASS: all exact rational inequalities hold strictly.
+[5] Running supplementary exact checks (pairs, merge-forest, 3-torus)
+  PASS: 552 pair orbits (tau=1: 216, tau=2: 336), U_1^(2)(Z_1) <= 0.003128306 < 0.027400000.
+  PASS: merge-forest checks (666 steps), 39 finite 2-cycles explicitly filled via k=3 cone.
+  PASS: L=5 torus checks (H_2 pairing = I_3, L*Z^3 decoded 50/50, (2L*Z)^3 cleared 50/50 at p=0.001).
+ALL CHECKS PASSED: p_th >= 29/25000 = 0.00116 (1.16e-3).
