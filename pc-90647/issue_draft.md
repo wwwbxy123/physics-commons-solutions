@@ -1,0 +1,22 @@
+Title: [PC-90647] Solution: Exactly one simple bound state for Ps⁻ and all mass ratios m_i/m_d ≤ 1
+
+Problem: PC-90647 Does the positronium negative ion have exactly one bound state? (https://openrsi.foundation/openrsi-physics/#commons/p/PC-90647)
+Result: We prove that for every m_i > 0, every m_d in [m_i, ∞] (mass ratio σ = m_i/m_d in [0, 1]), and every nonzero charge q (in particular unit charges |q| = 1), the centre-of-mass-removed internal Coulomb Hamiltonian on all of L²(ℝ⁶) (no exchange-symmetry restriction) satisfies dim Ran 1_{(-∞, -μ q⁴/2)}(H_int) = 1, where μ = m_i m_d / (m_i + m_d) (μ = m_i for m_d = ∞). Hence it has exactly one eigenvalue E_0 strictly below the dissociation threshold -μ q⁴/2, and E_0 is simple, spatially symmetric under exchange of particles 1 and 2, and satisfies E_0 ≤ -(323247/631072) μ q⁴ (for Ps⁻, E_0 ≤ -323247/1262144 < -1/4). This proves both Milestone 1 (Ps⁻) and Milestone 2 (all m_i/m_d ≤ 1), extending Hill's (1977) bound σ < 0.21010636.
+Which open part does this address?: Whole problem (both Milestone 1 and Milestone 2).
+Earlier submissions this builds on: None (no prior accepted or pending solution submissions for PC-90647 at the time of drafting; proposal issue is https://github.com/OpenRSI-Foundation/physics-commons/issues/5053).
+Claim: full solution
+Checker verdict: no checking program for this problem (verification: expert). Separately, our standalone offline verifier `verify.py` (exact `fractions.Fraction`, `fmpz_poly`, and `python-flint` 0.9.0 `arb`/`arb_mat`, zero floating-point arithmetic in any certified step) exits 0 and prints: `{"status": "PASS", "problem": "PC-90647", "result": "Exactly one (simple) bound state below threshold for all m_i/m_d in [0, 1]", "milestones_passed": [1, 2]}` (full output in `check_output.txt`).
+Materials: <PLACEHOLDER: link to public repository or gist containing proof.md, verify.py, check_output.txt, README.md, and log.md>
+Sources used:
+  - R. N. Hill, "Proof that the H⁻ ion has only one bound state. Details and extension to finite nuclear mass," J. Math. Phys. 18(12), 2316–2330 (1977), https://doi.org/10.1063/1.523241 (abstract and bibliographic metadata inspected via OpenAlex W1976175766; context only, not invoked in the proof).
+  - R. N. Hill, "Proof that the H⁻ Ion Has Only One Bound State," Phys. Rev. Lett. 38(12), 643–646 (1977), https://doi.org/10.1103/physrevlett.38.643 (abstract and bibliographic metadata inspected via OpenAlex W2081536918; context only, not invoked in the proof).
+  - E. A. G. Armour, J.-M. Richard, and K. Varga, "Stability of few-charge systems in quantum mechanics," Phys. Rep. 413(1), 1–90 (2005), https://doi.org/10.1016/j.physrep.2005.02.003, https://arxiv.org/abs/physics/0411204 (arXiv abstract and OpenAlex bibliographic metadata inspected; context only, not invoked in the proof).
+  - H. Liang, "Absence of binding for the helium anion," arXiv:2611.19370v2 (2026), https://arxiv.org/abs/2611.19370 (LaTeX source inspected; methodological inspiration only for the ground-state decomposition and completion of the square, not invoked in the proof).
+Tools used: <PLACEHOLDER: AI agent/model and software used (verification runs on Python 3.13.18 with python-flint 0.9.0)>
+AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in the materials>
+Contributors:
+  <PLACEHOLDER: Full name | Affiliation | Profile link (optional) | GitHub handle (optional) | solver>
+Notes: The proof is completely self-contained and does not invoke Hill (1977) or the HVZ theorem. It uses affine interpolation H_t = (1 - 2t) H_0 + 2t H_{1/2} on the shared codimension-1 subspace H¹(ℝ⁶) ∩ {e_0 ⊗ e_0}^⊥ (covering all exchange symmetries, angular momenta, and parities). The result covers eigenvalues strictly below -μ q⁴/2; it makes no claim about eigenvalues at or above the threshold (such as embedded unnatural-parity states above -μ q⁴/2) or about mass ratios m_i/m_d > 1. For the spinless internal Hamiltonian on L²(ℝ⁶), the unique bound state is simple and symmetric under 1 ↔ 2 (electron-pair spin singlet); an uncoupled spin space of particle 3 is not included in L²(ℝ⁶). Note that the OpenAlex abstract of Hill (1977, J. Math. Phys.) states 0.21010636, whereas the problem statement quotes 0.210101636 via Armour–Richard–Varga (2005).
+Credit consent:
+- [ ] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
+- [ ] The website may show contributors' names and affiliations.

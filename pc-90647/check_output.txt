@@ -1,0 +1,20 @@
+[Part 0] PASS (exact Q): Chandrasekhar E(1, 1/4) = -323247/631072 < -1/2 (Ps^-: -323247/1262144 < -1/4); consistency: at sigma=3 (t=3/4), Lemma 1 operator fails ([-0.00458676 +/- 2.17e-9] < 0).
+[Part 1] PASS (exact Q): E=1/4 denom=[0.41009046 +/- 2.90e-9] > 2/5 (M=5/2, ||R||^2=[4.819e-8 +/- 3.12e-12], z(4/3)=[1.13959 +/- 1.55e-6]); E=19/80 denom=[0.052232568 +/- 3.42e-10] > 0 (||R||^2=[3.513e-7 +/- 1.88e-13], z(4/3)=[1.10692 +/- 3.49e-6]).
+[Part 2a] PASS: t=0, all L >= 1 (both eps): [1.0180516 +/- 5.74e-9] < 9/8 = 1.125.
+[Part 2b] PASS: t=0 1S^e (m=92, gamma_eff=[0.473398 +/- 2.05e-7]/0.5, min_piv=[0.0068582 +/- 3.37e-8]).
+[Part 2b] PASS: t=0 3S^e (m=92, gamma_eff=[0.473398 +/- 2.05e-7]/0.5, min_piv=[0.0071075 +/- 2.18e-9]).
+[Part 2c] PASS (consistency): t=0 unconstrained 1S^e fails ([-13.910 +/- 3.34e-4] < 0).
+[Part 3a] PASS: d_G <= [3.22543 +/- 1.69e-6] < 10/3 (N=5120, tail=[0.0101 +/- 3.65e-5]); s_0 <= [0.124723 +/- 1.34e-7] < 1/8 (N=16384, tail=[7.09e-11 +/- 4.72e-14]).
+[Part 3b] PASS: I_2, I_1 enclosed on m_k=117 cells (max I_2_ub=[1.53915 +/- 3.52e-6]).
+[Part 3c] PASS: K_tot (L=0,1,2) and K_Ug enclosed via s = r_1 + r_2.
+[Part 3d] PASS: t=1/2, all L >= 3 (both eps): max=[2.49659 +/- 1.37e-6] < 147/32 = 4.59375 (tail=[0.036686 +/- 4.92e-7]).
+[Part 3e] PASS: t=1/2 1D^e (gamma_eff=[0.366891 +/- 3.66e-8]/0.375, e_osc=[0.006909 +/- 4.97e-7], min_piv=[0.0034555 +/- 1.42e-8]).
+[Part 3e] PASS: t=1/2 3D^e (gamma_eff=[0.366891 +/- 3.66e-8]/0.375, e_osc=[0.006909 +/- 4.97e-7], min_piv=[0.0034555 +/- 1.85e-8]).
+[Part 3e] PASS: t=1/2 1P^o (gamma_eff=[0.363704 +/- 1.73e-7]/0.375, e_osc=[0.009743 +/- 2.22e-7], min_piv=[0.0051272 +/- 3.10e-8]).
+[Part 3e] PASS: t=1/2 3P^o (gamma_eff=[0.363704 +/- 1.73e-7]/0.375, e_osc=[0.009743 +/- 2.22e-7], min_piv=[0.0051273 +/- 1.45e-8]).
+[Part 3e] PASS: t=1/2 1S^e (gamma_eff=[0.348930 +/- 2.43e-7]/0.375, e_osc=[0.02009 +/- 2.32e-6], eps_q=[0.003502 +/- 3.59e-7], min_piv=[0.010687 +/- 2.73e-8]).
+[Part 3f] PASS (consistency): t=1/2 unconstrained 1S^e fails ([-15.223 +/- 1.97e-4] < 0).
+  [3S^e] eps_V=[0.001002 +/- 4.86e-8], e_osc0=[0.02009 +/- 2.32e-6], eps_base0=[0.02605 +/- 1.85e-6], N_z=[0.5556 +/- 1.94e-5], eps_w=[0.01570 +/- 2.65e-6] (avg=[0.01223 +/- 4.02e-6], osc=[0.003365 +/- 4.42e-7]), N_k=[0.4589 +/- 3.74e-5], eps_k=[0.002079 +/- 1.91e-7], eps_uh=[0.0009435 +/- 2.72e-8], eps_R=[0.01369 +/- 3.03e-6]
+[Part 3e] PASS: t=1/2 3S^e (gamma_eff=[0.335243 +/- 3.80e-7]/0.375, min_piv=[0.019358 +/- 3.93e-7]).
+ALL CHECKS PASSED
+{"status": "PASS", "problem": "PC-90647", "result": "Exactly one (simple) bound state below threshold for all m_i/m_d in [0, 1]", "milestones_passed": [1, 2]}

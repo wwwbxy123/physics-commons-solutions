@@ -10,3 +10,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90645/` — PC-90645 (3D BCC toric code Sweep Decoder threshold)
 - `pc-90615/` — PC-90615 (critical value of the one-dimensional contact process, λ_c ≥ 1.62)
 - `pc-90595/` — PC-90595 (critical probability of oriented bond percolation on ℤ², p_c ≥ 0.643)
+- `pc-90647/` — PC-90647 (uniqueness of the bound state of Ps⁻ and m_i/m_d ≤ 1)
