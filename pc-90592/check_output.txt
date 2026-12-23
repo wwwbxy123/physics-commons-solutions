@@ -1,0 +1,24 @@
+iv.hpp sha256: d4b2f5fd71f83c0180506445b687b4b643bd413cfd1e1c6534f7b569af49398d
+verify_henon.cpp sha256: aa65500c4c3fc270fb0909bd1947054e96c45d693203c108b30dc25082491931
+crosscheck.py sha256: 3aba6e094a9767b0b14eaad4d0400c49114f127774f09f4b8398f0d09026121b
+verify.py sha256: 26a1162617dab38b091b2c64b33f8b53de718cc635a26094f749ca5e85930f97
+[Elementary] PASS: conjugacy, S convex CCW, F(S) subset int(S) cap [-931/500, 231/125]^2 (min=102552517/57057812500 at (2, 3)), q^-/q^+ brackets, iv.hpp K=18/22 & ln(2); U=117/250 (M1,M2,M3,M4), U - 46469/100000 = 331/100000.
+[Exterior] PASS: exact 1/64-grid pruning of [-2,2]^2 \ int(S): 26822 -> 3 boxes [(26, 26), (27, 26), (27, 27)] in 8 iters, max x <= -25/16, 25/8 > 13/10.
+[Build] g++ -O3 -std=c++17 -pthread -frounding-math -ffp-contract=off -fno-fast-math -fsigned-zeros -Wall -Wextra -Werror verify_henon.cpp -o <tmp>/verify_henon
+[Audit] PASS: no banned libm/strtod symbols linked.
+[Run] verify_henon --threads 2 --U 117 250 --L-Y 11 --L-H 10 --L-d 6 --L-eps 10 --m-Y 6 --k-min 4 --k-max 18 --k-fb-min 4 --L-stop 1 2 --lam-cap 10 1 --rsp-fac 1 4 --K1 16 --t-drop 12 --min-du-shift 9 --ugen-fac 2
+[Step 1] PASS: F(S) subset int(S) cap (-2,2)^2 (min_lo=1.797344000862e-03); cover L_Y=11 NY=200662 N0=67 close_iters=0 q+_y=126309 (2.60s)
+[Step 2] PASS: Y built: slow=44166 fb=0 (max_lam_fb=0.0000) yt1=7007245 yt0=11 cross=9724 split=11 max_L1=102.652116 max_L2=14342.296 max_lam=10.378903 (log/m<=0.389963) seed_NG=162884 (t0=3) y_cols=7007256 (34.58s)
+[Step 3] PASS: G built: NG=460915 (t0=2533 empty=0) avg_k=12.53 g_bad=2072 bad_runs=2075 avg_bt=10.33 avg_eff_yl=0.0301 g_cols=107157234 (avg 232.5) gg/gc=1.136 runs=642728 k_fb=3943316 ic_split=744281 oax_split=54153 (432.78s)
+[Step 4] Heuristic power iteration: U=117/250 iters=21 rho=0.99642842 rmax=0.99645185 (441.33s)
+[Step 5] PASS: FE_UPWARD CW: rho_hi=0.996451846640 (0x1.fe2eefbab62bdp-1) [YN=0.996443618990@66340 YL=0.996451846640@60565 G=0.996445937070@129107] modes=(slow=44166 dyn=0 SG=0 Vb=156496) fails=0 (441.76s)
+[Weights] VN in [2.183864e-06, 4.337623e-02] VL in [5.229257e-04, 1.000000e+00] VG in [6.309264e-07, 1.672955e-01]
+VERIFIED: h_top(F|_Lambda) <= 117/250
+cert.txt (generated) sha256: 906d79c67415d30e30109fdb9bdc89177a434e8c81eb5f0c02fb3228d6c6df62
+state.bin (generated) sha256: 1dbac80f31e68db2d78b53ee1a8f9db23490e5280ccb5f9bd0862dbe6d74d0c0
+[Cert] PASS: exact-Fraction check of cert.txt (U=117/250, NY=200662, NG=460915, dY & 19 dK bounds, rho_hi=0x1.fe2eefbab62bdp-1 < 1, slack=3.548153e-03).
+[State+Cover] PASS: 200662 Y-nodes (exact lam^2 >= L1+L2*eps_Y), 460915 unique G-nodes, exact-int F(U_cov) subset U_cov and F^67(S) subset U_cov (|exact|=200662 <= 200662), q+ in U_cov, q- not in U_cov (22.37s).
+[128-bit arb EIV] PASS: 16 Y-nodes (max ratio=0.996451846640 < 1) and 19 G-nodes (max ratio=0.996445937070 < 1) recomputed from scratch (25.12s).
+[50-dps mpmath] PASS: 22 Y-nodes (20 curves each, 374 fast) and 21 G-nodes; max rel |w_rec - w_dir| = 1.814e-51 (0.90s).
+[Total] 514.92s
+VERIFIED
