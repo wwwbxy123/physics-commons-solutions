@@ -52,3 +52,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90591/` — PC-90591 (chaos for the Kuramoto–Sivashinsky equation at L = 22: relative periodic orbit, two-symbol shift, h_top(φ₁) ≥ 0.0143, full solution)
 - `pc-2998/` — PC-2998 (exact Weinberg asymptotics, conditional Regge commutativity, and obstructions for stripped QED amplitudes, partial result)
 - `pc-13657/` — PC-13657 (non-isolation criteria in C^k and C^{k,alpha}-isolated steady 2D Euler flows on flat two-tori, partial result)
+- `pc-12667/` — PC-12667 (positive near-horizon marginal-mode scaling-exponent shifts in UV-complete and 2-derivative-completed extremal black holes, negative result)

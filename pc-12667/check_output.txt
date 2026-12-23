@@ -1,0 +1,7 @@
+[PASS] Suite 1 (Theorem 1: general-D RN-(A)dS & pure-F^4): 299 exact checks
+[PASS] Suite 2 (Theorem 2: 5D minimal gauged SUGRA, RN-AdS_5): 604 exact checks
+[PASS] Suite 3 (Theorem 3: general-D two-derivative EMD + H): 42 exact checks
+[PASS] Suite 4 (Theorem 4a: 5D flat extremal Myers-Perry, ell=2): 472 exact checks
+[PASS] Suite 5 (Theorem 4b: 5D extremal Myers-Perry-AdS_5, ell=3): 154 exact checks
+[PASS] Suite 6 (Proposition 5: one-loop D=4,5 QED and scalar QED): 78 exact checks
+ALL CHECKS PASSED (1649 exact checks)
