@@ -43,3 +43,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-8427/` — PC-8427 (partial nonexistence for stationary nonrotating mixed-degeneracy electrovacuum black holes, partial result)
 - `pc-6444/` — PC-6444 (disproof of BNR outer-entropy optimality for nonspherical normal spheres in D >= 4, Lambda <= 0, partial result)
 - `pc-3685/` — PC-3685 (UIE rigidity without EC, transcendental polynomial-free IE family, and conditional planar gauge-theory no-go theorems, partial result)
+- `pc-90617-upper/` — PC-90617 (no rotational invariant circle of the standard map for K ≥ 0.9716355)
