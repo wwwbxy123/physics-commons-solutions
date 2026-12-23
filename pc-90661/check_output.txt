@@ -1,0 +1,44 @@
+PC-90661 standalone offline verifier (python-flint arb/acb, prec=140 bits)
+Status: all checks are consistency checks; proof.md is purely analytic.
+[1] Charge-gap integral identity (Lemma 2.4) and bounds (0.6) [consistency]
+  U=1/5: Delta_c=[2.616949156448067e-14 +/- 2.73e-30]  ratio/asym=[1.011821052 +/- 4.08e-10]  upper/asym=[1.011936621 +/- 2.69e-10]
+  U=1/2: Delta_c=[6.462443053273324e-6 +/- 5.98e-23]  ratio/asym=[1.029146089 +/- 1.81e-10]  upper/asym=[1.029841552 +/- 1.58e-10]
+  U=  1: Delta_c=[0.005026732898579303 +/- 3.42e-21]  ratio/asym=[1.057056990 +/- 1.29e-10]  upper/asym=[1.059686799 +/- 1.51e-10]
+  U=  2: Delta_c=[0.1727781902245942 +/- 3.47e-17]  ratio/asym=[1.110222852 +/- 2.03e-10]  upper/asym=[1.121460471 +/- 4.77e-10]
+  U=  4: Delta_c=[1.286727022012904 +/- 3.95e-16]  ratio/asym=[1.215358740 +/- 7.08e-11]  upper/asym=[1.294680638 +/- 9.82e-11]
+  U=  8: Delta_c=[4.679517107464081 +/- 3.81e-17]  ratio/asym=[1.424984105 +/- 1.50e-10]  upper/asym=[1.865202291 +/- 4.26e-10]
+[2] Half-filled density rho_0 identity (Lemma 2.3) [consistency]
+  U=1/2, k=  2: rho_0=[0.063188050027379 +/- 2.70e-16]  (1/(2piU) rejected)
+  U=1/2, k=5/2: rho_0=[0.0022992425785926 +/- 1.89e-17]  (1/(2piU) rejected)
+  U=1/2, k= pi: rho_0=[3.1097742553601e-6 +/- 3.67e-20]  (1/(2piU) rejected)
+  U=  1, k=  2: rho_0=[0.091999293657098 +/- 3.65e-16]  (1/(2piU) rejected)
+  U=  1, k=5/2: rho_0=[0.020170580392888 +/- 4.06e-17]  (1/(2piU) rejected)
+  U=  1, k= pi: rho_0=[0.0011670338326257 +/- 7.87e-18]  (1/(2piU) rejected)
+  U=  4, k=  2: rho_0=[0.12493405144240 +/- 3.05e-15]  (1/(2piU) rejected)
+  U=  4, k=5/2: rho_0=[0.087455914679667 +/- 2.62e-16]  (1/(2piU) rejected)
+  U=  4, k= pi: rho_0=[0.063779380871246 +/- 3.85e-16]  (1/(2piU) rejected)
+[3] Fourier transforms (Lemma 2.1) and Laplace transforms (Lemma 2.2) [consistency]
+  All 24 hyperbolic FT checks, tau/sinh(pi*tau)=1/4, and Laplace checks passed (< 1e-20).
+[4] Exact rational checks: YBE, (6.4) matching, and Lemma 6.1 identity [consistency]
+  Exact YBE, (6.4) matching, and ABA induction identity passed.
+[5] Hubbard ABA eigenstate (Lemma 6.2), Collatz-Wielandt E_0, and (4.4) [consistency]
+  (4,1,1) U=4: E_0=E_BA=[-3.4185507188738 +/- 4.57e-14]  max|(Hv)/v - E_BA| < [4.016e-33 +/- 2.52e-37]
+  (4,1,3) U=1: E_0=E_BA=[-3.2929513806962 +/- 1.86e-14]  max|(Hv)/v - E_BA| < [8.984e-29 +/- 5.86e-34]
+  (4,1,3) U=4: E_0=E_BA=[-1.8064238518231 +/- 6.58e-15]  max|(Hv)/v - E_BA| < [5.136e-33 +/- 4.23e-38]
+  (6,1,3) U=1: E_0=E_BA=[-5.5492802436504 +/- 5.56e-15]  max|(Hv)/v - E_BA| < [1.717e-30 +/- 4.53e-34]
+  (6,1,3) U=4: E_0=E_BA=[-4.6983551909490 +/- 1.55e-14]  max|(Hv)/v - E_BA| < [2.274e-32 +/- 1.16e-36]
+  (6,3,3) U=2: E_0=E_BA=[-5.4094568451006 +/- 2.48e-15]  max|(Hv)/v - E_BA| < [2.513e-32 +/- 2.90e-36]
+  Negative check (4,1,1) U=4 with xi_j = -(w/2)sin(k_j): rel residual > 1 (rejected).
+  (10,3,5) U=2: Jacobian identity (4.4) matched, Schur form = [11.6950967820 +/- 4.77e-11] > 0.
+[6] XXX Gaudin-Korepin norm formula (Lemma 6.1(2)) [consistency]
+  (N=4, M=1): ||chi_ABA||^2 = 0.062500000000000  det(G) = 16.00000000
+  (N=6, M=3): ||chi_ABA||^2 = [0.0025669411380977 +/- 3.36e-17]  det(G) = [2401.247149 +/- 4.89e-7]
+  (N=8, M=3): ||chi_ABA||^2 = [2.5443792399351e-6 +/- 1.34e-20]  det(G) = [12967.91899 +/- 8.85e-7]
+[7] XXZ Bethe ansatz (Lemma 5.1) and Collatz-Wielandt e_0 [consistency]
+  gamma=   0: e_0=[-8.6055512754640 +/- 1.08e-14]  (Collatz-Wielandt certified < 1e-22)
+  gamma=3/10: e_0=[-8.3886151395752 +/- 1.55e-14]  (Collatz-Wielandt certified < 1e-22)
+  gamma= 4/5: e_0=[-7.1526553585004 +/- 2.76e-14]  (Collatz-Wielandt certified < 1e-22)
+  gamma=pi/2: e_0=[-4.0000000000000 +/- 1e-18]  (Collatz-Wielandt certified < 1e-22)
+[8] O(1/U) effective Hamiltonian (Lemma 6.3, Step 2) on (8,3,3) [consistency]
+  dim(G_0)=4, J_eff=[1.8535533905933 +/- 2.63e-14], all 16 matrix entries match (< 1e-25).
+ALL CHECKS PASSED.

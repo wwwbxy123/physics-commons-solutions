@@ -14,3 +14,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90621/` — PC-90621 (hard-sphere linearized Boltzmann shear-mode critical wavenumber)
 - `pc-90642/` — PC-90642 (crystallization of the maximal hard-core lattice gas, u ≤ 10⁻⁴)
 - `pc-90643/` — PC-90643 (critical noise of Toom's rule, p_c ≥ 1/98)
+- `pc-90661/` — PC-90661 (Lieb–Wu ground-state energy and charge gap of the 1D Hubbard chain)
