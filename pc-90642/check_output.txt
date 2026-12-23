@@ -1,0 +1,35 @@
+=== PC-90642 Verification (release_v1: 0 < u <= 10^-4) ===
+[PASS] 1. Ground-state properties (10 distinct MISs, generators, symmetries).
+[PASS] 2. Lemma 3.1 (2x2 plaquette rigidity, exhaustive over 2^12 = 4096 subsets).
+[PASS] 3. Lemma 3.2 (adjacent plaquettes & active whiskers: 4 agreeing, 2 feasible, both endpoints in Q(D)).
+[PASS] 4. Lemma 6.3 (bounded-component phase bound: unique collision {(1,1),(-1,2)}, weight <= 1 for z <= 1/2).
+Compiling verify_tm.cpp with g++ -O2 -std=c++20 -Wall -Wextra -Werror -frounding-math -ffp-contract=off -fno-fast-math -mfpmath=sse ...
+[PASS] 5a. Compiled verify_tm.cpp cleanly (zero warnings, -Werror).
+[PASS] 5b. Exact-Fraction brute-force check of Z_in (7 core cases, 5 all cases, 5x5 kappa=4883).
+[PASS] 5c. Exact-Fraction brute-force check of M_1 for every tau on (3,3),(4,3),(3,4),(4,4),(5,3).
+[PASS] 5d. Independent exact-Fraction full-row DP on (6,6),(6,7),(7,6) and all 157 entries of M_1(6,6); D_4 symmetry on 7x8.
+
+--- 6. Certified DP bounds at z_0 = 21/128 = 0.1640625 (s = 6, 3s = 18) ---
+  M_1(6, 6) : lo = 0x1.7fd4ec8dcfad1p+0 (1.49934271299541799e+00)
+              hi = 0x1.7fd4ec8dcfadbp+0 (1.49934271299542021e+00)  <= 3/2  [rel_width=1.48e-15, 0.0s] argmax=210112
+  M_1(12, 6): lo = 0x1.7a6e07d47ee89p+0 (1.47824143350490744e+00)
+              hi = 0x1.7a6e07d47ee99p+0 (1.47824143350491100e+00)  <= 3/2  [rel_width=2.40e-15, 0.1s] argmax=112101121011
+  M_1(18, 6): lo = 0x1.79785ff517083p+0 (1.47449302419320882e+00)
+              hi = 0x1.79785ff51709bp+0 (1.47449302419321415e+00)  <= 3/2  [rel_width=3.61e-15, 14.0s] argmax=112101121011210112
+  Z_ctr     : lo = 0x1.2a0534f56ffc4p-20 (1.11021227887363300e-06)
+              hi = 0x1.2a0534f576ba6p-20 (1.11021227887948134e-06)  <= 3/2500000  [rel_width=5.27e-12, 39.5s]
+  Z_core    : lo = 0x1.1ec6b37dccb02p-14 (6.83727684787465144e-05)
+              hi = 0x1.1ec6b37dd57f1p-14 (6.83727684792354761e-05)  <= 7/100000  [rel_width=7.15e-12, 48.7s]
+
+--- 7. Exact rational verification of proof inequalities ---
+  M_bar^8 = 6561/256 = 25.62890625
+  Z_core_bar * M_bar^8 = 45927/25600000 <= 9/5000 = 0.0018
+  Z_ctr_bar  * M_bar^8 = 19683/640000000 <= 31/1000000 = 3.1e-05
+  x = 1/400: w_bar/(1-95x) = 18/7625 <= 1/400; 9*w0_bar*(25/19) = 279/760000 (3.671053e-04) <= alpha = 1/2500
+  z0*(1 - 59*alpha) = 51261/320000 (0.160190625) > 4/25 = 0.16; (4/25)^5 = 1.048576000e-04 > 1e-4
+  y = 1/250: (4/3)*w_bar/(1-95y) = 3/775 <= 1/250
+  P(X(v) != X^(q)(v)) <= 204*w0_bar*(125/77) = 1581/154000 (0.010266) < 1/50 < 1/4
+  (using exact hi_vals and (1+y)^96: <= 0.008486)
+
+All checks passed in 106.9s.
+VERIFIED
