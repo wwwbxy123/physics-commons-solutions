@@ -1,0 +1,13 @@
+PC-3941 exact offline verification
+============================================================
+[1] Gamma_{20,4} (sig (20,4), even, det=1, [Gamma:L_0]=36) and N(E_6^4) verified.
+[2] g (ord 6, Frame 1^2 2^2 3^2 6^2), p.rho(p) in 2Z, and exact lift hat(g) verified.
+[3] I_1, I_2, I_3 (levels 6,3,2; deg^2=1,1,1), (I_2^*)^rho, and I_1 ~= U^2+U(6)^2 verified.
+[4] M_{20} has 216 roots, N_1 rootless (min 4), F_4 (dim 52, k=3, det A=1) OPE/Serre verified.
+[5] Exact SL(2,Z) invariance (Schreier gens 5/6/9 + Dedekind sums + Q(omega) Weil rep),
+    a=0 q^0 counts = [56, 26, 52, 28, 52, 26], and V_{N(E_6^4)}/Z_6 = [1, 312, 196884, 21493760, 864299970] verified.
+[6] Q(F_4)/3D_4 (324 cosets): neutral 6*Delta = [(0, 1), (3, 3), (4, 24), (5, 72), (6, 32), (7, 72), (8, 24), (9, 96)] (192 > 6),
+    unrestricted 6*Delta = [(0, 1), (3, 3), (4, 24), (5, 96), (6, 128), (7, 72)] (72 > 6); 9D E_8 control {0:1, 2:120, 4:135} verified.
+[7] 5D EMD black hole EOMs, ADM mass, first law, Smarr, and uniform curvature bounds verified.
+============================================================
+ALL 21104 EXACT CHECKS PASSED.
