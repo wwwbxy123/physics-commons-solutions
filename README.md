@@ -18,7 +18,7 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90655/` — PC-90655 (charge gap of the half-filled Hubbard model on the square lattice for U ≥ 15.2 t)
 - `pc-10560/` — PC-10560 (thermal long-range entanglement in the 3D hyperhoneycomb Kitaev model)
 - `pc-90440/` — PC-90440 (radial-orbit instability of the Osipkov–Merritt Plummer sphere)
-- `pc-90640/` — PC-90640 (no infinite loops in the 3D random interchange process up to 1.027 p_c)
+- `pc-90640/` — PC-90640 (no infinite loops in the 3D random interchange process up to 1.05 p_c, main target ε = 0.05)
 - `pc-90425/` — PC-90425 (radial-orbit instability of generalized polytropes)
 - `pc-90593/` — PC-90593 (largest Lyapunov exponent of the classical Lorenz attractor, 0.9015 ≤ λ₁ ≤ 0.9095)
 - `pc-90641/` — PC-90641 (stability of relativistic matter with magnetic fields, α_c ≥ 1/9)

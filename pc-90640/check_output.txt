@@ -1,10 +1,6 @@
-python-flint version: 0.9.0, arb precision: 100 bits
-[PASS] Triangular threshold: 2*sin(pi/18) = [0.34729635533386069770343325354 +/- 2.91e-30] < 3473/10000; exact 3p - p^3 - 1 at 3473/10000 = 9615183/1000000000000 > 0
-[PASS] Theorem 1.1 (p_c <= 2*sin(pi/18)): p_c in [1/5, 3473/10000], eps = 0.027000 (27/1000), range = [0.200000, 0.35667710], certified leaves = 129, max (n_t, n_y) = (360, 260), time = 15.69s
-       exact partition verified; min certified eff_eps on [p_lo*(1+eps), p_hi*(1+eps)] >= 0.027009 (tightest leaf (0.2361281609375, 0.238491865625, '7/20'))
-[PASS] Remark 1.3(a) (p_c <= 1/2): p_c in [1/5, 1/2], eps = 0.021900 (219/10000), range = [0.200000, 0.51095000], certified leaves = 58, max (n_t, n_y) = (500, 360), time = 4.52s
-       exact partition verified; min certified eff_eps on [p_lo*(1+eps), p_hi*(1+eps)] >= 0.021903 (tightest leaf (0.4438878125, 0.453468125, '17/100'))
-[PASS] Remark 1.3(b) (p_c <= 2/3): p_c in [1/5, 2/3], eps = 0.014500 (29/2000), range = [0.200000, 0.67633333], certified leaves = 45, max (n_t, n_y) = (240, 180), time = 1.16s
-       exact partition verified; min certified eff_eps on [p_lo*(1+eps), p_hi*(1+eps)] >= 0.014588 (tightest leaf (0.674483984375, 0.6763333333333333, '2/25'))
-[PASS] Self-test rejected eps = 0.0275 on [0.2055, 0.2056]: ok_ratio=False ok_plo=False eff_eps>=0.027049
+selftest: PASS (6/6)
+c_fK boxes: 103 verified, total B&B nodes = 3954430 (267.01s)
+p-partition: [1/5, 72933/200000] covered by 27 contiguous leaves (1064 time steps, 572471 adaptive (a,b) refinements, 775.47s)
+Theorem 1.1: eps = 1/20 (0.05), prec = 100, min certified eff_eps above 21/100 >= 0.051025
+total time: 1042.52s
 VERIFIED
