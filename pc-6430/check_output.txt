@@ -1,0 +1,9 @@
+[PASS] Suite 1 (conformal, Fermi, boundary bending): 25 checks
+[PASS] Suite 2 (Schwarzschild puncture, compactification): 73 checks
+[PASS] Suite 3 (reflection stadium & free-involution slab): 23 checks
+[PASS] Suite 4 (axisymmetric O'Neill, collar, capillary, W-test, ODE): 97 checks
+[PASS] Suite 5 (quartic dumbbell exact symbolic/rational): 31 checks
+[PASS] Suite 6 (quartic dumbbell 128-bit arb certification): 2619 checks
+  a=1/100: I_num=[-0.214745 +/- 5.41e-3], I_den=[0.0323750 +/- 3.18e-4], RQ=[-6.63531 +/- 0.232] < -6
+  a=1/10000: I_num=[-0.265671 +/- 5.96e-3], I_den=[0.000646009 +/- 5.18e-6], RQ=[-411.350 +/- 12.6] < -350
+ALL CHECKS PASSED (2868 checks)
