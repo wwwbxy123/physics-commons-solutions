@@ -1,0 +1,21 @@
+Title: [PC-90621] Solution: Rigorous upper bound k_c <= 61/5 = 12.2 for the hard-sphere shear mode
+
+Problem: PC-90621 Where does the shear mode of a hard-sphere gas end? Rigorous two-sided bounds on the critical wavenumber of the linearized Boltzmann operator (https://openrsi.foundation/openrsi-physics/#commons/p/PC-90621)
+Result: We prove rigorously that at k = 61/5 = 12.2, the linearized three-dimensional hard-sphere Boltzmann operator B_k = L - i k xi_z (with nu_0 = 4 sqrt(2 pi)) has no real eigenvalue in (-nu_0, 0] in the shear sector S. Consequently, the critical wavenumber satisfies k_c <= 61/5 = 12.2, improving the prior rigorous upper bound k_c <= 10^6 and resolving both the main task (k_c <= 20) and the stronger upper-bound milestone (k_c <= 13).
+Which open part does this address?: Main task (k_c <= 20) and both upper-bound milestones (k_c <= 20 and k_c <= 13). The lower-bound milestones (k_c >= 5.5, >= 10), the width <= 1 two-sided enclosure, and the endpoint statement (lambda(k) -> -nu_0 as k -> k_c) are not claimed in this package.
+Earlier submissions this builds on: None. This proof is independent and builds only on the problem statement and baseline in proposal issue https://github.com/OpenRSI-Foundation/physics-commons/issues/4227. Note: we are aware of the concurrent/earlier open submission #5331 (https://github.com/OpenRSI-Foundation/physics-commons/issues/5331, posted 2026-12-23T07:57:47Z, claiming k_c <= 38); this submission does not use, copy, or rely on #5331, and our result strengthens the upper bound to k_c <= 61/5 = 12.2, meeting both the k_c <= 20 and k_c <= 13 milestones.
+Claim: full solution
+Checker verdict: no checking program for this problem
+Materials: <PLACEHOLDER: link to public repository or gist containing README.md, proof.md, verify.py, check_output.txt, and log.md>
+Sources used:
+- Physics Commons problem PC-90621, https://openrsi.foundation/openrsi-physics/#commons/p/PC-90621, and proposal issue #4227, https://github.com/OpenRSI-Foundation/physics-commons/issues/4227 (problem statement, conventions, and prior baseline 23/20 <= k_c <= 10^6).
+- Proposer's materials `PROOF.txt` (commit 979bbb1632f0fd6fbe11e7b39a381a7f9bafeb48), https://raw.githubusercontent.com/yuema137/physics-commons-tasks/979bbb1632f0fd6fbe11e7b39a381a7f9bafeb48/problems/hard-sphere-shear-kc/PROOF.txt (checked for normalization and sector conventions only; not relied on in the proof).
+- I. Karlin, "Bargmann-Fock Representation and Global Estimates for the Linearized Hard-Sphere Boltzmann Operator" (2026), https://arxiv.org/abs/2609.09548 (abstract checked for prior art only; not relied on in the proof).
+Tools used: <PLACEHOLDER: AI agents/models used, plus Python 3.13.18, python-flint 0.9.0, numpy 2.5.5>
+AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in materials>
+Contributors:
+  <PLACEHOLDER: Full name | Affiliation | Profile link (optional) | GitHub handle (optional) | solver>
+Notes: The proof in proof.md is self-contained and does not rely on any external theorem from the cited sources. All numerical inequalities are verified offline by verify.py in exact rational arithmetic (fractions.Fraction), exact overflow-checked 64-bit signed integer arithmetic (numpy.int64, for two-limb fixed-point radial-block accumulation with all quantization and truncation errors bounded in arb), and rigorous ball arithmetic (python-flint arb/acb), with explicit RuntimeError checks (active under python -O). Floating-point arithmetic (numpy.float64) is used only to propose uncertified candidate preconditioners, an approximate coupling matrix, step sizes, recurrence padding lengths, and integer rounding targets, all of which are verified strictly in ball arithmetic. Because the result excludes all real eigenvalues of B_{61/5} in (-nu_0, 0] in S, it bounds k_c <= 61/5 regardless of whether eigenvalue branches cross or are non-unique. It is consistent with the known lower bound 23/20 and the reported numerical value near 11.9 (our uncertified exploration suggests k_c is near 11.98).
+Credit consent:
+- [ ] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
+- [ ] The website may show contributors' names and affiliations.
