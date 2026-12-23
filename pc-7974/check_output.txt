@@ -1,0 +1,30 @@
+[1] Replacement matrix M_{rs} and 3-point graviton sign (1706.08925)
+  PASS: M_rs, C.C=0, eq.(4.20) +i; 3-pt SDPW O(f) (qm=65/7): --+/H4=-1, ++-(c_s=-1)=0, ++-(c_s=+1)=-195/2
+[2] 4-gluon null-rotation reduction, flat limit, and O(A) YM (1810.05115)
+  PASS: D_{mu nu}, n_rf, C^T C = C C^T, e_4-invariance, flat (A/PT=-2, M/H=-8), O(A) YM (5 helicities)
+[3] 2+D Gaussian-null Einstein-Hilbert identity, Koszul table, and R_GG
+  PASS: FLINT symbolic 2+D & R_GG for D=2,3,4 (vars=[87, 204, 410]), Koszul table (D=2,3,4), N_1, H-cancellation
+[4] Index-free all-D symbolic proof over QQ(D, k_+) (V_2, V_3, V_4, GGT)
+  PASS: V_2, off-shell V_3 (21 p-mon, 6 sig-mon), V_4 (189 V_p-mon, 189 c_op-mon), phi_3=0, H-cancel, all-D GGT
+[5] Field-redefinition and ABKR-gauge cross-checks (D=2, free sigma)
+  PASS: linear/quad/cubic (K=+1120*I) and ABKR (K=-1120*I) match V_3 and V_4 mod (i F_4' + theta)
+[6] 4D covariant generalized-harmonic (Goldberg) perturbiner at O(eps1 eps2)
+  PASS: -32*M4_cov == -32*M4_LC_EH == M4_Wick = -26899687441136037907835368/41834570936531709375 + 6540276207232878251309056*I/15935598862171584375
+  M4_flip - (-32*M4_cov) = -4108722176/532491 - 21848759296*I/532491
+  (M4_flip - M4_Wick) / theta_12 = -7983200512/532491 + 1501263872*I/532491
+  M4_Wick(c_4s=0) - (-32*M4_cov) = 4184940032/177497
+[7] Brinkmann CM/relative, Gaussian-Wick, Raychaudhuri, and Galilean boost
+  PASS: CM/relative, Wick(1, D, D^2, D^3, D^4), D_x[S]-Wick=2 kab^2 tr(H), trace-free D=2, [Box,J]=0
+[8] 4D SDPW exact finite-f proof (9 free vars) and O(f)/O(f^2) variant tests
+  seed 1 (qm=-41/5) +++- O(f): V1=578264/1275, V2=-266992/425, V3=275848/255, c_s=0:137924/255, d/dlam(c_D=0)=-578756/425
+  x<->y sym O(f): c_xy=1/2:149043257113/9746100, c_xy=0:149043257113/19492200, solve(c_xy)={(-1/2,)}
+  c_4x!=1 O(f^2): d1=0, d2=-1078008*I/7, two-mode(q1=1)=-286820031128/280037775, (q1=qm/2)=1224574880/5469269
+  PASS: SDPW 9-var --++/+++-/---+/++++/----, 5-pt Hodges ratio=8, c_D=0 EmptySet, all O(f)/O(f^2) checks
+[9] Real Lorentzian sandwich wave, caustic continuation, and variant refutations
+  ps_h (qm=19/24): D_odd=-7983200512/532491, M1_odd=280020524652504832*I/10338645571875
+  ps_h +++- O(eps): M1=7382778920096/3772698735 + 5274130487584*I/11318096205, d(Delta)/dc_s=-1640844776144/3772698735 + 48420188644624*I/11318096205, Heis(c_D=0)=1047654615552/6287831225 - 2367675366392*I/18863493675
+  ps_bh (qm=-23/24) +++- O(eps): M1=-2529256103456/1237997501 - 161416960928*I/11141977509, d(Delta)/dc_s=-1100966104592/3713992503 + 51174643481968*I/11141977509
+  ps_h +++- p_Om coeff=27133888942304/11318096205 - 2142594446592*I/1257566245; --++ c_4s coeff=1931510784/177497
+  c_2=0, c_tr=2 O(eps^4) th_x*th_y: t=(c_XX=15360, c_SS=16928), u=(c_XX=3840, c_SS=5408)
+  PASS: vacuum ODE, Fresnel/G_F 1/r, w-IBP/Fubini, 9-reg O(1)/O(eps)/O(b), 4 residues, rot90, all variants
+ALL CHECKS PASSED (3197 exact checks).

@@ -39,3 +39,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-11205/` — PC-11205 (disproof of short-time weak existence for 2D deep gravity water waves in the raw scaling-regularity class)
 - `pc-90610/` — PC-90610 (no zero-energy flat band at nonzero same-sublattice tunnelling in the first-harmonic Bistritzer–MacDonald model)
 - `pc-13008/` — PC-13008 (C^{2,1/12} metric extendibility on the extremal threshold, GNC lifting/inextendibility, and sharp linear ERN regularity, partial result)
+- `pc-7974/` — PC-7974 (refutation of charge-flipped four-graviton double copy on real sandwich plane waves and exact unflipped Gaussian–Wick rule, full solution)
