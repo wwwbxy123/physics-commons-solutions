@@ -1,0 +1,42 @@
+PC-4353 Certified Verification (python-flint arb/acb, prec=160-300 bits)
+[Check 1] Theorem 4: Brants truncated-Gaussian KMS positivity and C_0 = 9
+  Exact polynomial identities: PASS (all 9 coeffs of Q(2+x,2+y) in Z_{>0}, min=1, Q(2,2)=32)
+  Eq. (27) acb cross-checks (5 points): PASS
+  At t_0 = 4 log 9 >= 8.788898: e^2*(sqrt(2/pi) + 2/sqrt(pi*t_0)) <= 8.708012 < 9
+[Check 2] Theorem 3: Chebyshev-Bernstein upper bounds on M_*(eps, Lambda)
+  sqrt(e) in [1.648721, 1.648722]
+  tanh(3/4) in [0.635148, 0.635149]
+  e/4 in [0.679570, 0.679571]
+  Exact n=1 at eps=1/5: M_*(1/5, 1) <= 0.880012 (< 0.8801); for M=2, Lambda >= 5.165155
+  Table (Lambda = 1, all d >= 1):
+    eps       n   M_lb (Thm 4)   tau_lb (Thm 3)   M_ub (Thm 3)
+    1/2       1   0.086494         0.633284       1.579069
+    1/5       1   0.065674         1.136348       0.880012
+    1/10      2   0.055557         1.585547       0.630697
+    1/20      2   0.048142         2.223890       0.449663
+    1/100     3   0.036751         3.100334       0.322546
+    10^-3     4   0.027457         4.284436       0.233403
+    10^-4     4   0.021915         5.292913       0.188932
+    10^-6     6   0.015612         8.034139       0.124469
+    10^-10    9   0.009911        12.368538       0.080851
+    10^-20   15   0.005181        21.292082       0.046966
+[Check 3] Proposition 2: Explicit 66-mode bounded-chi(k) correlator (M = 2, eps = 1/5)
+  Modes: 66, all v_a in {1/4, 1/2, 1}, m_a >= 3/4, gamma_a >= 3/4, c_a > 0
+  Exact kappa = 48086227151859/1250000000 (<= 38468.99)
+  Exact Lambda = 965754716971647/5000000000 (<= 193150.95)
+  Tail t >= 12: tele_err <= 0.120296, add_err <= 0.061182, total <= 0.181478 < 0.2
+  Compact [1/2, 12] x [1/2, 2]: 801 Taylor models / 101019 micro boxes, area = 69/4, max_rel <= 0.199001 < 0.2
+  Consistency at (t=1/2, u=1/2): bare telegrapher rel >= 0.377862 > 0.2; 66-mode rel <= 0.142752 < 0.2
+[Check 4] Proposition 3: Explicit 235-mode Gamma-polynomial correlator (M = 1000, eps = 1/100)
+  s_234 <= 4851.64, s_235 >= 5336.80, tail_tot < 10^-20
+  h error budget: ladder <= 0.003297, trans <= 0.003368, tele <= 0.000692, low <= 0.001001, poly <= 0.000300
+  Total relative error on t >= 1/1000, 1/2 <= k^2 t <= 2: <= 0.008657 < 0.01
+  |chi(k)/chi - 1| on 0 < k^2 <= 2000: <= 0.003021 < 0.01
+  chi(k)/chi on 2000 <= k^2 <= 10^10: <= 1.000428 < 1.01
+  Consistency at k^2 = 3*10^10: p_0(3R) = 2^(10^13), so sup_k chi(k) = +inf
+[Check 5] Theorem 5 (UV-growing bounds) and Proposition 4 (Lorentz-invariant PDE)
+  Thm 5 (d=2, r=2, n=1): eps_n in [0.353816, 0.353817], 2*(1/8)^n/(e*n!) >= 0.091969
+  Thm 5 (d=3, r=3, n=2): eps_n in [0.033944, 0.033945], 2*(1/8)^n/(e*n!) >= 0.005748
+  Prop 4 PDE rectangle: num >= 0.016981, den <= 0.989449, eps_LI in [0.017162, 0.017163] (> 0.0171)
+  Auxiliary j_2(x)/x^2 <= 1/15 and bump-norm identities: PASS
+ALL CHECKS PASSED
