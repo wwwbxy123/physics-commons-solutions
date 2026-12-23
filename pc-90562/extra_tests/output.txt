@@ -1,0 +1,23 @@
+$ python einstein_tensor.py
+trial 0 E1..E6 and the four vanishing components agree: True
+trial 1 E1..E6 and the four vanishing components agree: True
+
+$ python approximate_solution.py
+E0,Kf 0.726117016479892736 54.049110151868817408
+rho=1.10 z=0.05  g(K,K)=0.09417227  G_00=0.7734066161  G_03=-0.2809250464  max |G-8 pi T| = 2.79e-11
+rho=0.45 z=0.20  g(K,K)=-0.08265327  G_00=0.040047387  G_03=-0.02328582824  max |G-8 pi T| = 2.86e-11
+rho=0.80 z=-0.30  g(K,K)=-0.007498818  G_00=0.2986561212  G_03=-0.1315007591  max |G-8 pi T| = 4.15e-11
+rho=1.50 z=0.45  g(K,K)=-0.05121588  G_00=0.1279316971  G_03=-0.04337003263  max |G-8 pi T| = 9.36e-12
+rho=2.40 z=0.80  g(K,K)=-0.2835406  G_00=0.001439312379  G_03=-0.0003808118021  max |G-8 pi T| = 1.18e-11
+rho=3.90 z=0.30  g(K,K)=-0.4659422  G_00=2.804101016e-10  G_03=-3.70348562e-11  max |G-8 pi T| = 9.84e-12
+rho=0.06 z=0.70  g(K,K)=-0.1610488  G_00=4.320792056e-11  G_03=-8.499502139e-11  max |G-8 pi T| = 8.75e-11
+rho=6.00 z=4.00  g(K,K)=-0.6771895  G_00=2.990307998e-14  G_03=4.209607006e-15  max |G-8 pi T| = 2.99e-14
+g(K,K) at rho=1.1, z=0: 0.09598148081   M = 1.4   J = 1.965340548
+largest deviation: 8.75e-11
+
+$ python inverse_norm.py 34 130 48
+orth s3_0 8.881784197001252e-16 s3_1 1.3322676295501878e-15 s4 4.440892098500626e-16 s2 2.220446049250313e-16
+modes 1280 grid 6240
+||A_scaled^{-1}|| 17.67444341450707
+N=34: norm of J^{-1}(.,0) = 15.08389  (iterations 6); certified bound 51.7696
+largest second derivatives: [(102.81, 'mode0'), (50.44, 'eta'), (9.13, 'mode324'), (6.28, 'kappa'), (1.62, 'mode1'), (0.97, 'mode325'), (0.57, 'mode954'), (0.55, 'mode2')]  certified Z_2 <= 1160.959
