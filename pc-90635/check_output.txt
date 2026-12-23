@@ -1,27 +1,24 @@
-[1] Checking infinite periodic circuit (14 location types)...
-    PASS: 8 single-edge types, 6 triangle types, 21 nontrivial single-qubit-wire outputs/cell.
-[2] Checking finite-patch injection, 1q==2q graph, and distance...
-    d= 3: PASS |D|=  16, |E|=  55, |locs|= 228, max_deg= 8, dist(B_L,B_R)=3, 1q==2q
-    d= 5: PASS |D|=  72, |E|= 301, |locs|=1000, max_deg=12, dist(B_L,B_R)=5, 1q==2q
-    d= 7: PASS |D|= 192, |E|= 883, |locs|=2660, max_deg=12, dist(B_L,B_R)=7, 1q==2q
-    d= 9: PASS |D|= 400, |E|=1945, |locs|=5544, max_deg=12, dist(B_L,B_R)=9, 1q==2q
-    d=11: PASS |D|= 720, |E|=3631, |locs|=9988, max_deg=12, dist(B_L,B_R)=11, 1q==2q
-[3] Checking exact cube location counts L_M = 7M^3 + 6M^2 - 3M...
-    M= 2: PASS L_M=74, avg_crossings=2/2
-    M= 4: PASS L_M=532, avg_crossings=2/4
-    M= 6: PASS L_M=1710, avg_crossings=2/6
-    M= 8: PASS L_M=3944, avg_crossings=2/8
-    M=10: PASS L_M=7570, avg_crossings=2/10
-[4] Checking exact integer/rational threshold inequalities...
-    PASS gate-level (M=8, L_8=3944, a=2958): 190468/10^10 < p_0 < 190469/10^10  (so p_0 > 1.904e-5 > 1.9e-5)
-    PASS pencil-and-paper bound: p_0 > 1/(2958 * e * (3125/256)^(3/4)) > 1.904e-5
-    PASS wire-level (M=8, L_8=5376, a=4032): 139727/10^10 < p_0_wire < 139728/10^10  (so p_0_wire > 1.397e-5)
-    PASS prefactor bound: mu * (1 + u)^3944 < 50 (for u = 1/2957 and 1/2958)
-[5] Running UF & Connected Witness Lemma simulations...
-    surf d=3: PASS 250 trials, cases={'A': 104, 'B': 46}, max |W_F|/|W_E|=2, shifts_ok=20
-    surf d=5: PASS 120 trials, cases={'A': 68, 'B': 25}, max |W_F|/|W_E|=2, shifts_ok=15
-    surf d=7: PASS 30 trials, cases={'A': 18, 'B': 5}, max |W_F|/|W_E|=25/16, shifts_ok=10
-    surf d=9: PASS 10 trials, cases={'A': 6}, max |W_F|/|W_E|=39/55, shifts_ok=5
-    adversarial (1D exhaustive d=3..9, sampled d=11, hook+bdy d=5): PASS
-    random graphs: PASS 300 trials, cases={'A': 91, 'B': 35}, max |W_F|/|W_E|=2
+[1] Checking infinite periodic circuit (14 gate types, 21 wire types)...
+    PASS: 8 single-edge + 6 triangle = 14 gate types, 21 nontrivial wire types/cell.
+[2] Checking finite patches, induced FCC isometry, and B_FCC/S_FCC...
+    d= 3: PASS |D|=  16, |E|=  55, |BL|=|BR|= 8, |locs|= 228, |wires|=  288, dist=3, all-pairs-iso+Rmax=d-1
+    d= 5: PASS |D|=  72, |E|= 301, |BL|=|BR|=18, |locs|=1000, |wires|= 1340, dist=5, all-pairs-iso+Rmax=d-1
+    d= 7: PASS |D|= 192, |E|= 883, |BL|=|BR|=32, |locs|=2660, |wires|= 3668, dist=7, all-pairs-iso+Rmax=d-1
+    d= 9: PASS |D|= 400, |E|=1945, |BL|=|BR|=50, |locs|=5544, |wires|= 7776, dist=9, induced
+    d=11: PASS |D|= 720, |E|=3631, |BL|=|BR|=72, |locs|=9988, |wires|=14168, dist=11, induced
+    PASS: B_FCC(r) and S_FCC(r) = 10*r^2 + 2 verified for r = 0..12.
+[3] Building exact shape tables, W_walk(4..12), and transition bounds...
+    gate: PASS Xi=52, max_fp=20, S1=9 shapes [8, 6], S2d1=34 shapes sz=[2, 3, 4] [162, 72, 27] (sum=261), S2d2=146 shapes sz=[2, 3, 4] [191, 140, 87] (sum=418), S3=[204, 948, 383] shapes [7074, 14828, 10508], nq=[0/1:11,0/2:12,0/3:12,1/1:12,1/2:12,1/3:12], NST=100 (NS1=71), BF cross-checks OK
+    wire: PASS Xi=42, max_fp=17, S1=6 shapes [21], S2d1=6 shapes sz=[2] [276] (sum=276), S2d2=21 shapes sz=[2] [501] (sum=501), S3=[6, 21, 46] shapes [5376, 13410, 9333], nq=[0/1:12,0/2:12,0/3:12], NST=53 (NS1=36), BF cross-checks OK
+[4] Verifying exact dyadic (2^80) supersolutions and Fraction prefactors...
+    gate: PASS p_0=101/100000 (z=3/10, S=64, iters=120), mu=12827/150000<=0.085514, rho<=0.967799, max_E[S]<=0.00000111, W_bdy<=1.4043, exm_root<=1.3210, Z_root<=119.12, C_tot<=77.57 < 78
+    wire: PASS p_0=1/1000 (z=13/50, S=64, iters=180), mu=50573/650000<=0.077805, rho<=0.979944, max_E[S]<=0.00000011, W_bdy<=1.3524, exm_root<=1.3682, Z_root<=231.28, C_tot<=144.68 < 145
+[5] Running deterministic UF, Lemma 4, and Lemma 5 simulations...
+    surf d=3: PASS 150 trials (tree=69, direct=6, split_A=2)
+    surf d=5: PASS 80 trials (tree=66, direct=1, split_A=4)
+    surf d=7: PASS 25 trials (tree=18, direct=2, split_A=1)
+    surf d=9: PASS 8 trials (tree=7, direct=0, split_A=0)
+    adversarial (1D exhaustive d=3..9, b0-unmatched, hook+bdy d=5): PASS
+    random: PASS 250 trials (tree=108, direct=17, steiner_elim=0, split_A=1)
+    star_steiner: PASS 300 trials (tree=25, direct=0, steiner_elim=76, split_A=0)
 ALL CHECKS PASSED.

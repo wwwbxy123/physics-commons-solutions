@@ -4,37 +4,42 @@
 
 For the odd-distance $[[d^2, 1, d]]$ rotated surface code memory experiment under circuit-level local stochastic Pauli noise of rate $p$ (no independence assumed) decoded by the simultaneous half-edge unweighted union-find (UF) decoder, we prove
 
-$$p_{\mathrm{th}} \ge p_0 = \left(\frac{256}{3125}\right)^{3/4} \frac{2957^{2957}}{2958^{2958}} > 1.904 \times 10^{-5}$$
+$$p_{\mathrm{th}} \ge p_0 = \frac{101}{100000} = 1.01 \times 10^{-3},$$
 
-(specifically, $1.90468 \times 10^{-5} < p_0 < 1.90469 \times 10^{-5}$), with exponential logical-error suppression
+with exponential logical-error suppression
 
-$$p_{\mathrm{L}}(d, p) \le \frac{25600\,(2d+3)(d+1)(d+3)}{1 - p/p_0}\left(\frac{p}{p_0}\right)^{\lceil d/3 \rceil}$$
+$$p_{\mathrm{L}}(d, p) \le 78\,(d+1)^4 \left(\frac{p}{p_0}\right)^{(d+1)/2}$$
 
-for all odd $d \ge 3$ and all $p \in [0, p_0)$. Under the alternative single-qubit-wire location convention (two separate single-qubit locations per CNOT), the same proof gives $p_{\mathrm{th}} > 1.397 \times 10^{-5}$.
+for all odd $d \ge 3$ and all $p \in [0, p_0)$. Under the alternative single-qubit-wire location convention (two separate single-qubit fault locations per CNOT), the same proof gives $p_{\mathrm{th}} \ge p_0^{\mathrm{wire}} = 1/1000 = 10^{-3}$, with
 
-- **Previous proved bound:** $p_{\mathrm{th}} > 6.6 \times 10^{-26}$ (Yoshida, Lake, and Yamasaki, arXiv:2602.20238v2, Theorem 3 and Remark 10).
-- **Milestones achieved:** Milestone 1 ($p_{\mathrm{th}} \ge 10^{-8}$) and Milestone 2 ($p_{\mathrm{th}} \ge 10^{-6}$).
+$$p_{\mathrm{L}}(d, p) \le 145\,(d+1)^4 \left(\frac{p}{p_0^{\mathrm{wire}}}\right)^{(d+1)/2}$$
+
+for all odd $d \ge 3$ and all $p \in [0, p_0^{\mathrm{wire}})$.
+
+- **Previous published bound:** $p_{\mathrm{th}} > 6.6 \times 10^{-26}$ (Yoshida, Lake, and Yamasaki, arXiv:2602.20238v2, Theorem 3 and Remark 10).
+- **Earlier submission:** Builds on our earlier submission [#5340](https://github.com/OpenRSI-Foundation/physics-commons/issues/5340) ($p_{\mathrm{th}} > 1.904 \times 10^{-5}$, Milestones 1 and 2). This submission does not use, copy, or rely on [#5334](https://github.com/OpenRSI-Foundation/physics-commons/issues/5334).
+- **Milestones achieved:** All four milestones — Milestone 1 ($10^{-8}$), Milestone 2 ($10^{-6}$), Milestone 3 ($10^{-4}$), and Milestone 4 ($10^{-3}$) — on the original SI S1 circuit under both location conventions.
 
 ## Method
 
-1. **Circuit reduction and FCC embedding:** Using the 6-step CSS syndrome-extraction circuit of arXiv:2602.20238v2, SI S1, Eqs. (S6)–(S9) (completely specified in `proof.md`, Section 2, with the minor subscript/indexing typos in SI S1 noted and corrected, and including all idle steps plus optional noisy initial data-qubit resets and noisy final data-qubit $Z$ measurements), every finite-circuit location injects into an infinite periodic circuit with 14 nontrivial locations per unit cell, and $(x, y, r) \mapsto (y+r, x, r)$ embeds the $Z$-detector graph into the FCC lattice $\Lambda \subset \mathbb{Z}^3$.
-2. **Primal-dual connected witness lemma:** A bipartite parity invariant shows that every edge is crossed by active UF clusters at most twice (with equality for a growth forest $F$). A closure procedure produces, for every logical error, a single connected subgraph $W = W_F \cup W_E$ joining opposite boundaries with $W_E \subseteq E^*$ and $|W_F| \le 2|W_E|$, avoiding multiscale clustering and yielding $k = |W_E| \ge \lceil d/3 \rceil$ distinct faulty circuit locations.
-3. **Random-shift cube covering:** Averaging over all $8^3$ shifts of a $\mathbb{Z}^3$ grid of cubes of side $M = 8$ covers the witness by a $6$-connected set of at most $1 + \lfloor 3k/4 \rfloor$ cubes, each trapping at most $L_8 = 3944$ locations. Combining an elementary $5$-ary tree bound $\frac{1}{4}(3125/256)^c$ with a union bound using only $\mathbb{P}[F \supseteq L] \le p^{|L|}$ yields $p_0$.
+1. **Circuit reduction and isometric FCC embedding:** Using the 6-step CSS syndrome-extraction circuit of arXiv:2602.20238v2, SI S1, Eqs. (S6)–(S9) (completely specified in `proof.md`, Section 2, with the minor subscript/indexing typos in SI S1 noted and corrected, and including all idle steps plus optional noisy initial data-qubit resets and noisy final data-qubit $Z$ measurements, as well as the noiseless-final-round variant $R_{\max} = d - 1$), every finite-circuit location injects into an infinite periodic circuit with 14 nontrivial locations per unit cell (21 under the single-qubit-wire convention). The map $(x, y, r) \mapsto (y+r, x, r)$ embeds the $Z$-detector patch as an induced, isometric subgraph of the FCC lattice $\Lambda \subset \mathbb{Z}^3$.
+2. **Steiner-free $1{:}1$ witness and minimal-tree reduction:** A bipartite parity invariant shows that every edge is crossed by active UF clusters at most twice, with equality for newly bridging full edges, and that every boundary-containing cluster has parity $0$. Growing nested boundary-separated forests on top of a path-matching $M^*$ of a reduced error forest $E_0^* \subseteq E^*$ and eliminating inactive vertices via a Voronoi partition absorbed by inactive-component degree slack yields either a direct $B_L$-to-$B_R$ path in $E^*$ or a Steiner-free tree $T_0$ with $\sum \mathrm{dist} \le \sum d_j$. Lexicographic minimization gives at least $(d+1)/2$ distinct faulty locations, strictly positive off-spine surplus, MST-depth, and degree-$2$ shortcut constraints.
+3. **Exact generating-function certification:** Deduplicating paths of length $s \le 3$ by unordered location set and geodesic span (and bounding $s \ge 4$ by exact non-backtracking walks for $4 \le s \le 12$ plus a 14-functional tail), we bound the sum of all minimal witness trees via a finite-state single-vertex anchor model, first-contact shell bounds, truncated stochastic dominance (cap $S = 64$), and directed-rounding dyadic (scale $2^{80}$) supersolutions $(E^*, Z^*)$. A finite union bound using only $\mathbb{P}[F \supseteq S] \le p^{|S|}$ proves both bounds.
 
 ## Files
 
 - `proof.md` — complete, self-contained proof.
-- `verify.py` — standalone offline verifier using only the Python 3 standard library (exact integer/rational arithmetic for all proof-critical checks, plus UF simulator checks on $d = 3, 5, 7, 9$, adversarial cases, and random graphs).
-- `check_output.txt` — captured output of `python3 -I verify.py`.
+- `verify.py` — standalone offline verifier using only the Python 3 standard library (`collections`, `fractions`, `sys`; zero floating-point arithmetic and zero `assert` statements; exact integer, rational, and $2^{80}$-scale dyadic arithmetic for all proof-critical checks, plus deterministic UF simulator checks on $d = 3, 5, 7, 9$, adversarial cases, and random graphs).
+- `check_output.txt` — captured output of `python3 -I -B verify.py`.
 - `log.md` — timestamped work log.
 - `issue_draft.md` — draft solution issue (not posted).
 
 ## Reproduction
 
-From this directory, run (Python 3 standard library only, no network or third-party packages required):
+Requires Python 3.10 or newer (for `int.bit_count()`). No network access, external certificate files, or third-party packages are required. From this directory, run (takes roughly 4.5–5 minutes of single-core CPU time and about 120 MB of RAM on Python 3.13):
 
 ```bash
-python3 -I verify.py
+python3 -I -B verify.py
 ```
 
 ## Sources
