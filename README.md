@@ -69,3 +69,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-985/` — PC-985 (controlled O(ε²) and exact GSL violations in every proper HSMI, plus fixed-state proof, full solution)
 - `pc-12990/` — PC-12990 (quartic N=4 massive gravity classification, unique alpha_4 = 1/8 above Lambda_4, and two-derivative no-go, partial result)
 - `pc-9558/` — PC-9558 (unconditional large-sphere limit of spacetime Bartnik mass under definition (a) and enclosing-area dichotomy for (b), partial result)
+- `pc-7975/` — PC-7975 (exact O(α′/R²) bidifferential AdS KLT identity, KK no-go, and O((α′/R²)²) breakdown, partial result)

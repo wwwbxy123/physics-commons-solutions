@@ -1,0 +1,10 @@
+PC-7975 exact verification | Python 3.13.18 | SymPy 1.14.0 | python-flint 0.9.0
+[PASS] Check 1: KLT kernel, K_001, involutions, and monodromy matrices (wt <= 3).
+[PASS] Check 2: k=1 IBP reductions, all-KK canonical forms, S=1 pole, and cross-checks.
+[PASS] Check 3: Theorem 1 KLT defect, monodromy defects, and integer-shift invariance.
+[PASS] Check 4: Theorem 2 KK-universality determinants and polygamma ratios.
+[PASS] Check 5: Theorem 3 (entire B_0, exact B_1, all-KK action) and Corollary 3.2.
+[PASS] Check 6: k=2 AH/open reductions (11 pts > deg 6), monodromy, (3-2)=1 obstruction, D(z)^2.
+[PASS] Check 7: Theorem A quasi-shuffle Leibniz rule and all Lie-bracket pairings.
+[PASS] Check 8: certified arb (50 dps, N=120) at (s,t)=(1/3,1/5): monodromy and B_0+B_1=A_VS^(1) enclosures contain 0 with |err| < 10^-20; A_VS^(0) = 31.2681746770276, A_VS^(1) = -136.035061905091, B_0^(1) = 881.243418525603, B_1 = -1017.27848043069, D(i)^2 = -13.4238875155.
+ALL 8 CHECKS PASSED.
