@@ -1,0 +1,7 @@
+PC-8276 exact verifier (Python 3.13.18, SymPy 1.14.0)
+[PASS] 1. Dispersion & resonances: b*S_beta(1+1/b) = 32*b**3 + 56*b**2 + 29*b + 5; Q_beta(1/4) = 2*(2-b)*(1+b); S_beta(1) = 4*(2*b-1)*(4*b+1)
+[PASS] 2. NLS coeff & holomorphic-Zakharov: nu = (2*b**2 + b + 8)/(4*sqrt(b + 1)*(2*b - 1)); G13/(|B|^2 B) = 0; K13/(|B|^2 B) = -I*(2*b**2 + b + 8)/(8*(2*b - 1))
+[PASS] 3. Exact Q(i) O(eps^4) multiscale ansatz: all residuals m<=4 vanish and S_4 independent of B_2 for beta in {21/100, 5/4, 3}
+[PASS] 4. Zakharov kernels K_1, K_2, K_3 (incl. k=q/2), action identity, E_low^(3) sign, and TWI eigenvalues
+[PASS] 5. Quasilinear E_1+E_2+E_3: unique (p,q,c1)=(1/2-m,2-m,4m-3), c2=(8n-2)/3, c3a=-(26n-29)/9, c3b=(8n-2)g/(9b), general n & n=4..10, dissipation, chi_R, soliton
+ALL 5 VERIFICATION SUITES PASSED (exact arithmetic, 0 failures).
