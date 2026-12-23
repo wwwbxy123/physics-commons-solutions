@@ -74,3 +74,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-10252/` — PC-10252 (superhyperbolic orbits are nowhere dense, hence meagre, for spatial N = 4, partial result)
 - `pc-8319/` — PC-8319 (lattice, Q_8-anomaly, twisted-gravitino, and two-loop 5D EFT classification of all 17 non-Abelian Type II orbifolds, partial result)
 - `pc-2866/` — PC-2866 (no wandering Fatou components for slowly recurrent multicritical fibers over an attracting base point, partial result)
+- `pc-2448/` — PC-2448 (path-connectedness of the full moduli space E_full of AF static vacuum exterior metrics with H > 0, full solution)
