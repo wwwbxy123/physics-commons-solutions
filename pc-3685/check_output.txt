@@ -1,0 +1,6 @@
+PASS: Theorem A explicit constants verified
+PASS: Theorem C exact rational constants verified (q=10^-14, T1=1634/3375, max_k=10, max_m=19, K_0=48)
+PASS: Theorem B, Lemma 4.3, and Prop. 4.4 verified; M_gap(L=1)=[(2, 0, 2), (2, 1, 12), (2, 2, 12), (3, 0, 2), (3, 1, 6), (4, 0, 1)]
+PASS: Symbolic identities (Thm A(e), Cor 3.2, Thm C, Prop 2, Thm D) verified
+PASS: Certified 256-bit arb/acb checks verified (C.5, NR, Regimes 1/2a/2b/3, T_CR, M_V)
+ALL CHECKS PASSED (total require calls: 103457)

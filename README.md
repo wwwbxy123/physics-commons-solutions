@@ -42,3 +42,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-7974/` — PC-7974 (refutation of charge-flipped four-graviton double copy on real sandwich plane waves and exact unflipped Gaussian–Wick rule, full solution)
 - `pc-8427/` — PC-8427 (partial nonexistence for stationary nonrotating mixed-degeneracy electrovacuum black holes, partial result)
 - `pc-6444/` — PC-6444 (disproof of BNR outer-entropy optimality for nonspherical normal spheres in D >= 4, Lambda <= 0, partial result)
+- `pc-3685/` — PC-3685 (UIE rigidity without EC, transcendental polynomial-free IE family, and conditional planar gauge-theory no-go theorems, partial result)
