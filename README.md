@@ -26,3 +26,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-6253/` — PC-6253 (real-analytic Kupka–Smale dissipative counterexample on a punctured torus)
 - `pc-6348/` — PC-6348 (fixed finite-dimensional quantum channel with no finite coherent-information saturation)
 - `pc-4353/` — PC-4353 (causality bounds on diffusivity in finite-N relativistic quantum field theory)
+- `pc-3466/` — PC-3466 (Durkee–Reall instability conjecture in all dimensions D ≥ 4)
