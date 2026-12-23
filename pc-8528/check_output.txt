@@ -1,0 +1,76 @@
+=== SECTION 1: Theorem 1 thresholds and exact constants (proof-critical) ===
+n>=158 witness: s=16559/12500 satisfies s^3 > s+1 and s^18 < 158; n=157 gives < 0 [OK]
+DCPSS (10*sqrt(2)*e)^15 in (5.91e23, 5.92e23); 27*(10*sqrt(2)*e)^15 in (1.59e25, 1.60e25) [OK]
+GM Lemmas 4.1-4.2 (all n>1 (M>=1)): at x = 1/sqrt(3) + 11/250000, tilde_x > 1/sqrt(3) [OK]
+GM Lemmas 4.1-4.2 (all n>=16 (M>=225)): at x = 1/sqrt(3) + 1/5000000, tilde_x > 1/sqrt(3) [OK]
+Table 1 (M=160, all upper bounds rounded UP to 10 decimal places):
+  x=1/sqrt(3) | n_theta=     16 theta=1/50   F_theta<=0.8773079333 | n_1=     54 F_1<=0.9974385663 [OK]
+  x=0.578     | n_theta=     16 theta=1/50   F_theta<=0.9900632071 | n_1=     54 F_1<=0.9986693363 [OK]
+  x=0.58      | n_theta=     17 theta=1/50   F_theta<=0.9474417580 | n_1=     55 F_1<=0.9995274519 [OK]
+  x=0.6       | n_theta=     27 theta=1/25   F_theta<=0.8567922371 | n_1=     68 F_1<=0.9992462563 [OK]
+  x=0.65      | n_theta=     52 theta=11/100 F_theta<=0.9689260695 | n_1=    101 F_1<=0.9990111760 [OK]
+  x=1/sqrt(2) | n_theta=     85 theta=9/50   F_theta<=0.9945061738 | n_1=    142 F_1<=0.9990496445 [OK]
+  x=0.8       | n_theta=    155 theta=29/100 F_theta<=0.9976694858 | n_1=    222 F_1<=0.9996446371 [OK]
+  x=1         | n_theta=    401 theta=12/25  F_theta<=0.9998231260 | n_1=    481 F_1<=0.9999704775 [OK]
+  x=1.5       | n_theta=   1870 theta=83/100 F_theta<=0.9998882907 | n_1=   1908 F_1<=0.9998973318 [OK]
+  x=5/3       | n_theta=   2711 theta=91/100 F_theta<=0.9999826256 | n_1=   2724 F_1<=0.9999732019 [OK]
+  x=2         | n_theta=   5092 theta=1      F_theta<=0.9999420097 | n_1=   5092 F_1<=0.9999420097 [OK]
+  x=3         | n_theta=  22254 theta=1      F_theta<=0.9999852996 | n_1=  22254 F_1<=0.9999852996 [OK]
+  x=5         | n_theta= 177850 theta=1      F_theta<=0.9999998034 | n_1= 177850 F_1<=0.9999998034 [OK]
+  x=10        | n_theta=4370155 theta=1      F_theta<=0.9999999090 | n_1=4370155 F_1<=0.9999999090 [OK]
+Crossover F_1(2724, 5/3) with rho=200001/200000: g(rho)<=0.9999883593 < 1 [OK]
+Closed-form examples: (1+1+1)^6 = 729; (2+2^(1/3)+1)^6 in (5975, 5976) [OK]
+Negative controls: F_1 upper bound > 1 at (480, 1) and (2723, 5/3) [OK]
+=== SECTION 2: Lattice coordinates, run-gap, and 10-gon lemma (proof-critical) ===
+Lattice coordinates, orientation, ray steps, and Lemma 2.3 local cases [OK]
+Lemma 3.3 gap check: 512 tuples (314 valid all, 142 valid FP) [OK]
+Lemma 3.4: 4 ten-gons, 6 conflict pairs, and 10 FP overlap witnesses [OK]
+=== SECTION 3: Exact SAP enumeration (proof-critical) ===
+Short cycles through (V1, V0, V2) (allowing U0): ell=4:0, ell=6:1, ell=8:0 [OK]
+FP-pruned vs unpruned histograms match identically for all ell=10..28 [OK]
+Finite-x histograms (ell=10..28; ac = type I, lc = type L):
+  ell=10 |all|=    4 ac={5:2, 6:2} |loop|=    4 lc={5:4}
+  ell=12 |all|=    4 ac={5:1, 6:3} |loop|=    3 lc={5:3}
+  ell=14 |all|=   22 ac={5:1, 6:12, 7:8, 8:1} |loop|=   20 lc={5:5, 6:11, 7:4}
+  ell=16 |all|=   44 ac={6:4, 7:28, 8:12} |loop|=   34 lc={5:1, 6:12, 7:21}
+  ell=18 |all|=  160 ac={6:9, 7:66, 8:76, 9:9} |loop|=  133 lc={6:29, 7:79, 8:25}
+  ell=20 |all|=  408 ac={7:45, 8:217, 9:138, 10:8} |loop|=  315 lc={6:5, 7:125, 8:161, 9:24}
+  ell=22 |all|= 1344 ac={6:4, 7:67, 8:456, 9:614, 10:197, 11:6} |loop|= 1062 lc={6:16, 7:193, 8:546, 9:276, 10:31}
+  ell=24 |all|= 3776 ac={7:38, 8:506, 9:1503, 10:1397, 11:327, 12:5} |loop|= 2894 lc={6:3, 7:168, 8:891, 9:1252, 10:560, 11:20}
+  ell=26 |all|=12100 ac={7:48, 8:760, 9:3169, 10:4822, 11:2636, 12:601, 13:60, 14:4} |loop|= 9334 lc={6:4, 7:216, 8:1621, 9:3536, 10:2930, 11:926, 12:95, 13:6}
+  ell=28 |all|=35768 ac={7:24, 8:658, 9:4955, 10:11744, 11:11068, 12:5600, 13:1480, 14:212, 15:27} |loop|=27212 lc={6:2, 7:143, 8:1997, 9:7200, 10:9292, 11:6185, 12:2115, 13:238, 14:40}
+Fully-packed histograms (ell=10..38; fc = |free_z|):
+  ell=10 |fp|=    4 fc={3:2, 4:2}
+  ell=12 |fp|=    0 fc={}
+  ell=14 |fp|=   15 fc={3:2, 4:9, 5:4}
+  ell=16 |fp|=    0 fc={}
+  ell=18 |fp|=   49 fc={0:1, 1:2, 3:10, 4:20, 5:8, 6:4, 8:4}
+  ell=20 |fp|=    0 fc={}
+  ell=22 |fp|=  176 fc={0:11, 2:4, 3:26, 4:76, 5:31, 6:18, 7:10}
+  ell=24 |fp|=    8 fc={0:8}
+  ell=26 |fp|=  654 fc={0:28, 1:24, 2:16, 3:123, 4:204, 5:80, 6:78, 7:54, 8:41, 9:6}
+  ell=28 |fp|=  136 fc={0:32, 1:52, 2:8, 3:44}
+  ell=30 |fp|= 2600 fc={0:156, 1:118, 2:269, 3:358, 4:573, 5:374, 6:350, 7:272, 8:83, 9:14, 10:16, 11:9, 12:8}
+  ell=32 |fp|= 1320 fc={0:217, 1:339, 2:175, 3:225, 4:208, 5:68, 6:71, 7:17}
+  ell=34 |fp|=11686 fc={0:840, 1:719, 2:1107, 3:1601, 4:2160, 5:1850, 6:1637, 7:955, 8:347, 9:284, 10:120, 11:58, 12:8}
+  ell=36 |fp|=10648 fc={0:1511, 1:1667, 2:1691, 3:1969, 4:1605, 5:1157, 6:454, 7:356, 8:166, 9:42, 10:30}
+  ell=38 |fp|=57775 fc={0:4044, 1:4472, 2:6454, 3:8018, 4:10203, 5:7629, 6:7006, 7:4386, 8:2676, 9:1539, 10:881, 11:380, 12:38, 13:41, 14:8}
+=== SECTION 4: Theorem 2 fixed-point certificates (proof-critical) ===
+Table 2a (finite x, ell_max=28, upper bounds rounded UP to 8 decimal places):
+  x>=5/3 n>=2724 rho=10001/10000 G_I=47/100 G_L=4443/10000 r*=6073/2500 | 2w(1+G_I)<=0.472072 RHS_I<=0.46971548 RHS_L<=0.44407240 tail<=0.00242935 [OK]
+  x>=2   n>=1814 rho=10001/10000 G_I=839/2000 G_L=393/1000 r*=1483/625 | 2w(1+G_I)<=0.406512 RHS_I<=0.41933463 RHS_L<=0.39292185 tail<=0.00630471 [OK]
+  x>=3   n>=1022 rho=50001/50000 G_I=3283/10000 G_L=741/2500 r*=11329/5000 | 2w(1+G_I)<=0.279023 RHS_I<=0.32816414 RHS_L<=0.29636305 tail<=0.01589242 [OK]
+  x>=5   n>= 705 rho=20001/20000 G_I=2451/10000 G_L=2199/10000 r*=109/50 | 2w(1+G_I)<=0.166951 RHS_I<=0.24497232 RHS_L<=0.21979269 tail<=0.02171844 [OK]
+  x>=10  n>= 548 rho=100001/100000 G_I=377/2000 G_L=839/5000 r*=2121/1000 | 2w(1+G_I)<=0.083095 RHS_I<=0.18844821 RHS_L<=0.16776484 tail<=0.02571908 [OK]
+  x>=100 n>= 445 rho=100001/100000 G_I=1419/10000 G_L=78/625 r*=259/125 | 2w(1+G_I)<=0.008266 RHS_I<=0.14182196 RHS_L<=0.12474518 tail<=0.02892717 [OK]
+Table 2b (x = infinity, ell_max=38):
+  x=inf n>=160 rho=5001/5000 G=9/40 r*=3757/2000 | C_fp<=2.04621734 RHS<=0.22477456 tail<=0.02580395 [OK]
+Negative control: x=inf n=159 gives RHS_ub=0.22686481 > 9/40 [OK]
+=== SECTION 5: Lemma 3.3 check on all cycles ell=10..18 (consistency check) ===
+Checked 280 cycles (incl. 46 containing U0): injectivity, run-cover preconditions, and tail bounds [OK]
+=== SECTION 6: Finite-lattice consistency checks (not used in proof) ===
+Z_m exact vs brute-force on straight & bent induced paths (m=1..7, 3 params; 2^|E| for m=1,2) [OK]
+Exact Z(D_C) >= Z(H_in)*Z(G(S_e)) on C-shape (non-induced), coronene, ovalene [OK]
+Lemmas 1.1, 2.1-2.3 on 500 polyhexes (205 non-induced) [OK]
+Lemmas 3.1-3.2 on 200 type-0 configs (1450 forced jumps, 125 double-clustered hexagons) [OK]
+ALL CHECKS PASSED.
