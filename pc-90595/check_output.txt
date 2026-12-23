@@ -1,0 +1,205 @@
+$ python3 verify.py cert120.json.gz 20
+certificate cert120.json.gz  sha256 b4968db0600705cd335ba25c75e937b1bb2cc9698b6566ec677375928c8a538e
+claim: p_c >= 643/1000; window n = 120, 2^119 windows, 2^121 words, largest matrix size 96
+(a) empty word: -0.003214  ok
+(a) j = 18: 2^102 words, 49 prefixes (up to site 31), 372 matrix checks, difference <= -0.000345  ok  (378 s)
+(a) j = 16: 2^104 words, 49 prefixes (up to site 29), 380 matrix checks, difference <= -0.000278  ok  (386 s)
+(a) j = 17: 2^103 words, 52 prefixes (up to site 30), 376 matrix checks, difference <= -0.000065  ok  (388 s)
+(a) j = 15: 2^105 words, 55 prefixes (up to site 28), 384 matrix checks, difference <= -0.000173  ok  (426 s)
+(a) j =  9: 2^111 words, 74 prefixes (up to site 22), 408 matrix checks, difference <= -0.000090  ok  (429 s)
+(a) j =  7: 2^113 words, 69 prefixes (up to site 20), 416 matrix checks, difference <= -0.000068  ok  (430 s)
+(a) j = 14: 2^106 words, 49 prefixes (up to site 27), 388 matrix checks, difference <= -0.000156  ok  (433 s)
+(a) j = 10: 2^110 words, 56 prefixes (up to site 23), 404 matrix checks, difference <= -0.000064  ok  (434 s)
+(a) j = 11: 2^109 words, 59 prefixes (up to site 24), 400 matrix checks, difference <= -0.000100  ok  (434 s)
+(a) j = 12: 2^108 words, 77 prefixes (up to site 25), 396 matrix checks, difference <= -0.000095  ok  (436 s)
+(a) j =  8: 2^112 words, 56 prefixes (up to site 21), 412 matrix checks, difference <= -0.000086  ok  (441 s)
+(a) j =  5: 2^115 words, 102 prefixes (up to site 18), 424 matrix checks, difference <= -0.000070  ok  (451 s)
+(a) j =  4: 2^116 words, 118 prefixes (up to site 17), 428 matrix checks, difference <= -0.000063  ok  (452 s)
+(a) j = 13: 2^107 words, 49 prefixes (up to site 26), 392 matrix checks, difference <= -0.000140  ok  (455 s)
+(a) j =  6: 2^114 words, 97 prefixes (up to site 19), 420 matrix checks, difference <= -0.000063  ok  (457 s)
+(a) j =  3: 2^117 words, 111 prefixes (up to site 16), 432 matrix checks, difference <= -0.000083  ok  (462 s)
+(a) j = 21: 2^99 words, 32 prefixes (up to site 26), 188 matrix checks, difference <= -0.000094  ok  (174 s)
+(a) j = 34: 2^86 words, 32 prefixes (up to site 39), 162 matrix checks, difference <= -0.000194  ok  (114 s)
+(a) j = 32: 2^88 words, 32 prefixes (up to site 37), 166 matrix checks, difference <= -0.000223  ok  (123 s)
+(a) j = 29: 2^91 words, 32 prefixes (up to site 34), 172 matrix checks, difference <= -0.000154  ok  (138 s)
+(a) j = 28: 2^92 words, 32 prefixes (up to site 33), 174 matrix checks, difference <= -0.000111  ok  (143 s)
+(a) j = 30: 2^90 words, 32 prefixes (up to site 35), 170 matrix checks, difference <= -0.000095  ok  (129 s)
+(a) j = 33: 2^87 words, 32 prefixes (up to site 38), 164 matrix checks, difference <= -0.000276  ok  (124 s)
+(a) j = 31: 2^89 words, 32 prefixes (up to site 36), 168 matrix checks, difference <= -0.000204  ok  (132 s)
+(a) j = 25: 2^95 words, 32 prefixes (up to site 30), 180 matrix checks, difference <= -0.000130  ok  (156 s)
+(a) j = 27: 2^93 words, 32 prefixes (up to site 32), 176 matrix checks, difference <= -0.000127  ok  (156 s)
+(a) j = 26: 2^94 words, 32 prefixes (up to site 31), 178 matrix checks, difference <= -0.000219  ok  (158 s)
+(a) j = 24: 2^96 words, 32 prefixes (up to site 29), 182 matrix checks, difference <= -0.000165  ok  (174 s)
+(a) j = 22: 2^98 words, 32 prefixes (up to site 27), 186 matrix checks, difference <= -0.000094  ok  (180 s)
+(a) j =  2: 2^118 words, 163 prefixes (up to site 23), 630 matrix checks, difference <= -0.000062  ok  (650 s)
+(a) j = 39: 2^81 words, 32 prefixes (up to site 44), 152 matrix checks, difference <= -0.000285  ok  (84 s)
+(a) j = 41: 2^79 words, 32 prefixes (up to site 46), 148 matrix checks, difference <= -0.000460  ok  (84 s)
+(a) j = 35: 2^85 words, 32 prefixes (up to site 40), 160 matrix checks, difference <= -0.000194  ok  (103 s)
+(a) j = 40: 2^80 words, 32 prefixes (up to site 45), 150 matrix checks, difference <= -0.000246  ok  (85 s)
+(a) j = 37: 2^83 words, 32 prefixes (up to site 42), 156 matrix checks, difference <= -0.000119  ok  (88 s)
+(a) j =  0: 2^120 words, 319 prefixes (up to site 21), 642 matrix checks, difference <= -0.000066  ok  (666 s)
+(a) j = 38: 2^82 words, 32 prefixes (up to site 43), 154 matrix checks, difference <= -0.000263  ok  (88 s)
+(a) j = 44: 2^76 words, 32 prefixes (up to site 49), 142 matrix checks, difference <= -0.000590  ok  (77 s)
+(a) j = 42: 2^78 words, 32 prefixes (up to site 47), 146 matrix checks, difference <= -0.000509  ok  (84 s)
+(a) j = 43: 2^77 words, 32 prefixes (up to site 48), 144 matrix checks, difference <= -0.000531  ok  (81 s)
+(a) j = 45: 2^75 words, 32 prefixes (up to site 50), 140 matrix checks, difference <= -0.000741  ok  (80 s)
+(a) j = 20: 2^100 words, 49 prefixes (up to site 33), 364 matrix checks, difference <= -0.000289  ok  (286 s)
+(a) j = 36: 2^84 words, 32 prefixes (up to site 41), 158 matrix checks, difference <= -0.000321  ok  (99 s)
+(a) j = 19: 2^101 words, 49 prefixes (up to site 32), 368 matrix checks, difference <= -0.000302  ok  (298 s)
+(a) j = 46: 2^74 words, 32 prefixes (up to site 51), 138 matrix checks, difference <= -0.000187  ok  (75 s)
+(a) j = 47: 2^73 words, 32 prefixes (up to site 52), 136 matrix checks, difference <= -0.000260  ok  (74 s)
+(a) j = 23: 2^97 words, 49 prefixes (up to site 36), 352 matrix checks, difference <= -0.000196  ok  (262 s)
+(a) j = 48: 2^72 words, 32 prefixes (up to site 53), 134 matrix checks, difference <= -0.000266  ok  (80 s)
+(a) j = 60: 2^60 words, 32 prefixes (up to site 65), 110 matrix checks, difference <= -0.001442  ok  (60 s)
+(a) j = 54: 2^66 words, 32 prefixes (up to site 59), 122 matrix checks, difference <= -0.000702  ok  (67 s)
+(a) j = 56: 2^64 words, 32 prefixes (up to site 61), 118 matrix checks, difference <= -0.000962  ok  (69 s)
+(a) j = 58: 2^62 words, 32 prefixes (up to site 63), 114 matrix checks, difference <= -0.001282  ok  (68 s)
+(a) j = 59: 2^61 words, 32 prefixes (up to site 64), 112 matrix checks, difference <= -0.001378  ok  (67 s)
+(a) j = 62: 2^58 words, 32 prefixes (up to site 67), 106 matrix checks, difference <= -0.001503  ok  (62 s)
+(a) j = 53: 2^67 words, 32 prefixes (up to site 58), 124 matrix checks, difference <= -0.000639  ok  (74 s)
+(a) j = 64: 2^56 words, 32 prefixes (up to site 69), 102 matrix checks, difference <= -0.001634  ok  (60 s)
+(a) j = 63: 2^57 words, 32 prefixes (up to site 68), 104 matrix checks, difference <= -0.001558  ok  (62 s)
+(a) j = 57: 2^63 words, 32 prefixes (up to site 62), 116 matrix checks, difference <= -0.001141  ok  (73 s)
+(a) j = 55: 2^65 words, 32 prefixes (up to site 60), 120 matrix checks, difference <= -0.000799  ok  (73 s)
+(a) j = 61: 2^59 words, 32 prefixes (up to site 66), 108 matrix checks, difference <= -0.001492  ok  (65 s)
+(a) j = 52: 2^68 words, 32 prefixes (up to site 57), 126 matrix checks, difference <= -0.000543  ok  (78 s)
+(a) j = 51: 2^69 words, 32 prefixes (up to site 56), 128 matrix checks, difference <= -0.000439  ok  (78 s)
+(a) j = 50: 2^70 words, 32 prefixes (up to site 55), 130 matrix checks, difference <= -0.000346  ok  (81 s)
+(a) j = 49: 2^71 words, 32 prefixes (up to site 54), 132 matrix checks, difference <= -0.000277  ok  (82 s)
+(a) j = 65: 2^55 words, 32 prefixes (up to site 70), 100 matrix checks, difference <= -0.001718  ok  (56 s)
+(a) j = 83: 2^37 words, 32 prefixes (up to site 88), 64 matrix checks, difference <= -0.002858  ok  (30 s)
+(a) j = 82: 2^38 words, 32 prefixes (up to site 87), 66 matrix checks, difference <= -0.002817  ok  (34 s)
+(a) j = 78: 2^42 words, 32 prefixes (up to site 83), 74 matrix checks, difference <= -0.002665  ok  (40 s)
+(a) j = 80: 2^40 words, 32 prefixes (up to site 85), 70 matrix checks, difference <= -0.002741  ok  (38 s)
+(a) j = 77: 2^43 words, 32 prefixes (up to site 82), 76 matrix checks, difference <= -0.002615  ok  (41 s)
+(a) j = 79: 2^41 words, 32 prefixes (up to site 84), 72 matrix checks, difference <= -0.002708  ok  (39 s)
+(a) j = 81: 2^39 words, 32 prefixes (up to site 86), 68 matrix checks, difference <= -0.002779  ok  (36 s)
+(a) j = 76: 2^44 words, 32 prefixes (up to site 81), 78 matrix checks, difference <= -0.002570  ok  (43 s)
+(a) j = 68: 2^52 words, 32 prefixes (up to site 73), 94 matrix checks, difference <= -0.001995  ok  (50 s)
+(a) j = 72: 2^48 words, 32 prefixes (up to site 77), 86 matrix checks, difference <= -0.002356  ok  (46 s)
+(a) j = 67: 2^53 words, 32 prefixes (up to site 72), 96 matrix checks, difference <= -0.001904  ok  (52 s)
+(a) j = 74: 2^46 words, 32 prefixes (up to site 79), 82 matrix checks, difference <= -0.002473  ok  (45 s)
+(a) j = 73: 2^47 words, 32 prefixes (up to site 78), 84 matrix checks, difference <= -0.002416  ok  (45 s)
+(a) j = 66: 2^54 words, 32 prefixes (up to site 71), 98 matrix checks, difference <= -0.001811  ok  (56 s)
+(a) j = 75: 2^45 words, 32 prefixes (up to site 80), 80 matrix checks, difference <= -0.002532  ok  (46 s)
+(a) j = 71: 2^49 words, 32 prefixes (up to site 76), 88 matrix checks, difference <= -0.002286  ok  (49 s)
+(a) j = 70: 2^50 words, 32 prefixes (up to site 75), 90 matrix checks, difference <= -0.002195  ok  (50 s)
+(a) j = 69: 2^51 words, 32 prefixes (up to site 74), 92 matrix checks, difference <= -0.002098  ok  (53 s)
+(a) j = 100: 2^20 words, 32 prefixes (up to site 105), 30 matrix checks, difference <= -0.003121  ok  (9 s)
+(a) j = 98: 2^22 words, 32 prefixes (up to site 103), 34 matrix checks, difference <= -0.003126  ok  (12 s)
+(a) j = 99: 2^21 words, 32 prefixes (up to site 104), 32 matrix checks, difference <= -0.003115  ok  (10 s)
+(a) j = 96: 2^24 words, 32 prefixes (up to site 101), 38 matrix checks, difference <= -0.003112  ok  (13 s)
+(a) j = 101: 2^19 words, 32 prefixes (up to site 106), 28 matrix checks, difference <= -0.003127  ok  (8 s)
+(a) j = 97: 2^23 words, 32 prefixes (up to site 102), 36 matrix checks, difference <= -0.003115  ok  (13 s)
+(a) j = 95: 2^25 words, 32 prefixes (up to site 100), 40 matrix checks, difference <= -0.003104  ok  (15 s)
+(a) j = 94: 2^26 words, 32 prefixes (up to site 99), 42 matrix checks, difference <= -0.003085  ok  (16 s)
+(a) j = 92: 2^28 words, 32 prefixes (up to site 97), 46 matrix checks, difference <= -0.003039  ok  (18 s)
+(a) j = 105: 2^15 words, 32 prefixes (up to site 110), 20 matrix checks, difference <= -0.003174  ok  (5 s)
+(a) j = 93: 2^27 words, 32 prefixes (up to site 98), 44 matrix checks, difference <= -0.003062  ok  (19 s)
+(a) j = 104: 2^16 words, 32 prefixes (up to site 109), 22 matrix checks, difference <= -0.003163  ok  (6 s)
+(a) j = 103: 2^17 words, 32 prefixes (up to site 108), 24 matrix checks, difference <= -0.003155  ok  (6 s)
+(a) j = 102: 2^18 words, 32 prefixes (up to site 107), 26 matrix checks, difference <= -0.003140  ok  (7 s)
+(a) j = 91: 2^29 words, 32 prefixes (up to site 96), 48 matrix checks, difference <= -0.003020  ok  (22 s)
+(a) j = 89: 2^31 words, 32 prefixes (up to site 94), 52 matrix checks, difference <= -0.002996  ok  (23 s)
+(a) j = 90: 2^30 words, 32 prefixes (up to site 95), 50 matrix checks, difference <= -0.003007  ok  (23 s)
+(a) j = 113: 2^7 words, 128 prefixes (up to site 120), 0 matrix checks, difference <= -0.003200  ok  (2 s)
+(a) j = 114: 2^6 words, 64 prefixes (up to site 120), 0 matrix checks, difference <= -0.003198  ok  (2 s)
+(a) j = 115: 2^5 words, 32 prefixes (up to site 120), 0 matrix checks, difference <= -0.003201  ok  (2 s)
+(a) j = 112: 2^8 words, 256 prefixes (up to site 120), 0 matrix checks, difference <= -0.003201  ok  (3 s)
+(a) j = 117: 2^3 words, 8 prefixes (up to site 120), 0 matrix checks, difference <= -0.003204  ok  (2 s)
+(a) j = 116: 2^4 words, 16 prefixes (up to site 120), 0 matrix checks, difference <= -0.003203  ok  (2 s)
+(a) j = 88: 2^32 words, 32 prefixes (up to site 93), 54 matrix checks, difference <= -0.002985  ok  (25 s)
+(a) j = 84: 2^36 words, 32 prefixes (up to site 89), 62 matrix checks, difference <= -0.002897  ok  (29 s)
+(a) j = 118: 2^2 words, 4 prefixes (up to site 120), 0 matrix checks, difference <= -0.003207  ok  (2 s)
+(a) j = 119: 2^1 words, 2 prefixes (up to site 120), 0 matrix checks, difference <= -0.003211  ok  (2 s)
+(a) j = 111: 2^9 words, 512 prefixes (up to site 120), 0 matrix checks, difference <= -0.003202  ok  (5 s)
+(a) j = 120: 2^0 words, 1 prefixes (up to site 120), 0 matrix checks, difference <= -0.003217  ok  (2 s)
+(a) j = 87: 2^33 words, 32 prefixes (up to site 92), 56 matrix checks, difference <= -0.002967  ok  (26 s)
+(a) j = 85: 2^35 words, 32 prefixes (up to site 90), 60 matrix checks, difference <= -0.002929  ok  (28 s)
+(a) j = 86: 2^34 words, 32 prefixes (up to site 91), 58 matrix checks, difference <= -0.002950  ok  (28 s)
+(a) j = 110: 2^10 words, 1024 prefixes (up to site 120), 0 matrix checks, difference <= -0.003202  ok  (8 s)
+(a) j =  1: 2^119 words, 286 prefixes (up to site 38), 816 matrix checks, difference <= -0.000062  ok  (813 s)
+(a) j = 109: 2^11 words, 2048 prefixes (up to site 120), 0 matrix checks, difference <= -0.003202  ok  (15 s)
+(a) j = 108: 2^12 words, 4096 prefixes (up to site 120), 0 matrix checks, difference <= -0.003201  ok  (29 s)
+(a) j = 107: 2^13 words, 8192 prefixes (up to site 120), 0 matrix checks, difference <= -0.003200  ok  (56 s)
+(a) j = 106: 2^14 words, 16384 prefixes (up to site 120), 0 matrix checks, difference <= -0.003198  ok  (107 s)
+(b) 2^119 windows, 450 prefixes (up to site 30), 1632 matrix checks, difference <= -0.000063  ok  (1402 s)
+19892 exact matrix checks; largest upper bounds: (a) -0.000062, (b) -0.000063; 1405 s
+VERIFIED: the edge has drift < -1/8192 in all 2^119 windows, hence p_c >= 643/1000
+
+$ python3 compare.py cert120.json.gz 1
+cert120.json.gz: matrix form and definition agree exactly at 122 words of (a) (all classes) and 30 windows of (b)
+
+$ python3 spotcheck.py cert120.json.gz 4 3 12
+cert120.json.gz: n = 120, p = 643/1000
+greedy searches (float) end at: -0.006288 -0.006288 -0.006351 -0.006502 -0.006366 -0.006501
+exact evaluation at 161 windows: Df between -0.006662 and -0.006288
+largest deviation between floating-point and exact values: 5.1e-13
+window with the largest value: 10001111100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+all exact values are below -2^(-13): True
+
+$ python3 verify.py cert12.json 6
+certificate cert12.json  sha256 6d9594901b90040344c0c5f57524ea77f7622a32c06799c85ad4021d06295d4c
+claim: p_c >= 63/100; window n = 12, 2^11 windows, 2^13 words, largest matrix size 24
+(a) empty word: -0.018590  ok
+(a) j =  4: 2^8 words, 256 prefixes (up to site 12), 0 matrix checks, difference <= -0.018587  ok  (0 s)
+(a) j =  1: 2^11 words, 2048 prefixes (up to site 12), 0 matrix checks, difference <= -0.018583  ok  (0 s)
+(a) j =  3: 2^9 words, 512 prefixes (up to site 12), 0 matrix checks, difference <= -0.018584  ok  (0 s)
+(a) j =  6: 2^6 words, 64 prefixes (up to site 12), 0 matrix checks, difference <= -0.018589  ok  (0 s)
+(a) j =  2: 2^10 words, 1024 prefixes (up to site 12), 0 matrix checks, difference <= -0.018581  ok  (0 s)
+(a) j =  7: 2^5 words, 32 prefixes (up to site 12), 0 matrix checks, difference <= -0.018590  ok  (0 s)
+(a) j =  8: 2^4 words, 16 prefixes (up to site 12), 0 matrix checks, difference <= -0.018590  ok  (0 s)
+(a) j =  5: 2^7 words, 128 prefixes (up to site 12), 0 matrix checks, difference <= -0.018588  ok  (0 s)
+(a) j = 11: 2^1 words, 2 prefixes (up to site 12), 0 matrix checks, difference <= -0.018590  ok  (0 s)
+(a) j =  9: 2^3 words, 8 prefixes (up to site 12), 0 matrix checks, difference <= -0.018590  ok  (0 s)
+(a) j = 10: 2^2 words, 4 prefixes (up to site 12), 0 matrix checks, difference <= -0.018590  ok  (0 s)
+(a) j = 12: 2^0 words, 1 prefixes (up to site 12), 0 matrix checks, difference <= -0.018590  ok  (0 s)
+(b) 2^11 windows, 2048 prefixes (up to site 12), 0 matrix checks, difference <= -0.013700  ok  (0 s)
+(a) j =  0: 2^12 words, 4096 prefixes (up to site 12), 0 matrix checks, difference <= -0.018582  ok  (0 s)
+0 exact matrix checks; largest upper bounds: (a) -0.018581, (b) -0.013700; 0 s
+VERIFIED: the edge has drift < -1/8192 in all 2^11 windows, hence p_c >= 63/100
+
+$ python3 brute.py cert12.json
+n = 12, p = 63/100: largest value of (a) -0.0185812, of (b) -0.0137000; largest drift of the edge -0.0322893
+  (a) j = 0: -0.0185819
+  (a) j = 1: -0.0185832
+  (a) j = 2: -0.0185812
+  (a) j = 3: -0.0185837
+  (a) j = 4: -0.0185874
+  (a) j = 5: -0.0185878
+  (a) j = 6: -0.0185892
+  (a) j = 7: -0.0185898
+  (a) j = 8: -0.0185901
+  (a) j = 9: -0.0185901
+  (a) j = 10: -0.0185901
+  (a) j = 11: -0.0185901
+  (a) j = 12: -0.0185901
+  (a) j = 13: -0.0185901
+
+$ python3 controls.py cert12.json 24
+case 1: perturbation 3.5e-03, p = 0.622, inequalities proved 3 of 15, violated 12, largest value +0.1449
+case 2: perturbation 1.1e-03, p = 0.64, inequalities proved 0 of 15, violated 15, largest value +0.1469
+case 3: perturbation 1.1e-04, p = 0.623, inequalities proved 15 of 15, violated 0, largest value -0.0106
+case 4: perturbation 2.2e-05, p = 0.621, inequalities proved 15 of 15, violated 0, largest value -0.0317
+case 5: perturbation 5.9e-02, p = 0.628, inequalities proved 8 of 15, violated 7, largest value +1.5274
+case 6: perturbation 1.7e-02, p = 0.636, inequalities proved 2 of 15, violated 13, largest value +0.1487
+case 7: perturbation 1.4e-03, p = 0.624, inequalities proved 4 of 15, violated 11, largest value +0.0760
+case 8: perturbation 3.2e-03, p = 0.639, inequalities proved 1 of 15, violated 14, largest value +0.2017
+case 9: perturbation 2.0e-04, p = 0.641, inequalities proved 8 of 15, violated 7, largest value +0.1638
+case 10: perturbation 3.0e-02, p = 0.622, inequalities proved 0 of 15, violated 15, largest value +2.9811
+case 11: perturbation 6.7e-02, p = 0.62, inequalities proved 15 of 15, violated 0, largest value -0.0143
+case 12: perturbation 3.3e-05, p = 0.628, inequalities proved 15 of 15, violated 0, largest value -0.0062
+case 13: perturbation 1.0e-04, p = 0.64, inequalities proved 14 of 15, violated 1, largest value +0.1745
+case 14: perturbation 2.9e-02, p = 0.638, inequalities proved 1 of 15, violated 14, largest value +1.8485
+case 15: perturbation 2.1e-02, p = 0.624, inequalities proved 10 of 15, violated 5, largest value +0.5115
+case 16: perturbation 5.9e-03, p = 0.637, inequalities proved 10 of 15, violated 5, largest value +0.3434
+case 17: perturbation 1.9e-03, p = 0.626, inequalities proved 4 of 15, violated 11, largest value +0.0605
+case 18: perturbation 2.4e-02, p = 0.619, inequalities proved 5 of 15, violated 10, largest value +0.1538
+case 19: perturbation 4.0e-04, p = 0.634, inequalities proved 14 of 15, violated 1, largest value +0.0695
+case 20: perturbation 4.8e-04, p = 0.639, inequalities proved 14 of 15, violated 1, largest value +0.1531
+case 21: perturbation 1.3e-04, p = 0.627, inequalities proved 15 of 15, violated 0, largest value -0.0016
+case 22: perturbation 1.3e-02, p = 0.631, inequalities proved 5 of 15, violated 10, largest value +0.0834
+case 23: perturbation 2.9e-04, p = 0.62, inequalities proved 5 of 15, violated 10, largest value +0.0192
+case 24: perturbation 6.0e-03, p = 0.632, inequalities proved 11 of 15, violated 4, largest value +0.0985
+360 inequalities tested (120 of them with sets): 166 are violated by at least one word and none of these was accepted; 194 of the 194 true ones were proved; every bound of a proved inequality is at least the true maximum
+

@@ -9,3 +9,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90639/` — PC-90639 (nematic order of hard rods on the square lattice)
 - `pc-90645/` — PC-90645 (3D BCC toric code Sweep Decoder threshold)
 - `pc-90615/` — PC-90615 (critical value of the one-dimensional contact process, λ_c ≥ 1.62)
+- `pc-90595/` — PC-90595 (critical probability of oriented bond percolation on ℤ², p_c ≥ 0.643)
