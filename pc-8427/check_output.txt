@@ -1,0 +1,12 @@
+PC-8427 exact symbolic verifier (Python 3.13.18, SymPy 1.14.0)
+[Section 1] Theorem 1: Electrovacuum extremal rigidity (J != 0)
+  PASS (cumulative checks: 61)
+[Section 2] Theorem 2: 2x2 Sudarsky-Wald matrix & 3D Ernst reduction
+  PASS (cumulative checks: 97)
+[Section 3] Theorem 3A: Regular 4D U(2,1) transform & Theta_v fluxes
+  PASS (cumulative checks: 166)
+[Section 4] Theorem 3B: N=2 NUT-free curve & 6-line no-closed-loop lemma
+  PASS (cumulative checks: 193)
+[Section 5] Theorem 3C: Smarr excess, Randers, spinors, RS, Tod map, (A2)-(A3)
+  PASS (cumulative checks: 481)
+ALL CHECKS PASSED (481 exact checks)
