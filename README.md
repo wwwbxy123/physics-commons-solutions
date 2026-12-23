@@ -21,3 +21,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90640/` — PC-90640 (no infinite loops in the 3D random interchange process up to 1.027 p_c)
 - `pc-90425/` — PC-90425 (radial-orbit instability of generalized polytropes)
 - `pc-90593/` — PC-90593 (largest Lyapunov exponent of the classical Lorenz attractor, λ₁ ≥ 0.735)
+- `pc-90641/` — PC-90641 (stability of relativistic matter with magnetic fields, α_c ≥ 1/9)
