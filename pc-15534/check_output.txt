@@ -1,0 +1,7 @@
+[PASS] Suite 1 (background B_0, symmetries, bounds): 443 checks
+[PASS] Suite 2 (forced system & Piola identities): 61 checks
+[PASS] Suite 3 (variations, exact d^2 E, bounds): 100 checks | d2E(T=8,eps=0) in [-0.004224598631, -0.004224598630], d2E(T=8,eps=1/8) in [-0.003704564181, -0.003704564180], d2E(T=8,eps=1/4) in [-0.002144460832, -0.002144460831], ratio(T=1/16,eps=1/8) in [0.153263553494, 0.153263553495]
+[PASS] Suite 4 (Alinhac, Sobolev exponents, isotopy): 704 checks
+[PASS] Suite 5 (axisymmetric & boundary/corner): 59 checks | exact 2D cal integral = 76630044013459/46296907974180864
+[PASS] Suite 6 (consistency controls): 66 checks
+ALL 6 SUITES PASSED (1433 exact checks)
