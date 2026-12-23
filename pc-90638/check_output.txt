@@ -1,12 +1,27 @@
-PC-90638 exact-integer/rational verifier (m = 1/10, B = C/(1-a^2) = 341/441)
-Target: Phi(r) < 97/100 for all r >= 0
-pi enclosed in [3.141592653589793, 3.141592653589794]
-  2+1 check m=   1/10: 0.80194963 <= lambda_2+1 <= 0.80196868 (lt1 OK)
-  2+1 check m= 0.0735: 0.99991080 <= lambda_2+1 <= 0.99994077 (lt1 OK)
-  2+1 check m=0.07349: 1.00000705 <= lambda_2+1 <= 1.00003702 (gt1 OK)
-Grid: 58 s-nodes x 17 w-nodes (986 corners per r-evaluation)
-Left [0, 11/21]: 40 intervals, max <= 0.96772267 on [0.510714, 0.523810]
-Right [11/21, 100]: 162 intervals (step cap 969/1000), max pointwise <= 0.95514091 at r=0.523809, max interval <= 0.96899997 on [87.303000, 95.026200]
-Tail [100, inf): <= 0.93061066 (b0 <= 0.802031, bt1 <= 0.128104, bt2 <= 0.000477)
-Total intervals on [0, 100]: 202 (contiguous, exact)
-RESULT: PASS -- Phi(r) <= 0.96899997 < 97/100 for all r >= 0.
+PC-90638 certified ball-arithmetic verifier (python-flint arb, zero floats)
+Target: m_0 = 20/267 (1/m_0 = 13.35, a_0 = 267/287); proves stability for all m > 20/267
+2+1 check: lambda_1(0.0735) <= 0.99992080 < 1, lambda_1(0.07349) >= 1.00001704 > 1
+At m_0: lambda_1 in [0.98659285, 0.98659286], 1/(1-lambda_1) <= 74.5871, lambda_3 in [0.20560933, 0.20560934], q_a^2 <= 0.463310, lambda_5 <= 0.095261, c_3 <= 1.69843
+Exact Laplace polynomial identity verified for l in {1,2,3,4,5,7,9,11,13,15,17}, m <= 3.
+Part 1 (T_1 Loewner, M_A=35): eps_F <= 3.983e-09, eps_H <= 2.340e-09, ||w K_1||_F^2 <= 0.188461, Tr(w R_A w) <= 3.733e-07
+Part 2 (Nystrom & Chebyshev, 21x40 nodes): eps_G <= 3.746e-31, cheb_A_err <= 1.666e-08, cheb_K1_err <= 1.849e-09
+  Tr(w R_1 w) <= 9.508e-07 (sm: 3.414e-05, R_A_sm: 4.912e-07), Tr(w K_19 w) <= 2.459e-05
+  Tr(w R_l w): l=1:5.78e-07, l=3:2.42e-06, l=5:1.46e-06, l=7:2.18e-06, l=9:1.18e-06, l=11:1.63e-06, l=13:8.12e-07, l=15:4.01e-07, l=17:1.96e-07
+Part 3 (CS2 & strips): CS2_Tmid <= 10.058, CS2_Ko <= 2.369, I_le <= 9.568, I_gt <= 1.390, J_gt <= 0.229
+  RKHS: R_x <= 1.1688, Ix <= 8.54, R_t <= 1.6160, It <= 7.10
+  Wide x-strip (v_x=1/4): M11 <= 1.140e+05, M13 <= 3.584e+04, err_pw11_RA <= 2.634e-03, err_pw13_RA <= 5.849e-05
+  High-S (all L, P, |S| >= 50): bound <= 0.880547 < 1
+Part 4 (L=1+, S=0 -> all S in R): D_e in [1.17651, 1.17654], h_RR <= 0.1330, w_R^2 <= 2.191e-04, gam_e >= 0.99722
+  errors: err_H00 <= 6.704e-05, err_V5 <= 4.999e-05, err_ww <= 1.248e-05, tr_0_R <= 1.594e-03 (R1:3.00e-05, R3:1.34e-04, R5:6.25e-04, K19:8.06e-04), shift <= 2.172e-03
+  CERTIFIED: lambda_max(H_eff, L=1+) <= 50901/51200 <= 0.994161 < 1
+Part 5 (3D Peter-Weyl, nx=281, Nc=88): err11 <= 3.359e-02 (c:2.64e-03, x:9.12e-03, tail:1.93e-02), err13 <= 1.687e-02, err357 <= 1.770e-02
+  S=0 quad: Tr11 in [14.1355, 14.1359], Tr13 in [3.2009, 3.2011], Tr13-Tr357 in [0.1513, 0.1515]
+  CERTIFIED PW: L>=0 S in [10,50] <= 0.63181, L>=1 [6,10] <= 0.86669, L>=2 [5,6] <= 0.80933, L>=3 [4,5] <= 0.86431
+  CERTIFIED L=0+ S in [0,10]: bound <= 0.9825 < 1 (err11<=1.31e-03, err13<=9.26e-04, h_RR<=0.291, LDL*=28/200 [28 sub])
+  CERTIFIED L=1- S in [0,6]: bound <= 0.9801 < 1 (err11<=2.37e-03, err13<=1.76e-03, h_RR<=0.269, LDL*=34/120 [34 sub])
+  CERTIFIED L=2+ S in [0,5]: bound <= 0.9034 < 1 (err11<=2.36e-03, err13<=2.18e-03, h_RR<=0.265, LDL*=0/100 [0 sub])
+  CERTIFIED L=2- S in [0,5]: bound <= 0.4400 < 1 (err11<=1.15e-03, err13<=1.25e-03, h_RR<=0.265, LDL*=0/100 [0 sub])
+  CERTIFIED L=3- S in [0,4]: bound <= 0.6266 < 1 (err11<=2.36e-03, err13<=2.61e-03, h_RR<=0.263, LDL*=0/80 [0 sub])
+  CERTIFIED L=3+ S in [0,4]: bound <= 0.2380 < 1 (err11<=1.15e-03, err13<=1.58e-03, h_RR<=0.263, LDL*=0/80 [0 sub])
+  CERTIFIED L>=4 (both parities) S in [0,4]: bound <= 0.66659 < 1
+RESULT: PASS -- Gamma_{267/287, 0}(xi) >= 0 on all (L, P, S); 3+1 system is stable for all m > 20/267 (incl. all m >= 0.0750, 0.08, 0.1).
