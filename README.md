@@ -27,3 +27,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-6348/` — PC-6348 (fixed finite-dimensional quantum channel with no finite coherent-information saturation)
 - `pc-4353/` — PC-4353 (causality bounds on diffusivity in finite-N relativistic quantum field theory)
 - `pc-3466/` — PC-3466 (Durkee–Reall instability conjecture in all dimensions D ≥ 4)
+- `pc-10881/` — PC-10881 (BKT transition of the 2D random-phase XY model on the Nishimori line)

@@ -1,0 +1,7 @@
+[PASS] 1-2. Certified enclosures (pi, log 2, e) and all proof.md inequalities (beta* = 200000000, c = 1/2, eta(beta) = 6000000/beta; beta = 1000000 rejected as expected).
+[PASS] 3. Exact Z_4 2x2 Nishimori identity: E[cos] = E[|m|^2] = 133472/2673125, |E[f]|^2 = 355216/9765625 <= E[cos], wrong sign rejected as expected.
+[PASS] 4. Exact Gaussian-rational transfer-operator induction (Lemma 3.3).
+[PASS] 5. Exact staircase flow, Stokes, gauge covariance, h^(S), and shell checks (Lemmas 4.1-4.3).
+[PASS] 6. Cutoff counts, 4x4 disjointness, and Lemma 5.2 clustering (150 trials; k=13 tight at ell=12; k=14 rejected as expected).
+[PASS] 7. Exact rational-interval Lemma 6.3 neutralization, conservation, oddness, and locality (60 trials + 2 targeted tests at floor s_0 = 2^256).
+ALL CHECKS PASSED (1840872 exact checks).
