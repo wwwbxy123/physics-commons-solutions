@@ -1,0 +1,26 @@
+PC-2998 certified verification (Python 3.13.18, SymPy 1.14.0, python-flint 0.9.0, prec=200)
+=== Section 2: Lemma 2.1, Theorem 2.2, Lemma 2.3 ===
+  A(-3)/alpha [m=(1,2), q=(1,-2)] = [0.256387514051088 +/- 4.01e-16]
+  Section 2 checks passed.
+=== Section 3: Lemma 3.1, Lemma 3.2, Theorem 3.3 ===
+  C_d upper bound 2^(9/2)*pi^(3/4) = [53.39460585 +/- 4.70e-9] < 54
+  Section 3 checks passed.
+=== Section 4: Lemma 4.1 & Theorem 4.2 ===
+  C_1(-3)/alpha [m=(1,2), q=(1,-2)] = [0.742842470089687 +/- 9.68e-18]
+  s=100: (b_1 + A*log s)/alpha = [0.6901927262 +/- 3.27e-11]
+  s=1000: (b_1 + A*log s)/alpha = [0.7328938980 +/- 3.10e-11]
+  Section 4 checks passed.
+=== Section 5: Lemmas 5.1-5.2, Prop. 5.3, Theorem 5.4 ===
+  Illustrative A(t_0) [alpha=1/137, q1=q2=1, m1=m2=m]:
+    -t_0/m^2 = 1/10: A(t_0) = [7.630762270e-5 +/- 1.54e-15], kappa_max = [6551.925332 +/- 1.87e-7]
+    -t_0/m^2 = 1: A(t_0) = [0.0006766450865 +/- 1.52e-14], kappa_max = [738.4398223 +/- 4.84e-8]
+    -t_0/m^2 = 10: A(t_0) = [0.003515437254 +/- 3.38e-13], kappa_max = [141.7298178 +/- 4.89e-8]
+    -t_0/m^2 = 100: A(t_0) = [0.008424212859 +/- 2.80e-13], kappa_max = [58.85272629 +/- 1.47e-9]
+    -t_0/m^2 = 10^6: A(t_0) = [0.02977594411 +/- 4.75e-12], kappa_max = [16.29207880 +/- 2.72e-9]
+  Section 5 checks passed.
+=== Section 6: Propositions 6.1-6.4 ===
+  I_0(1) exact [eta=1/5] = [4.635524351 +/- 6.88e-11] + [-1.943733844 +/- 2.90e-10]j
+  W+ LLA [M=1, q=1, alpha=1/10]: E_* = [0.7529495060 +/- 4.65e-11], log E_c = [31.13216943 +/- 4.58e-9], j_eff(mu_*, 10^-8) = [1.99999968558 +/- 3.08e-12], j_eff(mu=M, 10^-8) = [2.00000030862 +/- 4.92e-12]
+  Prop 6.4(a) int_0^1 sin^2(pi y)/(1+y) dy = [0.3383515790 +/- 2.73e-11]
+  Section 6 checks passed.
+ALL 3473 CHECKS PASSED.
