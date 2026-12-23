@@ -28,3 +28,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-4353/` — PC-4353 (causality bounds on diffusivity in finite-N relativistic quantum field theory)
 - `pc-3466/` — PC-3466 (Durkee–Reall instability conjecture in all dimensions D ≥ 4)
 - `pc-10881/` — PC-10881 (BKT transition of the 2D random-phase XY model on the Nishimori line)
+- `pc-90617/` — PC-90617 (golden invariant circle of the standard map at K = 0.9716354)
