@@ -15,3 +15,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90642/` — PC-90642 (crystallization of the maximal hard-core lattice gas, u ≤ 10⁻⁴)
 - `pc-90643/` — PC-90643 (critical noise of Toom's rule, p_c ≥ 1/98)
 - `pc-90661/` — PC-90661 (Lieb–Wu ground-state energy and charge gap of the 1D Hubbard chain)
+- `pc-90655/` — PC-90655 (charge gap of the half-filled Hubbard model on the square lattice for U ≥ 15.2 t)
