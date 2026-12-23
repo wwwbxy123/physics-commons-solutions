@@ -1,0 +1,6 @@
+PASS [constants]: 271^5 = 1461660310351, t1_hi = 2187/25000, t2_hi = 19683/625000000, r_loss_hi = 243/6250, nl_int_hi = 243/1250
+PASS [pde_identities]: all 23 exact algebraic/differential identities hold over Q
+PASS [hermite_phi]: M<=6 exact; I_2 = 1/pi; sum_{n=1}^6 |<chi,psi_{2n}>|^2 * pi^2 = 754583/950400
+PASS [galerkin_ldl]: 104 (M, mu) pairs certified strictly PD, plus 4 mu=0 PSD checks
+PASS [negative_checks]: eta=-1/12 and sigma=1/20 both certified non-PSD (rejected as expected)
+ALL CHECKS PASSED
