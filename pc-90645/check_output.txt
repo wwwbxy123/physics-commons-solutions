@@ -1,26 +1,30 @@
-[1] Checking BCC <-> Freudenthal-Kuhn isomorphism and Delaunay cells
-  PASS: det(Phi)=4, |St_1|=14 (7 future, 7 past), |St_2|=36 (18 with r=2, 18 with r=3), |St_3|=24, 6 strict Delaunay disphenoids.
-[2] Checking k=2 supremum-cone Sweep Rule on all 63 trailing inputs
-  PASS: all 63 nonempty even subsets of P satisfy all conditions.
-[3] Checking single-face erasure and k=3 supremum-cone filling rule
-  PASS: all 12 single-face types erased in 1 step; all 63 nonempty local k=3 trailing 2-cycles cancelled.
-[4] Checking exact rational threshold inequalities (Taylor order N=10)
-  Eq. (D13) baseline: 1/2888816545234944 (in (3.46e-16, 3.47e-16))
-  q = 29/25000 = 0.00116, y = 119/100, h_0 = 119/1000, h_1 = 137/5000, eta = 213/250
-  S_1 = 137/740, 2*S_1 = 137/370, 2*(h_0+S_1) = 11253/18500
-  y^2 + y^3 = 3101259/1000000 = 3.101259
-  exp(2*S_1)       in [1.448125947, 1.448125948]
-  exp(2*(h_0+S_1)) in [1.837250701, 1.837250702]
-  exp(h_0) - 1     in [0.126369918, 0.126369919]
-  exp(h_1) - 1     in [0.027778832, 0.027778833]
-  (I1) LHS in [0.118969860, 0.118969861] < 0.119000000 (margin >= 0.000030139)
-  (I2) LHS in [0.027392902, 0.027392903] < 0.027400000 (margin >= 0.000007097)
-  (I3) LHS in [0.027778832, 0.027778833] < 0.027780312 (margin >= 0.000001479)
-  Prefactor C <= 0.314074730 < 1/3
-  Ratio q / p*_th = 10471959976476672/3125 (in (3.35e12, 3.36e12))
-  PASS: all exact rational inequalities hold strictly.
-[5] Running supplementary exact checks (pairs, merge-forest, 3-torus)
-  PASS: 552 pair orbits (tau=1: 216, tau=2: 336), U_1^(2)(Z_1) <= 0.003128306 < 0.027400000.
-  PASS: merge-forest checks (666 steps), 39 finite 2-cycles explicitly filled via k=3 cone.
-  PASS: L=5 torus checks (H_2 pairing = I_3, L*Z^3 decoded 50/50, (2L*Z)^3 cleared 50/50 at p=0.001).
-ALL CHECKS PASSED: p_th >= 29/25000 = 0.00116 (1.16e-3).
+[1] Checking BCC <-> Freudenthal-Kuhn isomorphism, Delaunay, and baseline
+  PASS: det(Phi)=4, |St_1|=14, |St_2|=36, |St_3|=24, 6 strict Delaunay disphenoids.
+  Eq. (D13) baseline: 1/2888816545234944; p_0/p*_th = 722204136308736/25 (> 2.88e13); p_0/(29/25000) = 250/29.
+[2] Checking explicit 23-orbit C_3-symmetric Sweep Rule phi and psi
+  PASS: 23 orbits (63 nonzero even A; 45 with ext=empty, 18 with |ext|=1), all mid=empty, psi exact on 64/4096.
+[3] Checking exhaustive (X, Z) domination lemma and Y_i closure
+  PASS: 44 past-cube role configs (noZ, Z, w0X, W_ep[0..2]) and Y_i closure verified.
+[4] Checking exact Fraction parameters, (u, S) bounds, G_0/S_1d, and animals
+  PASS: all 13 rational upper bounds, (u, S) and pusher-count bounds, and C_3 equalities hold at p_0 = 1/100.
+  Bulk shortcut: g_bulk_1 <= 0.250541, g_bulk_2 <= 0.006167, g_bulk_x(d0=0) <= 0.096064, g_bulk_x(d0=1) <= 0.160644.
+  PASS: fixed triangular-lattice site animals k=1..8 = [1, 3, 11, 44, 186, 814, 3652, 16689].
+[5] Compiling and running exact-integer verify_dp.cpp
+  PASS: verify_dp CERTIFIED (|K_P|=716634, |K_Q|=345632, |K_T|=417663, |K_M0|=536306, edges=30427513, cert_iters=6).
+  sum_P <= 1.2822e-03, vf1 <= 4.4317e-05, vf2 <= 5.3686e-06, vw1 <= 1.8240e-04.
+  ex_dp  <= 4.6475e-11 (hit=1.5949e-11, c=7.8764e-12, pr=7.1870e-12, sz=1.0177e-13, h=1.7904e-12, mA=9.0188e-12, mR=4.5518e-12, wd=0.0000e+00).
+  ex_age <= 4.1847e-12 (A_max=46, A=47).
+  sumB_all <= 3.0133e+00 (mu_b=3) => ex_B <= 1.1855e-12 (R_b=25).
+  sumF_all <= 1.3861e-01 (mu_f=6) => ex_F <= 2.9478e-13 (R_f=14).
+  ex_T0  <= 2.1899e-12 (T_0=66).
+  g_X_x  <= 0.237530, g_x_tot <= 0.687009 < 1 (mu_p=11/5) => ex_Rp <= 1.4090e-12 (R_p=36).
+  P_exit <= 5.573842e-11.
+  R_b'=63, R_f'=16, R_W=79, M_b=114, M_f=18, S_0=291.
+  S_0^3 * P_exit <= 1.373516e-03 <= 1/500 (0.0020).
+[6] Checking pre-box + overlap-plus-peel (64-bit dyadic) and doubling-block tail
+  PASS: pu=1/500, m_*=5, M=1500, z_0=28/25, Z_inf=101/100, use_Tk=True, max_w_k <= 6.0513e-03, max_u_k <= 2.7481e-04 <= 0.346 < ln(2)/2.
+  z_5 <= 1.126844, w <= 0.187965, G_0 <= 1.5163e-07, G_0/S_0^3 <= 6.1533e-15 < 1e-12.
+  Tail: Lambda=129/1250, c_0=61.3008 >= 30, a_0 <= 8.2809e-05 < 1, L_min = 232867.
+[7] Running supplementary exact checks (not relied on by the proof)
+  PASS: 6/6 Prufer counts; 220/220 Omega trials (X=24423, F_corner=429, I_X_kept=42); L=6 p=0.01 exact d_3(beta)=eps+rho: L*Z^3 30/30 (H_2 pairing I_3), (2L*Z)^3 30/30; 24/24 peel-isolation + T_k + k=3 filling checks (164 clusters).
+ALL CHECKS PASSED: p_th >= 1/100 (0.01).
