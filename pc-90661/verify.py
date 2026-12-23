@@ -161,8 +161,8 @@ def check_rho0_identity() -> None:
             tail_b = (-a * wmax).exp() / a
             rho_b = 1 / (2 * pi) + (c / pi) * add_err(ib, tail_b)
 
-            # For x >= xmax = 6, cosh(x) >= e^x / 2 >= 200 and cosh(x) - 1 >= 100 + (x - 6),
-            # so 1/sinh(beta*(cosh(x) +- s)) <= 4 * exp(-beta*(cosh(xmax) - 1 + (x - xmax))).
+            # For x >= xmax = 6, sinh(x) >= sinh(6) > 1, so cosh(x) - 1 >= cosh(6) - 1 + (x - 6),
+            # hence 1/sinh(beta*(cosh(x) +- s)) <= 4 * exp(-beta*(cosh(xmax) - 1 + (x - xmax))).
             c0 = arb(xmax).cosh() - 1
             require_gt(beta * c0, arb(100), "rho0 tail exponent")
             tail_i = 4 * (-beta * c0).exp() / beta
@@ -260,19 +260,79 @@ def check_fourier_and_laplace() -> None:
 
 
 def check_exact_algebra() -> None:
-    print("[4] Exact rational checks: YBE, (6.4) matching, and Lemma 6.1 identity [consistency]")
-    # Check (6.4) coefficient cancellation for exact rational (d, U, a, b) over Q(i)
-    for d in [Fraction(-3, 5), Fraction(0, 1), Fraction(7, 4)]:
-        for u_val in [Fraction(1, 2), Fraction(4, 1)]:
-            # (-i*U*d)*(-i) + U*d = 0
-            require(-u_val * d + u_val * d == 0, "matching coeff")
-            # Check (v1 - v + i)(v1 - va) - i(v - va) == (v1 - v)(v1 - va + i)
-            v, v1, va = Fraction(1, 3), Fraction(5, 7), Fraction(-2, 5)
-            lhs_re = (v1 - v) * (v1 - va)
-            lhs_im = (v1 - va) - (v - va)
-            rhs_re = (v1 - v) * (v1 - va)
-            rhs_im = v1 - v
-            require(lhs_re == rhs_re and lhs_im == rhs_im, "ABA rational identity")
+    print("[4] Exact rational checks: YBE, (6.4) matching, ABA, and twisted trace [consistency]")
+
+    def qadd(a: tuple[Fraction, Fraction], b: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
+        return (a[0] + b[0], a[1] + b[1])
+
+    def qsub(a: tuple[Fraction, Fraction], b: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
+        return (a[0] - b[0], a[1] - b[1])
+
+    def qmul(a: tuple[Fraction, Fraction], b: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
+        return (a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0])
+
+    def qdiv(a: tuple[Fraction, Fraction], b: tuple[Fraction, Fraction]) -> tuple[Fraction, Fraction]:
+        den = b[0] * b[0] + b[1] * b[1]
+        require(den != 0, "Q(i) division by zero")
+        return ((a[0] * b[0] + a[1] * b[1]) / den, (a[1] * b[0] - a[0] * b[1]) / den)
+
+    z0 = (Fraction(0), Fraction(0))
+    qi = (Fraction(0), Fraction(1))
+    # Check full (6.4) continuity and two-body matching over Q(i) using rational unit-circle e^{ip}, e^{iq}
+    unit_pts = [
+        (Fraction(3, 5), Fraction(4, 5)),
+        (Fraction(5, 13), Fraction(-12, 13)),
+        (Fraction(-8, 17), Fraction(15, 17)),
+    ]
+    for eip in unit_pts:
+        for eiq in unit_pts:
+            emip = (eip[0], -eip[1])
+            emiq = (eiq[0], -eiq[1])
+            for u_val in [Fraction(1, 2), Fraction(4, 1)]:
+                d = Fraction(2) * (eip[1] - eiq[1]) / u_val
+                d_c = (d, Fraction(0))
+                denom = (d, Fraction(-1))
+                # Arbitrary [Q, pi'] and [Q', pi'] in Q(i)
+                q_pp = (Fraction(2, 3), Fraction(-5, 7))
+                qp_pp = (Fraction(-3, 4), Fraction(11, 5))
+                q_p = qadd(qmul(qdiv(qi, denom), q_pp), qmul(qdiv(d_c, denom), qp_pp))
+                qp_p = qadd(qmul(qdiv(qi, denom), qp_pp), qmul(qdiv(d_c, denom), q_pp))
+                amp = qadd(q_p, q_pp)
+                require(amp == qadd(qp_p, qp_pp), "(6.4) continuity failed")
+                t1 = qmul(qsub(q_p, qp_pp), qadd(eip, emiq))
+                t2 = qmul(qsub(q_pp, qp_p), qadd(eiq, emip))
+                t3 = qmul((u_val, Fraction(0)), amp)
+                require(qadd(qadd(t1, t2), t3) == z0, "(6.4) two-body matching failed")
+                # Negative check: flipping d -> -d fails whenever d != 0
+                if d != 0:
+                    dn = (-d, Fraction(-1))
+                    q_pb = qadd(qmul(qdiv(qi, dn), q_pp), qmul(qdiv((-d, Fraction(0)), dn), qp_pp))
+                    qp_pb = qadd(qmul(qdiv(qi, dn), qp_pp), qmul(qdiv((-d, Fraction(0)), dn), q_pp))
+                    bad = qadd(
+                        qadd(
+                            qmul(qsub(q_pb, qp_pp), qadd(eip, emiq)),
+                            qmul(qsub(q_pp, qp_pb), qadd(eiq, emip)),
+                        ),
+                        qmul((u_val, Fraction(0)), qadd(q_pb, q_pp)),
+                    )
+                    require(bad != z0, "(6.4) negative check should fail")
+
+    # Check Lemma 6.1(1) ABA rational identity: f(v1,v)g(v,va) + g(v,v1)g(v1,va) = g(v,va)f(v1,va)
+    for v, v1, va in [
+        (Fraction(1, 3), Fraction(5, 7), Fraction(-2, 5)),
+        (Fraction(-3, 2), Fraction(1, 4), Fraction(7, 3)),
+    ]:
+        def ff(x: Fraction, y: Fraction) -> tuple[Fraction, Fraction]:
+            return qdiv((x - y, Fraction(1)), (x - y, Fraction(0)))
+
+        def gg(x: Fraction, y: Fraction) -> tuple[Fraction, Fraction]:
+            return qdiv(qi, (x - y, Fraction(0)))
+
+        require(
+            qadd(qmul(ff(v1, v), gg(v, va)), qmul(gg(v, v1), gg(v1, va)))
+            == qmul(gg(v, va), ff(v1, va)),
+            "ABA rational identity",
+        )
 
     # Check YBE on (C^2)^3 in exact integer arithmetic for R(z) = z I + i P
     def perm_mat(a: int, b: int) -> list[list[int]]:
@@ -308,7 +368,66 @@ def check_exact_algebra() -> None:
         lhs = mm(mm(r_mat(0, 1, x - y), r_mat(0, 2, x - z)), r_mat(1, 2, y - z))
         rhs = mm(mm(r_mat(1, 2, y - z), r_mat(0, 2, x - z)), r_mat(0, 1, x - y))
         require(lhs == rhs, f"YBE failed at {(x, y, z)}")
-    print("  Exact YBE, (6.4) matching, and ABA induction identity passed.")
+
+    # Check exact twisted XXX trace identity (Lemma 8.2(2)) and V_M conjugation for N = 3, 4, 5, 6:
+    # t(i/2) = i^N * T0, t'(i/2) = i^{N-1} * sum_r T_skip(r), so i t(i/2)^{-1} t'(i/2) = T0^{-1} sum_r T_skip(r).
+    for n in [3, 4, 5, 6]:
+        kappa = 1 if (n % 2 == 0) else -1
+        dim = 1 << n
+
+        def apply_tr_p(state: int, skip: int) -> tuple[int, int]:
+            # Sum_{a in {0,1}} (kappa if a==1 else 1) <a|_0 P_{0,N}...P_{0,1} |a>_0 |state>
+            out_s = -1
+            out_c = 0
+            for a_init in (0, 1):
+                a = a_init
+                s = state
+                for r in range(n):
+                    if r == skip:
+                        continue
+                    br = (s >> r) & 1
+                    if br != a:
+                        s ^= 1 << r
+                        a = br
+                if a == a_init:
+                    require(out_s == -1, "unexpected double trace branch")
+                    out_s = s
+                    out_c = kappa if a_init == 1 else 1
+            require(out_s != -1, "missing trace branch")
+            return out_s, out_c
+
+        # T0 is a signed permutation matrix; record its inverse.
+        inv_t0: dict[int, tuple[int, int]] = {}
+        for s in range(dim):
+            ts, tc = apply_tr_p(s, -1)
+            inv_t0[ts] = (s, tc)
+        require(len(inv_t0) == dim, f"T0 not invertible N={n}")
+        vm = [
+            -1 if (sum(r + 1 for r in range(n) if (s >> r) & 1) & 1) else 1
+            for s in range(dim)
+        ]
+        for s in range(dim):
+            col: dict[int, int] = {s: -n}
+            for skip in range(n):
+                ts, tc = apply_tr_p(s, skip)
+                us, uc = inv_t0[ts]
+                col[us] = col.get(us, 0) + tc * uc
+            col = {k: v for k, v in col.items() if v != 0}
+            exp_col: dict[int, int] = {}
+            exp_xxz: dict[int, int] = {}
+            for r in range(n):
+                rn = (r + 1) % n
+                if ((s >> r) & 1) != ((s >> rn) & 1):
+                    tw = kappa if r == n - 1 else 1
+                    ns = s ^ (1 << r) ^ (1 << rn)
+                    exp_col[s] = exp_col.get(s, 0) - 1
+                    exp_col[ns] = exp_col.get(ns, 0) + tw
+                    exp_xxz[s] = exp_xxz.get(s, 0) - 1
+                    exp_xxz[ns] = exp_xxz.get(ns, 0) - 1
+            require(col == exp_col, f"twisted trace mismatch N={n} s={s}")
+            vm_col = {k: vm[k] * v * vm[s] for k, v in col.items()}
+            require(vm_col == exp_xxz, f"Marshall conjugation mismatch N={n} s={s}")
+    print("  Exact YBE, full Q(i) (6.4) matching, ABA identity, and twisted trace (N=3..6) passed.")
 
 
 def lw_f_and_jac(
@@ -337,7 +456,7 @@ def lw_f_and_jac(
         zcp[j] = 1 / (2 * pi) + w * ck[j] * s_k1 / na
         jac[j, j] = na * zcp[j]
     for a in range(m):
-        ja = arb((a + 1) - (m + 1) // 2)
+        ja = qarb(2 * (a + 1) - (m + 1), 2)
         s1 = arb(0)
         dk1 = arb(0)
         for j in range(n):
@@ -364,7 +483,12 @@ def solve_lw_arb(na: int, m: int, mp: int, w_target: arb) -> tuple[list[arb], li
     pi = arb.pi()
     n = m + mp
     k = [snap_dyadic(2 * pi * qarb(2 * (j + 1) - (n + 1), 2) / na) for j in range(n)]
-    lam = [snap_dyadic((pi * arb((a + 1) - (m + 1) // 2) / n).tan()) for a in range(m)]
+    lam = [
+        snap_dyadic(
+            (4 / pi) * (pi * qarb(2 * (a + 1) - (m + 1), 2) / n).tan().atanh()
+        )
+        for a in range(m)
+    ]
     steps = 1 if w_target == 0 else 8
     for st in range(steps + 1):
         wt = w_target * st / steps
@@ -776,6 +900,479 @@ def check_strong_coupling_heff() -> None:
     print(f"  dim(G_0)={k_orb}, J_eff={jeff.str(14)}, all {k_orb * k_orb} matrix entries match (< 1e-25).")
 
 
+def check_m3_finite_ring() -> None:
+    print("[9] Milestone 3: bootstrap constants, twisted ABA/GK/XXZ, H_eff, and gap [consistency]")
+    pi = arb.pi()
+    e_val = arb(1).exp()
+    # (a) Bootstrap constants of Lemma 8.3 and Prop. 8.4
+    require_gt(pi, arb(3), "pi > 3")
+    require_lt(pi, arb(4), "pi < 4")
+    require_gt(e_val, qarb(5, 2), "e > 5/2")
+    require_lt(e_val, arb(3), "e < 3")
+    require(Fraction(1) + Fraction(7, 10) + Fraction(49, 200) + Fraction(343, 6000) > 2, "e^0.7 > 2")
+    require_lt(arb(2).log(), qarb(7, 10), "ln 2 < 7/10")
+    require_lt((arb(2).log() / pi) * qarb(11, 20), qarb(13, 100), "L_H bound")
+    require(Fraction(5, 2) ** 6 == Fraction(15625, 64) and Fraction(15625, 64) > 200, "(5/2)^6 > 200")
+    require_lt((-2 * pi).exp(), qarb(1, 200), "eps_0 < 1/200")
+    require(Fraction(3) / (2 * Fraction(201, 200)) * Fraction(9, 40) == Fraction(45, 134), "45/134")
+    require(Fraction(45, 134) > Fraction(1, 3), "45/134 > 1/3")
+    require(Fraction(1, 3) - Fraction(13, 100) == Fraction(61, 300) and Fraction(61, 300) > Fraction(1, 5), "Z_s' > 1/5")
+    require(Fraction(1, 2) + Fraction(1, 200) * Fraction(41, 40) < Fraction(21, 40), "phi(0) < 21/40")
+    require(Fraction(1, 2) + Fraction(1, 200) < Fraction(21, 40), "phi(d*) < 21/40")
+    require(Fraction(150, 13) > 11 and 1 - 11 * Fraction(9, 40) < 0, "u'(x) < 0")
+    require_lt(qarb(113, 20) + 2 * (pi / 2).exp(), arb(24), "unit-interval bound < 24")
+    # Also verify 2*G_1(0) = ln(2)/pi via acb.integral
+    tol_int = arb(2) ** (-80)
+    wmax = 40
+    g1_0 = (2 / pi) * add_err(
+        acb.integral(lambda z, _: 1 / (1 + (2 * z).exp()), 0, wmax, rel_tol=tol_int).real,
+        (-arb(2 * wmax)).exp() / 2,
+    )
+    require_overlaps(g1_0, arb(2).log() / pi, arb(10) ** (-20), "2 G_1(0) = ln 2 / pi")
+    print("  Lemma 8.3 and Prop. 8.4 constants + 2*G_1(0)=ln(2)/pi verified.")
+
+    # (b) Exact complement bijection for Lemma 8.1(2) on (5, 3, 3) <-> (5, 2, 2) and (4, 2, 3) <-> (4, 2, 1)
+    for na, m, mp in [(5, 3, 3), (4, 2, 3)]:
+        b1, d1, nb1 = build_hubbard_adj(na, m, mp)
+        b2, d2, nb2 = build_hubbard_adj(na, na - m, na - mp)
+        m2 = {b: i for i, b in enumerate(b2)}
+        full = set(range(na))
+        for i, (d, u) in enumerate(b1):
+            dc = tuple(sorted(full - set(d)))
+            uc = tuple(sorted(full - set(u)))
+            j = m2[(dc, uc)]
+            require(d1[i] == d2[j] + (m + mp - na), "PH diag mismatch")
+            img_nb = sorted(
+                m2[(tuple(sorted(full - set(b1[t][0]))), tuple(sorted(full - set(b1[t][1]))))]
+                for t in nb1[i]
+            )
+            require(img_nb == sorted(nb2[j]), "PH adj mismatch")
+    print("  Lemma 8.1(2) exact complement bijection verified on (5,3,3) and (4,2,3).")
+
+    # (c) Twisted H^PF ABA + Collatz-Wielandt + Peierls variational upper bound (Lemma 8.1(1), 8.2(3))
+    for na, m, mp, u_int in [
+        (4, 2, 2, 4),
+        (4, 1, 2, 1),
+        (4, 1, 2, 4),
+        (5, 2, 2, 4),
+        (5, 2, 3, 4),
+        (6, 2, 3, 2),
+        (6, 2, 3, 4),
+    ]:
+        u_val = arb(u_int)
+        w = arb(4) / u_val
+        k, lam = solve_lw_arb(na, m, mp, w)
+        e_ba = -2 * sum((kj.cos() for kj in k), arb(0))
+        basis, diag, nbrs = build_hubbard_adj(na, m, mp)
+        psi = eval_hubbard_psi(na, m, mp, k, lam, w, 1, basis)
+        require_gt(abs(psi[0]), arb(0), "twisted psi[0] nonzero")
+        ph = psi[0] / abs(psi[0])
+        vr = [(z / ph).real for z in psi]
+        max_cw = arb(0)
+        for i in range(len(basis)):
+            require_gt(vr[i], arb(0), f"twisted psi > 0 ({na},{m},{mp})")
+            require_lt(abs((psi[i] / ph).imag), arb(10) ** (-22) * vr[i], "twisted psi real")
+            hvi = u_val * diag[i] * vr[i] - sum((vr[j] for j in nbrs[i]), arb(0))
+            err = abs(hvi / vr[i] - e_ba)
+            require_lt(err, arb(10) ** (-22), f"twisted CW ({na},{m},{mp}) U={u_int}")
+            max_cw = max_cw.max(err)
+        # Check Peierls Rayleigh quotient <G^dag Phi, H_Na G^dag Phi> - E_0^PF <= pi^2 / Na
+        phi_d = arb(0) if (m % 2 == 1) else pi
+        phi_u = arb(0) if (mp % 2 == 1) else pi
+        nrm2 = sum((x * x for x in vr), arb(0))
+        gpsi = [
+            vr[i]
+            * acb(
+                0,
+                -(phi_d * sum(x + 1 for x in d) + phi_u * sum(x + 1 for x in u)) / na,
+            ).exp()
+            for i, (d, u) in enumerate(basis)
+        ]
+        bmap = {b: i for i, b in enumerate(basis)}
+        rq = acb(0)
+        for i, (d, u) in enumerate(basis):
+            ds, us = set(d), set(u)
+            hgi = u_val * diag[i] * gpsi[i]
+            for x in d:
+                for y in ((x + 1) % na, (x - 1) % na):
+                    if y not in ds:
+                        wrap = (x == 0 and y == na - 1) or (x == na - 1 and y == 0)
+                        sgn = (-1 if (m % 2 == 0) else 1) if wrap else 1
+                        hgi -= sgn * gpsi[bmap[(tuple(sorted((ds - {x}) | {y})), u)]]
+            for x in u:
+                for y in ((x + 1) % na, (x - 1) % na):
+                    if y not in us:
+                        wrap = (x == 0 and y == na - 1) or (x == na - 1 and y == 0)
+                        sgn = (-1 if (mp % 2 == 0) else 1) if wrap else 1
+                        hgi -= sgn * gpsi[bmap[(d, tuple(sorted((us - {x}) | {y})))]]
+            rq += gpsi[i].conjugate() * hgi
+        rq_val = rq.real / nrm2
+        require_lt(abs(rq.imag) / nrm2, arb(10) ** (-25), "Peierls RQ real")
+        require_gt(rq_val - e_ba, -arb(10) ** (-22), "Peierls RQ >= E_0^PF")
+        require_lt(rq_val - e_ba, pi * pi / na, f"Peierls RQ <= pi^2/Na ({na},{m},{mp})")
+        print(
+            f"  H^PF ({na},{m},{mp}) U={u_int}: E_0^PF={e_ba.str(12)}  "
+            f"CW<{max_cw.upper().str(3)}  Peierls_shift={(rq_val - e_ba).str(6)}"
+        )
+
+    # (d) Twisted XXX Gaudin-Korepin norm (Lemma 8.2(2)) for kappa = (-1)^N, even/odd M
+    for n, m in [(3, 1), (4, 2), (5, 2), (7, 3), (8, 4)]:
+        _, lam = solve_lw_arb(n, m, n - m, arb(0))
+        vs = [la / 2 for la in lam]
+        chi = aba_vec_acb(n, [arb(0)] * n, vs)
+        nrm2 = sum((abs(z) ** 2 for z in chi), arb(0))
+        gmat = arb_mat(m, m)
+        for a in range(m):
+            s_k = arb(0)
+            for b in range(m):
+                d = vs[a] - vs[b]
+                kv = 2 / (d * d + 1)
+                gmat[a, b] = kv
+                s_k += kv
+            gmat[a, a] += n / (vs[a] * vs[a] + qarb(1, 4)) - s_k
+        det_g = gmat.det()
+        require_gt(det_g, arb(0), f"twisted det G > 0 ({n},{m})")
+        pref = arb(1)
+        for a in range(m):
+            pref *= (vs[a] * vs[a] + qarb(1, 4)) ** n
+            for b in range(a + 1, m):
+                d = vs[a] - vs[b]
+                pref *= (d * d + 1) / (d * d)
+        gk = pref * det_g
+        require_lt(abs(nrm2 - gk) / gk, arb(10) ** (-24), f"twisted GK ({n},{m})")
+    print("  Twisted XXX GK norm matched (< 1e-24) on (3,1), (4,2), (5,2), (7,3), (8,4).")
+
+    # (e) XXZ Lemma 5.1 for even M and odd N: (4, 2) and (5, 2)
+    for n, m in [(4, 2), (5, 2)]:
+        basis = list(itertools.combinations(range(n), m))
+        bmap = {b: i for i, b in enumerate(basis)}
+        nadj = [sum(1 for r in b if (r + 1) % n in set(b)) for b in basis]
+        nbrs = [
+            [
+                bmap[tuple(sorted((set(b) - {r}) | {y}))]
+                for r in b
+                for y in ((r + 1) % n, (r - 1) % n)
+                if y not in b
+            ]
+            for b in basis
+        ]
+        for g in [arb(0), qarb(3, 10), pi / 2]:
+            delta = g.cos()
+            mu = [qarb(-1, 2), qarb(1, 2)]
+            for _ in range(15):
+                f = [arb(0)] * m
+                jac = arb_mat(m, m)
+                for a in range(m):
+                    ja = qarb(2 * (a + 1) - (m + 1), 2)
+                    if g == 0:
+                        pv, dpv = 2 * mu[a].atan(), 2 / (1 + mu[a] * mu[a])
+                    else:
+                        pv = 2 * ((g * mu[a] / 2).tanh() / (g / 2).tan()).atan()
+                        dpv = g * g.sin() / ((g * mu[a]).cosh() - g.cos())
+                    f[a] = n * pv - 2 * pi * ja
+                    jac[a, a] = n * dpv
+                    for b in range(m):
+                        dx_ab = mu[a] - mu[b]
+                        if g == 0:
+                            tv, dtv = 2 * (dx_ab / 2).atan(), 4 / (4 + dx_ab * dx_ab)
+                        else:
+                            tv = 2 * (g.cos() * (g * dx_ab / 2).tanh() / g.sin()).atan()
+                            dtv = g * (2 * g).sin() / ((g * dx_ab).cosh() - (2 * g).cos())
+                        f[a] -= tv
+                        jac[a, a] -= dtv
+                        jac[a, b] += dtv
+                if all(abs(fi) < arb(10) ** (-28) for fi in f):
+                    break
+                step = jac.solve(arb_mat([[fi] for fi in f]))
+                mu = [snap_dyadic(mu[a] - step[a, 0]) for a in range(m)]
+            ps = [
+                2 * x.atan() if g == 0 else 2 * ((g * x / 2).tanh() / (g / 2).tan()).atan()
+                for x in mu
+            ]
+            e_ba = sum((-2 * p.cos() - 2 * delta for p in ps), arb(0))
+            s01 = 1 + acb(0, ps[0] + ps[1]).exp() + 2 * delta * acb(0, ps[0]).exp()
+            s10 = 1 + acb(0, ps[0] + ps[1]).exp() + 2 * delta * acb(0, ps[1]).exp()
+            chi = [
+                s01 * acb(0, ps[0] * (b[0] + 1) + ps[1] * (b[1] + 1)).exp()
+                - s10 * acb(0, ps[1] * (b[0] + 1) + ps[0] * (b[1] + 1)).exp()
+                for b in basis
+            ]
+            ph = chi[0] / abs(chi[0])
+            vr = [(z / ph).real for z in chi]
+            for i in range(len(basis)):
+                require_gt(vr[i], arb(0), f"XXZ even-M > 0 ({n},{m})")
+                hvi = -delta * (2 * m - 2 * nadj[i]) * vr[i] - sum((vr[j] for j in nbrs[i]), arb(0))
+                require_lt(abs(hvi / vr[i] - e_ba), arb(10) ** (-22), f"XXZ even-M CW ({n},{m})")
+    print("  XXZ even-M Collatz-Wielandt certified (< 1e-22) on (4,2) and (5,2).")
+
+    # (f) O(1/U) H_eff (Lemma 8.2(4)) on (6, 2, 3) (odd N < Na) and (6, 3, 3) (N = Na, J_eff = 2, full spin space)
+    for na, m, mp in [(6, 2, 3), (6, 3, 3)]:
+        n = m + mp
+        all_y = list(itertools.combinations(range(na), n))
+        phi_raw = {}
+        for y in all_y:
+            val = arb(1)
+            for a in range(n):
+                for b in range(a + 1, n):
+                    val *= (pi * (y[b] - y[a]) / na).sin()
+            phi_raw[y] = val
+        pnrm = sum((v * v for v in phi_raw.values()), arb(0)).sqrt()
+        phi0 = {y: v / pnrm for y, v in phi_raw.items()}
+        sbasis = list(itertools.combinations(range(n), m))
+        sbmap = {s: i for i, s in enumerate(sbasis)}
+        if n == na:
+            jeff = arb(2)
+            vecs = [[arb(1 if i == j else 0) for i in range(len(sbasis))] for j in range(len(sbasis))]
+        else:
+            jeff = arb(0)
+            for z in range(na):
+                rem = [x for x in range(na) if x != z]
+                zm, zp = (z - 1) % na, (z + 1) % na
+                for yp in itertools.combinations(rem, n - 2):
+                    t1 = phi0[tuple(sorted(yp + (zm, z)))] if zm not in yp else arb(0)
+                    t2 = phi0[tuple(sorted(yp + (z, zp)))] if zp not in yp else arb(0)
+                    jeff += (t1 + t2) ** 2
+            jeff /= n
+            seen: set[tuple[int, ...]] = set()
+            vecs = []
+            for s in sbasis:
+                if s in seen:
+                    continue
+                orb = sorted({tuple(sorted((r + sh) % n for r in s)) for sh in range(n)})
+                seen.update(orb)
+                vec = [arb(0)] * len(sbasis)
+                inv_s = 1 / arb(len(orb)).sqrt()
+                for t in orb:
+                    vec[sbmap[t]] = inv_s
+                vecs.append(vec)
+        basis, diag, nbrs = build_hubbard_adj(na, m, mp)
+        bmap = {b: i for i, b in enumerate(basis)}
+        d1_idx = [i for i, dv in enumerate(diag) if dv == 1]
+        tv_cols = []
+        for chi_v in vecs:
+            wvec = [arb(0)] * len(basis)
+            for y, py in phi0.items():
+                for si, s in enumerate(sbasis):
+                    if chi_v[si] == 0:
+                        continue
+                    d = tuple(y[r] for r in s)
+                    u = tuple(y[r] for r in range(n) if r not in s)
+                    wvec[bmap[(d, u)]] = py * chi_v[si]
+            tv_cols.append([sum((wvec[j] for j in nbrs[i]), arb(0)) for i in d1_idx])
+        for a in range(len(vecs)):
+            for b in range(len(vecs)):
+                h_num = -sum((tv_cols[a][t] * tv_cols[b][t] for t in range(len(d1_idx))), arb(0))
+                h_th = arb(0)
+                for si, s in enumerate(sbasis):
+                    ca = vecs[a][si]
+                    if ca == 0:
+                        continue
+                    ss = set(s)
+                    na_s = sum(1 for r in s if (r + 1) % n in ss)
+                    h_th += ca * (-(2 * m - 2 * na_s)) * vecs[b][si]
+                    for r in s:
+                        for y in ((r + 1) % n, (r - 1) % n):
+                            if y not in ss:
+                                h_th -= ca * vecs[b][sbmap[tuple(sorted((ss - {r}) | {y}))]]
+                require_overlaps(h_num, jeff * h_th, arb(10) ** (-25), f"Heff ({na},{m},{mp})")
+        print(f"  O(1/U) H_eff ({na},{m},{mp}): dim(G_0)={len(vecs)}, J_eff={jeff.str(12)} matched (< 1e-25).")
+
+    # (g) Finite-ring E_BA(Na) - E_BA(Na-1) vs mu_-(4) and bootstrap bounds at U = 4 (Na = 12, 24, 48, 25)
+    u_val = arb(4)
+    i_j1 = add_err(
+        acb.integral(lambda z, _: j1_over_w(z) / (1 + (2 * z).exp()), 0, 50, rel_tol=tol_int).real,
+        (-arb(100)).exp() / 4,
+    )
+    mu_minus = 2 - 4 * i_j1
+    for na in [12, 24, 25, 48]:
+        k0, l0 = solve_lw_arb(na, na // 2, (na + 1) // 2, arb(1))
+        k1, l1 = solve_lw_arb(na, (na - 1) // 2, na // 2, arb(1))
+        e0 = -2 * sum((kj.cos() for kj in k0), arb(0))
+        e1 = -2 * sum((kj.cos() for kj in k1), arb(0))
+        diff = (e0 - e1) - mu_minus
+        # Check Z_s'(lam_a) >= 1/5 at all roots for both solutions
+        for n_cur, kc, lc in [(na, k0, l0), (na - 1, k1, l1)]:
+            _, _, _, zsp = lw_f_and_jac(na, n_cur // 2, (n_cur + 1) // 2, arb(1), kc, lc)
+            for zv in zsp:
+                require_gt(na * zv, qarb(1, 5), f"Z_s' >= 1/5 Na={na} N={n_cur}")
+        print(f"  U=4, Na={na:2d}: E_BA(Na)-E_BA(Na-1) - mu_- = {diff.str(8)}")
+
+
+def check_m5_susceptibility() -> None:
+    print("[10] Milestone 5: Wiener-Hopf (Lemma 9.2), chi_0(1,U), and (9.5) [consistency]")
+    pi = arb.pi()
+    e_val = arb(1).exp()
+    tol_int = arb(2) ** (-80)
+    tol_cmp = arb(10) ** (-20)
+
+    def log_1p_exp_m2(z: acb, analytic: int) -> acb:
+        # Guard the principal-branch cut (-inf, 0] of log when acb.integral checks analyticity.
+        arg = 1 + (-2 * z).exp()
+        if analytic and not (arg.real > 0 or arg.imag > 0 or arg.imag < 0):
+            return acb(arb.nan(), arb.nan())
+        return arg.log()
+
+    # (a) Check q(x) IBP identity and 0 <= q(x) <= 2/(pi x^2) in Lemma 9.2
+    wmax = 40
+    for xn, xd in [(1, 2), (2, 1), (5, 1)]:
+        x = qarb(xn, xd)
+        q1 = (1 / pi) * add_err(
+            acb.integral(
+                lambda z, an: (z * x).cos() * log_1p_exp_m2(z, an),
+                0,
+                wmax,
+                rel_tol=tol_int,
+                eval_limit=200000,
+            ).real,
+            (-arb(2 * wmax)).exp() / 2,
+        )
+        # ell''(w) = 4 e^{2w} / (1 + e^{2w})^2 = 1 / cosh(w)^2 <= 4 e^{-2w}; |1 - cos| <= 2
+        q2 = (1 / (pi * x * x)) * add_err(
+            acb.integral(
+                lambda z, _: (1 - (z * x).cos()) / (z.cosh() ** 2),
+                0,
+                wmax,
+                rel_tol=tol_int,
+                eval_limit=200000,
+            ).real,
+            4 * (-arb(2 * wmax)).exp(),
+        )
+        require_overlaps(q1, q2, tol_cmp, f"q(x) IBP x={xn}/{xd}")
+        require_gt(q2, arb(0), f"q(x) > 0 x={xn}/{xd}")
+        require_lt(q2, 2 / (pi * x * x), f"q(x) <= 2/(pi x^2) x={xn}/{xd}")
+
+    # (b) Check G_+(i pi/2) = exp(int_0^inf e^{-pi x/2} q(x) dx)
+    # By Fubini: int_0^inf e^{-pi x/2} q(x) dx = int_0^inf ln(1 + e^{-2w}) / (2 * ((pi/2)^2 + w^2)) dw.
+    log_gp = add_err(
+        acb.integral(
+            lambda z, an: log_1p_exp_m2(z, an) / (2 * ((pi / 2) ** 2 + z * z)),
+            0,
+            wmax,
+            rel_tol=tol_int,
+            eval_limit=200000,
+        ).real,
+        (-arb(2 * wmax)).exp() / (4 * (pi / 2) ** 2),
+    )
+    gp = log_gp.exp()
+    require_overlaps(gp, (pi / e_val).sqrt(), tol_cmp, "G_+(i pi/2) = sqrt(pi/e)")
+    require_gt(gp, 1 / arb(2).sqrt(), "G_+ >= 2^{-1/2}")
+    require_lt(gp, arb(2).sqrt(), "G_+ <= 2^{1/2}")
+    i0_wh = 2 * arb(2).sqrt() * gp / pi
+    i1_wh = gp * gp / pi
+    require_overlaps(i1_wh / (i0_wh * i0_wh), pi / 8, tol_cmp, "I1/I0^2 = pi/8")
+    print(
+        f"  q(x) IBP verified; G_+(i*pi/2)={gp.str(14)}, "
+        f"I0={i0_wh.str(12)}, I1={i1_wh.str(12)}, I1/I0^2=pi/8."
+    )
+
+    # (c) Check half-filled chi_0(1, U) = I_0(2pi/U) / (4 pi I_1(2pi/U)) vs (0.10) integrals
+    for u_int in [1, 2, 4, 8]:
+        z_val = 2 * pi / u_int
+        num = (1 / (2 * pi)) * acb.integral(
+            lambda k, _: (z_val * k.sin()).cosh(), -pi, pi, rel_tol=tol_int
+        ).real
+        den = acb.integral(
+            lambda k, _: 2 * k.sin() * (z_val * k.sin()).sinh(), -pi, pi, rel_tol=tol_int
+        ).real
+        chi_int = num / den
+        i0_b = acb(z_val).bessel_i(0).real
+        i1_b = acb(z_val).bessel_i(1).real
+        require_overlaps(num, i0_b, tol_cmp, f"I_0 U={u_int}")
+        require_overlaps(den, 4 * pi * i1_b, tol_cmp, f"4 pi I_1 U={u_int}")
+        chi_b = i0_b / (4 * pi * i1_b)
+        require_overlaps(chi_int, chi_b, tol_cmp, f"chi_0(1,{u_int})")
+        print(f"  U={u_int}: chi_0(1,U)={chi_b.str(14)}  (4*chi_0={(4 * chi_b).str(12)})")
+
+    # (d) Discrete Nystrom consistency check of (9.5) and (0.10) at U = 4 (u = 1), Q0 = 1, pi/2, 11/5
+    # using 32-point Gauss-Legendre in arb (G_1(x) = Re[psi(1 + ix/4) - psi(1/2 + ix/4)] / (4 pi)).
+    def g1_arb(x: arb) -> arb:
+        ix = acb(0, x / 4)
+        return ((1 + ix).digamma() - (acb(qarb(1, 2)) + ix).digamma()).real / (4 * pi)
+
+    # Verify g1_arb against Fourier integral at x = 0, 1, 3
+    for xv in [arb(0), arb(1), arb(3)]:
+        gf = (1 / pi) * add_err(
+            acb.integral(
+                lambda z, _: (z * xv).cos() / (1 + (2 * z).exp()), 0, wmax, rel_tol=tol_int
+            ).real,
+            (-arb(2 * wmax)).exp() / 2,
+        )
+        require_overlaps(g1_arb(xv), gf, tol_cmp, f"G_1 digamma x={xv}")
+
+    # Compute 32-point Gauss-Legendre nodes/weights on [-1, 1] by Newton on P_32 in arb
+    ng = 32
+    gl_x: list[arb] = [arb(0)] * ng
+    gl_w: list[arb] = [arb(0)] * ng
+    for i in range(ng // 2):
+        t = snap_dyadic((pi * qarb(4 * (i + 1) - 1, 4 * ng + 2)).cos())
+        for _ in range(10):
+            p0, p1 = arb(1), t
+            for j in range(2, ng + 1):
+                p0, p1 = p1, ((2 * j - 1) * t * p1 - (j - 1) * p0) / j
+            dp = ng * (t * p1 - p0) / (t * t - 1)
+            if abs(p1) < arb(10) ** (-30):
+                break
+            t = snap_dyadic(t - p1 / dp)
+        p0, p1 = arb(1), t
+        for j in range(2, ng + 1):
+            p0, p1 = p1, ((2 * j - 1) * t * p1 - (j - 1) * p0) / j
+        dp = ng * (t * p1 - p0) / (t * t - 1)
+        require_lt(abs(p1), arb(10) ** (-28), "GL node residual")
+        wt = 2 / ((1 - t * t) * dp * dp)
+        gl_x[i], gl_x[ng - 1 - i] = -t, t
+        gl_w[i], gl_w[ng - 1 - i] = wt, wt
+
+    u_val = arb(4)
+    z_val = 2 * pi / u_val
+    for label, q0 in [("1", arb(1)), ("pi/2", pi / 2), ("11/5", qarb(11, 5))]:
+        ks = [q0 * t for t in gl_x]
+        wks = [q0 * wt for wt in gl_w]
+        sk = [k.sin() for k in ks]
+        ck = [k.cos() for k in ks]
+        mcc = arb_mat(ng, ng)
+        madj = arb_mat(ng, ng)
+        for i in range(ng):
+            mcc[i, i] = arb(1)
+            madj[i, i] = arb(1)
+            for j in range(ng):
+                gv = g1_arb(sk[i] - sk[j])
+                mcc[i, j] -= ck[i] * gv * wks[j]
+                madj[i, j] -= gv * ck[j] * wks[j]
+        rho = mcc.solve(arb_mat([[1 / (2 * pi)] for _ in range(ng)]))
+        zeta = mcc.solve(arb_mat([[2 * sk[i]] for i in range(ng)]))
+        ve = madj.solve(arb_mat([[-2 * ck[i]] for i in range(ng)]))
+        vn = madj.solve(arb_mat([[arb(1)] for _ in range(ng)]))
+        sq0 = q0.sin()
+        ve_q = -2 * q0.cos() + sum(
+            (g1_arb(sq0 - sk[j]) * ck[j] * wks[j] * ve[j, 0] for j in range(ng)), arb(0)
+        )
+        vn_q = 1 + sum(
+            (g1_arb(sq0 - sk[j]) * ck[j] * wks[j] * vn[j, 0] for j in range(ng)), arb(0)
+        )
+        require_gt(vn_q, arb(1), "v_n(Q0) >= 1")
+        mu0 = ve_q / vn_q
+        a_eps_1 = sum(
+            (wks[i] * (-(ve[i, 0] - mu0 * vn[i, 0])) * ck[i] * (z_val * sk[i]).cosh() for i in range(ng)),
+            arb(0),
+        )
+        a_eps_2 = (u_val / (2 * pi)) * sum(
+            (wks[i] * zeta[i, 0] * (z_val * sk[i]).sinh() for i in range(ng)), arb(0)
+        )
+        a_eps_lb = (u_val / (2 * pi)) * sum(
+            (wks[i] * 2 * sk[i] * (z_val * sk[i]).sinh() for i in range(ng)), arb(0)
+        )
+        # Note: GL-32 discretization error is O(1e-18) (not enclosed; consistency check only).
+        require_lt(abs(a_eps_1 - a_eps_2), arb(10) ** (-14), f"(9.5) GL-32 Q0={label}")
+        require_gt(a_eps_2, a_eps_lb, f"A_eps > lb Q0={label}")
+        n0 = sum((wks[i] * rho[i, 0] for i in range(ng)), arb(0))
+        a_rho = sum((wks[i] * rho[i, 0] * (z_val * sk[i]).cosh() for i in range(ng)), arb(0))
+        chi0 = (u_val / (2 * pi)) * a_rho / a_eps_2
+        print(
+            f"  U=4, Q0={label:>4s} (GL-32): n={n0.str(10)}, "
+            f"chi_0={chi0.str(10)}, |A_eps1-A_eps2|<{abs(a_eps_1 - a_eps_2).upper().str(3)}"
+        )
+
+
 def main() -> int:
     ctx.prec = 140
     print("PC-90661 standalone offline verifier (python-flint arb/acb, prec=140 bits)")
@@ -788,6 +1385,8 @@ def main() -> int:
     check_gaudin_korepin()
     check_xxz()
     check_strong_coupling_heff()
+    check_m3_finite_ring()
+    check_m5_susceptibility()
     print("ALL CHECKS PASSED.")
     return 0
 

@@ -19,8 +19,8 @@ Status: all checks are consistency checks; proof.md is purely analytic.
   U=  4, k= pi: rho_0=[0.063779380871246 +/- 3.85e-16]  (1/(2piU) rejected)
 [3] Fourier transforms (Lemma 2.1) and Laplace transforms (Lemma 2.2) [consistency]
   All 24 hyperbolic FT checks, tau/sinh(pi*tau)=1/4, and Laplace checks passed (< 1e-20).
-[4] Exact rational checks: YBE, (6.4) matching, and Lemma 6.1 identity [consistency]
-  Exact YBE, (6.4) matching, and ABA induction identity passed.
+[4] Exact rational checks: YBE, (6.4) matching, ABA, and twisted trace [consistency]
+  Exact YBE, full Q(i) (6.4) matching, ABA identity, and twisted trace (N=3..6) passed.
 [5] Hubbard ABA eigenstate (Lemma 6.2), Collatz-Wielandt E_0, and (4.4) [consistency]
   (4,1,1) U=4: E_0=E_BA=[-3.4185507188738 +/- 4.57e-14]  max|(Hv)/v - E_BA| < [4.016e-33 +/- 2.52e-37]
   (4,1,3) U=1: E_0=E_BA=[-3.2929513806962 +/- 1.86e-14]  max|(Hv)/v - E_BA| < [8.984e-29 +/- 5.86e-34]
@@ -41,4 +41,31 @@ Status: all checks are consistency checks; proof.md is purely analytic.
   gamma=pi/2: e_0=[-4.0000000000000 +/- 1e-18]  (Collatz-Wielandt certified < 1e-22)
 [8] O(1/U) effective Hamiltonian (Lemma 6.3, Step 2) on (8,3,3) [consistency]
   dim(G_0)=4, J_eff=[1.8535533905933 +/- 2.63e-14], all 16 matrix entries match (< 1e-25).
+[9] Milestone 3: bootstrap constants, twisted ABA/GK/XXZ, H_eff, and gap [consistency]
+  Lemma 8.3 and Prop. 8.4 constants + 2*G_1(0)=ln(2)/pi verified.
+  Lemma 8.1(2) exact complement bijection verified on (5,3,3) and (4,2,3).
+  H^PF (4,2,2) U=4: E_0^PF=[-2.72056623273 +/- 4.48e-13]  CW<[1.37e-32 +/- 2.94e-35]  Peierls_shift=[1.35620 +/- 1.67e-6]
+  H^PF (4,1,2) U=1: E_0^PF=[-4.37228132327 +/- 9.86e-13]  CW<[3.49e-33 +/- 2.44e-37]  Peierls_shift=[0.821915 +/- 3.25e-7]
+  H^PF (4,1,2) U=4: E_0^PF=[-3.46410161514 +/- 2.25e-12]  CW<[2.21e-34 +/- 3.14e-37]  Peierls_shift=[0.749961 +/- 2.76e-7]
+  H^PF (5,2,2) U=4: E_0^PF=[-4.28607920145 +/- 1.63e-12]  CW<[2.44e-29 +/- 4.80e-32]  Peierls_shift=[1.07886 +/- 2.57e-7]
+  H^PF (5,2,3) U=4: E_0^PF=[-2.97710530628 +/- 2.50e-12]  CW<[1.42e-32 +/- 2.28e-35]  Peierls_shift=[0.491991 +/- 1.88e-7]
+  H^PF (6,2,3) U=2: E_0^PF=[-5.79137993565 +/- 3.14e-13]  CW<[1.34e-32 +/- 2.19e-35]  Peierls_shift=[0.443306 +/- 2.66e-7]
+  H^PF (6,2,3) U=4: E_0^PF=[-4.70238379405 +/- 3.78e-12]  CW<[1.14e-29 +/- 4.70e-32]  Peierls_shift=[0.394283 +/- 4.47e-7]
+  Twisted XXX GK norm matched (< 1e-24) on (3,1), (4,2), (5,2), (7,3), (8,4).
+  XXZ even-M Collatz-Wielandt certified (< 1e-22) on (4,2) and (5,2).
+  O(1/U) H_eff (6,2,3): dim(G_0)=2, J_eff=[2.00000000000 +/- 3e-16] matched (< 1e-25).
+  O(1/U) H_eff (6,3,3): dim(G_0)=20, J_eff=2.00000000000 matched (< 1e-25).
+  U=4, Na=12: E_BA(Na)-E_BA(Na-1) - mu_- = [-0.099991795 +/- 1.18e-10]
+  U=4, Na=24: E_BA(Na)-E_BA(Na-1) - mu_- = [-0.038145456 +/- 1.22e-10]
+  U=4, Na=25: E_BA(Na)-E_BA(Na-1) - mu_- = [0.035486442 +/- 4.34e-10]
+  U=4, Na=48: E_BA(Na)-E_BA(Na-1) - mu_- = [-0.018708758 +/- 4.48e-10]
+[10] Milestone 5: Wiener-Hopf (Lemma 9.2), chi_0(1,U), and (9.5) [consistency]
+  q(x) IBP verified; G_+(i*pi/2)=[1.0750476034999 +/- 2.03e-14], I0=[0.967882898077 +/- 4.27e-13], I1=[0.367879441171 +/- 4.43e-13], I1/I0^2=pi/8.
+  U=1: chi_0(1,U)=[0.086823160346469 +/- 9.7e-18]  (4*chi_0=[0.347292641386 +/- 1.25e-13])
+  U=2: chi_0(1,U)=[0.097053825730987 +/- 3.4e-18]  (4*chi_0=[0.388215302924 +/- 5.21e-14])
+  U=4: chi_0(1,U)=[0.12978403167520 +/- 3.46e-15]  (4*chi_0=[0.519136126701 +/- 2.14e-13])
+  U=8: chi_0(1,U)=[0.21788064363073 +/- 3.74e-15]  (4*chi_0=[0.871522574523 +/- 9.50e-14])
+  U=4, Q0=   1 (GL-32): n=[0.3800250115 +/- 1.31e-12], chi_0=[0.2464327989 +/- 1.35e-11], |A_eps1-A_eps2|<[2.52e-30 +/- 1.81e-33]
+  U=4, Q0=pi/2 (GL-32): n=[0.6106989501 +/- 4.72e-11], chi_0=[0.1498940423 +/- 3.71e-11], |A_eps1-A_eps2|<[5.30e-24 +/- 3.12e-27]
+  U=4, Q0=11/5 (GL-32): n=[0.8206931506 +/- 1.37e-11], chi_0=[0.1263489879 +/- 4.05e-11], |A_eps1-A_eps2|<[6.94e-18 +/- 2.46e-21]
 ALL CHECKS PASSED.
