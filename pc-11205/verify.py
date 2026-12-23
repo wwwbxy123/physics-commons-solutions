@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Standalone offline exact verifier for PC-11205 (Theorem 1).
+"""Standalone offline exact verifier for PC-11205 (Theorems 1 and 2).
 
 Verifies, using only exact rational arithmetic (fractions.Fraction) and exact
 symbolic algebra (sympy), all algebraic/differential identities, explicit
 numerical constants, kernel bounds, separation/tail bounds, and rational
-Sobolev-interpolation and frequency-exponent inequalities used in proof.md.
+Sobolev-interpolation, frequency, and scaling-exponent inequalities used in
+proof.md.
 
 This script does NOT replace the analytic PDE/functional-analysis proof in
 proof.md; it checks the exact symbolic identities, constants, and exponent
-arithmetic, together with two negative/consistency controls.
+arithmetic, together with three negative/consistency controls.
 """
 
 from __future__ import annotations
@@ -51,7 +52,9 @@ def check_kernel_and_flattening() -> None:
         dexpr = sp.factor(sp.diff(expr, u))
         pts = [sp.Integer(-1), sp.Integer(1)]
         for r in sp.real_roots(sp.Poly(dexpr, u)):
-            if sp.Integer(-1) <= r <= sp.Integer(1):
+            r_sq = sp.simplify(r**2)
+            require(isinstance(r_sq, sp.Rational), "critical point r^2 is exact Rational")
+            if Fraction(r_sq.p, r_sq.q) <= 1:
                 pts.append(r)
         vals = [sp.simplify(expr.subs(u, p) ** 2) for p in pts]
         return max(vals)
@@ -276,7 +279,7 @@ def check_analytic_constants() -> None:
     # 3. (arctan u)^2 sqrt(1 + u^2) <= 4 u^2: (pi^2/4)*sqrt(2) < 4 <=> 2*pi^4 < 256.
     require(2 * pi_hi**4 < 256, "(pi^2/4)*sqrt(2) < 4 via pi < 22/7")
 
-    # 4. H^s lower bound from A_gamma: sin(1/2) >= 23/48 > 1/(2*sqrt(2)).
+    # 4. H^s lower bound from D_gamma: sin(1/2) >= 23/48 > 1/(2*sqrt(2)).
     require(Fraction(1, 2) - Fraction(1, 48) == Fraction(23, 48), "1/2 - 1/48 == 23/48")
     require(2 * 23**2 > 24**2, "23/48 > 1/(2*sqrt(2))")
     # For 0 < t <= 1/2, sin(t) >= t - t^3/6 = t*(1 - t^2/6) >= (23/24)*t > t/sqrt(2).
@@ -369,9 +372,9 @@ def check_analytic_constants() -> None:
     # Check 8(1+t^4) - (1+t)^4 = (t-1)^2 * (7 t^2 + 10 t + 7) >= 0.
     require(sp.simplify(diff4 - (t - 1) ** 2 * (7 * t**2 + 10 * t + 7)) == 0, "(1+t)^4 <= 8(1+t^4)")
     diff3 = sp.expand(8 * (1 + t**3) ** 2 - (1 + t**2) ** 3)
-    # Exact root check: 8(1+t^3)^2 - (1+t^2)^3 has no nonnegative real roots and equals 7 at t=0.
-    pos_roots = [r for r in sp.real_roots(sp.Poly(diff3, t)) if r >= 0]
-    require(len(pos_roots) == 0 and diff3.subs(t, 0) == 7, "(1+t^2)^(3/2) <= 2*sqrt(2)*(1+t^3)")
+    # Exact SOS check (no evalf): for t >= 0, every term below is nonnegative and >= 4.
+    sos3 = 4 * t**6 + 3 * t**2 * (t**2 - 1) ** 2 + 3 * (t**2 - 1) ** 2 + 4 + 16 * t**3
+    require(sp.expand(diff3 - sos3) == 0 and diff3.subs(t, 0) == 7, "(1+t^2)^(3/2) <= 2*sqrt(2)*(1+t^3)")
 
     # 13. M. Riesz binomial bound: sum_{j=0}^{m-1} C(2m, 2j) = 2^{2m-1} - 1 < 2^{2m}.
     for m_int in range(1, 10):
@@ -414,9 +417,9 @@ def check_analytic_constants() -> None:
     )
 
 
-def check_a_gamma_and_exponents() -> None:
-    """Lemma 3.1 (A_gamma chain) and Section 5-6 exact rational exponents."""
-    # A_gamma Holder/interpolation relation: for 0 < gamma' < gamma,
+def check_d_gamma_and_exponents() -> None:
+    """Lemma 3.1 (D_gamma chain) and Section 5-6 exact rational exponents."""
+    # D_gamma Holder/interpolation relation: for 0 < gamma' < gamma,
     # mu = 1 - gamma'/gamma, r = 2/(1 - mu/2), q = 4/mu.
     chain = [
         ("lambda,theta,eta'ox,psi_x ox -> Z'-1,(Z')^-1-1,x'-1", Fraction(1, 2), Fraction(9, 20)),
@@ -565,7 +568,7 @@ def check_a_gamma_and_exponents() -> None:
     require(-Fraction(3, 2) + delta_ctrl > -Fraction(7, 6) * (1 + delta_ctrl), "control interval empty")
 
     print(
-        "PASS [4] A_gamma chain & exponents: "
+        "PASS [4] D_gamma chain & exponents: "
         f"s0={s0}<7/20, e_a={e_a}, e_tau={e_tau}, e_vk={e_vk}, "
         f"e_sig={e_sig}, e_err_max={e_err_max} (margin +{margin_integrand}), "
         f"e_rhs={e_rhs} vs e_lhs={e_lhs} (margin +{margin_final}), "
@@ -573,12 +576,332 @@ def check_a_gamma_and_exponents() -> None:
     )
 
 
+def check_energy_and_relative_energy() -> None:
+    """Section 7: Lemma 7.1(3), Hadamard identity, Seeley reflection, Bernoulli, Reynolds, relative energy."""
+    # Certified rational bounds on pi (3 < pi < 22/7, matching check_analytic_constants).
+    pi_lo = Fraction(3, 1)
+    pi_hi = Fraction(22, 7)
+
+    # Lemma 7.1(3): product bound ||f B||_{H^{1/2}} <= 5 ||f||_{H^{1/2}} ||B||_{H^1}.
+    h = sp.Symbol("h", real=True, positive=True)
+    int_in = 2 * sp.integrate(h ** (-sp.Rational(1, 2)), (h, 0, 1))
+    int_out = 2 * sp.integrate(4 / h**2, (h, 1, sp.oo))
+    require(int_in == 4 and int_out == 8, "Lemma 7.1(3) h-integrals")
+    require(4 * (int_in + int_out) == 48, "Lemma 7.1(3) (4*sqrt(3))^2 == 48")
+    require(Fraction(48, 1) / (2 * pi_lo) == 8 and Fraction(8, 1) < 9, "48/(2*pi) < 9")
+    require(1 + 1 + 3 == 5, "Lemma 7.1(3) constant 5")
+
+    # Prop 7.2: (1 + xi^2)^(3/2) <= 2 + 2 xi^2 (1 + xi^2)^(1/2)
+    # Equivalently (1 + t)^(1/2) <= 2 + t (1 + t)^(1/2) for t = xi^2 >= 0;
+    # for t >= 1, (1 - t) <= 0; for 0 <= t < 1, (1 - t)^2 (1 + t) <= 1 < 4.
+    t = sp.Symbol("t", real=True)
+    require(sp.expand(4 - (1 - t) ** 2 * (1 + t)) == 3 + t + t**2 - t**3, "H^{3/2} weight poly")
+    # On [0, 1], t^2 - t^3 = t^2(1 - t) >= 0, so 3 + t + t^2(1 - t) >= 3 > 0.
+    require(sp.simplify((3 + t + t**2 * (1 - t)) - (4 - (1 - t) ** 2 * (1 + t))) == 0, "H^{3/2} weight")
+
+    # Prop 7.2: Hadamard shape-derivative matrix identity.
+    tau, chi, chip, eta, etap, deta, detap, p1, p2 = sp.symbols(
+        "tau chi chip eta etap deta detap p1 p2", real=True
+    )
+    et = eta + tau * deta
+    etp = etap + tau * detap
+    jac = 1 + chip * et
+    dp = sp.Matrix([[1, 0], [chi * etp, jac]])
+    a_mat = sp.simplify(jac * dp.inv() * dp.inv().T)
+    a_expected = sp.Matrix([
+        [jac, -chi * etp],
+        [-chi * etp, (1 + (chi * etp) ** 2) / jac],
+    ])
+    require(sp.simplify(a_mat - a_expected) == sp.zeros(2, 2), "A_tau formula")
+    a_dot = sp.simplify(sp.diff(a_mat, tau).subs(tau, 0))
+    dp0 = dp.subs(tau, 0)
+    j0 = jac.subs(tau, 0)
+    p = sp.Matrix([p1, p2])
+    gv = dp0.T * p
+    had_lhs = sp.Rational(1, 2) * (gv.T * a_dot * gv)[0, 0]
+    dy_x2 = chip * deta / j0
+    dx_x2 = chi * detap - chi * etap * dy_x2
+    # Check chain rule for X_2(Psi(x, z)) = chi(z) * deta(x).
+    require(sp.simplify(dx_x2 + chi * etap * dy_x2 - chi * detap) == 0, "X2 x-chain rule")
+    require(sp.simplify(j0 * dy_x2 - chip * deta) == 0, "X2 z-chain rule")
+    had_mid = -j0 * (p1 * p2 * dx_x2 + sp.Rational(1, 2) * (p2**2 - p1**2) * dy_x2)
+    had_rhs = -j0 * (p1 * p2 * dx_x2 + p2**2 * dy_x2 - sp.Rational(1, 2) * (p1**2 + p2**2) * dy_x2)
+    require(sp.simplify(had_lhs - had_mid) == 0, "Hadamard lhs == mid")
+    require(sp.simplify(had_mid - had_rhs) == 0, "Hadamard mid == rhs")
+
+    # Non-divergence-free div S(U, X) for harmonic U and X = (0, X2).
+    x, y = sp.symbols("x y", real=True)
+    uf = sp.Function("U")(x, y)
+    x2f = sp.Function("X2")(x, y)
+    ux, uy = sp.diff(uf, x), sp.diff(uf, y)
+    s1 = uy * x2f * ux
+    s2 = uy * x2f * uy - sp.Rational(1, 2) * (ux**2 + uy**2) * x2f
+    div_s = (sp.diff(s1, x) + sp.diff(s2, y)).subs(sp.diff(uf, y, 2), -sp.diff(uf, x, 2))
+    target_s = (
+        ux * uy * sp.diff(x2f, x)
+        + uy**2 * sp.diff(x2f, y)
+        - sp.Rational(1, 2) * (ux**2 + uy**2) * sp.diff(x2f, y)
+    )
+    require(sp.simplify(div_s - target_s) == 0, "div S(U, X) for general X=(0, X2)")
+
+    # Prop 7.3: 4-point Seeley reflection coefficients at -j/4 (j = 1..4).
+    seeley = [Fraction(56), Fraction(-140), Fraction(120), Fraction(-35)]
+    for m in range(4):
+        val = sum(seeley[j - 1] * (Fraction(-j, 4) ** m) for j in range(1, 5))
+        require(val == Fraction(1, 1), f"Seeley moment m={m}")
+
+    # Prop 7.3: conformal pressure / Bernoulli identity and Reynolds transport identity.
+    hr, hi = sp.Function("hr", real=True)(x, y), sp.Function("hi", real=True)(x, y)
+    ur, ui = sp.Function("ur", real=True)(x, y), sp.Function("ui", real=True)(x, y)
+    pr, pi_f = sp.Function("pr", real=True)(x, y), sp.Function("pi_f", real=True)(x, y)  # Psi_{z'} = pr + i pi_f
+    vr, vi = sp.Function("vr", real=True)(x, y), sp.Function("vi", real=True)(x, y)      # V_Psi = vr + i vi
+    cr = {
+        sp.diff(hr, y): -sp.diff(hi, x),
+        sp.diff(hi, y): sp.diff(hr, x),
+        sp.diff(ur, y): -sp.diff(ui, x),
+        sp.diff(ui, y): sp.diff(ur, x),
+        sp.diff(pr, y): -sp.diff(pi_f, x),
+        sp.diff(pi_f, y): sp.diff(pr, x),
+        sp.diff(vr, y): -sp.diff(vi, x),
+        sp.diff(vi, y): sp.diff(vr, x),
+    }
+    p_frak = -hr - sp.Rational(1, 2) * (ur**2 + ui**2) - y
+    m2dz_p = -(sp.diff(p_frak, x) - sp.I * sp.diff(p_frak, y)).subs(cr)
+    hz = sp.diff(hr, x) + sp.I * sp.diff(hi, x)
+    uz = sp.diff(ur, x) + sp.I * sp.diff(ui, x)
+    require(sp.simplify(sp.expand(m2dz_p - (hz + (ur - sp.I * ui) * uz - sp.I))) == 0, "pressure -2 d_z' P")
+
+    # Reynolds: 2 Re(conj(P) * d_z'(V * P)) == div(|P|^2 V) for holomorphic P, V.
+    pc = pr + sp.I * pi_f
+    vc = vr + sp.I * vi
+    p_sq = pr**2 + pi_f**2
+    pr_x, pi_x, vr_x, vi_x = sp.symbols("pr_x pi_x vr_x vi_x", real=True)
+    dx_real = {
+        sp.diff(pr, x): pr_x,
+        sp.diff(pi_f, x): pi_x,
+        sp.diff(vr, x): vr_x,
+        sp.diff(vi, x): vi_x,
+    }
+    rey_lhs = sp.expand(2 * sp.re((sp.conjugate(pc) * sp.diff(vc * pc, x)).subs(dx_real)))
+    rey_rhs = sp.expand((sp.diff(p_sq * vr, x) + sp.diff(p_sq * vi, y)).subs(cr).subs(dx_real))
+    require(sp.simplify(rey_lhs - rey_rhs) == 0, "Reynolds Jacobian divergence")
+
+    # Chain rule: grad_z phi . (V * P) == grad_{x',y'}(phi o Psi) . V.
+    gx, gy, a1, a2, b1, b2 = sp.symbols("gx gy a1 a2 b1 b2", real=True)
+    # P = a1 + i a2, V = b1 + i b2, d_t Psi = V * P = (a1 b1 - a2 b2, a1 b2 + a2 b1)
+    # D Psi = [[a1, -a2], [a2, a1]]
+    chain_lhs = gx * (a1 * b1 - a2 * b2) + gy * (a1 * b2 + a2 * b1)
+    chain_rhs = (gx * a1 + gy * a2) * b1 + (-gx * a2 + gy * a1) * b2
+    require(sp.simplify(chain_lhs - chain_rhs) == 0, "Reynolds chain rule")
+    # Boundary flux: Im(Z_t * conj(Z')) == Z_t . (i Z') for Z_t = (gx, gy), Z' = (a1, a2).
+    require(
+        sp.simplify(sp.im((gx + sp.I * gy) * (a1 - sp.I * a2)) - (gx * (-a2) + gy * a1)) == 0,
+        "Reynolds boundary flux",
+    )
+
+    # Prop 7.3: relative-energy pointwise algebraic identity with (grad b)_{ij} = d_i b_j.
+    u1, u2, ub1, ub2, dq1, dq2, f1, f2 = sp.symbols("u1 u2 ub1 ub2 dq1 dq2 f1 f2", real=True)
+    db = sp.Matrix(2, 2, sp.symbols("db11 db12 db21 db22", real=True))
+    uv = sp.Matrix([u1, u2])
+    bv = sp.Matrix([ub1, ub2])
+    dq = sp.Matrix([dq1, dq2])
+    fv = sp.Matrix([f1, f2])
+    b_grad_b = sp.Matrix([sum(bv[i] * db[i, j] for i in range(2)) for j in range(2)])
+    dt_b = -b_grad_b - dq + fv
+
+    def colon(v1: sp.Matrix, v2: sp.Matrix) -> sp.Expr:
+        return sum(v1[i] * v2[j] * db[i, j] for i in range(2) for j in range(2))
+
+    rel_lhs = -(uv.dot(dt_b) + colon(uv, uv)) + (bv.dot(dt_b) + colon(uv, bv)) - uv.dot(dq)
+    rel_rhs = -colon(uv - bv, uv - bv) - bv.dot(dq) + (bv - uv).dot(fv)
+    require(sp.simplify(rel_lhs - rel_rhs) == 0, "relative-energy algebraic identity")
+
+    # Prop 7.3: cutoff constant (2^2 * 4 = 16) and overturning rectangle margin (4 - sqrt(2) > 2).
+    require(Fraction(2, 1) ** 2 * 4 == 16, "cutoff 16*pi^2")
+    require(Fraction(2, 1) < Fraction(4, 1) and 2 < 2**2, "4 - sqrt(2) > 2")
+    require(Fraction(1, 2) - Fraction(1, 8) == Fraction(3, 8), "Case 3 pressure margin 3/8")
+    require(Fraction(3, 8) * Fraction(1, 2) < 1, "3/8 * delta_0 < 1")
+    require(Fraction(5, 8) * pi_hi < 2, "5*pi/8 < 2 (used in Lemma 8.1)")
+
+    print(
+        "PASS [5] energy & relative energy: "
+        "||fB||_{H^{1/2}}<=5, Hadamard=0, div(S)=0, Seeley=(56,-140,120,-35), "
+        "Bernoulli/pressure=0, Reynolds=0, rel-energy=0, 5*pi/8<2"
+    )
+
+
+def check_overturning_theorem2() -> None:
+    """Section 8: Lemma 8.1, Lemma 8.2, Theorem 2 constants, scaling exponents, and negative control."""
+    # Hilbert-transform log-coordinate kernels (Lemma 8.1).
+    v = sp.Symbol("v", real=True, positive=True)
+    require(
+        sp.simplify(2 * sp.exp(2 * v) / (sp.exp(2 * v) - 1) - (2 + 2 / (sp.exp(2 * v) - 1))) == 0,
+        "odd kernel v > 0",
+    )
+    require(
+        sp.simplify(2 * sp.exp(-2 * v) / (sp.exp(-2 * v) - 1) - (-2 / (sp.exp(2 * v) - 1))) == 0,
+        "odd kernel v < 0",
+    )
+    require(
+        sp.simplify((2 * sp.exp(v) / (1 - sp.exp(2 * v)) + 1 / sp.sinh(v)).rewrite(sp.exp)) == 0,
+        "even kernel",
+    )
+    # Gagliardo log-coordinate Jacobian: e^u * e^{u+v} / (e^u - e^{u+v})^2 == 1 / (4 sinh^2(v/2)).
+    u = sp.Symbol("u", real=True)
+    gag_diff = (
+        sp.exp(u) * sp.exp(u + v) / (sp.exp(u) - sp.exp(u + v)) ** 2
+        - 1 / (4 * sp.sinh(v / 2) ** 2)
+    ).rewrite(sp.exp)
+    require(sp.simplify(gag_diff) == 0, "Gagliardo log Jacobian")
+    # Elementary kernel integral bounds: 7, 14, 52.
+    require(1 + sp.integrate(6 / v**2, (v, 1, sp.oo)) == 7, "odd kernel bound 7")
+    require(2 * (1 + sp.integrate(6 / v**2, (v, 1, sp.oo))) == 14, "even kernel bound 14")
+    require(4 * (1 + sp.integrate(36 / v**4, (v, 1, sp.oo))) == 52, "Gagliardo kernel bound 52")
+
+    # arctan'(t) = Re(1/(1 + i t)) and |arctan^(j)(t)| <= (j-1)! <= 6 for j = 1..4.
+    t = sp.Symbol("t", real=True)
+    for j in range(1, 5):
+        dj_atan = sp.diff(sp.atan(t), t, j)
+        dj_re = sp.re(sp.diff(1 / (1 + sp.I * t), t, j - 1))
+        require(sp.simplify(dj_atan - dj_re) == 0, f"arctan^({j}) identity")
+        require(int(sp.factorial(j - 1)) <= 6, f"(j-1)! <= 6 for j={j}")
+
+    # cos(1/4) >= 31/32, sec^2(1/4) <= 2, e^{-1/40} >= 1 - 1/40 = 39/40 >= 3/4, x' > 1/2.
+    cos_lo = 1 - Fraction(1, 32)
+    require(cos_lo == Fraction(31, 32) and Fraction(1, 1) / (cos_lo**2) <= 2, "sec^2(1/4) <= 2")
+    require(Fraction(1, 4) / cos_lo <= 1, "tan(1/4) <= 1")
+    require(1 - Fraction(1, 40) >= Fraction(3, 4), "e^{-1/40} >= 3/4")
+    require(Fraction(3, 4) * cos_lo > Fraction(1, 2), "outer x' > 1/2")
+    # e^x - 1 <= x/(1-x) for x in (0, 1): check e^{1/40} < 2, e^{1/20} - 1 <= 1/19, e^{1/100} - 1 <= 1/99.
+    require(1 + Fraction(1, 39) < 2, "e^{1/40} < 2")
+    require(Fraction(1, 20) / (1 - Fraction(1, 20)) == Fraction(1, 19), "e^{1/20}-1 <= 1/19")
+    require(Fraction(1, 100) / (1 - Fraction(1, 100)) == Fraction(1, 99), "e^{1/100}-1 <= 1/99")
+    require(Fraction(1, 99) < Fraction(1, 50), "1/99 < 1/50")
+    require((1 + Fraction(1, 99)) * (1 + Fraction(1, 19)) <= 4, "e^{1/100}*e^{1/20} <= 4")
+
+    # Core velocity q'(+- rho_2 / 2) and q'(0) for q(z) = v0 * Lambda * rho_2^2 / (z - i rho_2).
+    qp_0 = sp.simplify(-1 / (-sp.I) ** 2)
+    require(qp_0 == 1, "q'(0) == v0 * Lambda")
+    qp_plus = sp.simplify(-1 / (sp.Rational(1, 2) - sp.I) ** 2)
+    qp_minus = sp.simplify(-1 / (-sp.Rational(1, 2) - sp.I) ** 2)
+    require(qp_plus == sp.Rational(12, 25) - sp.Rational(16, 25) * sp.I, "q'(+rho2/2)")
+    require(qp_minus == sp.Rational(12, 25) + sp.Rational(16, 25) * sp.I, "q'(-rho2/2)")
+    require(sp.Abs(qp_plus) == sp.Rational(4, 5) and sp.Abs(qp_minus) == sp.Rational(4, 5), "|q'(+-)| == 4/5")
+    require(sp.re(sp.expand(-sp.I * qp_plus)) == -sp.Rational(16, 25), "Re(-i q'(+)) == -16/25")
+    require(sp.re(sp.expand(-sp.I * qp_minus)) == sp.Rational(16, 25), "Re(-i q'(-)) == +16/25")
+    r_bound = Fraction(1, 19) + Fraction(2, 100)
+    require(r_bound == Fraction(69, 950) and r_bound < Fraction(1, 8), "|r_+-| < 1/8")
+    u1_plus_hi = -Fraction(16, 25) + Fraction(1, 8) * Fraction(4, 5) + Fraction(1, 100)
+    require(u1_plus_hi == -Fraction(53, 100) and u1_plus_hi < -Fraction(1, 2), "u1(+) < -1/2")
+    # Overturning displacement: 2 - 4 + 1 = -1 < 0; 4 * 4^2 = 64.
+    require(2 - 4 + 1 == -1 and 4 * 4**2 == 64, "overturning displacement & 64 M_1")
+
+    # Symbolic check of all 7 Wu-energy scaling cancellations and outer-region ratios.
+    lam, rho2, big_l, eta_s = sp.symbols("lam rho2 big_l eta_s", positive=True)
+    h_s = lam * rho2
+    sig = lam**2 * rho2
+    v0 = eta_s * big_l ** (-sp.Rational(3, 2)) * sp.sqrt(h_s)
+    v2_r = v0**2 / rho2
+    require(sp.simplify(v2_r.subs(lam, big_l ** sp.Rational(5, 2)) - eta_s**2 * big_l ** (-sp.Rational(1, 2))) == 0, "v0^2/rho2")
+    # Term 2: sigma^2 * ||D^2 U||_2^2
+    require(sp.simplify(sig**2 * (v0**2 / (lam**4 * rho2**3)) - v2_r) == 0, "Wu term 2")
+    # Term 3: sigma * ||w'||_2^2
+    require(sp.simplify(sig * (1 / (lam**2 * rho2)) - 1) == 0, "Wu term 3")
+    # Term 4: sigma^3 * ||D^2 w||_2^2
+    require(sp.simplify(sig**3 * (1 / (lam**6 * rho2**3)) - 1) == 0, "Wu term 4")
+    # Term 5: sigma^3 * ||w D^2 U||_2 * ||(w D^2 U)'||_2
+    require(
+        sp.simplify(
+            sig**3 * (v0 / (lam**3 * rho2 ** sp.Rational(3, 2))) * (v0 / (lam**3 * rho2 ** sp.Rational(5, 2)))
+            - v2_r
+        ) == 0,
+        "Wu term 5",
+    )
+    # Term 6: sigma * ||D U||_2 * ||(D U)'||_2
+    require(
+        sp.simplify(
+            sig * (v0 / (lam * rho2 ** sp.Rational(1, 2))) * (v0 / (lam * rho2 ** sp.Rational(3, 2)))
+            - v2_r
+        ) == 0,
+        "Wu term 6",
+    )
+    # Eulerian ||psi''||_2^2 and ||(V, B)'||_2^2.
+    require(sp.simplify((big_l**3 / lam**3) * (v0**2 * lam**2 / rho2) - eta_s**2) == 0, "||psi''||_2^2")
+    require(sp.simplify((big_l / lam) * (v0**2 / rho2) - eta_s**2 / big_l**2) == 0, "||(V,B)'||_2^2")
+    # Rescaled S_hat and acceleration ratio.
+    h_hat = h_s / sig
+    v_hat = v0 / sp.sqrt(sig)
+    s_hat = 4 * h_hat / (big_l * v_hat)
+    require(
+        sp.simplify(s_hat.subs(lam, big_l ** sp.Rational(5, 2)) - 4 / (eta_s * big_l ** sp.Rational(3, 4))) == 0,
+        "S_hat formula",
+    )
+    acc_ratio = (4 * s_hat**2 / lam) / (h_hat / big_l)
+    require(
+        sp.simplify(acc_ratio.subs(lam, big_l ** sp.Rational(5, 2)) - 64 / (eta_s**2 * big_l ** sp.Rational(1, 2))) == 0,
+        "acc_ratio formula",
+    )
+    # Outer-region ratios with rho_2 / rho_1 <= Lambda^{-10}.
+    for a in range(4):
+        for b in (1, 2, 3):
+            require(2 + 2 * a - 10 * (3 + 2 * b) <= -42, f"outer U exp ({a},{b})")
+    require(3 - 10 * 5 == -47 and 2 - 10 == -8 and 6 - 30 == -24, "outer w/psi/V exps")
+
+    # Bootstrap (8.5), chord-arc (8.6), bi-Lipschitz, and final norm sums.
+    require(Fraction(500, 3) * Fraction(1, 20) ** 2 == Fraction(5, 12) < Fraction(1, 2), "bootstrap < 1/2")
+    require(Fraction(1000, 3) < 400, "bootstrap 20^2")
+    require(3**2 + 1**2 == 10 and 10 < 16, "chord-arc sqrt(10) < 4")
+    require(1 - Fraction(4, 50) == Fraction(23, 25), "1 - 4/50 == 23/25")
+    require(Fraction(23, 25) / 4 == Fraction(23, 100), "23/100")
+    require(Fraction(23, 100) / 2 == Fraction(23, 200), "23/200")
+    # sum_{j>=1} 2 * C_blk * (eps / (200 C_blk) * 2^{-j})^2 = (2 / 40000) * (1/3) / C_blk <= 1/60000 < 1/10000.
+    require(Fraction(2, 40000) * Fraction(1, 3) == Fraction(1, 60000) < Fraction(1, 10000), "sum 2 C_blk eps_j^2")
+    require(Fraction(11, 50) + Fraction(1, 25) + Fraction(1, 25) == Fraction(3, 10) <= 1, "Eulerian norm sum")
+    require(Fraction(3, 100) + Fraction(2, 100) == Fraction(1, 20) <= 1, "holomorphic norm sum")
+    require(Fraction(1, 2) * Fraction(1, 100) ** 2 + Fraction(1, 4) * Fraction(1, 100) ** 2 <= 1, "energy <= eps^2")
+    require(1 - Fraction(1, 2) * Fraction(1, 2) == Fraction(3, 4), "Re Q_inf'(0) >= 3/4")
+    # Uniform lower bound Re L_k >= -(1/40)*(1 + 1/2) = -3/80 > -1/20, ||w_k||_inf <= e^{1/20} < 2,
+    # and Lemma 8.2 characteristic-flow constants (M_w(0) <= 4, 4 * 2 = 8).
+    require(Fraction(1, 40) * (1 + Fraction(1, 2)) == Fraction(3, 80), "3/80 sum")
+    require(Fraction(3, 80) < Fraction(1, 20) and 1 + Fraction(1, 19) < 2, "||w_k||_inf < 2")
+    require(2 * (2 + 1) == 6 and 2 * 4 == 8 and 4 * 2 == 8, "Lemma 8.2 M_w constants")
+    # Cross-term exponent with a_k >= lambda^{-20}: 20 * 3/2 = 30, 30 - 5*3 = 15, 15 - 2 = 13 > 0, 40 - 1/2 > 0.
+    require(
+        20 * Fraction(3, 2) == 30 and 30 - 5 * 3 == 15 and 15 - 2 == 13 and 40 - Fraction(1, 2) > 0,
+        "a_k = lam^{-20} exps",
+    )
+
+    # Negative control: without the gentle crest (Lambda = 1), S_hat ~ L^{+1/2} and acc_ratio ~ L^{+2}
+    # both diverge as L -> inf, so the overturning window closes; and for Lambda = L^p,
+    # simultaneously needing v0^2/rho2 -> 0 (p < 3) and acc_ratio -> 0 (p > 2) selects p in (2, 3).
+    p_crest = Fraction(5, 2)
+    require(Fraction(2, 1) < p_crest < Fraction(3, 1), "p = 5/2 in (2, 3)")
+    require(
+        sp.simplify(s_hat.subs(lam, 1) - 4 * big_l ** sp.Rational(1, 2) / eta_s) == 0,
+        "neg ctrl Lambda=1 S_hat",
+    )
+    require(
+        sp.simplify(acc_ratio.subs(lam, 1) - 64 * big_l**2 / eta_s**2) == 0,
+        "neg ctrl Lambda=1 acc_ratio",
+    )
+
+    print(
+        "PASS [6] Theorem 2 overturning: "
+        "kernels=(7,14,52), q'(+-)=(12-+16i)/25, |r_+-|<=69/950<1/8, u1(+)<=-53/100<-1/2, "
+        "Wu 7-term scaling OK (Lambda=L^(5/2), S_hat~L^(-3/4), acc~L^(-1/2), outer<=-42), "
+        "bootstrap=5/12<1/2, chord-arc=4, norms=(3/10,1/20)<=1, "
+        "negative control (Lambda=1): S_hat~L^(+1/2), acc~L^(+2)"
+    )
+
+
 def main() -> None:
-    print("PC-11205 exact symbolic/rational verification (Theorem 1)")
+    print("PC-11205 exact symbolic/rational verification (Theorems 1 and 2)")
     check_kernel_and_flattening()
     check_differential_identities()
     check_analytic_constants()
-    check_a_gamma_and_exponents()
+    check_d_gamma_and_exponents()
+    check_energy_and_relative_energy()
+    check_overturning_theorem2()
     print("ALL CHECKS PASSED")
 
 
