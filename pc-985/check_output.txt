@@ -1,0 +1,29 @@
+PC-985 standalone certified verifier (arb prec = 256 bits)
+[1] Exact symbolic and rational identities
+  PASS: all symbolic and exact rational identities verified.
+[2] Certified elementary constants (Lemma for S^(2), W_2, Corollary 2c)
+  pi/2 + log(2) = [2.26394350735 +/- 4.85e-12] < 3
+  64 e^{-3} = [3.18637237554 +/- 3.30e-12] < 4; (64/27)(6/e)^3 = [25.4909790043 +/- 4.64e-11] < 26
+  2 log(1+sqrt(2)) = [1.76274717404 +/- 9.15e-13] > 1; 2 log(1+sqrt(2)) tan(1/2) = [0.962993170143 +/- 3.42e-13] < 1 < pi/2 = [1.57079632679 +/- 4.90e-12]
+[3] Theorem 1 monotonicity thresholds and certified bounds on (0, 1/25]
+  At eps_0 = 1/25:
+    x_0                 = [3.18309886184 +/- 2.10e-12]
+    delta_t             = [0.00265537535628 +/- 1.24e-15]
+    V(eps_0)            = [3.27892659218 +/- 3.29e-12]
+    eps^2 (Q0_M - Q0_N) >= [0.408250376408 +/- 4.52e-13]  (> 2/5)
+    eps^2 (Qg_M - Qg_N) <= [-0.114760749110 +/- 1.85e-13]  (< -11/100)
+    R_M / eps^2         <= [6.26043634079 +/- 6.33e-14]
+    (R_M + R_N) / eps^2 <= [166.226358550 +/- 2.71e-10]  (< 180)
+    R_M + R_N           <= [0.265962173680 +/- 4.33e-13]
+  eps = 1/30 : eps^2 dQ0 >= [0.42935102 +/- 3.77e-9], eps^2 dQg <= [-0.11878080 +/- 1.24e-9], (R_M+R_N)/eps^2 <= [49.046666 +/- 4.25e-7]
+  eps = 1/50 : eps^2 dQ0 >= [0.45848220 +/- 1.43e-9], eps^2 dQg <= [-0.12185872 +/- 4.58e-9], (R_M+R_N)/eps^2 <= [26.016770 +/- 2.33e-7]
+  eps = 1/100: eps^2 dQ0 >= [0.47938865 +/- 2.99e-9], eps^2 dQg <= [-0.12359064 +/- 2.25e-9], (R_M+R_N)/eps^2 <= [25.917962 +/- 3.15e-7]
+[4] Certified ball-arithmetic consistency checks
+  Gaussian eps=1/25 c=1: W_g = [312.5000000000000 +/- 1e-18] (tail < [1.336e-53 +/- 6.44e-58], trunc = [312.50000 +/- 1e-10], err_bd = [2.35382e-34 +/- 1.89e-40])
+  Gaussian eps=1/25 c=3/2: W_g = [234.3750000012968 +/- 2.06e-14] (tail < [2.003e-53 +/- 7.04e-58], trunc = [234.37500 +/- 1e-10], err_bd = [1.97623e-8 +/- 1.54e-14])
+  sech a=1/10 h=2   : K_g = [0.312115628982 +/- 4.52e-13], |closed-int| < 10^-40, Im W(h+i*pi) = [2.742655360 +/- 2.36e-10] > 0
+  sech a=1/2  h=3/2 : K_g = [0.412667449058 +/- 7.50e-15], |closed-int| < 10^-40, Im W(h+i*pi) = [2.196744256 +/- 1.83e-10] > 0
+  sech a=1/2  h=1/10: K_g = [0.950635203223 +/- 4.27e-14], |closed-int| < 10^-40, Im W(h+i*pi) = [2.322142821 +/- 4.30e-10] > 0
+  2x2 check: S_rel = [0.13761250218398 +/- 3.37e-15], S^(2)/k_g = [0.016798571277068 +/- 4.74e-16] (both match resolvent within 10^-38)
+  2x2 parallel-sum sandwich: PASS
+ALL 164 CHECKS PASSED.

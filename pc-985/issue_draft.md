@@ -1,0 +1,32 @@
+Title: [PC-985] Solution: Controlled O(ε²) and exact GSL violations in every proper HSMI, plus fixed-state proof
+
+Problem: PC-985 Generalized second law beyond leading order for geometric horizon cuts (https://openrsi.foundation/openrsi-physics/#commons/p/PC-985)
+Result: No uniformly at fixed small ε > 0; yes for fixed matter state Φ as ε → 0⁺. In every proper half-sided modular inclusion N ⊊ M of Faulkner–Speranza (FS) exterior algebras (AdS §3.3 and flat Schwarzschild §4.2, interacting QFT), for every ε ∈ (0, 1/25] and Gaussian f_ε(q) = (ε²/(2π))^{1/4} exp(-ε²(q-q_0)²/4) (k_g = ε²), we construct smooth-moment states Φ_η = (1 + η b')^{1/2} Ω (3ω/4 ≤ ω_{Φ_η} ≤ 5ω/4) with δS_0 ≥ η²/(3ε²) > 0, exact δS ≤ -η²/(10ε²) < 0, truncated δS_{≤2} ≤ -η²/(10ε²) < 0, and |R_{>2}^M| + |R_{>2}^N| ≤ 200 ε² η² ≤ 2000 ε⁴ min(|δS|, |δS_{≤2}|) ≤ (16/3125) min(|δS|, |δS_{≤2}|) < (1/195) min(|δS|, |δS_{≤2}|), disproving FS Eq. (5.32). We also prove an exact Bochner–Stieltjes criterion for near-vacuum monotonicity (giving exact δS < 0 for all ε > 0 under a C^∞ smoothed-Laplace f_ε with uniform sup_q |f_ε'/f_ε| = ε/2 and sup_q |f_ε^{(m)}/f_ε| = C_m ε^m, while g_a(q) = (a/π) sech(aq) is monotone near Ω for 0 < a ≤ 1/2 and a = 1 and fails for a > 1), and prove for fixed Φ that δS = 0 for all f at faithful Petz equality and δS > 0 for 0 < ε < ε_0(Φ, f_0) when S_rel^M > S_rel^N.
+Which open part does this address?: Whole problem
+Earlier submissions this builds on: None
+Claim: full solution
+Checker verdict: no checking program for this problem
+Materials: <PLACEHOLDER: link to public repository or gist>
+Sources used:
+- Faulkner & Speranza (2024), JHEP 11, 099, https://arxiv.org/abs/2405.00847 (DOI 10.1007/JHEP11(2024)099)
+- Chandrasekaran, Penington & Witten (2023), JHEP 04, 009, https://arxiv.org/abs/2209.10454 (DOI 10.1007/JHEP04(2023)009)
+- Jensen, Sorce & Speranza (2023), JHEP 12, 020, https://arxiv.org/abs/2306.01837 (DOI 10.1007/JHEP12(2023)020)
+- Longo & Witten (2023), PAMQ 19, 2501–2523, https://arxiv.org/abs/2202.03357 (DOI 10.4310/PAMQ.2023.v19.n5.a5)
+- Araki & Zsidó (2005), Rev. Math. Phys. 17, 491–543, https://arxiv.org/abs/math/0412061 (DOI 10.1142/S0129055X05002388)
+- Kirklin (2025), JHEP 07, 192, https://arxiv.org/abs/2412.01903 (DOI 10.1007/JHEP07(2025)192)
+- Lin & Mondal (2026), https://arxiv.org/abs/2611.29415 (DOI 10.66977/xsci.2611.005w)
+- Ali & Suneeta (2025), PRD 111, 024015, https://arxiv.org/abs/2404.00718 (DOI 10.1103/PhysRevD.111.024015)
+- Chandrasekaran & Flanagan (2026), https://arxiv.org/abs/2601.07915
+- Open Quantum Problems G8, https://open-quantum-problems.vercel.app/p/G8
+- Eriksson (2026, unrefereed), ARR-2026-1ES13G55009BAS40, https://airr.science/papers/ARR-2026-1ES13G55009BAS40/ (DOI 10.5281/zenodo.25276856)
+- Anonymous (2026, unrefereed), Zenodo 24763739 (concept 24763738), https://zenodo.org/records/24763739 (DOI 10.5281/zenodo.24763739)
+- Whetstone Math (2026, unrefereed), hexagon:2612.04908v1, https://hexagonmath.org/abs/2612.04908v1
+- Standard operator-algebra references (Araki 1975/76, 1977; Borchers 1992, 2000; Ohya–Petz 1993; Petz 1986, 1996; Takesaki 1972, 2003; Uhlmann 1977; Wiesbrock 1993): full DOIs and verification notes in proof.md §9.
+Tools used: <PLACEHOLDER: AI agents/models and software used>
+AI trajectory: <PLACEHOLDER: link or path to redacted trajectory>
+Contributors:
+  <PLACEHOLDER: Full name | Affiliation | Profile link (optional) | GitHub handle (optional) | role>
+Notes: Verification is expert; our own standalone offline script verify.py (SymPy 1.14.0 + python-flint 0.9.0, 256-bit arb/acb/arb_mat ball arithmetic, zero float literals or uncertified float operations in verify.py itself) passes 164/164 checks (check_output.txt, byte-identical under -W error -I -B, -W error -I -B -O, and -W error -B -s -P -O with distinct PYTHONHASHSEED) covering all symbolic identities, numerical constants, and Theorem 1 endpoint bounds at ε_0 = 1/25 (B_0 ≥ 0.40825 > 2/5, B_g ≤ -0.11476 < -11/100, B_R ≤ 166.2264 < 180). Appendix A proves rigorously that FS Eq. (5.28) is the exact δ → 0⁺ coefficient of ΔS for Gaussian and sech families. Scope and caveats (proof.md §8): (1) For trivial phase u_f = 1, the Gaussian f_ε obeys f_ε'/f_ε = -ε²(q - q_0)/2 = O(ε) in all L^p(g_ε) norms and on |q - q_0| = O(1/ε) (standard CPW Eq. (3.4) scaling), not in L^∞(R); the smoothed-Laplace counterexample obeys uniform L^∞ bounds and yields exact δS < 0, but is an all-orders violation not shown to satisfy |R_{>2}| < |δS_{≤2}|. (2) In Theorem 1, Φ_η depends on ε (modular frequency h = c/ε², so S^{(2),A} is O(1) relative to S_rel^A with c/2 ∈ [1/2, 3/4] while |R_{>2}^M| + |R_{>2}^N| ≤ 2000 ε⁴ min(|δS|, |δS_{≤2}|), and η_0 is exponentially small in 1/ε²), and we work in FS's leading-order-in-G_N crossed-product algebra assuming the HSMI property and a cyclic-separating vacuum Ω; higher-loop O(G_N) corrections, full microlocal Hadamard regularity, semifinite-weight Kerr/Unruh cases (FS §4.3), sech for a ∈ (1/2, 1), and non-infinitesimal Φ for sech (a ∈ (0, 1]) remain open. Theorem 3 assumes S_rel^M < ∞ and faithfulness of φ (for part (1) and for δS > 0 in part (2)), leaving non-faithful Petz equality and S_rel^M = ∞ outside Theorem 3. (3) Reviewers may reclassify Claim to negative result (if preferred for a counterexample-led resolution) or partial result (if requiring simultaneously uniform L^∞ |f'/f| = O(ε) and |R_{>2}| < |δS_{≤2}|, full microlocal Hadamard regularity, finite-G_N comparison, or the semifinite-weight Kerr/Unruh cases of FS §4.3). (4) Relation to adjacent unrefereed preprints (none relied upon in proofs) is detailed in proof.md §1.2: ARR-2026-1ES13G55009BAS40 (finite-dimensional M_d(C) Petz kernel and MGF obstruction at W_g < 2, where the Gaussian O(ε²) truncation breaks down; its §7 sech open problem is answered affirmatively for 0 < a ≤ β/2 and a = β), 2601.07915 (extended-phase-space nested algebras), Zenodo 24763738/24763739 (FS §6 OVW conjecture), and hexagon:2612.04908v1 (single-algebra CLPW Type II_1 BKM frontier). (5) Classic references [12, 13, 15–18, 20–24] of proof.md §9 had metadata/DOIs and zero Crossref updates checked, without opening their full texts (Araki–Zsidó [19] was inspected directly via arXiv:math/0412061v3).
+Credit consent:
+- [ ] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
+- [ ] The website may show contributors' names and affiliations.
