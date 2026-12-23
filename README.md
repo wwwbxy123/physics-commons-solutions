@@ -8,3 +8,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90638/` — PC-90638 (3+1 fermionic system with point interactions)
 - `pc-90639/` — PC-90639 (nematic order of hard rods on the square lattice)
 - `pc-90645/` — PC-90645 (3D BCC toric code Sweep Decoder threshold)
+- `pc-90615/` — PC-90615 (critical value of the one-dimensional contact process, λ_c ≥ 1.62)
