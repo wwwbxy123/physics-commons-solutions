@@ -1,0 +1,6 @@
+[PASS] 1. Euler, vorticity, pressure, symmetry, and Taylor identities
+[PASS] 2. Littlewood-Paley supports, Bony partition, and geometric sums
+[PASS] 3. Zygmund transform, dyadic constants, and sample moduli
+[PASS] 4. Axisymmetric-without-swirl kernels, F'(0), and L=8 constants
+[PASS] 5. Harmonic-polynomial constructions Q_4, Q_5, Q_3, and tilde_Q_4
+ALL CHECKS PASSED (1484 exact checks).
