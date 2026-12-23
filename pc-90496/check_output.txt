@@ -1,0 +1,153 @@
+PC-90496 verify.py | prec=200 | python=3.13.18 | sympy=1.14.0 | flint=0.9.0
+--- Section 2: Beurling algebra A_3, Psi_0, and E ---
+[PASS] L2.1 submultiplicative weight: simplified=0
+[PASS] L2.1 tame cubic SOS identity: simplified=0
+[PASS] L2.2 beta - 1/(1+eps) = eps/(2(1+eps)): simplified=0
+[PASS] L2.2 1 - beta = eps/(2(1+eps)): simplified=0
+[PASS] L2.2 beta*(pi/2 + theta_b) = pi/2 - pi*(1-beta)/4: simplified=0
+[PASS] L2.2 |sin arg(1+xi)| <= |xi| exact SOS: simplified=0
+[PASS] L2.2 (5/2)/(1/2) == 5 and 1+4 == 5
+[PASS] L2.2 tail exponent eps/(1+eps) - 1 = -1/(1+eps): simplified=0
+[PASS] L2.3 U_K geometry (1/4 < 3/8, 5/16 < 3/8, 1/4 < 5/16, 1 < 5/4 < 3/2)
+[PASS] L2.3 |1 - iq|^2 identity: simplified=0
+[PASS] L2.3 2(1+r^2) - (1+r)^2 = (r-1)^2: simplified=0
+[PASS] L2.3 16(1+t^5) - (1+t)^5 SOS: simplified=0
+[PASS] L2.3 d^0/dx^0 (1-ix)^(-2): simplified=0
+[PASS] L2.3 d^1/dx^1 (1-ix)^(-2): simplified=0
+[PASS] L2.3 d^2/dx^2 (1-ix)^(-2): simplified=0
+[PASS] L2.3 d^3/dx^3 (1-ix)^(-2): simplified=0
+[PASS] L2.3 d^4/dx^4 (1-ix)^(-2): simplified=0
+[PASS] L2.3 d^5/dx^5 (1-ix)^(-2): simplified=0
+[PASS] L2.3 int_R (1+|x|)^(-3) dx = 1: simplified=0
+[PASS] L2.3 int_0^inf (1+t)^(-2) dt = 1: simplified=0
+[PASS] L2.3 (1/pi) int_{|xi|<=3} dA/|xi| = 6: simplified=0
+[PASS] L2.3 Laplace-to-Cauchy antiderivative: simplified=0
+[PASS] L2.3 Laplace-to-Cauchy Re(i(q-x)) = -y0: simplified=0
+[PASS] L2.3 Laplace-to-Cauchy decay at +inf: simplified=0
+[PASS] L2.3 Laplace-to-Cauchy kernel sign: simplified=0
+[PASS] L2.3 16/(2*pi) = 8/pi
+[PASS] L2.3 dbar F_A cancellation: simplified=0
+--- Section 3: Free Bessel Green's function and Laplace kernel ---
+[PASS] Eq (3.1) indicial identity: simplified=0
+[PASS] Eq (3.1) J_lam ODE (order 8): simplified=0
+[PASS] L3.1 cos(al)-cos(th) = 2(sin^2(th/2)-sin^2(al/2)): simplified=0
+[PASS] L3.1 2(cosh(u0+v)-cosh(u0)) = 4 sinh(u0+v/2) sinh(v/2): simplified=0
+[PASS] L3.1 1 + sqrt(2) < 3: lhs=[2.41421356237 +/- 3.10e-12] < rhs=3.00000000000
+[PASS] L3.1 sqrt(2*pi/5) < 2: lhs=[1.12099824328 +/- 4.15e-13] < rhs=2.00000000000
+[PASS] L3.1 2 < e^2/2: lhs=2.00000000000 < rhs=[3.69452804947 +/- 4.68e-12]
+[PASS] L3.1 e^2/2 < cosh(2): lhs=[3.69452804947 +/- 4.68e-12] < rhs=[3.76219569108 +/- 3.64e-12]
+[PASS] L3.1 1 + (1/6)/(1 - 1/20) = 67/57
+[PASS] L3.1 67/57 < sqrt(2): lhs=[1.17543859649 +/- 1.23e-12] < rhs=[1.41421356237 +/- 3.10e-12]
+[PASS] L3.1 sinh(1) < 67/57: lhs=[1.17520119364 +/- 3.81e-12] < rhs=[1.17543859649 +/- 1.23e-12]
+[PASS] L3.1 factorial ratio (2n+2)(2n+3) >= 20 for n>=1
+[PASS] L3.1 sqrt(6) < 3: lhs=[2.44948974278 +/- 3.18e-12] < rhs=3.00000000000
+[PASS] L3.1 3 * 4^3 = 192
+[PASS] L3.1 int_{-1}^0 log(18/(1+x)) dx = log(18) + 1: simplified=0
+[PASS] L3.1 int_0^1 log(18)/sqrt(1-x) dx = 2 log(18): simplified=0
+[PASS] L3.1 int_1^2 ((1/2)log(81/(z-1))+1) dz = log(9) + 3/2: simplified=0
+[PASS] L3.1 int_2^inf z^(-3/2) dz = sqrt(2): simplified=0
+[PASS] L3.1 (2/pi) int_2^inf z^(-3) dz = 1/(4*pi): simplified=0
+[PASS] L3.1 int_0^inf v^(-1/2) e^(-5v/2) dv = sqrt(2*pi/5): simplified=0
+[PASS] L3.1 int_1^inf e^(-5v/2) dv < 1: lhs=[0.0328339994496 +/- 4.05e-14] < rhs=1.00000000000
+[PASS] L3.1 1 + x = ((r+rp)^2 - tau^2)/(2 r rp): simplified=0
+[PASS] L3.1 z - 1 = (tau^2 - (r+rp)^2)/(2 r rp): simplified=0
+[PASS] L3.1 16*sqrt(2) and 54*sqrt(2) coefficients
+[PASS] L3.2 16*e^(-2) < 3: lhs=[2.16536453179 +/- 4.20e-12] < rhs=3.00000000000
+[PASS] L3.2 2*e^(-1) < 3: lhs=[0.735758882343 +/- 1.16e-13] < rhs=3.00000000000
+[PASS] L3.2 (d_r R1)^2 + r^(-2)(d_al R1)^2 = 1: simplified=0
+[PASS] L3.2 L1(R1^2) = 4: simplified=0
+[PASS] L3.2 (d_r R2)^2 - r^(-2)(d_u R2)^2 = 1: simplified=0
+[PASS] L3.2 L2(R2^2) = 4: simplified=0
+[PASS] L3.2 d_r^2(r^(1/2) h) identity: simplified=0
+[PASS] L3.2 Poisson kernel decomposition: simplified=0
+[PASS] L3.2 w'(pi + i u0) = 2 i sinh(u0): simplified=0
+[PASS] L3.2 contour identity (nu=5/2, u0=1/2): 0_in_diff=True, |diff|<[1.00000e-25 +/- 3e-35]
+[PASS] L3.1 q_nu bound (nu=5/2, u0=1/2): lhs=[0.288406402066 +/- 4.41e-13] < rhs=[4.22655029718 +/- 3.39e-12]
+[PASS] L3.2 contour identity (nu=sqrt(33)/2, u0=3/5): 0_in_diff=True, |diff|<[1.00000e-25 +/- 3e-35]
+[PASS] L3.1 q_nu bound (nu=sqrt(33)/2, u0=3/5): lhs=[0.154368053568 +/- 3.60e-13] < rhs=[4.03966853596 +/- 2.52e-12]
+[PASS] L3.2 contour identity (nu=sqrt(41)/2, u0=4/5): 0_in_diff=True, |diff|<[1.00000e-25 +/- 3e-35]
+[PASS] L3.1 q_nu bound (nu=sqrt(41)/2, u0=4/5): lhs=[0.0544087793416 +/- 3.28e-14] < rhs=[3.74041584681 +/- 4.84e-12]
+[PASS] L3.2 contour identity (nu=3, u0=1): 0_in_diff=True, |diff|<[1.00000e-25 +/- 3e-35]
+[PASS] L3.1 q_nu bound (nu=3, u0=1): lhs=[0.0315805274752 +/- 2.68e-14] < rhs=[3.50247331300 +/- 3.28e-12]
+[PASS] L3.2 contour identity (nu=sqrt(33)/2, u0=2): 0_in_diff=True, |diff|<[1.00000e-25 +/- 3e-35]
+[PASS] L3.1 q_nu bound z>=2 (nu=sqrt(33)/2, u0=2): lhs=[0.00118855693428 +/- 2.55e-15] < rhs=[0.0375582934299 +/- 2.54e-14]
+[PASS] L3.2 g == G_nu^free (nu=5/2): 0_in_diff=True, |diff|<[1.00000e-25 +/- 3e-35]
+[PASS] L3.2 J_nu == scaled I_nu (nu=5/2): 0_in_diff=True, |diff|<[1.00000e-25 +/- 3e-35]
+[PASS] L3.2 g == G_nu^free (nu=sqrt(33)/2): 0_in_diff=True, |diff|<[1.00000e-25 +/- 3e-35]
+[PASS] L3.2 J_nu == scaled I_nu (nu=sqrt(33)/2): 0_in_diff=True, |diff|<[1.00000e-25 +/- 3e-35]
+[PASS] L3.2 g == G_nu^free (nu=sqrt(41)/2): 0_in_diff=True, |diff|<[1.00000e-25 +/- 3e-35]
+[PASS] L3.2 J_nu == scaled I_nu (nu=sqrt(41)/2): 0_in_diff=True, |diff|<[1.00000e-25 +/- 3e-35]
+[PASS] L3.1 |p_nu(-9/10)| < bound: lhs=[0.515242298144 +/- 3.05e-13] < rhs=[6.61187801666 +/- 3.21e-12]
+[PASS] L3.1 |p_nu(-1/2)| < bound: lhs=[0.258309238572 +/- 3.40e-13] < rhs=[4.56267802175 +/- 3.10e-13]
+[PASS] L3.1 |p_nu(0/1)| < bound: lhs=[0.389782707954 +/- 1.69e-13] < rhs=[3.68013562114 +/- 9.16e-13]
+[PASS] L3.1 |p_nu(3/4)| < bound: lhs=[0.182118323203 +/- 3.07e-13] < rhs=[2.96761067008 +/- 1.58e-12]
+--- Section 4: Radial background and Krein matching ---
+[PASS] S4 centrifugal identity mu_l^2 - 1/4: simplified=0
+[PASS] S4 l=1 mu_1^2 - 1/4 = c_d: simplified=0
+[PASS] S4 nu_l^2 identity: simplified=0
+[PASS] S4 nu_3^2 = 2d + 17/4: simplified=0
+[PASS] S4 nu_3^2(d=2) = 33/4 > 25/4 = (5/2)^2
+[PASS] L4.1 (4/3)^4 = 256/81 > 3
+[PASS] L4.1 e < 3: lhs=[2.71828182846 +/- 9.55e-13] < rhs=3.00000000000
+[PASS] L4.1 e^(1/4) - 1 < 1/3: lhs=[0.284025416688 +/- 2.59e-13] < rhs=[0.333333333333 +/- 3.34e-13]
+[PASS] L4.1 (1/2) e^(1/4) < 2/3: lhs=[0.642012708344 +/- 1.30e-13] < rhs=[0.666666666667 +/- 3.34e-13]
+[PASS] L4.1 gamma_l > 1/2 - 1/10 = 2/5 and 2/(2/5) = 5
+[PASS] L4.1(3) scaling identity at r<=1/2<=rp: simplified=0
+[PASS] L4.1(4) gamma_l identity: simplified=0
+[PASS] L4.1 certified d=2 resonance and l=3: V*=[4.6909984 +/- 3.54e-8], m3_in=[2.8754689 +/- 2.59e-8], gamma3=[0.91351605 +/- 3.41e-9]
+[PASS] L4.1 certified d=3 resonance and l=3: V*=[7.5279296 +/- 1.66e-8], m3_in=[3.0903844 +/- 2.67e-8], gamma3=[0.90455008 +/- 6.50e-10]
+[PASS] L4.1 certified d=4 resonance and l=3: V*=[10.961091 +/- 3.35e-7], m3_in=[3.2846863 +/- 1.05e-8], gamma3=[0.89781233 +/- 5.93e-11]
+[PASS] L4.1 certified d=5 resonance and l=3: V*=[14.978747 +/- 3.33e-7], m3_in=[3.4629380 +/- 4.93e-8], gamma3=[0.89245072 +/- 1.23e-9]
+[PASS] L4.1 certified d=6 resonance and l=3: V*=[19.572249 +/- 3.34e-7], m3_in=[3.6282501 +/- 3.35e-8], gamma3=[0.88801167 +/- 3.27e-9]
+[PASS] L4.1 certified d=10 resonance and l=3: V*=[43.588776 +/- 4.40e-7], m3_in=[4.1972415 +/- 1.42e-8], gamma3=[0.87539800 +/- 3.59e-9]
+[PASS] L4.2 G_1^D exterior Laplace transform: simplified=0
+[PASS] L4.2 H_nu Fubini sign: simplified=0
+[PASS] L4.2 1 + Delta_tilde * g_tilde = gamma + rho: simplified=0
+[PASS] L4.2 arithmetic constants (3/8, 3/10, 1/2, 40, 160)
+--- Section 5: Angular decomposition ---
+[PASS] L5.1(2) alpha_d = 4/(d+2): simplified=0
+[PASS] L5.1(2) exact Gaussian alpha_2
+[PASS] L5.1 Delta H_{l,m} = 0 (d=2, odd l<=7)
+[PASS] L5.1(1) exact 3-term P_+ expansion (d=2, l' in (1, 3, 5))
+[PASS] L5.1(2) exact Gaussian alpha_3
+[PASS] L5.1 Delta H_{l,m} = 0 (d=3, odd l<=7)
+[PASS] L5.1(1) exact 3-term P_+ expansion (d=3, l' in (1, 3, 5))
+[PASS] L5.1(2) exact Gaussian alpha_4
+[PASS] L5.1 Delta H_{l,m} = 0 (d=4, odd l<=7)
+[PASS] L5.1(1) exact 3-term P_+ expansion (d=4, l' in (1, 3, 5))
+[PASS] L5.1(2) exact Gaussian alpha_5
+[PASS] L5.1 Delta H_{l,m} = 0 (d=5, odd l<=7)
+[PASS] L5.1(1) exact 3-term P_+ expansion (d=5, l' in (1, 3))
+[PASS] L5.1(2) exact Gaussian alpha_6
+[PASS] L5.1 Delta H_{l,m} = 0 (d=6, odd l<=7)
+[PASS] L5.1(1) exact 3-term P_+ expansion (d=6, l' in (1, 3))
+--- Sections 6 & 7: Fixed point, Krein C^1 matching, and Corollary 1.2 ---
+[PASS] Eq (6.1) 2(1+t) - (2+t/2) = 3t/2: simplified=0
+[PASS] Eq (6.3) 2*mu*(r-1) = 2*(mu*r-1) + 2*(1-mu): simplified=0
+[PASS] L6.1 arithmetic constants
+[PASS] L6.2 (I+Bm)S1 - ((I+Bm+Bp1)S1 - Bp1*S1): simplified=0
+[PASS] L6.2 S(h1) - S(h2) telescoping: simplified=0
+[PASS] L6.2 azimuthal selection rules
+[PASS] L6.2 C_3 for r_{+-}: 16 + 4(1+3R0) = 4(5+3R0): simplified=0
+[PASS] L6.2 C_4 algebra: simplified=0
+[PASS] L6.2 (3 - 2*mu)^3 <= 27 and 2*(2 + 2) = 8
+[PASS] Eq (7.1) 2 * 2^3 = 16 and 5/2 - 3 = -1/2
+[PASS] Thm 1.1 det(M) == mu^2 * alpha_d * c_- * E * (phi_hat - h_hat): simplified=0
+[PASS] Thm 1.1 l=1 exterior Wronskian = -1: simplified=0
+[PASS] Thm 1.1 l=1 derivative jump = W*c_a - (I_in + I_out): simplified=0
+[PASS] Thm 1.1 l>=3 Krein u(1+) - u(1-) = 0: simplified=0
+[PASS] Thm 1.1 l>=3 Krein u'(1+) - u'(1-) = 0: simplified=0
+[PASS] Thm 1.1 radial Laplacian conjugation: simplified=0
+[PASS] Thm 1.1 r->0 cutoff exponent (d/2+1) + (d/2-2) = d-1: simplified=0
+[PASS] Cor 1.2(1) 2*gamma*(1+eps) = 1: simplified=0
+[PASS] Cor 1.2(2) 1/q + 1/r = 1/2: simplified=0
+[PASS] Cor 1.2(2) 1/r + 1/r' = 1: simplified=0
+[PASS] Cor 1.2(2) 1/r' = 1/2 + 1/q: simplified=0
+[PASS] Cor 1.2(2) q - (d/2 + 1/2) = (d+1)/2 > 0: simplified=0
+[PASS] Cor 1.2(2) (2*pi)^(d*(1/r-1/2)) < 1 (d=2): lhs=[0.293683865497 +/- 3.87e-13] < rhs=1.00000000000
+[PASS] Cor 1.2(2) (2*pi)^(d*(1/r-1/2)) < 1 (d=3): lhs=[0.251979435538 +/- 3.81e-13] < rhs=1.00000000000
+[PASS] Cor 1.2(2) (2*pi)^(d*(1/r-1/2)) < 1 (d=4): lhs=[0.229856137905 +/- 3.13e-14] < rhs=1.00000000000
+[PASS] Cor 1.2(2) (2*pi)^(d*(1/r-1/2)) < 1 (d=5): lhs=[0.216197222230 +/- 3.55e-13] < rhs=1.00000000000
+[PASS] Cor 1.2(2) (2*pi)^(d*(1/r-1/2)) < 1 (d=6): lhs=[0.206940658696 +/- 4.27e-13] < rhs=1.00000000000
+Summary: 145 passed, 0 failed | elapsed=45.573 s
+VERIFIED
