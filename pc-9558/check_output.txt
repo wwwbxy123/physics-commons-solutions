@@ -1,0 +1,7 @@
+[PASS] 1. Bogovskii, linearized constraints, Green identities, and moment pairings
+[PASS] 2. Isotropic Schwarzschild, boost ADM (E, P), Gauss-Codazzi, and logarithmic bend
+[PASS] 3. Conformal formulas, cushions (I_c/pi <= 10271/125 < 96), Plummer end, and dust ball
+[PASS] 4. GNC formulas, two-sided collar rescaling, and mollification identities
+[PASS] 5. Schoen-Yau identity (3 non-flat jets), Jang barriers, and Young/Kato SOS
+[PASS] 6. Dong-Song constants (A0_upper = 11290752000000/7 < 2000000000000) and delta/area budget
+ALL 6 VERIFICATION SUITES PASSED
