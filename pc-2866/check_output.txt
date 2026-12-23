@@ -1,0 +1,5 @@
+[PASS] Suite 1 (parameters): 1489 checks, grid_cases=75, ex3_denom=1296000000
+[PASS] Suite 2 (constants): 738 checks
+[PASS] Suite 3 (identities): 314 checks
+[PASS] Suite 4 (examples): 135 checks
+ALL CHECKS PASSED: total=2676
