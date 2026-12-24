@@ -1,0 +1,5 @@
+PC-90721 verification (single-threaded, deterministic)
+[Part A: certified 200-bit arb] 108/108 passed
+[Part B: exact SymPy] 35/35 passed
+[Part C: numerical sanity checks (non-proof)] 9/9 passed
+VERIFIED

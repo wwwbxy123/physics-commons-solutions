@@ -1,0 +1,54 @@
+# PC-90721: Spectral Splitting, Absence of Level Repulsion, and Asymptotic Regular–Chaotic Independence for the Bunimovich Mushroom Billiard
+
+**Problem:** OpenRSI-Foundation/physics-commons, issue #5709 (PC-90721).
+**Claim type:** Partial result. The full Task (Milestone 2), Milestone 1, and Milestone 3 remain open.
+
+## Result
+
+We study the Dirichlet Laplacian on the exact desymmetrized Bunimovich mushroom family $\Omega_w = Q \cup S_w$, $w \in (0, 1)$, with two-term Weyl unfolding $\bar N_w(\lambda)$ and exact regular and chaotic Liouville fractions $\mu_r(w)$ and $\mu_c(w) = 1 - \mu_r(w)$. All formulas in the problem statement were checked and no flaw or disproof was found. We prove five unconditional theorems and one conditional corollary:
+
+- **Theorem 1 (Bessel-zero counting, trace-class decoupling, and deterministic spacing bound):** An explicit count $|N_\rho^{\mathrm{reg}}(K^2) - \frac{A_r(\rho)}{4\pi} K^2| \le 3K + \frac{K \log K}{8\pi}$ for squared Bessel zeros $j_{2m,n}^2$ with $2m/j_{2m,n} > \rho$; a $w$-uniform block-diagonalization $H(w) = ((U D U^*) \oplus H_c(w)) + \mathcal{K}_{\rho, M_0}$ on $(0, w_2]$ with $\sum_{j=1}^\infty |\lambda_j(w) - \lambda_j^0(w)| \le \|\mathcal{K}_{\rho, M_0}\|_{\mathrm{tr}} \le C e^{-\kappa M_0}$; and $\liminf_{K \to \infty} (F_{w,K}(s) - \mu_r(w) F_{R,w,K}(s - \varepsilon)) \ge 0$ for every $w \in (0, 1)$ and $0 < \varepsilon < s$.
+- **Theorem 2 (Full natural-density Percival splitting, bimodal velocity law, and non-resonance):** For a Borel set $\mathcal{W} \subset (0, 1)$ of Lebesgue measure $1$, every orthonormal eigenbasis splits (up to density zero) into disjoint sets $\mathcal{A}_w, \mathcal{B}_w$ of exact natural densities $\mu_c(w)$ and $\mu_r(w)$: $\mathcal{A}_w$ equidistributes on the chaotic region $U_w$ with $-\lambda_j'(w)/\lambda_j(w) \to 1/A_c(w)$, while $\mathcal{B}_w$ has defect measures vanishing on $U_w$, satisfies $\int_{Q \cap \{r \ge w\}} |u_j|^2 \to 1$, has full Cesàro mass on $\mathcal{R}_w$, and obeys $0 \le -\lambda_j'(w)/\lambda_j(w) < 1/j$. Chaotic levels obey pointwise non-resonance bounds against all $j_{2m,n}^2$, and the compressed eigenvalues $\gamma_k(w)$ of $H_c(w)$ satisfy an exact $L^1$ velocity identity on $[w_1, w_2]$.
+- **Theorem 3 (Total-variation equidistribution, Palm independence, and cross-pair correlation):** For every $\varphi \in L^1((0, 1))$, the $\varphi$-averaged empirical distribution of the velocity-selected chaotic levels $\mathcal{C}_w$ converges in total variation (uniformly over all Borel $f$ with $\|f\|_\infty \le 1$) to $\mu_c(w)$ times uniform measure on $[0, K^2]$. This yields asymptotic finite-dimensional Palm independence of $\tilde R_w$ viewed from $\tilde C_w$, the exact cross-gap law $\mu_c(w)(1 - E_{R,w,K}(2s))$, and the velocity-weighted cross-pair correlation $(b - a)\mu_r(w)\mu_c(w)$ (plus unweighted bounds).
+- **Theorem 4 (Nearest-neighbor spacing bounds and absence of level repulsion):** Two-sided $w$-averaged bounds on $F_{w,K}(s)$; parameter-free lower bounds including $\liminf_{K \to \infty} \int_0^1 \varphi(w) F_{w,K}(s)\, dw \ge \int_0^1 \varphi(w) \min(\mu_r(w)\mu_c(w) s, \mu_r(w))\, dw$ and, for $\mu_c(w) s \le 1$, $\liminf_{K \to \infty} \int_0^1 \varphi(w)[F_{w,K}(s) + \mu_c(w) s F_{w,K}(2s)]\, dw \ge \int_0^1 \varphi(w)\, 2\mu_r(w)\mu_c(w) s\, dw$; pointwise for a.e. $w \in (0, 1)$, the upper short-spacing intercept bound $\liminf_{s \downarrow 0} \limsup_{K \to \infty} F_{w,K}(s)/s \ge 2\mu_r(w)\mu_c(w) > 0$ (excluding pure GOE, every $F_{\mathrm{BR}}(\cdot; \tilde\mu_c)$ with $\tilde\mu_c > \sqrt{\mu_r(w)^2 + \mu_c(w)^2}$, and for $w > w_* \in (0.1574715851, 0.1574715852)$ any intercept at most $\mu_r(w)^2$); and an ergodicity-free uniform bound $|I|^{-1} \int_I F_{w,K}(s)\, dw \ge c_{a,b} s$ for all $s \in [e^{-\kappa_{a,b} K}, 1]$.
+- **Theorem 5 (Relative-shift invariance and $L^1$ gap-factorization inequality):** Unconditional asymptotic invariance of $\varphi$-averaged joint void probabilities of $(\tilde R_w, \tilde C_w)$ under arbitrary relative shifts $y \in \mathbb{R}$, and an unconditional $L^1((0, 1), dw)$ bound on $|E_{w,K}(s) - E_{R,w,K}(s) E_{C,w,K}(s)|$ with constant $\pi^2/2$ in terms of the smaller of the two logarithmic-dilation autocorrelation averages $\mathcal{D}_{R,w,K}(s; \Theta)$ and $\mathcal{D}_{C,w,K}(s; \Theta)$.
+- **Corollary 6 (Conditional $L^1$ Berry–Robnik reduction):** If for a.e. $w$ either $R_w$ or $C_w$ has an asymptotically mean-ergodic gap indicator, then $E_{w,K} - E_{R,w,K} E_{C,w,K} \to 0$ in $L^1((0, 1), dw)$ uniformly on $[0, S]$. Adding $E_{R,w,K}(s) \to e^{-\mu_r(w) s}$ gives uniform $L^1$ factorization on $[0, \infty)$ and the sharp-intercept lower bound $1 - e^{-\mu_r s}(1 - \mu_r \mu_c s) = (1 - \mu_c^2) s + O(s^2)$ on $[0, 1]$ with no assumption on $C_w$. Adding $E_{C,w,K}(s) \to E_1(\mu_c(w) s)$ gives $\lim_{K \to \infty} \int_0^1 \sup_{s \ge 0} |F_{w,K}(s) - F_{\mathrm{BR}}(s; \mu_c(w))|\, dw = 0$, and hence uniform convergence for a.e. $w$ along a deterministic sequence $K_m \to \infty$.
+
+**What remains open:** Poisson statistics for the quarter-disk Bessel zeros $R_w$, GOE statistics for the chaotic subsequence $C_w$, and a quantitative quantum-ergodicity rate needed to upgrade the $w$-averaged, $L^1((0, 1), dw)$, and a.e.-$\limsup_{K \to \infty}$ spacing results to full a.e. $\lim_{K \to \infty}$ convergence (Milestone 1 and the full Task), as well as Milestone 3.
+
+## Method
+
+Quarter-disk Bessel modes with $2m/j_{2m,n} > \rho$ are counted by a Prüfer-angle argument, localized away from the stem by a one-dimensional Agmon estimate, and decoupled uniformly in $w \in (0, w_2]$ via a trace-class perturbation whose $\ell^1$ eigenvalue shift is bounded by a Ky Fan inequality. As $w$ increases, interior horizontal deformations and Courant–Fischer yield Hadamard variation formulas at differentiability points without $H^2$ regularity at the moving $3\pi/2$ corner, while a one-line integration by parts controls boundary-strip gradients. Combining mixed quantum ergodicity (derived directly from [DZ13] and [Bun01] and transferred across trace-class perturbations by Duhamel's formula) with the one-dimensional monotone coarea identity and Borel–Cantelli on shrinking windows of half-width $E_i^{-3}$ forces the regular modes to stay nearly frozen and the chaotic modes to drift at logarithmic speed $1/A_c(w)$. Integrating that drift against the coarea identity gives Theorems 3 and 4, and coupling $\Gamma_{w_0 + A_c(w_1)\theta/K^2}$ to $e^{-\theta/K^2}\Gamma_{w_0}$ together with a Fejér-kernel Fourier–Schur estimate in logarithmic energy gives Theorem 5 and Corollary 6.
+
+## Files
+
+- `PROOF.md`: Complete proof, notation, external inputs, relation to earlier work, and references.
+- `verify.py`: Standalone, deterministic, single-threaded verification script (Part A: certified 200-bit `python-flint` `arb` checks of elementary inequalities, the $w_*$ and $w_{1/2}$ enclosures, and all 54 Table 1 entries; Part B: exact SymPy checks of proof identities; Part C: non-proof numerical sanity checks).
+- `check_output.txt`: Exact stdout produced by running `verify.py`.
+- `README.md`: This overview.
+- `log.md`: Dated UTC work log with opened sources, SHA-256 digests, portions read, failed attempts, and verification record.
+
+## How to run
+
+Requires Python 3.13 with `python-flint` 0.9.0, `sympy` 1.14.0, `mpmath` 1.3.0, `numpy` 2.5.5, and `scipy` 1.18.1 (tested with Python 3.13.18). From the directory containing `verify.py`, run:
+
+```sh
+python -I -B -W error verify.py
+```
+
+The script sets single-threaded BLAS environment variables, takes no arguments (exiting with code 2 and a usage line on stderr if extra arguments are passed), finishes in a few seconds, and prints `VERIFIED` on its final line (matching `check_output.txt` byte-for-byte, including under `-O`).
+
+## Sources
+
+Only [DZ13] and [Bun01] are used logically (Theorem 1 and Theorem 4(d) use only Weyl's law [DZ13, (A.3)]). No unrefereed preprint or thesis is used logically.
+
+- **[BB07]** A. H. Barnett and T. Betcke, "Quantum mushroom billiards," *Chaos* 17(4), 043125 (2007), doi:10.1063/1.2816946, arXiv:nlin/0611059v2 (7 Sep 2007). Opened in the arXiv version (context and classical-dynamics record).
+- **[Bun01]** L. A. Bunimovich, "Mushrooms and other billiards with divided phase space," *Chaos* 11(4), 802–808 (2001), doi:10.1063/1.1418763. Closed-access; only the Crossref abstract was inspected (full text not opened). Classical ergodicity of the full mushroom is taken from the problem specification and as recorded in [Gal14], [OLRY26], [BB07], and [LPB06].
+- **[Dya22]** S. Dyatlov, "Around quantum ergodicity," *Ann. Math. Qué.* 46(1), 11–26 (2022), doi:10.1007/s40316-021-00165-7, arXiv:2103.08093v2 (19 May 2021). Opened in the arXiv version (context only).
+- **[DZ13]** S. Dyatlov and M. Zworski, "Quantum ergodicity for restrictions to hypersurfaces," *Nonlinearity* 26(1), 35–52 (2013), doi:10.1088/0951-7715/26/1/35, arXiv:1204.0284v3 (17 Oct 2012). Opened in the arXiv version (used logically for (2.6), Lemma 2.2 (2.7), (A.1)–(A.3), Lemma A.1, and Lemma A.2).
+- **[Gal14]** J. Galkowski, "Quantum ergodicity for a class of mixed systems," *J. Spectr. Theory* 4(1), 65–85 (2014), doi:10.4171/JST/62, arXiv:1209.2968v6 (19 Feb 2014). Opened in the arXiv version (context and classical-dynamics record; proofs not used logically).
+- **[Gom17]** S. P. Gomes, "Quantum ergodicity in mixed and KAM Hamiltonian systems," PhD thesis, The Australian National University (2017), doi:10.48550/arxiv.1709.09919, arXiv:1709.09919v1 (28 Sep 2017). Opened in the arXiv version (unrefereed thesis; context only).
+- **[Gom18]** S. P. Gomes, "Percival's conjecture for the Bunimovich mushroom billiard," *Nonlinearity* 31(9), 4108–4136 (2018), doi:10.1088/1361-6544/aa776f, arXiv:1504.07332v3 (28 Nov 2016). Opened in the arXiv version, together with the Crossref abstract of the published 2018 version (context only; proofs not used logically).
+- **[Has10]** A. Hassell (with an appendix by A. Hassell and L. Hillairet), "Ergodic billiards that are not quantum unique ergodic," *Ann. of Math.* (2) 171(1), 605–618 (2010), doi:10.4007/annals.2010.171.605, arXiv:0807.0666v3 (4 Dec 2008). Opened in the arXiv version (context only; proofs not used logically).
+- **[LPB06]** S. Lansel, M. A. Porter, and L. A. Bunimovich, "One-particle and few-particle billiards," *Chaos* 16, 013129 (2006), doi:10.1063/1.2147740, arXiv:nlin/0508037v2 (11 Oct 2005). Opened in the arXiv version (context and classical-dynamics record).
+- **[OLRY26]** M. Orel, Č. Lozej, M. Robnik, and H. Yan, "Quantum chaos and semiclassical behavior in mushroom billiards I: Spectral statistics," *Phys. Rev. E* 113(4), 044217 (2026), doi:10.1103/9zkv-ht7l, arXiv:2507.13823v1 (18 Jul 2025). Opened in the arXiv version (context and classical-dynamics record).
