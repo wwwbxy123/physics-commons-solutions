@@ -1,0 +1,71 @@
+# Work Log — PC-4733 (PC-004733)
+
+All timestamps are in UTC on 2026-12-24. All paths are relative to the submission directory.
+
+## 2026-12-24T01:40Z–01:50Z — Problem review, prior-art search, and collision checks
+
+- Read the authoritative PC-4733 statement (status `partially_resolved`, `verification: expert`, no official checking program, no milestones).
+- **Physics Commons contributions feed** (https://openrsi.foundation/openrsi-physics/data/commons_contributions.json ):
+  - 01:41:07Z HEAD: HTTP 200, 14,908,764 bytes, `last-modified` 2026-12-24T01:19:18Z, etag `6b2c7316-e37d5c`, 3,319 solutions. Regex `\bPC-0*4733\b`: 0 hits. Keyword scan: 1 unrelated hit (issue 5039 on PC-9357).
+  - 03:43:18Z HEAD: HTTP 200, 14,908,764 bytes, `last-modified` 2026-12-24T01:19:14Z, etag `6b2c7312-e37d5c` (same size).
+  - 04:37:58Z HEAD and download: HTTP 200, 15,475,293 bytes, `last-modified` 2026-12-24T04:12:57Z, etag `6b2c9bc9-ec225d`, 3,356 solutions. Regex `\bPC-0*4733\b`: 0 hits; scan for `1512.08591`, `1909.09131`, `1911.09106`, `tardigrade`: 0 hits.
+- **GitHub issues** (read-only `gh issue list -R OpenRSI-Foundation/physics-commons --state all`):
+  - `"PC-4733" OR "PC-004733"`: 0 matches (checked at 01:41Z, 03:43Z, and 04:37:58Z).
+  - `"dlog" "MHV"`: 0 matches.
+  - arXiv ID searches: 3 unrelated issues (issue 3907 on PC-180, issue 5000 on PC-5733, issue 5008 on PC-12106); no competing or unaccepted repositories were opened.
+  - Phrase searches: 7 unrelated issues (issues 3493, 5000, 5106, 4994, 5002, 3417, 1802).
+- **Crossref and SCOAP3** (01:42:29Z, 01:44:53Z, 03:42:26Z):
+  - Verified `filter=updates:` returned 0 for all six cited DOIs (`10.1007/JHEP06(2016)098`, `10.1007/JHEP12(2019)073`, `10.1103/PhysRevLett.124.111603`, `10.1007/JHEP06(2015)202`, `10.1103/PhysRevLett.122.031601`, `10.1016/S0550-3213(99)00809-3`) and for six additional checked DOIs (`10.1007/JHEP01(2020)157`, `10.1007/JHEP11(2020)116`, `10.1007/JHEP11(2022)084`, `10.1007/JHEP06(2012)125`, `10.1103/PhysRevD.99.066006`, `10.1017/CBO9781316091548`, the last not opened and not cited).
+  - Confirmed that `arXiv:1909.09131` is published as JHEP 12 (2019) 073 (`10.1007/JHEP12(2019)073`, SCOAP3 record 51481), whereas the catalog's JHEP 01 (2020) 157 (`10.1007/JHEP01(2020)157`, SCOAP3 record 52301) is an unrelated paper ("The Higgs mechanism — Hasse diagrams for symplectic singularities").
+  - Downloaded published SCOAP3 PDFs and inspected their `pdftotext` extractions (alongside page-image inspection of the arXiv PDFs, and subsequent visual verification of the SCOAP3 PDFs during review) for `1512.08591` (record 16076; confirmed Sec. 2.2 Eq. (2.16) on p. 9 and Sec. 3.1 Eq. (3.6) on p. 15, rather than catalog "Eq. (25)"), `1909.09131` (record 51481; Sec. 2.2 Eqs. (2.10)–(2.11) on p. 11), and `1911.09106` (record 53314; Eqs. (4) and (7) on pp. 111603-3–4).
+  - Downloaded and inspected arXiv PDFs only (respecting `arxiv.org/robots.txt`, `/pdf` only, paced at least 15 s between requests) for `1412.8584v2`, `1810.07689v2`, `hep-ph/9910563v1`, and `2612.28027v1` (plus background checks of `1812.11185v1`, `2007.13905v1`, `2112.06934`, `2207.00596v1`, `1012.6032v1`, and `2608.05973`, not cited in `proof.md`).
+- **INSPIRE-HEP** (01:42:29Z–01:45:04Z): fetched all citers of `1512.08591` (104), `1909.09131` (59), and `1911.09106` (55), totaling 160 unique citing records, plus 7 targeted title/author queries. Confirmed `2612.28027` computes symbols only (not a local dlog integrand); `2611.35087`, `2610.10672`, and `2305.00394` are planar two-loop; `2212.06840` treats N < 4; `2408.06686` constructs global ISP loop-integrand bases. No prior proof of Theorem 1 found.
+- **OpenAlex and Semantic Scholar** (01:43:08Z, 01:44:53Z): OpenAlex work lookups succeeded (`W2202590217`, `W2973733025`, `W2989972041`), but OpenAlex `filter=cites:` queries and Semantic Scholar returned HTTP 429; neither was bypassed.
+- **Preprint and result registries** (01:42:29Z–01:44:20Z, 03:43:18Z):
+  - AIRR index snapshot (2,942 entries): 0 hits across 9 regex queries.
+  - MathPreprints: 423 previously indexed IDs scanned (0 hits across 10 regex queries; initial `/p/` regex missed `XXXXX.YYYYY` IDs and was fixed) plus live `sitemap.xml` (HTTP 200, 429 `<loc>` URLs, 425 paper IDs); 2 new IDs (`DZRNS.CQTFG`, `ZQKPK.GLXHJ`) fetched, both on Hubbard-model doping energy, 0 hits.
+  - Hexagon (`hexagonmath.org`, respecting `robots.txt` `Disallow: /search` and `/api/query`): 6 sub-sitemaps fetched (4, 38, 569, 1,432, 4,921, and 1,818 URLs; opaque IDs, only numeric substring `2612.04733v1`); web search returned 0 hits.
+  - aiXiv (`aixiv.online`, respecting `robots.txt` `Disallow: /search`): sitemap snapshot with 19,344 total `<loc>` URLs and 19,160 `/abs/` URLs scanned (0 slug hits); initial live `HEAD` on `sitemap.xml` timed out at 01:44Z and returned HTTP 200 on retry at 03:43:18Z (body not re-downloaded); web search returned 0 hits.
+  - Palomar registry: `recent.json` (HTTP 200, 657,953 bytes) and 8 `trust=all` queries: 0 hits.
+  - Zenodo: 5 queries (3 `AND` keyword queries and 2 `OR` identifier queries): 0 hits.
+  - LeftToSolve: 6 queries (`total` = 4, 12, 20, 40, 45, 84; `shown` = 30 on the last three) plus 6 exact-match queries: 0 relevant matches.
+  - Two additional web searches (~03:00Z) on the tardigrade K3 and two-loop six-point nonplanar MHV amplitudes: 0 conflicting results.
+
+## 2026-12-24T01:50Z–03:43Z — Exploratory analysis, dead ends, and proof discovery
+
+- **01:50Z–03:00Z:** Read the primary sources, ran initial inline exploratory checks on `(2, 6)` and `(2, 7)` (01:50Z–02:38Z), then analyzed the 8-point K3 tardigrade double cover `Q(u, v)` (4 `A_1` nodes on `L = A = 0`, 12 `I_1` and 6 `I_2` fibers) and tested `(2, 6)`, `(2, 7)`, and `(2, 8)`.
+  - *Dead end 1:* Checking whether `(2, 6)` 9-propagator 8-cut equations are inconsistent — all matched; full `(2, 6)` construction deferred.
+  - *Dead end 2:* Attempting a single-diagram 8-point hexabox-B obstruction on the K3 surface — disproved by finding `dlog(u_{W,0}/w_{W,0}) ^ dlog(g_{0W})`, which is pole-free on all 8 infinity curves and has residues `(1, 0, 0, 0)` on `(P_1, P_2, P_3, P_4)` (retained as Proposition 2).
+  - Discovered the 7-point 9-propagator `Gamma[4,2,3]` numerator `N_423` (retained as Proposition 3); corrected an initial odd/even `adj` parity swap in the factorization denominator to `tr_+(p_3, p_2, a_0, p_4)`.
+- **03:03Z–03:13Z:** Built the 9-diagram `(X, Y)` system on the K3 tardigrade.
+  - *Correction:* Initially restricted to wedges of units of `tilde S \ D_{00}` (dimension 8), missing the 5 forms `h ^ (M_1/M_2)` and `(M_0/M_2) ^ (M_1/M_2)` whose `E_{ij,r}` residues cancel (total dimension 13, `Res_M` rank 12).
+  - Found the universal unit `Z` and the 8-term certificate identities (`cert_{01} = 0`, `cert_{10} = 0`, `cert_{00} = 0`). Reduced the 18-dimensional Abel-compatible `Res_M` space on `D_{00}` modulo the 12-dimensional known subspace to 6 `M_0`-free vectors `e_0, ..., e_5` with `cert_{00} = -2(c_2 + c_3 + c_4 + c_5)`.
+- **03:15Z–03:30Z:** Developed the soft-limit proof of `c_2 + c_3 + c_4 + c_5 = 0`.
+  - *Superseded approach:* An `O(eps)` Griffiths-residue / K3-period argument was replaced by the purely algebraic `O(1)` specialization + spreading-out proof (no Hodge theory, no numerical LLL).
+  - *Correction:* Included the 4 intersection points `q_{W,0}, q_{W,1}, q_{B,0}, q_{B,1}` of `M_1` with `E_0` (and `M_1` intersections with `E_0` at `x_{alpha,s}, x_{beta,t}, y_{alpha,s}, y_{beta,t}`); all 24/24 residue-sum checks passed, and `div(M_1/b_0^2)|_{E_0}` cancels the 4 `q`-points because `alpha_Z(M_{1W}) = alpha_Z(M_{1B})`.
+- **03:33Z–03:43Z:** Verified the 18x18 Gram matrix (rank 13, signature `(1, 5, 12)`), the 12x12 Shioda–Tate submatrix (`det = -576`, signature `(1, 0, 11)`), the `s_B -> 0` `I_2` degeneration of `E_0` (including the vertical-component shift `(B(r_1)/B(r_2))^{deg_+/2}` via `w + P_delta`, fixing an initial `deg_+ = 0` assumption; Jacobian rank `5/8`), the collinear reduction for `n >= 9`, the BCFW-bridge ladder for `L >= 3`, and the `U(N_c)` ribbon-graph double-trace expansion plus `SU(2)` at `(2, 8)`.
+
+## 2026-12-24T03:51Z–04:40Z — Exact verifier, proof write-up, and validation
+
+- Wrote standalone offline `verify.py` using only Python standard library and `python-flint` exact integer/rational types (`fmpz`, `fmpq`, `fmpz_mat`, `fmpq_mat`, `fmpz_poly`, `fmpq_poly`), with strict `require()` checking `type(cond) is bool` and raising `RuntimeError` (AST check: 0 `assert` statements, 0 float/complex literals).
+- First run of `verify.py` failed Check 2 on the initial `p_8^*` because `T_0 + T_1 = T_4 + T_5 = (2, -1)` placed an `A_1` node at `u = infinity`; changed `T_5` from `(1, -3)` to `(1, -5)`. Also added `A_0(x_alpha, y_alpha) != 0`, `A_0(x_beta', y_beta') != 0`, `G_{12,1} cap G_{12,2}` inconsistency, and individual unreduced factor-order checks on `M_{2B}^+`, `M_{1W}^+`, and `M_{1B}^+` (paired with exact algebraic lower bounds in `proof.md` so upper semicontinuity holds generically).
+- **04:18Z–04:19Z — Clean-directory replays** (Python 3.13.18, `python-flint` 0.9.0, single thread, ~10.4 s per run):
+  1. `python3 -W error -I -B verify.py`
+  2. `python3 -W error -I -B -O verify.py`
+  3. `PYTHONHASHSEED=11 python3 -W error -B -s -P -O verify.py`
+  4. `PYTHONHASHSEED=22 python3 -W error -B -s -P -O verify.py`
+  All 4 exited 0 with `ALL 9 CHECKS PASSED` and identical stdout SHA-256 `bd3e62b805c024f4899a2f224a289cf2b8b37727ea7bc94665deb60a5cad82cb`, saved to `check_output.txt`.
+- **04:19Z–04:38Z:** Wrote `proof.md`, `README.md`, and `issue_draft.md`. During self-review of `proof.md`, fixed the twist exponent `f_{iW}^m`, the count of intersecting elliptic-curve pairs (15), the Puiseux-field inclusion and homogenization in Lemma 2.1(4), the `M_{2B}` multiplicity-1 argument (avoiding claiming `M_{2B}` misses `E_{01,r}`), the explicit `Q(a_0)` sign and `c_*`/`omega_*` notation in Section 6.2, `P(r)`/`rho_i` naming in Lemma 4.4, and the `D = 0` wording in Lemma 5.2(3).
+- **04:38Z — LaTeX math and issue-draft checks:** Extracted all 68 display and 3,629 inline math expressions from `proof.md`, `README.md`, and `issue_draft.md` (0 stray `$`) and compiled with `pdflatex -interaction=nonstopmode -halt-on-error` using `amsmath`, `amssymb`, `amsthm`: exit 0 (84 pages). Verified `issue_draft.md` `Result:` body is 1,238 characters and 1,238 UTF-8 bytes (1 paragraph, under 1,400).
+
+## 2026-12-24T05:29Z–05:35Z — Post-review revisions and re-validation
+
+- Addressed four localized issues and minor polish items identified during independent review (no change to any theorem statement or main conclusion):
+  - Fixed the flipped sign in the second linear four-mass box equation in `proof.md` (Section 3.1) and `verify.py` (Check 2) from `2 a_i . Q_k - s_k` to `s_k - 2 a_i . Q_k`, and added the exact identity check `delp == ((2 Q_1 . Q_2)^2 - 4 s_1 s_2) * incons^2`.
+  - Handled the branch locus `G_{12,r} cap {Q^{(0)} = 0}` (4 distinct points per `r`, where `v^2 = 2 x_p . v = 0`) and the two sheets over `G_{12,1} cap G_{12,2}` in `proof.md` (Section 3.2), and added exact `Quad` checks in `verify.py` (Check 2) confirming `qp_g` is squarefree, `G_{12,r}` is smooth `(1, 1)`, `Q^{(0)}|_{G_{12,r}} = d_{12} I_N^2` (degree 8), and all 4 branch points per `r` are distinct with `L_0 != 0`, off `G_{12,3-r}`, and `x_p^2 != 0`.
+  - Changed "equivalently" to "or even more weakly" for the `L >= 3` soft-residue no-pole-at-infinity condition in `proof.md` (Section 1.1).
+  - Defined `L_{A,b}(x) := <(1, x)^T | p_A | tilde_lambda_alpha]` explicitly in the `a_{BW,0}` parametrization in `proof.md` (Lemma 4.3).
+  - Hardened `verify.py`: compared `d5, d3` as exact `fmpq` before formatting as `int`; pinned exact signs/values (`J_8(P_1)` ratio `-1`, also checked at a second point with `<alpha beta> = 3`; `c_mu = -1`, `c_m1 = -[23]`, `j_bcfw = s_{23}^2`, `c_* = -1/2`, `hbB7 = [-1, 0, 0, 0]`, `c_su2 = -2`, `kin_su2 = 1/3628800`); checked all 5 full 14-curve unit divisors in `ker(G)` in Check 1, `A_0(x_alpha, y_alpha)` factorization, `qx4(x_4) != 0`, `dabw(y_4) != 0`, finite `x` for `q_W, q_B`, dual-number `.dv == 0` cut equations in Check 6, 6-cut checks on `a_{BW,0}` and `a_{WW}`, all 24 `(A, B, C)` permutations at `L = 3, k = 3` in Check 7, and all 8 cut equations on `P_1..P_4` plus `Q(a_0(P_1)) != 0` and `det G_5(a_0(P_1)) != 0` in Check 8; removed the redundant `fmpz_poly.factor()` call (AST check: 0 `assert`, 0 float/complex literals, 0 `.factor` calls; parses on Python 3.10–3.13); simplified `Quad.__ne__`; aligned docstring, comments, and stdout labels (`disc(P_0)`, `div(w+P)`, `c_*`) with `proof.md`.
+  - Applied minor `proof.md`, `README.md`, `issue_draft.md`, and `log.md` polish (including `a_1^2 = a_2^2 = 0` cut-order remark in Theorem 1, Proposition 3 continuity note at `a_0(P_1)`, `[5, Figs. 2(a) and 3, p. 4]`, labeling `arXiv:2612.28027` as an unrefereed preprint, noting the arXiv v3 title of `[3]`, `issue_draft.md` formatting and non-AI software inventory in `Tools used:`, Zenodo query breakdown, `01:50Z` exploration start time, and SCOAP3 `pdftotext` wording).
+- **05:34:12Z–05:34:45Z — Clean-directory replays** (`env -i`, Python 3.13.18, `python-flint` 0.9.0, single thread, ~7.9 s per run): all 4 runs (`-W error -I -B`, `-W error -I -B -O`, and `-W error -B -s -P -O` with `PYTHONHASHSEED=11, 22`) exited 0 with `ALL 9 CHECKS PASSED` and identical stdout SHA-256 `e410920f8870e07f00a54636f3cdcd4d64ac148c55a12e0cb96dea26e2191948`, saved to `check_output.txt`.
+- **05:34Z — LaTeX math and collision re-checks:** Extracted all 68 display and 3,728 inline math expressions from `proof.md`, `README.md`, and `issue_draft.md` (0 stray `$`); `pdflatex -interaction=nonstopmode -halt-on-error` exited 0 (87 pages, 343,776 bytes, 0 missing characters) under both `amsmath,amssymb,amsthm` and `amsmath,amssymb,amsfonts`. Verified `issue_draft.md` `Result:` body remains 1,238 characters and 1,238 UTF-8 bytes. At 05:34:45Z, `commons_contributions.json` HEAD returned HTTP 200, 15,475,293 bytes (`last-modified` 2026-12-24T05:03:03Z, etag `6b2ca787-ec225d`), and `gh issue list` for `"PC-4733" OR "PC-004733"` returned 0 matches.

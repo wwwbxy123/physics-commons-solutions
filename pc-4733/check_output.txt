@@ -1,0 +1,11 @@
+PC-4733 exact verifier | Python 3.13.18 | python-flint 0.9.0
+[Check 1] PASS: G18 rank=13, sig=(1, 5, 12), 5 ker rels verified; G12 det=-576, sig=(1, 0, 11); M2B rel dims (0,0)=6, (0,1)=6, (2,0)=5, (0,2)=5, (2,2)=4
+[Check 2] PASS: Q2 and Q0 each have 4 A_1 nodes and 12 I_1 + 6 I_2 v-fibers; all 12 8-cut points transverse & non-degenerate; J8(P1) ratio=-1; J_box^2, uW*uB, and 9 Z_XY ratios verified
+[Check 3] PASS: A0|D0 disc(eps) squarefree degs=[('xa', 4), ('xbp', 4), ('ya', 4), ('ybp', 4)]; M2B.(M0W,M0B,M2W,aBW_0)=2 and squarefree
+[Check 4] PASS: Abel(0,1/2)=(1,0)/(2,0) dim=17 cert=0; Abel(0,0) dim=18 = 12 (from 13 inf-free forms, cert=0) + 6 extras; 7x4 known & 24/24 res-sum OK; d5=[0, 0, 0, -1, -1, 0], d3=[0, 0, -1, 0, 0, -1], cert=2*(d5+d3)
+[Check 5] PASS: p5->0 S_+/S_- smooth (E_0, M2B^+, M2W^-, M1W/B^+-); mu4/A0=-1, M1N/(m1w*m1b*[23])=-1; all Bezout counts (4,4,4,8), M2B^+/M1W^+/M1B^+ orders, and aWW/aBW pole limits verified
+[Check 6] PASS: E_0 (s_B=0) disc(P_0)=620145, dlog Jacobian rank=5/8, nullspace=span(R1,R2,R3), div(w+P) sign & all 8 smooth pts verified
+[Check 7] PASS: U(N_c) L=2,3 k=2,3 exact (0 planar single traces, L=3 k=2 poly={0: 2, 2: 2}); E_{i,i+1} exact; S_k (k=2..6) exact; BCFW jac/s23^2=1; SU(2) c=-2, kin=1/3628800
+[Check 8] PASS: Prop 2 Res(P1..P4)=[1, 0, 0, 0], cert00=0, all nodes in {-1,0,1}; Prop 3 N423 factored, Omega_L c_*=-1/2, Omega_R c_*=-1/2, 20/20 residues in {-1,0,1}, hbB7=[-1, 0, 0, 0], poly degs (c0|a0,a0|c0,a0|e0)=(2, 3, 3)
+[Check 9] PASS: collinear n=9,10 verified; H_{1W,1B,2B} identities exact; 13 forms rank 13 on 59 intersecting pairs; negative check cert00(dlog(uW/uB)^dlog(g0W))=1 != 0 (L_+- pole)
+ALL 9 CHECKS PASSED
