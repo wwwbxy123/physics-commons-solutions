@@ -194,3 +194,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90713/` — PC-90713 (complex SYK zero-temperature entropy at small charge; full solution)
 - `pc-12662/` — PC-12662 (Harmonic-map mass bound for rotating black holes: G(J_1, ..., J_N) = sqrt(|sum J_i|) for all N >= 2 with nonzero spins, gap-ratio-independent collision bounds, and exact N = 2 formulas for J_2 = +-J_1; full solution)
 - `pc-6432/` — PC-6432 (Zero scalar-flat Bartnik mass without a no-horizon rule does not force local flatness: disproof of Anderson 2019 Conjecture 2.2 and conditional C^7_{-alpha} collapse; negative result)
+- `pc-90720/` — PC-90720 (Bretherton's law: (E) proved, (L) disproved via 1-collar Delaunay-unduloid branch, plus classical N=0 branch; full solution)
