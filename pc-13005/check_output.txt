@@ -1,0 +1,33 @@
+PC-13005 exact verification (Python 3.13.18, SymPy 1.14.0)
+[1] EMSF derived identities and constraint propagation
+  PASS: all EMSF, constraint, and r^{-3} Morawetz identities verified.
+[2] Theorem 1(c), 1(d), 1(e) identities and rational constants
+  PASS: Theorem 1(c) (coeff 324/7 < 47), 1(d), and 1(e) constants verified.
+[3] Theorem 3 symbolic identities and exact rational exponents
+  Primary (b=11/20, a=1/2, p0=29/10, p+=5, p1=4, q1=11/80):
+    e_cross=-99/20, worst=e_xi=-799/160, margin=7/160, v2=-1/2, v3=-1/20
+    scale e_Exi = -567/80
+    scale e_H_fac = -67/32
+    scale e_gam_th = -467/160
+    scale e_in = -89/20
+    scale e_kap_th = -49/20
+    scale e_rho_ext = -379/160
+    scale e_sig0 = -49/20
+    scale e_sig_ext = -147/40
+    scale e_sig_th = -643/160
+    scale e_tr = -411/80
+    error e_Exi = -567/80 (gap 171/80)
+    error e_cub = -223/40 (gap 5/8)
+    error e_k_ua = -209/40 (gap 11/40)
+    error e_kap_ub = -931/160 (gap 139/160)
+    error e_met = -843/160 (gap 51/160)
+    error e_mu_ua = -109/20 (gap 1/2)
+    error e_plus = -5 (gap 1/20)
+    error e_tr = -411/80 (gap 3/16)
+    error e_w_I = -811/160 (gap 19/160)
+    error e_w_ua = -109/20 (gap 1/2)
+    error e_xi = -799/160 (gap 7/160)
+  PASS: all Theorem 3 identities, 30 bootstrap checks, and 11 error margins verified.
+[4] Theorem 4A and Theorem 4B exact checks
+  PASS: Theorem 4A and 4B verified (I=85/77, s in (13/20, 17/25), 2B(4L) > 52/45, M_0(L) < 967/1000 L, M_0(4L) < 3517/1000 L).
+ALL 153 CHECKS PASSED.
