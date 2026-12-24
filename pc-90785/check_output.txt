@@ -1,0 +1,4 @@
+Proof equation tags and delimiters: OK
+Rational differential, symplectic, volume, gap and graph checks: 6
+Four-label contact-word and cutoff checks: 15552
+Finite consistency checks passed; limiting arguments are analytic.

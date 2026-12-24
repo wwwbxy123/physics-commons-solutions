@@ -175,3 +175,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90793/` — PC-90793 (Thomson Voronoi defects: c N^{2/5}/(log^{5/2} N L_N) <= D(X) <= C N^{3/5} log^{3/2} N L_N via #4425, plus unconditional mesh and geometric-transform bounds, partial result)
 - `pc-90743/` — PC-90743 (Bethe lattice Anderson transition: full Task Yes + Beyond (a) exact limit 2 pi sqrt(lambda_ss / (-2 lambda_E)) + Beyond (b) IPR jump nu_2 >= c nu_1, using AL v1)
 - `pc-9107/` — PC-9107 (Veneziano QCD chiral-condensate effective potential: formal N3LO/N4LO Banks–Zaks series for C(eps), negative small-eps 1PI sign, NLO pure-YM decoupling scale, truncated-model and conditional sign-reversal bounds, partial result)
+- `pc-90785/` — PC-90785 (Dilute hard-disk Lyapunov: lower half of Milestone 1 for all c < 1/4, sharp summed rate (N nu_0/2)[ln(1/n_tilde) + O_{L^1}(1)], E H_r <= C_eta U ln(1/n_tilde) (r/N)^{1-eta}, partial result)
