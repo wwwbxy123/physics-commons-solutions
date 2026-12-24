@@ -1,0 +1,14 @@
+PC-5007 verify.py | Python 3.13.18 | sympy 1.14.0 | flint 0.9.0
+[S2] 10D/11D conventions, multi-axion sandwich, and core matching
+  OK: 9 10D + 1 11D BPS pairs, 180 exact sandwich checks, BPS flow, Z_2 factors
+[S3] General warped p-form theorems and Thom-class comass bounds
+  OK: p=0/p=n, 36 product-bound grids, T^{1,1} comass, and Thom-class bounds
+[S4] 5D AdS_5 (RS1) axion, monopole strings, and Bessel core matching
+  OK: RS1 ratios, parity, degree-1 map, c(beta)<=41*pi/64, C_IR=C_UV=[-0.225791352645 +/- 2.73e-13]
+[S5] 10D GKP, AdS_5 x T^{1,1}, warped local P^2, and KS / GHK
+  OK: I(0)=[0.7180497814640470 +/- 1.08e-17], J_1=[8.12016526365747 +/- 2.94e-15], J_2=[34.8292212347211 +/- 3.50e-14], c_GHK=[0.0995557804988367 +/- 8.11e-17]
+[S6] Type IIA B_2 axions, 6 explicit CY_3 examples, and M-theory lift
+  OK: 6 CY_3 models (+ KMV II 3a), Cases I/II/III M_0, 21 scaling rows, M-theory benchmarks
+[S7] Type IIA C_3: rigid, LCS, conifold, Ooguri-Vafa, and K3 x T^2 A_1
+  OK: rigid, LCS, conifold Slices A/B, OV, K3 x T^2 A_1 benchmark (rho_Q > 1414)
+ALL PASSED: 6999 certified checks.

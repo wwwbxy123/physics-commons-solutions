@@ -77,3 +77,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-2448/` — PC-2448 (path-connectedness of the full moduli space E_full of AF static vacuum exterior metrics with H > 0, full solution)
 - `pc-9714/` — PC-9714 (full "if" direction for all n, Morse–Bott dichotomy, and full n = 1 equivalence for spectral recurrence on CP^n, partial result)
 - `pc-2347/` — PC-2347 (orientifold-splitting theorem and explicit 4D N=1 chiral string models with flux-monodromy-fixed theta, partial result)
+- `pc-5007/` — PC-5007 (exact axion-string co-scaling and cutoff scalings in controlled warped and Type IIA regimes, partial result)
