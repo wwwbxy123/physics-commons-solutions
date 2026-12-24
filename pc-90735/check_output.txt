@@ -1,0 +1,8 @@
+Check 1 PASS: C_{0,eta}(0)*sigma = 12/5 (exact)
+Check 2 PASS: e*M_4*v_sigma < 1/100, C_M < 102/100, margins > (17/100, 157/100), tail ratio < 1/5, rho_1/z_A in (19/10, 21/10)
+Check 3 PASS: certified C_G <= [25.4433704441744721226888407405960641393747024534987384689587322870366000988226 +/- 6.10e-77] < 27
+Check 4 PASS: exp(-1/4)/(2*pi) > 1/9, decoupling prefactor < 700, Chernoff exponent <= [-0.1452643231866363968288304232554951198797058446385425991778234048006101268346790 +/- 2.90e-80] < -1/10
+Check 5 PASS: zeta(3)/(16*pi) = [0.023914162251948146390634571265054133564123983034404169192689371020388174659800214 +/- 1.50e-82], -zeta(3)/(8*pi) = [-0.047828324503896292781269142530108267128247966068808338385378742040776349319600428 +/- 2.99e-82]
+Check 6 PASS: exact Fraction GNZ Identities (1), (2), Uncharged GNZ (0 error), and Schur-product Sylvester minors > 0
+Check 7 PASS: slab Green's function identities and 4*pi*M bounds verified
+VERIFIED
