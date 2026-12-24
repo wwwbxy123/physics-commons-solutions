@@ -1,0 +1,17 @@
+PC-7166 verify.py | Python 3.13.18 | SymPy 1.14.0 | python-flint 0.9.0
+=== PART A: EXACT SYMBOLIC IDENTITIES OVER Q ===
+  [PASS] A1: centroaffine generating function, derivatives, F_1+F_23, SOS bounds (25 checks)
+  [PASS] A2: equivalence with Bialy (2024) polar eqs. (5) and (11) (10 checks)
+  [PASS] A3: Riccati square, tridiagonal minors (N=2..6), radial cutoff (9 checks)
+  [PASS] A4: G(a,b,c;M), arctan, exact potential Phi, duality, ellipse, Steiner (23 checks)
+  [PASS] A5: test-curve C^2 Radon gluing, C^3 jump, and derivative formulas (24 checks)
+=== PART B: CERTIFIED BALL-ARITHMETIC CHECKS (160-BIT ARB/ACB) ===
+  [PASS] B1: branch-free arctan identity across 10 regimes (incl. a=b, b<|c|)
+  [PASS] B2: Radon reciprocity Theta(sigma(s), 1/tau) = (phi_1, phi_0 + pi) (36 checks)
+  [PASS] B3 sheared_ellipse: Area=[3.14159265358979 +/- 3.24e-15], I_in=[+/- 3.55e-35], AMGM_bound=[+/- 2.15e-46], int_0^L(d_u Phi u')=[8.09082014487448 +/- 3.28e-15], |F23_in+pi^2|<10^-24, |I_in-I_out|<10^-24
+  [PASS] B3 sym_bump_I: Area=[3.13590229513812 +/- 1.42e-15], I_in=[-0.215588893620375 +/- 2.35e-16], AMGM_bound=[-0.197712105312310 +/- 4.41e-16], int_0^L(d_u Phi u')=[0.0743331291599497 +/- 1.57e-17], |F23_in+pi^2|<10^-24, |I_in-I_out|<10^-24
+  [PASS] B3 asym_nonunit_M: Area=[3.14154216317874 +/- 2.02e-15], I_in=[-0.0120708065615595 +/- 2.63e-17], AMGM_bound=[-0.0119121862571116 +/- 1.95e-17], int_0^L(d_u Phi u')=[9.38584176995592 +/- 2.03e-15], |F23_in+pi^2|<10^-24, |I_in-I_out|<10^-24
+  [PASS] B3 c2_not_c3_M: Area=[3.14086386144919 +/- 1.44e-15], I_in=[-0.0581354282504585 +/- 1.59e-17], AMGM_bound=[-0.0558458602155409 +/- 3.66e-17], int_0^L(d_u Phi u')=[8.16357452148154 +/- 4.60e-15], |F23_in+pi^2|<10^-24, |I_in-I_out|<10^-24
+  [PASS] B4 nonradon_cos4: I_in=[-0.199195986900521 +/- 4.78e-16], I_out=[-0.222571983734682 +/- 6.05e-17], F1_in-F1_out=[-0.0667625088455721 +/- 1.04e-17], F23_in+pi^2=[0.0450692528398663 +/- 3.62e-17], I_in-I_out=[0.0233759968341606 +/- 1.75e-17]
+  [PASS] B5 FTC for Phi on [1/5, 6/5]: int_beta=[-1.46713102069175 +/- 8.13e-16], |int_beta - (Phi(b)-Phi(a))|<10^-24
+ALL CHECKS PASSED: 91 symbolic + 98 certified ball-arithmetic = 189 total
