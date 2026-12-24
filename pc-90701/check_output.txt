@@ -1,0 +1,8 @@
+Rooted tree and elliptic-strip constants: PASS
+Rational non-Ising weights, addition curve and invariants: PASS
+All 16 local patterns and three 8 by 8 Yang-Baxter checks: PASS
+L=1: NW and SW corner contractions and NN exchange, both end sectors: PASS
+L=2: NW and SW corner contractions and NN exchange, both end sectors: PASS
+Tree moment, pressure coefficients and spectral-strip checks: PASS
+2 by 4 torus: all 65536 spin assignments, 512 allowed, face-sector histogram: PASS
+VERIFIED

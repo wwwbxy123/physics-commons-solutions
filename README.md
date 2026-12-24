@@ -109,3 +109,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90357/` — PC-90357 (single unimodal real-analytic transverse instability threshold K(l) for the exponential square lattice, full solution)
 - `pc-90397/` — PC-90397 (global optimality of single-turn crack-tip shielding: effective local bound on 0 < d <= 1/64 plus 261-leaf exclusion, full solution)
 - `pc-90356/` — PC-90356 (equilateral triangle maximizes the nonlinear kick on the unit disk: pointwise |F(z)| <= 1 on D and sum n^2|c_n|^2 <= 9, full solution)
+- `pc-90701/` — PC-90701 (Baxter-Kelland spontaneous staggered polarization: spectral-parameter independence across the principal regime and exact product on (a+b+d)/c < 1/48 and its full spectral families, partial analytic result)
