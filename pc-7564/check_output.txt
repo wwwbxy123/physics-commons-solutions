@@ -1,0 +1,12 @@
+SEC 1 PASS: HOT Clifford, Fierz, Plucker rank 6, multiplets, BF, L(V), compensator, 2d Phi_3
+SEC 2 PASS: C^C = R^R, L[W^2] deg-0 Fierz (Z[i][16]), deg-2 (14 sectors, Z[v]), D Lam_U (8 sectors, Z[v])
+SEC 3 PASS: 22-term HOT-CRT dictionary, VSG inverse, Y_bar, F=0 GB reduction, minimal rescaling, CS map
+SEC 4 PASS: 5D Schouten/eps.eps, gauged C_112 L_Log, sl(4,C) 3060 tuples, (5.12) both orbits (2x406), L_{F^4} FG
+SEC 5 PASS: AdS_5 FG (Delta I_GH^(1) no-CT fixed = 32*l0*q2 + 40*l2*t2 + 32*l2/z**2 + 32*l4), Nester-Witten, CS transgression, stage-2 collar
+SEC 6 PASS: flat CY I2=p^3/4, I4=I4_Rt=I4_EH=-6p, Delta(u)>0, Delta(1)/p=6445/512 - 105*log(2)/8 in (3.490333880, 3.490333881)
+SEC 7 PASS: gauged C_112 AdS_5 BH (t1=t2=2, t3=3, m=1): L_{V^4}=0, I_4d==CRT(6.68) mod Y for I=1,3
+SEC 8 PASS: exact QQ 64-param GH 3-jet (IBP + deg 0,2,4), symbolic CS_3^{GH}, Hopf-chart smoothness
+  ring (p1=1, q=-1): beta/pi=530512/54925 + 719382*I/54925, I2/pi^2=84/13 + 125*I/26, I4/pi^2=96/13 + 220*I/13
+  lens (p1=-1, q=2): beta/pi=4048137/165512 - 2844233*I/331024, I2/pi^2=1447/145 - 819*I/145, I4/pi^2=3344/145 - 2328*I/145
+SEC 9 PASS: tetrahedron, CT (4.24)/(4.32)/(4.60), AHSS Sq^2, 4-nut/2-patch, exact ring & lens
+ALL CHECKS PASSED: CHECK_COUNT=14634
