@@ -1,0 +1,31 @@
+PC-4627 verifier | Python 3.13.18 | sympy 1.14.0
+
+=== 1. Spin-1/2 (Z, kappa) photon EMT/GPD, scalar QED, and D_e(t) ===
+PASS: Section 1 (spin-1/2 Dirac, small-tau, D_e, scalar QED, Uehling)
+
+=== 2. Gegenbauer tower, ERBL/CDR fermion D-term, and scaling-limit GPDs ===
+PASS: Section 2 (Gegenbauer, telescoping, ERBL/CDR, scaling-limit GPDs)
+
+=== 3. DVCS/DDVCS Wilson coefficients, I_coll, I_{1,0}, and OPE ===
+PASS: Section 3 (PSW DVCS/DDVCS, I_coll, I_{1,0}, OPE, kinematics)
+
+=== 4. BH-TPE, TCS/DDVCS BH2-TPE, M_exch, YFS, and BMK invertibility ===
+PASS: Section 4 (Weyl tensors, Ward, BH2-TPE, M_exch, YFS, BMK)
+
+=== 5. Eikonal R_BH, BH-3PE, DDVCS (+,-) table/harmonics, and K^i/Stokes ===
+PASS: Section 5 (R_BH, BH-3PE, DDVCS (+,-) harmonics/table, K^i/Stokes)
+
+=== 6. QCD+QED spin-2 evolution, Carleman bound, and arb enclosures ===
+  (1,2,2): d_NS=32/81, d_+=50/81, e2b*r_q=2/25, kappa_gamma=36936/14803, kappa_had=-2932/74015
+  (2,2,2): d_NS=32/75, d_+=56/75, e2b*r_q=5/42, kappa_gamma=123352/42051, kappa_had=-19625/294357
+  (2,2,3): d_NS=32/75, d_+=56/75, e2b*r_q=5/42, kappa_gamma=165403/42051, kappa_had=-19625/294357
+  (2,3,3): d_NS=32/69, d_+=62/69, e2b*r_q=11/93, kappa_gamma=156812/39693, kappa_had=-75466/1230483
+  D_reg=-2.90: -t_* in (33931/10000000000, 8483/2500000000) GeV^2, xi_max=[0.00098162 +/- 9.21e-9], varpi=[0.00062492 +/- 7.07e-9], 1/varpi=[1600.2 +/- 0.0230]
+  D_reg=-3.87: -t_* in (4777/2500000000, 19109/10000000000) GeV^2, xi_max=[0.0007366 +/- 4.81e-8], varpi=[0.00046896 +/- 7.50e-9], 1/varpi=[2132.4 +/- 0.0438]
+  D_reg=-4.84: -t_* in (6119/5000000000, 12239/10000000000) GeV^2, xi_max=[0.0005895 +/- 4.12e-8], varpi=[0.0003753 +/- 1.36e-8], 1/varpi=[2664.5 +/- 0.0613]
+  I_coll=[3.85602625314 +/- 4.77e-12], d1_frac=[0.6789356986 +/- 1.90e-12], c_ln=[0.6137056389 +/- 1.99e-11], c_fin=[-2.780454266 +/- 4.36e-10]
+  Q^2=4 GeV^2: c_e=[7.3730480 +/- 2.18e-8], c_mu=[0.82898357 +/- 4.77e-9], -t_*,C(|C|=2)=[4.19857e-8 +/- 3.85e-14], BH/C(y=1/2)=[26.2442 +/- 1.39e-5]
+  g_2(1/4)=[0.4507213696 +/- 4.16e-11], g_2(1/2)=[1.119394675 +/- 1.68e-11], g_2(1)=[2.289868134 +/- 3.04e-10], dD_had_BWY=[-2114.2744 +/- 2.65e-5], dD_gam_BWY=[32.8225 +/- 3.28e-6]
+PASS: Section 6 (Witten ODE, Carleman, certified arb enclosures)
+
+ALL CHECKS PASSED (2093 checks)
