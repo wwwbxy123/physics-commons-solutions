@@ -204,3 +204,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-12993/` — PC-12993 (Do multicentre supersymmetric black-hole regularity conditions ensure global hyperbolicity?: explicit positive-mass CTC counterexamples in the DOC for N = 2, 3, and single-horizon N = 8, conditional Cauchy-surface criterion, and N <= 2 classification; negative result)
 - `pc-90806/` — PC-90806 (3D cubic dimer model: f = f^per, low-T analyticity, ground-state cone, and certified bounds; partial result)
 - `pc-12657/` — PC-12657 (Uniform log-Sobolev inequality in the stronger subcritical sinh–Gordon regime: explicit scale-invariant gamma(b, mu) = c(b) mu^{1/(1+b^2)} > 0 for all 0 < b^2 < 1, mu > 0, L > 0, and eps dividing L, plus fractional-power susceptibility bound; full solution)
+- `pc-90797/` — PC-90797 (open Sinai billiard: Milestone 4(b) F_bar -> 0, Ehrenfest limit p_trans -> 1/2, shrinking-lead bounds; partial result)

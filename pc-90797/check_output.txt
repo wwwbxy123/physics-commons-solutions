@@ -1,0 +1,10 @@
+PC-90797 verification (Python 3.13.18)
+[PASS] Section 2 (exact/symbolic/arb): pi/4 - 1/(64*pi) = [0.780424571426 +/- 1.74e-13], max ||chi||_2^2 = [2.71725666118 +/- 3.09e-12]
+[PASS] Lemma 3.2 (unfolding & corridor, exact): tested 2356 segments, 38 disk-free, all obey (24)
+[PASS] Lemma 3.3 (prompt tubes, exact/symbolic/arb 1600 boxes): p_lo/W=[0.0238173269906 +/- 1.81e-14], c1=[0.598594716015 +/- 2.73e-14], c0=[2.11677475189 +/- 1.16e-12], max|y2-y1|/|psi|<=[1.0163775 +/- 2.95e-8]
+[PASS] Lemma 3.4 (weight integral & stability, exact/symbolic/arb): int_M Phi dmu = [30.084710478960 +/- 2.20e-13] < 30.228556 < 31
+[PASS] Section 4 (WKB & modal projection, exact/symbolic/arb): metric, (35), (36) for M=0,1,2, d_X A, and Lemma 4.4 verified
+[PASS] Sections 5-7 (exponents, (45), cones, envelopes, exact/symbolic/arb): all exponent tables, (45), y_a partials, and Section 7 constants verified
+[PASS] Diagnostic sanity checks (float64, not used in proof): max eig(Q)=0.9442192854, sqrt(k)|res|=[0.428001, 0.428001], ray_steps=197
+Summary: 7/7 checks passed.
+VERIFIED
