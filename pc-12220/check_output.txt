@@ -1,0 +1,5 @@
+[PASS] Section 1: physical/flattened (S1)-(S7) equivalence, Piola/curl/parity, scaling
+[PASS] Section 2: exact profile U_0, P_0, Z(s); d_max in (0.734045579217, 0.734045579218), Z(1/2) in (0.44, 0.45)
+[PASS] Section 3: Theorem 1.3 / Prop. 1.4 identities (SVWW, Rellich, E_0/U^3 ODE, weak blow-up, coth bound)
+[PASS] Section 4: r=4/5 constants: g0=819/2419, T_hat0=400/2419, rho_1=100/123, L_full(2,2)=-102236/55637, v1=-1350/25559, e1=-331875/4191676, p1=19366875/343717432, c1=2275/3362, c2=303750/42964679, sigma_*=-24300/2325869, ||J^-1||_F^2=67197801/20702500
+ALL CHECKS PASSED (Python 3.13.18, SymPy 1.14.0, python-flint 0.9.0)
