@@ -1,0 +1,10 @@
+20470 collar row scenarios: rounding and disjoint edge extensions OK
+L=1: 1 matchings, 1 feasible boundary sets; augmentation, signs, determinants and collars OK
+L=2: 4 matchings, 3 feasible boundary sets; augmentation, signs, determinants and collars OK
+L=3: 52 matchings, 17 feasible boundary sets; augmentation, signs, determinants and collars OK
+L=4: 2158 matchings, 99 feasible boundary sets; augmentation, signs, determinants and collars OK
+L=1, k=5: 30 microscopic seam edges; mirror compatibility OK
+L=2, k=6: 90 microscopic seam edges; mirror compatibility OK
+L=4, k=5: 120 microscopic seam edges; mirror compatibility OK
+L=7, k=4: 126 microscopic seam edges; mirror compatibility OK
+L=11, k=8: 924 microscopic seam edges; mirror compatibility OK
