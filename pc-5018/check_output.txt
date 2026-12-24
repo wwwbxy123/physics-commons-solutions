@@ -1,0 +1,46 @@
+PC-5018 standalone verifier | Python 3.13.18 | SymPy 1.14.0 | python-flint 0.9.0
+[1] Conventions, Weyl dictionary, Hodge identities, and Ricci tensors
+  PASS: Weyl dictionary, 14 flux entries, RT (A.1), Hodge/SD-F5, warped & BE Ricci.
+[2] Theorem 1: static warped AdS_d exclusions, PSC, and curvature bounds
+  str het d=2: C_s=12, nu=1, q=22/49, c_V=0, 4ac-b^2=368/49
+  str het d=3: C_s=13, nu=1, q=15/32, c_V=0, 4ac-b^2=33/4
+  str het d=4: C_s=14, nu=1, q=4/9, c_V=0, 4ac-b^2=0
+  str het d=5: C_s=17, nu=3/2, q=50/121, c_V=-1, 4ac-b^2=320/121
+  str het d=6: C_s=39/2, nu=15/8, q=112/289, c_V=-7/4, 4ac-b^2=480/289
+  str het d=7: C_s=22, nu=9/4, q=308/841, c_V=-5/2, 4ac-b^2=672/841
+  str het d=8: C_s=49/2, nu=21/8, q=1472/4225, c_V=-13/4, 4ac-b^2=896/4225
+  str ori d=2: C_s=4, nu=2, q=1, c_V=-3/2, 4ac-b^2=4
+  str ori d=3: C_s=5, nu=2, q=15/16, c_V=-3/2, 4ac-b^2=33/4
+  PASS: Theorem 1 (a)-(e) verified; c_V=0 and het d=2,3 E-frame rejected as expected.
+[3] Theorem 2: concentration, exponential tail, and self-contained Cheng bound
+  PASS: Theorem 2 (r1, r2, K_A, K_phi, exp-tail <= 5, Cheng bound) verified.
+[4] Theorem 3: unconditional d=8 and d=7 spin-2 gap bounds
+  d=8 T_bar      = [2.5235487 +/- 3.83e-8]
+  d=8 E_exp      = [1.0000353 +/- 1.74e-9]
+  d=8 I_phi_neg  = [1.1958353 +/- 2.64e-8]
+  d=8 I_w2       = [0.055017647 +/- 5.89e-11]
+  d=8 I_phi_band = [5.3564000 +/- 3.22e-8]
+  d=8 I_kap      = [2.7265580 +/- 4.79e-8]
+  d=8 I_len      = [0.069044799 +/- 3.25e-10]
+  d=8 target     = [0.41540236 +/- 4.13e-9]
+  d=8 R0         = [0.073583483 +/- 3.31e-10]
+  d=8 C0         = [10.939100 +/- 8.06e-9]
+  d=8 m1_6a      = [914.22749 +/- 4.78e-6]
+  d=8 m1_6b      = [8142.3375 +/- 4.58e-5]
+  PASS: Theorem 3 (a) m_1^2 < 10000 |Lam| (M0=8000 rejected as expected), (b) 2016, (c) sec bounds.
+[5] Proposition 4: conditional AdS_3 x X_7 (USp(32) and 0'B)
+  PASS: Proposition 4 (RT 2.45, independent 10D check of BMS 3.40/3.47, BF & Bochner).
+[6] Theorem 5: FLRW_d x T^n Ricci, KK tower, and arbitrarily long epochs
+  k=-1 gam=3/2: aC=1/9, aRs=-2/9, aAs=2/3, Rs~K^2/9, Om/mKK~K^-2/9, Riem_s~K^-4/3
+  k=-1 gam=5/2: aC=1/25, aRs=-4/25, aAs=4/5, Rs~K^26/75, Om/mKK~K^-22/75, Riem_s~K^-8/5
+  PASS: Theorem 5 verified (FLRW_4 x T^6 Ricci, TT spin-2, k=-1, k=0 Dudas-Mourad).
+[7] Theorem 6: future-eternal SO(16)xSO(16) cosmologies (gamma = 5/2)
+  het H3 d=4 n=6 k= 0: p_E=13/27, charpoly=(lam + 1)*(15*lam + 16)*(15*lam + 32)*(135*lam**2 + 144*lam + 1024)/30375
+  het H3 d=4 n=6 k=-1: p_E=1, charpoly=(lam + 1)*(5*lam + 48)*(15*lam**2 + 72*lam + 512)*(75*lam**2 + 360*lam + 896)/5625
+  het H3 d=7 n=3 k=-1: p_E=1, charpoly=(lam + 1)*(5*lam + 64)*(75*lam**2 + 480*lam + 1024)*(75*lam**2 + 480*lam + 2048)/28125
+  het H3 d=3 n=7 k= 0: p_E=11/16, charpoly=(lam + 1)*(5*lam + 8)*(5*lam + 16)*(75*lam**2 + 120*lam + 1024)/1875
+  het H3 d=3 n=7 k=-1: p_E=1, charpoly=(lam + 1)*(15*lam + 128)*(45*lam**2 + 192*lam + 512)*(225*lam**2 + 960*lam + 8192)/151875
+  PASS: Theorem 6 (a) and (b) verified; d=2 and d=7 k=0 rejected as expected.
+[8] Theorem 7: sharp future-eternal obstruction and ori F_2 sharpness
+  PASS: Theorem 7 (a)-(c) verified (incl. all 12 ori F_2 attractors & Cartan isotropy).
+ALL 2853 CHECKS PASSED.
