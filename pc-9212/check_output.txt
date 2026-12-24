@@ -1,0 +1,11 @@
+PC-9212 verifier | Python 3.13.18 | SymPy 1.14.0 | python-flint 0.9.0 | prec=128
+[PASS] 1. Prop. 1: cone differences, poles, T2xS2 match, orbifold, exact ring LT
+[PASS] 2. Thm. 3: interior pole residue at w1=2*w2 and partner finiteness
+[PASS] 3. Lemma 4: Q/P_theta identities, splits, FV Eq.(21)/Thm.5.2, uniform bounds
+[PASS] 4. Thm. 5: B3 SOS, rays, 5-piece K(x), N=4 eps=1/50 bound/d=[77.1225 +/- 1.35e-5] < Re(-I_lens)/d=[168.264 +/- 2.52e-4]
+[PASS] 5. Thm. 6: N(u) series, C(s), KMMR, trig bounds, certified U(1) bounds
+[PASS] 6. Cor. 7: anomalies, KL, N=4/C3Znu/T11 (scanned 19750 fluxes), min c_R^{(0)}/N^2=6/5, in-simplex=18/5
+[PASS] 7. Thm. 8: q=(4,-1,-1) saddle, J1/d=65 ([25.3385 +/- 2.85e-6]<[25.3685 +/- 4.31e-5]), J1/d=66 ([25.5325 +/- 1.52e-5]>[25.4858 +/- 1.59e-5]), SU(2) d_+(25)=2294, max|d_X2|=13, SU(3) max|d|=1
+[PASS] 8. Thm. 9: degree-3 rigidity (SU(2), SU(3), T11, C3/Z3, n=1,2) and n_v=0
+[PASS] 9. Thm. 10: certified SU(2) BA (4 pairs), Q', HL products, continuum
+ALL CHECKS PASSED (69054 verified assertions)
