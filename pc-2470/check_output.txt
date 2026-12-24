@@ -1,0 +1,6 @@
+[Sec 2] PASS (6288 checks): NC/Kreweras/Mobius q=1..6, Prop 2.1, Thm 2.2
+[Sec 3] PASS (14202 checks): Thm 3.1, Thm 3.2 (1069 pairings; mismatches n=2:(1, 1), n=3:(8, 10), n=4:(67, 91), n=5:(650, 903))
+[Sec 4] PASS (593 checks): Thm 4.1 ring sums, residues, D_cyl, 2F1, F_b, W_fac
+[Sec 5] PASS (370 checks): Thm 5.1 genus/variance, Thm 5.2 CHM formulas
+[Sec 6] PASS (1724 checks): Thm 6.1, Thm 6.2 (S q=6=33/4), Thm 6.3
+ALL CHECKS PASSED: 23177 total checks (ctx.prec=200).
