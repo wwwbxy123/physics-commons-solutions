@@ -1,0 +1,17 @@
+[0] selftest: 6/6 PASS
+[1] constants & inequalities: 1914 PASS
+[2] elementary-gate subroutines & Toffoli: 163 PASS
+[3] exact Q[sqrt(2)] full-circuit simulations: 68 PASS
+[4] small-N fallback A_N^ex (N=3,4,5 exhaustive): 3 PASS
+[5] Lemma 3.1 moments & boundary p_succ: 22 PASS [(32768,7)>=[0.978039 +/- 4.84e-7], (65535,7)>=[0.968337 +/- 1.34e-7]]
+[6] Proposition 1.5 (label asymmetry & lookup bound): 78 PASS
+[7] controller isqrt & tradeoff table: 133 PASS
+    N=2^128   b=7  r=128   S=1280    S_gate=1539    T2S/(N log2 log2 N)<=[22.8571 +/- 4.29e-5] T2S/(N log2 N)<=[1.25000 +/- 1e-10] T2Sg/(N log2 N)<=[1.50293 +/- 3.13e-7]
+    N=2^256   b=8  r=256   S=2816    S_gate=3331    T2S/(N log2 log2 N)<=[22.0000 +/- 1e-9] T2S/(N log2 N)<=[0.687500 +/- 1e-11] T2Sg/(N log2 N)<=[0.813232 +/- 4.22e-7]
+    N=2^1024  b=10 r=1024  S=13312   S_gate=15363   T2S/(N log2 log2 N)<=[20.8000 +/- 1e-9] T2S/(N log2 N)<=[0.203125 +/- 1e-11] T2Sg/(N log2 N)<=[0.234421 +/- 2.24e-7]
+    N=2^4096  b=12 r=4096  S=61440   S_gate=69635   T2S/(N log2 log2 N)<=[20.0000 +/- 1e-9] T2S/(N log2 N)<=[0.0585938 +/- 5.01e-8] T2Sg/(N log2 N)<=[0.0664091 +/- 1.11e-8]
+    N=2^16384 b=14 r=16384 S=278528  S_gate=311299  T2S/(N log2 log2 N)<=[19.4286 +/- 2.86e-5] T2S/(N log2 N)<=[0.0166016 +/- 3.76e-8] T2Sg/(N log2 N)<=[0.0185549 +/- 3.37e-8]
+    N=2^32768 b=15 r=32768 S=589824  S_gate=655363  T2S/(N log2 log2 N)<=[19.2000 +/- 1e-9] T2S/(N log2 N)<=[0.00878906 +/- 2.51e-9] T2Sg/(N log2 N)<=[0.00976567 +/- 2.99e-10]
+    N=2^65536 b=16 r=65536 S=1245184 S_gate=1376259 T2S/(N log2 log2 N)<=[19.0000 +/- 1e-9] T2S/(N log2 N)<=[0.00463867 +/- 1.88e-9] T2Sg/(N log2 N)<=[0.00512696 +/- 4.31e-9]
+SUMMARY: 2387 passed, 0 failed (prec=192, flint=0.9.0, elapsed_ms=10866)
+VERIFIED

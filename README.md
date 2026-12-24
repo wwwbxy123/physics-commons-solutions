@@ -100,3 +100,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90685/` — PC-90685 (hard hexagons non-uniqueness for all z >= 100, a_c(T) <= 100, three mutually singular DLR Gibbs measures, partial result)
 - `pc-11026/` — PC-11026 (partial classification, D=5 topologies and local biaxiality, and D=6 rigidity for rotating vacuum near-horizon geometries, partial result)
 - `pc-7361/` — PC-7361 (conditional partial result on critical FK loop universality for nonperiodic isoradial graphs, partial result)
+- `pc-90330/` — PC-90330 (unrestricted quantum collision finding with T^2 S = O(N log log N) = o(N log N), negative answer, full solution)
