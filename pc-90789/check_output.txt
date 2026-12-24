@@ -1,0 +1,11 @@
+A1: Local frames, Hamiltonian equivalence Q_Zhit(j_a)=Q_Sav(j_a), and exact 8x8 spectrum OK
+A2: Exact 4x4 charpoly, Rank-2 Gram vertices, and (u,v) polynomial identities OK
+A3: Exact M=38, K=10 2D Chebyshev reconstruction (20x13=260 nodes) verified vs K=12 OK
+A4: Theorem 2 certified on alpha in [1,2] x phi in [0,pi/6]: Corner1D=21, ZoneA=212, ZoneB=84, ZoneC=22, Total=339 leaves OK
+B1: Exact 16x16 S=1/2 single-tetrahedron SOS and HP-free commutator lower bound OK
+B2: Exact truncated Holstein-Primakoff algebra on C^{2S+1} for S=1/2,1,3/2,2 OK
+B3: j_a=1/2, phi=0   : Delta E in [[-0.06987647 +/- 2.43e-9], [-0.06657777 +/- 3.59e-9]]
+B3: j_a=1/2, phi=pi/6: Delta E in [[-0.06193254 +/- 1.78e-9], [-0.05959822 +/- 1.21e-9]]
+B3: j_a=1, phi=0   : Delta E in [[-0.06360462 +/- 3.56e-9], [-0.06093617 +/- 9.54e-10]]
+B3: j_a=1, phi=pi/6: Delta E in [[-0.06074097 +/- 1.98e-9], [-0.05829262 +/- 4.90e-9]]
+VERIFIED

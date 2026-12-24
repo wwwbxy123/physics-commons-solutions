@@ -145,3 +145,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - [`pc-5843/`](pc-5843/) — `PC-5843`: Classification and uniqueness of supersymmetric black holes in five-dimensional gauged supergravity without toroidal symmetry (`partial result`)
 - `pc-90783/` — PC-90783 (Milestone 2 full JLM law on all beta in (0, 2] and alpha > 1/2, universal all-beta high-fluctuation bounds, and sharp beta = 2 Lorentzian counterexample)
 - [`pc-1969/`](pc-1969/) — `PC-1969`: Causality and parametric Planck-scale separation in five-dimensional induced gravity (`partial result`)
+- `pc-90789/` — PC-90789 (Milestone 2 exact O(S) ground-state energy and certified psi_2 zero-point selection for all j_a in (0, 1], plus mesoscopic quantum order by disorder up to box scale S^{1/5})
