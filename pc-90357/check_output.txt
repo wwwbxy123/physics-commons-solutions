@@ -1,0 +1,27 @@
+PC-90357 rigorous verifier
+config: threads=2 prec=256 basis_prec=256
+[1] PASS iv.hpp=a0a95b062f9433af08ed83605446f60e5a33cb7c213c371e3a0454c8f84d15a0 verify_core.cpp=2aa85d21b9e41eeced334c232a312948271cf788625a6afe477f37974abc53d5 C_tail_max<=18.6562<20
+[2a] PASS D_lb2 z256<=0.7998 sc<=0.9899(325) un<=0.9900(3567) mid<=0.6757 far<=0.2608 om40<=0.7893
+[2b] PASS 5-block r=16 df3(10,z2)<=5.024e-03 df3(11,z2)<=3.428e-04 df3(12.5,z2)<=2.852e-05 df3(12.5,z1)<=1.471e-06 df3_near2(12.9,z1)<=1.708e-07 df1(26,z2)<=9.142e-04 df1(26,z1)<=1.929e-04 H(26)<=0.1888
+[2c] PASS Regime III (k>=26) cp_lo>=0.5608 omp_lo>=0.1520 A_lo>=0.9999 im_err0<=1.047e-02
+[3] PASS basis N=36 N2=120 M=176 J=2304 ck=0xdaa984fc4e69aa45 eta_S<=6.291e-23 tau_cont<=1.814e-20 tau_trap1<=3.450e-22 tau_trap2<=3.367e-22 tau_trap4<=3.202e-22 tau_trap8<=2.282e-17 rN_max<=2.247e-02 rN2_max<=8.960e-04
+[4] PASS verify_core nm_checked=True ck=0xdaa984fc4e69aa45
+[5a] PASS A0 boxes=4142 max_m<=0.999999 (0x1.ffffbd609d4d7p-1)
+[5b] PASS A1[0] boxes=17 c01_lo>=0.729175 c20_lo>=6.263702 margin_lo>=0.00027092 sub=2210
+[5b] PASS A1[1] boxes=17 c01_lo>=0.246481 c20_lo>=2.388332 margin_lo>=0.00010238 sub=3364
+[5b] PASS A1[2] boxes=8 c01_lo>=0.152880 c20_lo>=1.675933 margin_lo>=0.00018853 sub=2966
+[5b] PASS A1[3] boxes=16 c01_lo>=0.177912 c20_lo>=2.785220 margin_lo>=0.00037330 sub=2836
+[5b] PASS A1[4] boxes=20 c01_lo>=0.297516 c20_lo>=5.271297 margin_lo>=0.00076907 sub=4580
+[5b] PASS A1[5] boxes=24 c01_lo>=0.321274 c20_lo>=8.184967 margin_lo>=0.00050759 sub=7254
+[5c] PASS A2[0c] total=2231 SKIP=2 NORM=89 DIR=364 GRU=1776 min_margin>=9.416e-08
+[5c] PASS A2[0d] total=3807 SKIP=4 NORM=0 DIR=97 GRU=3706 min_margin>=4.614e-08
+[5c] PASS A2[0e] total=13850 SKIP=74 NORM=3078 DIR=10558 GRU=140 min_margin>=1.596e-05
+[5c] PASS A2[1] total=14154 SKIP=103 NORM=0 DIR=718 GRU=13333 min_margin>=1.110e-08
+[5c] PASS A2[2] total=10483 SKIP=112 NORM=0 DIR=1103 GRU=9268 min_margin>=4.168e-09
+[5c] PASS A2[3] total=11245 SKIP=211 NORM=0 DIR=1353 GRU=9681 min_margin>=6.635e-08
+[5c] PASS A2[4] total=12923 SKIP=109 NORM=0 DIR=1011 GRU=11803 min_margin>=5.635e-08
+[5c] PASS A2[5] total=24572 SKIP=199 NORM=0 DIR=174 GRU=24199 min_margin>=1.737e-08
+[5d] PASS B boxes=20215 zero_boxes=1814 max_E_hi<=1.177e-01 max_im0<=4.404e-01 max_Bo<=1.255e-02 min_F_le12.5>=0.015621 max_Fk<=-0.038553 max_Fl_L<=-0.066822 min_Fl_R>=0.063725 min_Kpp>=0.023483
+[5e] PASS brackets ell_* in (1.99855, 1.99857) K(ell_*) in (12.910387, 12.910394) ell=2: F(12.910)>0, F(12.911)<0, F(13)<0
+elapsed: 1506.091s
+VERIFIED
