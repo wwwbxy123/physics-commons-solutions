@@ -156,3 +156,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90766/` — PC-90766 (Easy-axis XXZ spin diffusion: Milestone 1 vanishing spin Drude weight D_w(Delta)=0 for all Delta>1 with O(t^{-1/5}) rate + subballistic upper and energy-current lower bounds, partial result)
 - `pc-90761/` — PC-90761 (Half-filled 1D Hubbard chain: vanishing charge and spin Drude weights D_c(beta, U) = D_s(beta, U) = 0 for all U != 0 and beta > 0, full solution + Milestone 4)
 - `pc-90779/` — PC-90779 (Critical PRBM spectral compressibility: Milestone 2 intermediate compressibility 0 < chi_2^-(b) <= chi_2^+(b) < 1 for small fixed b, beta = 2, and logarithmic deficit exponent 1, partial result)
+- `pc-90740/` — PC-90740 (3D Lennard-Jones crystal: Milestone 1 and Beyond (a), relaxed HCP uniquely minimizes energy among all two-atom-per-cell crystals, partial result)

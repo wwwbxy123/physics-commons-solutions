@@ -1,0 +1,9 @@
+Rational minorant: all squared distances > 0.72 for contenders.
+Twice finite score in 1e-8: wide 1637584430 tall 1667293604
+ABAB support on [0.855,1.032]^6: triangular and square OK
+Ideal HCP trial < -8.6110; optimized FCC > -8.6104
+Two-gap comparison: 6 b-slabs; shell weight 44; horizontal > 0.04, vertical > 0.69.
+Fourth powers and 21 Gaussian correction bounds OK.
+Six-coordinate bound: 835037 nodes, 374566 score exclusions, maximum depth 53.
+Small gaps: 432229 boxes, 115422916 shift nodes.
+All checks passed.
