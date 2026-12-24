@@ -197,3 +197,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90720/` — PC-90720 (Bretherton's law: (E) proved, (L) disproved via 1-collar Delaunay-unduloid branch, plus classical N=0 branch; full solution)
 - `pc-13063/` — PC-13063 (Color–kinematics duality for higher-genus string amplitudes: fixed-moduli higher-genus string KLT factorization, genus-2 tropical monodromy, internal-edge BCJ Jacobi gaps, and conditional Deligne–Mumford residue reduction; partial result)
 - `pc-90736/` — PC-90736 (1D Bose–Hubbard model at unit filling: g_c >= 1000/9387, 2-term Bogoliubov, Delta_c <= C g^{-4/5} sqrt(ln g), eta < 1/2 => Delta_c = 0; partial result)
+- `pc-4320/` — PC-4320 (Exact Einstein metrics from transverse deformations of extremal hyperbolic horizons: n = 1 harmonic-1-form untwisting, generic uniqueness, order-2n obstruction, finite-regularity compact and analytic non-compact metrics, and convergence barriers; partial result)

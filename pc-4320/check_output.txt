@@ -1,0 +1,9 @@
+PC-4320 standalone verifier (Python 3.13.18, SymPy 1.14.0, python-flint 0.9.0)
+[PASS] Section 1 (Theorem 1): KL eq. (54), g_{C,0} and SAdS_m (type D/O, K_C), T_A order 1 (general) and order 2 (model).
+[PASS] Section 2 (Theorem 2c): Q(a) on [23/100, 49/200] certified: lam1(23/100) < 79/20 (det_D2=[0.5 +/- 0.0634]), lam1(49/200) >= 401/100 (left_gap=[0.011943 +/- 6.03e-8], lhs=[0.584033 +/- 1.26e-7], need=[0.51 +/- 6.25e-3]), 9 <= lam2 < 89/5, lam3 >= 181/10 (min_ric_lb=[0.73860 +/- 1.36e-6], min_cap_lb=[0.13257 +/- 2.56e-6]).
+[PASS] Section 3 (Theorem 3): 4D GNC Bianchi (4/4), general 4-jet dE=0 (10/10), dK, d(*RR), Psi_0/2/4, PND disc, Petrov type I.
+[PASS] Section 4 (Theorem 4): Geroch 2-jet (10/10), GNC-to-GN, B_f/B_w/B_chi, KE/CMA, direct 4D GNC (351/351): n=2:(SS=-153,PP=117,SP=-270,J=0), n=3:(SS=-3840,PP=2880,SP=-6720,J=0), n=4:(SS=-32400,PP=24300,SP=-56700,J=0).
+[PASS] Section 5 (Theorem 5): static DeTurck (7/7), Q_0 (4/4), P_{g0} (4/4), M_hat, 1D factorization, DT seed, GN->GNC.
+[PASS] Section 6 (Theorem 6): |D_{m,d}| bound, Geroch Bianchi (s,x), det(g_EF), exact Q(i*nu_n) series (n=2 M=5, n=3 M=4, n=4 M=3).
+[PASS] Section 7 (Theorem 7): Gevrey S_2<=3 (m=2..40), null-cone symbol, Laplace ODE, Weierstrass, I(nu_2,2)=[1.332236535 +/- 2.97e-10], I(nu_3,3)=[1.363553493 +/- 4.23e-10], I(nu_4,4)=[1.205721084 +/- 1.04e-10].
+ALL CHECKS PASSED: 18193 exact/certified checks.
