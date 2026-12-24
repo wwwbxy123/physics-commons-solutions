@@ -1,0 +1,20 @@
+[PASS] 1. Constants (1.1)-(1.4), rescaling (6.3), and HJ inversion (6.4)
+[PASS] 2. Theorem 1 (Burke property): symbolic n=1,2, recursion/eigen/PGF n=1..5 (<1e-14)
+[PASS] 3. Lemma 3.1 (exhaustive n=1..7), Lemma 3.2, and Prop 3.3 reflection/binomial (k<=500)
+[PASS] 4. Section 4 identities & exact constants: (4.2), (4.4), (4.6)-(4.7), (4.9)-(4.11), (4.16), (4.19)-(4.20)
+[PASS] 5. Theorem 3: (1.9), (5.1)-(5.2), d_i monotonicity (n=1..8), (5.4)-(5.6)
+Exact stationary moments at lambda = 1/8 (mu0 = 0.477592, Gamma_tilde = 0.737312):
+  n= 1: E[M_n]-mu0*n=+0.300186, Var=0.395062, skew=-2.474874, P(M_n<=mu0*n)=0.111111
+  n= 2: E[M_n]-mu0*n=+0.453966, Var=0.884884, skew=-1.084050, P(M_n<=mu0*n)=0.288889
+  n= 3: E[M_n]-mu0*n=+0.534493, Var=1.269315, skew=-0.511705, P(M_n<=mu0*n)=0.482828
+  n= 4: E[M_n]-mu0*n=+0.587764, Var=1.531822, skew=-0.278740, P(M_n<=mu0*n)=0.093476
+  n= 5: E[M_n]-mu0*n=+0.632506, Var=1.735172, skew=-0.220738, P(M_n<=mu0*n)=0.192150
+  n= 6: E[M_n]-mu0*n=+0.672565, Var=1.923242, skew=-0.214896, P(M_n<=mu0*n)=0.322482
+  n= 7: E[M_n]-mu0*n=+0.708027, Var=2.103422, skew=-0.203767, P(M_n<=mu0*n)=0.468272
+  n= 8: E[M_n]-mu0*n=+0.739602, Var=2.270927, skew=-0.187107, P(M_n<=mu0*n)=0.132904
+  n= 9: E[M_n]-mu0*n=+0.768462, Var=2.425867, skew=-0.175965, P(M_n<=mu0*n)=0.225183
+  n=10: E[M_n]-mu0*n=+0.795355, Var=2.572398, skew=-0.171029, P(M_n<=mu0*n)=0.340105
+[PASS] 6. Theorem 4: D_k=2*L_k (300 trials), Airy antiderivative, Tr=1/6, HS^2=0.03062938<0.04, F_1(0)=0.831908 > e^(-1/5)=0.818731 > 0.8
+  [INFO] Quadrature of Y ~ F_1(2s): mean=-0.60327, var=0.40195, skew=+0.2935, 1-F_1(0)=0.168092
+[INFO] 7. Non-proof MC illustration (lambda=1/8, n=100, 64 lanes x 80 snapshots = 5120 samples): mean_resc=+0.4406, var_resc=0.5237, skew=-0.0954, P(M_n<=mu0*n)=0.1891
+VERIFIED
