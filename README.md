@@ -181,3 +181,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90811/` — PC-90811 (ideal anyon gas Meissner cusp: magnetic thermodynamic limit, fractional-fluxoid logarithmic screening upper bound, and exact LLL plateaus; partial result)
 - `pc-90753/` — PC-90753 (anchored Toom interface: Milestone 1 polynomial sublinear variance, exact Burke property, Dirichlet/variance lower bounds, and low-lambda reflected GOE limit; partial result)
 - `pc-1694/` — PC-1694 (Sharp single-axion Weak Gravity bound and its domain of validity: all-D GS wormhole constrain-first ADM stability, K=2 AF/AC rigidity and 4D wormring, truncated 4-derivative EGB+U(X) EFT, massive-saxion saddles, and conditional reduction, partial result)
+- `pc-90804/` — PC-90804 (3D LLL Ginzburg–Landau vortex lattice: full thermodynamic limit, C^{1,1}([0,infty)), analyticity on (2.683,infty) and Borel summability, beta_A >= (15-sqrt(33))/8, one-loop solid upper bound; partial result)

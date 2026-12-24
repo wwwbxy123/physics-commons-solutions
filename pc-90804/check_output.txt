@@ -1,0 +1,48 @@
+=== Section 1: Elementary inequalities and Abrikosov LP certificate ===
+[PASS] cubic_laguerre_factorization: diff=0
+[PASS] cubic_laguerre_c3_positive: c3=0.01111648393354676
+[PASS] cubic_laguerre_value: beta_LP=15/8 - sqrt(33)/8 = 1.156929669182746
+[PASS] cubic_laguerre_2P0
+[PASS] convexity_fourth_power_poly: quot=-4*th**3 + 11*th**2 - 9*th + 1, lb_on_[0,1/20]=1099/2000
+[PASS] lve_eta_half_threshold: a_crit=2.683007525261155
+=== Section 2: Landau-gauge, Bloch, Weyl-Heisenberg, and M. Riesz ===
+[PASS] alpha_wrap_around_cocycle: max_err=5.683e-14
+[PASS] alpha_omega_p_j_independence: max_err=3.013e-14
+[PASS] phi_tor_quasi_periodicity: err_w1=1.728e-17, err_w2=2.949e-17
+[PASS] H1_embeds_in_H2: err=6.437e-15
+[PASS] m=2_bloch_orthonormal: err=3.400e-16
+[PASS] m=2_bloch_hessian_kernels: beta_err=6.661e-16, |gamma|_err=2.220e-16
+[PASS] H1_embeds_in_H3: err=1.964e-14
+[PASS] m=3_bloch_orthonormal: err=7.180e-16
+[PASS] m=3_bloch_hessian_kernels: beta_err=1.332e-15, |gamma|_err=7.772e-16
+[PASS] m=2_weyl_heisenberg_self_duality: err=3.664e-16
+[PASS] m=2_nier_fourier_beta_identity: direct=1.622882899421, fourier=1.622882899421
+[PASS] m=2_random_beta_above_LP: beta=1.62288290 >= 1.15692967
+[PASS] m_riesz_hilbert_L4_real: max_ratio=1.102987 <= 2.414214
+[PASS] m_riesz_interval_L4_complex: max_ratio=0.928479 <= 13.656854
+=== Section 5: Interval certification of lambda_pm, c_1loop, and global bounds ===
+[PASS] lattice_tail_M5_bound: tail_M5<=6.706e-33
+[PASS] S2_equals_b_tri_interval: b_tri in [1.159595266963928, 1.159595266963929]
+[PASS] hat_gamma_tail_M7_bound: tail_M7<=9.897e-37
+[PASS] hat_gamma_bounds: hat_gamma_1 in [2.0084779185, 2.0084779186], hat_gamma_2 in [1.0042389592, 1.0042389593]
+[PASS] rem12_tail_bound: tail<=2.546e-24
+[PASS] lambda_minus_near_origin: inf(lambda_-/|h|^4) on |h|<=4/5 >= 0.02210126
+[PASS] voronoi_tail_M2_bound: d3>=5.44292, tail_M2<=8.855e-06
+[PASS] lambda_plus_near_origin: lp_near_lo=17/25 = 0.68
+[PASS] lambda_minus_far_bisection: leaves=231, min(2beta-b-|gam|)>=0.008022, 0.008/(b*R^4)>=0.001179, lambda_-/|h|^4>=0.001182
+[PASS] lambda_plus_far_bisection: min(lambda_+) on D >= 0.529452, analytic (4-3b)/b>=0.4494
+[PASS] c_1loop_quadrature: N=64: 2.848341210696, N=128: 2.848341210876
+[PASS] global_g0_and_gp0_bounds: g(0) in [3.967956, 4.762204], g'_+(0) >= 0.940895, g'_-(0) <= 1.656552
+[PASS] relative_jump_constant_a_le_-16: denom(16)>=0.643243, C_jump<=8.873934
+=== Section 3: Exact diagonalization of H_1(a_T) (l = 0, 1, and 2) ===
+[PASS] H1_high_aT_asymptotic: g1(50)=28.3763651318, 2-term=28.3770388688, diff=6.737e-04
+[PASS] H1_ED_gaps_BL_virial_envelope: checked a_T in {0, 0.5, 1, 4, 10, 50, -5}
+=== Section 4: LVE bounds, BKAR, 4-regular lemma, and order 1-3 coeffs ===
+[PASS] bkar_forest_formula_n2_n3: exact symbolic identity for n=2 (2 forests) and n=3 (7 forests)
+[PASS] lve_q_theta_identity: max_err=8.882e-15
+[PASS] gevrey1_combinatorial_bounds: checked r=1..20, all 1<=n<=r
+[PASS] directed_22_regular_contraction_lemma: tested 7 topologies
+[PASS] perturbation_order1_coeff: 4*c1=4 (1 diag, 2 contr)
+[PASS] perturbation_order2_coeff: 4*c2=-17/2 (2 diags, 20 contr)
+[PASS] perturbation_order3_coeff: 4*c3=907/24 (5 diags, 592 contr, 5 class tuples match)
+SUMMARY: ALL CHECKS PASSED
