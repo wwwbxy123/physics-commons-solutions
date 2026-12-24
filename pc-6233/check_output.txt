@@ -1,0 +1,7 @@
+[1] Graphs (Thm 3.2): n=4:2conn=10,cyc=3,nc_checked=7; n=5:2conn=238,cyc=12,nc_checked=226; n=6:2conn=11368,cyc=60,nc_checked=735; bowtie=1; disc25=(4,1); disc26=(5,0)
+[2] Trivial spaces & G(2,n)/G(3,5): Om_cyl5=(0,5) [Q-verified], PT5=(1,10), fan6=(0,6), pasch6=(0,0) [0 cyl T_B], G(3,5) & G(2,7) refl OK
+[3] G(3,6) 24 top-forms: Om_1=(1,12), Om_2=(0,1), Om_7=(0,3), other 21=(0,0) [incl. 21_pr/21_corr]; planar span={1,7,8,23}; D2={20: (120, -64, 8, 256), 21: (225, -246, 57, 9216), 22: (121, -136, 40, -864), 24: (1, -74, 25, 5376)}
+[4] G(3,6) 10 leading singularities: f_1=1, f_2..f_10=0 (sum & single); planar={1,2,3,4,6,7} [Q-grid & Q-pole]; 5+1 hits=(6,1,2,0,0,0,0)
+[5] Fused T & local (Thms 4.5-4.6): Om_cyl5 Q=X*u*v*((u-v)^2-1); Om_9 4+2 & Om_24 3+3 (d=+-1 only); G(4,8) 5+3 jac 8->(dQ5:9,dQ6:8); Om_9 M(0)/M(1) OK
+[6] Graded algebra: gl(1|1) Delta/IBP1, gl(2|2) IBP1/IBP2/unitarity/Lem4.1/r=2/Q_B/T_as_O, gl(4|4) r=1, S_s/A_s (s=2,3,4) OK
+ALL PASSED: 6410 exact checks (Python 3.13.18)
