@@ -1,0 +1,48 @@
+PC-90561 rigorous verification
+  iv.hpp sha256:         b2c002502aef124f6d508692393c9a42028f9c199d275552fbfe25cbff9d416d
+  verify_ode.cpp sha256: 8226f618f2e516bf539ed1ecaab3966ba486280f0fffaa745393c32d063e104d
+  config: prec=256 opt=-O2 threads=2 k_star=1/2 W_max(k)=79/10-(17/5)*k
+  thresholds: G_N>=2/5 N_hat>=4/5 q<=2/5 Xi<=70 beta(0,0)>=6/25 J<=-1/100
+[1] PASS: iv.hpp constants (LN2, INV_N[12], ODD_INV[18]), Taylor remainders (exp, log, phi_1), BINOM[6][6], T2 (36/36) & J2 (15/15) products, |b_m| monotonicity, DEG=5 M_ORD=60 S_TOP=104 PHI_ORD=22 s_steps=240
+[2] PASS: compiled verify_ode.cpp (-O2, -frounding-math, 0 forbidden libm symbols)
+[3] PASS: exact partition verified: interior=2309 leaves (max_depth_used=1, bitmap 256x512=131072 cells, area=1/2), top=64 segs, right=128 segs
+[4] PASS: certified global bounds (outward-rounded decimal; exact binary64 hex):
+  (C) beta(0,0) in [0.245050, 0.245054] (0x1.f5dcdfc03442ep-3, 0x1.f5de7ce481232p-3) >= 6/25
+      N_hat(0,0) in [5.989881, 5.989905] (0x1.7f5a35decdebap+2, 0x1.7f5a99ca8e8c4p+2)
+  (A) max L_T   <= 0.298618 (0x1.31c8e0bb60d48p-2) < 1
+      max q     <= 0.353537 (0x1.6a059808112f5p-2) <= 2/5
+      max Xi    <= 67.787191 (0x1.0f261526d8d5ap+6) <= 70
+      min N_hat >= 0.863506 (0x1.ba1d90dd450ebp-1) >= 4/5
+  (B) min G_N   >= 0.402361 (0x1.9c04a01565448p-2) >= 2/5 at k=[19/64, 5/16], theta=[61/64, 31/32]
+  (D) max J_top   <= -0.015905 (-0x1.0499fda1c610bp-6) at k=[55/128, 7/16]
+      max J_right <= -0.011953 (-0x1.87b31320b7623p-7) at theta=[117/128, 59/64]
+      max J       <= -0.011953 (-0x1.87b31320b7623p-7) <= -1/100
+  Interior summary by theta-band (8 bands, outward-rounded):
+    theta in [0, 1/8]: leaves=256 G_N>=0.496834 N_hat>=1.675765 q<=0.353537 Xi<=7.0433 L_T<=0.175539
+    theta in [1/8, 1/4]: leaves=256 G_N>=0.568682 N_hat>=1.511911 q<=0.346993 Xi<=7.9573 L_T<=0.194207
+    theta in [1/4, 3/8]: leaves=256 G_N>=0.647738 N_hat>=1.353988 q<=0.339309 Xi<=9.3067 L_T<=0.214387
+    theta in [3/8, 1/2]: leaves=256 G_N>=0.730947 N_hat>=1.206080 q<=0.330440 Xi<=11.3948 L_T<=0.235096
+    theta in [1/2, 5/8]: leaves=256 G_N>=0.808745 N_hat>=1.073274 q<=0.320389 Xi<=14.8283 L_T<=0.255824
+    theta in [5/8, 3/4]: leaves=256 G_N>=0.774227 N_hat>=0.961138 q<=0.309257 Xi<=21.2808 L_T<=0.276267
+    theta in [3/4, 7/8]: leaves=256 G_N>=0.489495 N_hat>=0.882584 q<=0.297406 Xi<=36.3185 L_T<=0.296167
+    theta in [7/8, 1]: leaves=517 G_N>=0.402361 N_hat>=0.863506 q<=0.284867 Xi<=67.7872 L_T<=0.298618
+  Top-edge summary (theta = 1, 8 bands in kappa, outward-rounded):
+    kappa in [0, 1/16]: segs=8 J<=-0.044030 G_N>=0.674436
+    kappa in [1/16, 1/8]: segs=8 J<=-0.033033 G_N>=0.659446
+    kappa in [1/8, 3/16]: segs=8 J<=-0.024931 G_N>=0.640892
+    kappa in [3/16, 1/4]: segs=8 J<=-0.019655 G_N>=0.617259
+    kappa in [1/4, 5/16]: segs=8 J<=-0.016861 G_N>=0.587271
+    kappa in [5/16, 3/8]: segs=8 J<=-0.015943 G_N>=0.549964
+    kappa in [3/8, 7/16]: segs=8 J<=-0.015905 G_N>=0.503659
+    kappa in [7/16, 1/2]: segs=8 J<=-0.015946 G_N>=0.449995
+  Right-edge summary (kappa = k_star, 8 bands in theta, outward-rounded):
+    theta in [0, 1/8]: segs=16 J<=-0.035607 G_N>=0.499956
+    theta in [1/8, 1/4]: segs=16 J<=-0.038694 G_N>=0.597318
+    theta in [1/4, 3/8]: segs=16 J<=-0.040339 G_N>=0.710871
+    theta in [3/8, 1/2]: segs=16 J<=-0.037013 G_N>=0.837046
+    theta in [1/2, 5/8]: segs=16 J<=-0.030117 G_N>=0.965192
+    theta in [5/8, 3/4]: segs=16 J<=-0.020589 G_N>=1.070637
+    theta in [3/4, 7/8]: segs=16 J<=-0.012625 G_N>=0.945381
+    theta in [7/8, 1]: segs=16 J<=-0.011953 G_N>=0.451333
+elapsed: 453.026s
+VERIFIED
