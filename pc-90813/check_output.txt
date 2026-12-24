@@ -1,0 +1,7 @@
+CHECK_0 arb_strict_ball_semantics OK
+CHECK_1 Z2_poly=[6561,0,972,0,126,0,12,0,1] duality HS_positivity M4_sq OK
+CHECK_2 theorem3_RP_CauchyBinet_blocks_L246_matching OK
+CHECK_3 theorem2 L0=10000 S_L_hi=0.4007234530 tb_hi=0.008628615289 U_plus=319/50 t_star=10187/10000 r_alpha=20001/20000 sigma_hi=0.0186163195 alpha0_lo=0.0000499987 U_open_hi=6.379682 OK
+CHECK_4 theorem1_symmetries_Clifford_Chebyshev_L46_toyG OK
+CHECK_5 theorem1_constants Gamma0=5 K_inf=800 K_0=2500000 Omega0=100000 eps0=1/1000000 U_minus=1/10000000000000000000000 u0_hi=0.0000003518 B2_hi=4162.0942 B4_hi=1656.6705 OK
+VERIFIED

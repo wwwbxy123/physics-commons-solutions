@@ -209,3 +209,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-2470/` — PC-2470 (Microscopic freeness of heavy dust-shell operators in a holographic CFT: conditional CFT2 monodromy, ETH, and CHM freeness theorems and exact idealized-model/window obstructions; partial result)
 - `pc-90620/` — PC-90620 (Chirikov standard map: h_m(f_k) = log(pi k) + O(k^{-1/2} log k) > 460 for k >= 10^{200}; partial result)
 - `pc-90818/` — PC-90818 (2D toric code self-duality: jump bound, m=0 on [0, h_*), gap on [7/2, infty), 5e-6 <= h_* < 7/2; partial result)
+- `pc-90813/` — PC-90813 (3D SU(4) staggered-fermion SMG: (D,C,R) on [0, 10^{-22}), (S,R) on [6.38, infty), RP & f(U) bounds; partial result)
