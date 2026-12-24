@@ -1,0 +1,11 @@
+Exact identities: W, e4, dispersion cubic, negative projector OK
+Distinct boxes, quadrature and coarse bound: 2089 22
+n [0.10335686 +/- 5.93e-9]
+m [0.06565614 +/- 7.39e-9]
+d [-0.21486346 +/- 8.00e-9]
+e2 [-0.31471414 +/- 2.65e-9]
+e4 [-0.0003962 +/- 6.14e-8]
+left [-0.250654 +/- 5.10e-7]
+right [0.6445904 +/- 3.59e-8]
+width [0.8952439 +/- 7.03e-8]
+All five strict decimal enclosures OK
