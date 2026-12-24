@@ -1,0 +1,8 @@
+PC-12227 verify.py (arb prec=160 bits)
+  Section 2 (geometry, Euler, Reynolds stress, scaling): 27 passed
+  Section 3 (Gevrey-8/7 cutoffs, imbalanced weight):     38079 passed
+  Section 4 (exterior scattering, complex strip):        15 passed
+  Section 5 (Phi_R truncation, bootstrap arithmetic):    14 passed
+  Section 6 (vortex-patch core, contour, 2-interface):   1183 passed
+  Section 7 (non-flat torus flux c_2, WKB, parity):      32 passed
+ALL 39350 CHECKS PASSED
