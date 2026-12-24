@@ -1,0 +1,22 @@
+[Section 1] BV grading and Lie algebra cohomology
+  H^k(su(8))    k=0..12: [1, 0, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 2]
+  H^k(e7)       k=0..12: [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0]
+  H^k(e7,su(8)) k=0..12: [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 1, 0, 1]
+  Section 1 OK.
+[Section 2] Closed-form CS_5, transgression, SU(8) traces, reality
+  CS_5, transgression T_5, and eta_4 exact; i*alt_tr5(su3) = 60.
+  Section 2 OK.
+[Section 3] Theorem 2a: SU(8) Adler-Bardeen obstruction
+  All 28 base families checked; Tr_8(M^3) = -48, Tr_8(L^3) = -6.
+  s_cov^2 = -X^2, coset/antifield dressing, and 2-source BV identity OK.
+  Section 3 OK.
+[Section 4] e7(C) 56-rep, rank-1 cone, U(e7) identities, USp(8)
+  2415 [A_I,A_J] OK; L=5 ratio = 7/12; U_3^01_23(X) = 1320.
+  Section 4 OK.
+[Section 5] Spinor-helicity, BWB, L=1..8 multiplicities, L=8 rank
+  HT EOM match sign: -1i; L=6 336/336b: [(6, 8, 6, '336b', 1), (8, 6, 6, '336', 1)]
+  L=8 (10,8): N=5 [1], N=7 [3, 4, 0], N=9 [8, 16, 9, 1, 0], N=11 [22, 63, 76, 61, 32, 8, 1]
+  L=8 (9,9):  N=4 [1], N=6 [3, 3, 0], N=8 [8, 17, 9, 0, 0]
+  L=8 N=7 rank mod 1000000007: free=1021/1021, full=1307/1310 (ker=3), deg6=285/289 (ker=4).
+  Section 5 OK.
+ALL CHECKS PASSED (total require() checks: 40616)
