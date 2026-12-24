@@ -82,3 +82,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-3014/` — PC-3014 (certified one-loop untwisted scalar masses, 4D no-gos, runaway instability, and AdS_2 x S^2 analysis, partial result)
 - `pc-1686/` — PC-1686 (planar N=4 sYM cross-loop UV relations (L>=7), symmetry-factor failure at L=7, and 6-loop N=8 SUGRA scalar obstruction, partial result)
 - `pc-3514/` — PC-3514 (generic unboundedness above H^1 and exact-H^1 escape in dihedral sectors of R^2, partial result)
+- `pc-12229/` — PC-12229 (sharp flux-weighted Milnor-Massey energy bounds and no-go theorems, partial result)

@@ -1,0 +1,20 @@
+PC-12229 exact-arithmetic verification (Python stdlib int/Fraction only)
+[1] Checking R and S_{d-1} algebra homomorphisms, tau automorphism, and centrality...
+    OK: R, tau, and S_{d-1} verified for d = 2..6.
+[2] Checking exact symbolic CDGA identities (Bianchi, cyclic, Stokes, d=3, Thm B)...
+    OK: all symbolic CDGA, gauge, Stokes, d=3, and Theorem B identities verified.
+[3] Checking Magnus expansions, q^{-(2r-1)} rationality, and closed-braid links...
+    Borromean (sigma_1 sigma_2^-1)^3: mu_123 = -1, mu_132 = 1
+    Whitehead 0-framed 6-braid: mu(1a,1b,2a,2b) = -1, mu(1a,2a,1b,2b) = 2
+    OK: Magnus, rationality, braid relations, (n,1)-framing, Borromean, Whitehead verified.
+[4] Checking Theorem A comb geometry/scaling, Theorem C recursion, and Theorem D constants...
+    d=2: N_d=2, w_1=10, m_1=40 (coeffwise verified)
+    d=3: N_d=4, w_2=2100, m_2=23200 (coeffwise verified)
+    d=4: N_d=7, w_3=1842000, m_3=41468000 (coeffwise verified)
+    d=5: N_d=11, w_4=4181850000, m_4=161285300000 (coeffwise verified)
+    d=6: N_d=16, w_5=19050391800000, m_5=1127149305600000
+    d=7: N_d=22, w_6=148536113922000000, m_6=12518972510968000000
+    d=8: N_d=29, w_7=1785365887821640000000, m_7=203361423436797840000000
+    Explicit R^3 constants: C_1 = 5, d=3: K_3 = 23200, C'_3 <= 50267
+    OK: all comb geometry, scaling, recursion, and Theorem C/D constants verified.
+ALL CHECKS PASSED (19290 exact require() checks).
