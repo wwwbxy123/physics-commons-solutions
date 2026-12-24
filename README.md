@@ -149,3 +149,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90778/` — PC-90778 (Milestone 1 classical kagome Heisenberg antiferromagnet free-energy exponent 11/12 and logarithmic averages of specific heat)
 - `pc-90784/` — PC-90784 (full proof of Sutherland SU(N) chain ground-state energy 1 - (2/N)[psi(1) - psi(1/N)] for every N >= 2)
 - `pc-90792/` — PC-90792 (full proof of Ohmic spin-boson susceptibility exponent alpha/(1-alpha) for every alpha in (0, 1))
+- `pc-90807/` — PC-90807 (full proof of Fisher magnetization exponent (3 - sqrt(5))/2 for the random transverse-field Ising chain)
