@@ -91,3 +91,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-7986/` — PC-7986 (explicit finite-N two-matrix family, global S-curve, all-genus TR limit, and entropy-count analysis for complex Liouville dS, partial result)
 - `pc-4459/` — PC-4459 (large inner-binary eccentricity drift for all positive masses in the planar three-body problem, full solution)
 - `pc-7567/` — PC-7567 (exact OSV/Mukai map, flat D1-D5-P exclusions, and elliptic-CY3 k_I match for the flat L(2,1) black lens, partial result)
+- `pc-90732/` — PC-90732 (the Mel'nikov–Meshkov escape-time formula for the underdamped Langevin equation: single well and symmetric double well)

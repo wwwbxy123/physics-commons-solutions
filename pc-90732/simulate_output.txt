@@ -1,0 +1,5 @@
+eps 0.0300 delta 1.00 gamma 0.02500 mean 4347.8 +- 96  prediction 2pi/(omega0 A) e^{dU/eps} = 3669  ratio 1.1850 +- 0.0263
+eps 0.0240 delta 1.00 gamma 0.02000 mean 16823 +- 3.7e+02  prediction 2pi/(omega0 A) e^{dU/eps} = 14714  ratio 1.1433 +- 0.0254
+eps 0.0200 delta 1.00 gamma 0.01667 mean 64359 +- 1.5e+03  prediction 2pi/(omega0 A) e^{dU/eps} = 59009  ratio 1.0907 +- 0.0247
+eps 0.0300 delta 3.00 gamma 0.07500 mean 2441.1 +- 54  prediction 2pi/(omega0 A) e^{dU/eps} = 2148.6  ratio 1.1361 +- 0.0253
+eps 0.0200 delta 3.00 gamma 0.05000 mean 36725 +- 7.9e+02  prediction 2pi/(omega0 A) e^{dU/eps} = 34557  ratio 1.0627 +- 0.0229
