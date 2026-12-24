@@ -1,0 +1,8 @@
+[OK] Exponents and L-powers: 24 R2 cases (min 263/250), 9 Condition 1 terms (min 1/100), 42 L-bounds, K=2018, C_*=1515
+[OK] Constants & Sec 2: Q_far(3..5)=[386, 2307, 5478], digits(M_3..M_5)=[16, 32, 53]
+[OK] Symbolic identities: collision map, det D(Theta)=rho^2, COM, Lem 5.1-5.2, Prop 6.2, Xi, sigma-rep, Q_r/DiBlasio
+[OK] Cayley & envelopes: Prufer k=2..5, alpha k=2..10, convolutions k=2..30
+[OK] Lemma 2.1 exact & control: r=9999/10000 gives 3 collisions; r=1/20 gives >=24 alternating collisions (dt_23/dt_1 < 10^-6)
+[OK] Cluster-ghost expansion vs 3-state Boltzmann ODE: exact match for t^0..t^3 (['3', '-387/20', '23049/400', '-1449/4000'])
+ALL CHECKS PASSED (1452 checks)
+VERIFIED

@@ -185,3 +185,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90716/` — PC-90716 (2D KLS driven lattice gas: exact zero-temperature limit on thick multi-strips, stochastic potential Delta V, E > 12 invariance, |T_L| asymptotics, 4x4 1696/13, non-asymptotic bound; partial result)
 - `pc-90767/` — PC-90767 (2D SOS roughening jump: Milestones 1 and 2 / full part (a) GFF scaling limit on R = (0, beta_R], sigma^2(beta_R) >= 2/pi, strict monotonicity, full-plane gradient limit; partial result)
 - `pc-5344/` — PC-5344 (Massless four-flavor QCD chiral LGW theory with quartic Re det Phi: exact 6-loop MS-bar RG, truncated-flow stability bounds, and exhaustive d=3 LPA O(phi^6) FRG, partial result; split license in `pc-5344/README.md`, embedded Kompaniets–Panzer 2017 extracts under ODC-By 1.0)
+- `pc-90748/` — PC-90748 (short-time inelastic Boltzmann–Grad limit, Milestones 1 & 2; full solution)
