@@ -1,0 +1,9 @@
+Config: prec=256 threads=2 opt=-O2 python-flint=0.9.0
+Step 0 OK: dual_leaves=39 hp0_lb=0.071234 min_h_lb=0.00000503 R2_lb=1.2730208100 delta_ub=0.0473774843 g2_ub=0.1492756666 fa_ub=0.69718041 kappa_min_p0=198.8442 kappa_min_p1=498.6861 kappa_min_p2=72.7475
+Headers OK: PI, LN2, 5 Taylor remainders, 0 libm transcendentals, 251+251 Gamma entries
+Compile OK
+Core OK: leaves=4276 empty_g3=0 ring_g3=16 max_dr=9 max_ds=9 step_a=8424 rp_nodes=6123455 g_nodes=41546125 r_prune=260086 sp=255102 f_prune=241527 f_gprune=4039909 ml=3824490 farkas=312857 h8=7085419 side=4317725 contour=40440 m2=4265 max_g1_ub=0x1.d9545c76643e7p-8 max_g2_ub=0x1.cccb9cde86ebep-7
+Schur caps OK: max_g1_ub <= 0.00722244 max_g2_ub <= 0.01406236
+Partition OK: 4276 disjoint dyadic leaves, exact area = 1 (grid 2^9 x 2^9), sha256=bf1b673790b5e2e53d50624eadfde1d6e8e12f646aefbd5e961eb5d07a83ca2e
+Elapsed: 2229.153s
+VERIFIED
