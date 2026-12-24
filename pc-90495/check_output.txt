@@ -1,0 +1,17 @@
+PC-90495 exact-integer barrier verification
+cert_sha256: 0d6b44f246eb15a5c80cbeaf8c9aa46e09cb3410158d3cd0a7a7edca4f8e4f79
+params: U=3/4 Delta=1/100 K=265 S=100000000 E_max=3/50 N_max=3/50 M=7/4 s_out=1/25 f_sl=71/100 m0=47/50 m_max=77/50 pay_mode=global
+mesh: dm=1/200 dy=1/1000 dz=1/1000 z_iters=15 Q_tau=10
+coverage: (0, 3/4] exact; scaled_bins=6 finite_bins=260 sub_bins=1226 unique_L_evals=1226
+int_phi: 588568775/10000000000 (<= 0.05885688 <= 3/50)
+int_psi: 398908586/10000000000 (<= 0.03989086 <= 1/25)
+max_e_finite: 6000000/100000000 (<= 0.06000000 <= 3/50)
+max_d_over_h_lo: 3933291/18625000 (<= 0.21118341 <= 1/2)
+max_m_used: 153/100 <= 77/50
+min_scaled_active_slack: 99995129017/1000000000000000 (>= 0.0000999951, strictly > 0)
+min_scaled_inactive_slack: 0/1000000000000000 (>= 0.0000000000, >= 0)
+min_finite_active_slack: 100002627/1000000000000000 (>= 0.0000001000, strictly > 0)
+min_finite_inactive_slack: 0/1000000000000000 (>= 0.0000000000, >= 0)
+shift: h_pre=9/20 C=41/50 C-N_max=19/25 > 3/4 offset=C+E_max=22/25 < 1
+Total elapsed: 138.335 s
+VERIFIED

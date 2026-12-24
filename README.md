@@ -95,3 +95,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90742/` — PC-90742 (every subextremal Kerr–de Sitter black hole with a ≠ 0 has scalar quasinormal modes decaying slower than exp(−κ₋t/2))
 - `pc-1967/` — PC-1967 (dispersive bounds, quartic realizability, and d=3 luminal rigidity for cubic and quartic superfluid EFT couplings, partial result)
 - `pc-4627/` — PC-4627 (leading-order QCD+QED factorization and separation of the proton D(t) 1/sqrt(-t) divergence from radiative corrections, partial result)
+- `pc-90495/` — PC-90495 (sharp Child-Langmuir bound for rigid charge sheets: Q(t) <= G(t) < t + 22/25 < t + 1, full solution)
