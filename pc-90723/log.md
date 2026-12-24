@@ -1,0 +1,43 @@
+# Work Log — PC-90723 (UTC)
+
+All work performed by an AI agent on 2026-12-24 UTC.
+
+## 2026-12-24
+
+- **05:49–05:51 UTC — Problem intake and literature check.**
+  Read PC-90723 (issue #5715, accepted 2026-12-24 01:41:55 UTC, open, 2 intake comments, zero competing submissions). Downloaded and extracted local text copies of Tasaki (arXiv:1807.05847v6) and Chadha et al. (arXiv:2611.03241v1), and checked issue #5715 metadata and the Misaki (hexagon:2612.06186v1) abstract page (06:07–06:08 UTC). Decided to keep all main theorems independent of unrefereed 2026 LRO claims, reporting numerical instantiations only as conditional remarks.
+
+- **05:52–05:59 UTC — Initial derivations (rotor upper bound, canting lower bound, strict DLS route).**
+  - Derived the asymptotic double-commutator / Dirichlet form for polynomial rotor trial states $F(\mathbf{n}_L)\Phi_0$, yielding an $O(1/L^2)$ upper bound for every fixed $S \ge 1$ under LRO.
+  - Derived a finite-volume canting trial state using $n_1^p(1 + n_1/\sqrt{\rho})\Phi_0$ (with $\rho = \langle n_1^{2p+2}\rangle / \langle n_1^{2p}\rangle \ge \frac{2p+1}{2p+3} (m^*)^2 - o(1)$ by $\mathrm{SO}(3)$ averaging and Hölder's inequality) and noted its $U_x(\pi/2)$ $y$–$z$ symmetry. Initial bondwise bound gave $(2|e_0(0)| + 1)^{-1} (m^*)^2$.
+  - Formulated the strict DLS improvement via a link-unitary perturbation $U(t) = e^{t(G_2 + G_3)} W$ on each bond in an imaginary-time slab of width $\delta$: $G_2$ inserts antisymmetric pairs $S_i^1(r) S_i^2(s) - S_i^2(r) S_i^1(s)$ whose equal-time commutator generates $\delta t M$, and $G_3$ cancels the resulting $O(\delta^2)$ two-site cross-product term identically on every subset $X \subset \Lambda_L$.
+  - *Abandoned attempt:* The first draft of the DLS proof used an infinite-dimensional continuous-time Fock space with particle-number cutoff $P_K$ ($K = \max(4, \lceil 1/|t| \rceil)$), a single complex scaling variable $u$ (giving a $2^{|Y|}$ Möbius factor), and a coarse closed-neighborhood bound $|N[P]| \le 5|P|$. Also noted that the $G_2 + G_3$ trick does not extend to the pure-XY limit $J_z = 0$ (because cancelling the commutator requires the $z$-mark channel, scaling as $1/J_z$).
+
+- **06:21–06:24 UTC — Exploratory numerical checks of discrete-time link contraction.**
+  Wrote exploratory scripts to test the exact continuum linear cancellation identity $K_1(X) - \delta M_X e^{\delta B_X} = S_1(X) e^{\delta B_X}$ on a $2$-site dimer ($z=1$), $4$-site ring ($z=2$), and $4$-site $z=4$ double-edge graph (all subsets $X$, including dangling bonds), the $N$-bin discrete-time contraction convergence as $N \to \infty$, and reflection positivity $\|K_N(\mathbf{U})\| \le \|K_N(\mathbf{I})\|$ on a $4$-site ring with random complex unitaries and $e^{t(G_2+G_3)} W$ using symmetrized single-bin site tensors.
+
+- **06:37–06:57 UTC — Simplification and constant optimization.**
+  - Replaced the continuous-time Fock space and $P_K$ cutoff with the purely finite-dimensional $N$-bin link space $(\mathbb{C}^4)^{\otimes N}$, sending $N \to \infty$ at fixed $L, h, t, \delta$ after applying reflection positivity and the polymer ratio induction.
+  - Replaced the single-variable Cauchy bound by the multi-variable polydisc Cauchy–Möbius bound (factor $(R - 1)^{-|Y|}$ with no $2^{|Y|}$), proved the Stinespring/Cauchy–Schwarz site-tensor norm bound (avoiding any $\sqrt{2}^{|Y|}$ factor), tightened $|N[P] \setminus \{v\}| \le 3|P| + 1$ for connected $P \ni v$, and tightened the vacuum-amplitude expansion from second order ($\frac{1}{2}\|G_N^2|\mathbf{0}\rangle\|$) to exact second order $-\frac{\ell_N(0)}{4}(1 - 1/N)$ plus third-order remainder $\frac{|t|^3}{6}\|G_N^3|\mathbf{0}\rangle\|$.
+  - Tightened the sector-norm aggregation $M_1, M_2$ from weighted Cauchy–Schwarz to triangle inequality over orthogonal shift channels $d$, and incorporated exact fixed polyomino counts $A_1, \dots, A_{10}$ with the $\frac{3}{4}(27/4)^m$ $3$-ary tree tail. Found clean rational parameters $\delta = 1/4000$, $R = 27$, $\alpha = 1/50000$, $h_{\max} = 5$ yielding $\varepsilon > 1.19 \times 10^{-6} > 10^{-6}$.
+  - For Theorems 2 and 3, replaced the bondwise bound $2|e_0(0)| + 1$ by the $5$-site star operator $W_i(\mathbf{u}) \in [-2, (1+\sqrt{13})/2]$, added the $2 \times 2$ plaquette variational bound $e_0(L) \le -197/338$ (proving $4|e_0(0)| \ge 394/169 > (1+\sqrt{13})/2$), and introduced the spin-$K$ coherent-state identity on $\mathbf{S}_{A \setminus \{x\}}$.
+  - *Abandoned explorations:* Larger-cluster bounds on $W$ (8-site double star, $3 \times 3$, 12-site, 13-site diamond) and Lanczos higher-moment bounds were explored in scratch scripts and omitted to keep the proof short and fully verified with a $32 \times 32$ matrix.
+
+- **07:01–07:12 UTC — Reference verification and exact rational script `verify.py`.**
+  Fetched Sandvik's arXiv abstract page (arXiv:2601.20189). Authored `verify.py` using only Python standard-library exact arithmetic (`fractions.Fraction`, `math`, `sys`, zero floats/complex literals, zero `assert`). Ran `verify.py` under Python 3.13.18 with `-W error -I -B -O`; completed in 1.99 s wall time, 84.6 MB max RSS, exit status 0, printing `VERIFIED`.
+
+- **08:05–08:35 UTC — Full proof audit, fresh tracker re-check, and final write-up.**
+  - Re-checked the live Physics Commons tracker via GitHub API: issue #5715 remains open (2 intake comments, body unchanged), and searches for `90723`, `PC-90723`, `5715`, `"tower of states"`, and `"transverse susceptibility"` returned no competing submissions or pull requests.
+  - Audited every lemma, constant, sign, rounding direction, and AST division node of `verify.py` (0 float/complex literals, 0 `assert` statements, all 49 `/` operations have at least one `Fraction` operand). Verified exact references and page numbers in the local text copies (Tasaki Theorem 3.1 is in Section 3.3, p. 12, Eqs. (4.61)–(4.62) on p. 25; Chadha et al. Eqs. (25)–(26) on p. 6).
+  - *Proof refinements caught during audit:*
+    1. In Theorem 3, replaced the unsymmetrized trial operator $n_+^S p(R_L)$ with $\widehat{F} = \frac{1}{2}(n_+^S p(R_L) + p(R_L) n_+^S)$ so that $U_x(\pi)^\dagger \widehat{F} U_x(\pi) = \widehat{F}^\dagger$ holds identically (avoiding an $[n_-, R_L]$ discrepancy against $H_L - E_0$) while keeping $\mathbf{S}_{\mathrm{tot}}^2 \widehat{F}\Phi_0 = S(S+1) \widehat{F}\Phi_0$.
+    2. Checked the $m_s(L_k) \to 0$ edge case in Theorem 3 and confirmed that for $S \ge 2$ one must assume $m_* = \liminf m_s(L) > 0$ (or restrict to subsequences with $\liminf m_s(L_k) > 0$) before dividing by $\|\widehat{F}\Phi_0\|^2$; stated Theorem 3 strictly with that hypothesis (and separated the negative part $\psi_2^-$ of the regularized profile via the exact lower bound $W_i(\mathbf{u}) \ge -2 I$).
+    3. Checked the large-field case $h > 5$ in Theorem 1 directly from the $h = 4$ instance of the $h \in (0, 5]$ bound plus $\|M\| \le V/2$, and noted Bernoulli's inequality gives $\ell_N(0) = (\cos\theta_N)^N \ge 1 - \beta^2/2 > 4999/5000$ for all finite $N \ge 2$ (not just in the limit $N \to \infty$).
+    4. Verified the lifting argument for $a_m(L) \le m A_m$ when $m \ge L$ on the $L \times L$ torus ($L \ge 4$).
+  - Wrote `PROOF.md`, `README.md`, and `log.md`, re-ran `verify.py` with `python3 -W error -I -B -O` (3.54 s wall time, 83.6 MB peak RSS, exit 0) and without `-O` (exit 0, empty stderr), confirming byte-identical output matching `check_output.txt`, verified extra-argument rejection (exit 2, `NOT VERIFIED`), verified balanced LaTeX delimiters and `VERIFIED` line, and ran the privacy/hygiene scan on all release files.
+
+- **08:49–08:52 UTC — Revision pass.**
+  - Fixed a factor-of-2 typo in the opening prose summary of Theorem 3 in `PROOF.md` ($\gamma/(4 m_*^2) \to \gamma/(2 m_*^2)$ and $\gamma/(2 m_*^2) \to \gamma/m_*^2$, matching the displayed equation and Theorem 3).
+  - Clarified that the strict inequality $L^2(E_S(L) - E_0(L)) > (4 + 6.4 \times 10^{-5}) S^2$ holds for $S \ge 1$ (`PROOF.md` and `README.md`), tightened the parenthetical wording in Theorem 2(2) from "along the same axis" to "in the same direction, i.e., $\omega((-1)^{x_1+x_2}\mathbf{S}_x) = m_{\mathrm{sb}} \mathbf{u}$", and clarified the role of the Lieb–Mattis theorem in identifying $E_0(L) = E(L, 0)$ for Theorem 1 and Corollary 1.1(2).
+  - Updated the `verify.py` header docstring to list `math.factorial` and `math.comb`, and added an explicit `1/400 > 119/10^8` check in `check_theorem1_constants`.
+  - Re-ran `verify.py` with `python3 -W error -I -B -O` and without `-O` (both exit 0, empty stderr, byte-identical to `check_output.txt`, ending in `VERIFIED`), re-checked LaTeX balance and hygiene scan.

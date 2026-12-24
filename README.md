@@ -117,3 +117,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-4733/` — PC-4733 (obstruction to pure local dlog representations of 4D full-color N = 4 SYM MHV amplitudes for all L >= 2, n >= 8, plus n = 8 and n = 7 sharpness propositions, partial result)
 - `pc-5107/` — PC-5107 (sharp Coleman–De Luccia bounce existence and Bochner–Riccati non-existence thresholds in 4D KKLT de Sitter EFTs, partial result)
 - `pc-13005/` — PC-13005 (global Bondi-mass saturation, threshold inclusions, non-C^2 marginal junction regularity, and conditional C^1_b threshold graphs for weakly extremal spherical EMSF black holes, partial result)
+- `pc-90723/` — PC-90723 (strict DLS Gaussian-domination improvement, improved canting susceptibility lower bound, and 2D rotor tower upper bound for 2D spin-1/2 Heisenberg AF, partial result)

@@ -1,0 +1,14 @@
+[1] Polyominoes A_1..A_10 (naive == Redelmeier): [1, 2, 6, 19, 63, 216, 760, 2725, 9910, 36446]
+[2] Theorem 1 constants (delta=1/4000, R=27, alpha=1/50000, h_max=5):
+    g3_0 <= 0.9812758646, c_l_rel <= 0.1250163579, u_norm <= 1.0002000413
+    M1 <= 0.5914377096, M2 <= 0.9439708171, d1 <= 0.5915685257, r2 <= 0.5971285869, u1 <= 0.5915560209
+    rho_Q <= 0.4564397219, c_Q_head <= 0.4973787794, c_Q_tail <= 0.0623124129, c_Q <= 0.5596911923
+    rho_L <= 0.4485325464, c_L_head <= 1.9272787228, c_L_tail <= 0.1553525509, c_L <= 2.0826312736
+    eta_max <= 0.00000000566200 < 1/100000
+    eps_lb >= 0.000001193994 > 1/1000000 (and > 119/10^8)
+[3] Discrete-time link algebra & exact LDL^T sector norms (N=2, 3): OK
+[4] Spin algebra, 5-site star (32x32), 2x2 plaquette (e0 <= -197/338), canting, Beta identity (2K=0..12), and enclosures: OK
+    (1+sqrt(13))/2 in [2.3027756377, 2.3027756378]
+    (sqrt(13)-1)/6 in [0.4342585459, 0.4342585460]
+    conditional chi_lb: Chadha >= 0.00099401, Misaki >= 0.00351749
+VERIFIED
