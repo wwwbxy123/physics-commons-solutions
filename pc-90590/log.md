@@ -1,0 +1,7 @@
+# Source and calculation notes
+
+The comparison uses the PDF of Black, Drogin and Hernández, *Self-consistent equations and quantum diffusion for the Anderson model*, arXiv:2506.06468v2. The version was checked with the arXiv metadata API. The record lists the update on 6 November 2025, notes a high-dimensional correction and gives no journal reference. Publication and peer review were not established; the citation treats it as a preprint. The model in (1.1) and hopping in (2.1) agree with the present conventions. The source PDF has SHA-256 `49a17798b9e20aad49c0eff9c2ada6bf16bd4968aecbac7e2054a32f8cef2f3a`.
+
+The argument rederives the integration-by-parts identities and uses a direct matrix moment estimate for the initial width. The comparison powers are from Theorem 5.2 and the proof of Lemma 5.3 in that preprint. No claim about the absence of other work is needed. The displayed equations in the proof use counting measure on the spatial torus, normalized trace in matrix identities and the imaginary part convention for $(H-z)^{-1}$ in the upper half-plane.
+
+The accompanying Python program checks only algebraic subcalculations. In particular, the trace example tests cyclic ordering and subtraction of the second mean on a noncommuting ensemble. It is neither a simulation of the Hamiltonian nor evidence in place of the probability estimates. The normal and optimized modes use explicit checks that remain active in both modes.

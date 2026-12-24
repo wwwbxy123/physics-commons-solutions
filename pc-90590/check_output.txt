@@ -1,0 +1,5 @@
+d=2: p=6, gamma=1/4, a=1/2, kappa=1/3
+d=3: p=14/3, gamma=1/8, a=3/4, kappa=1/2
+surface: cubic factorization and quartic elimination checked
+centered trace: both expressions equal -3673/36
+Auxiliary checks only; analytic bounds require mathematical review.

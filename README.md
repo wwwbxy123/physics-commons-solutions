@@ -157,3 +157,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90761/` — PC-90761 (Half-filled 1D Hubbard chain: vanishing charge and spin Drude weights D_c(beta, U) = D_s(beta, U) = 0 for all U != 0 and beta > 0, full solution + Milestone 4)
 - `pc-90779/` — PC-90779 (Critical PRBM spectral compressibility: Milestone 2 intermediate compressibility 0 < chi_2^-(b) <= chi_2^+(b) < 1 for small fixed b, beta = 2, and logarithmic deficit exponent 1, partial result)
 - `pc-90740/` — PC-90740 (3D Lennard-Jones crystal: Milestone 1 and Beyond (a), relaxed HCP uniquely minimizes energy among all two-atom-per-cell crystals, partial result)
+- `pc-90590/` — PC-90590 (Gaussian Anderson quantum diffusion: kappa = 1/3 in d = 2 and kappa = 1/2 in d = 3, partial result)
