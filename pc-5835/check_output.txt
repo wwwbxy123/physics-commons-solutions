@@ -1,0 +1,9 @@
+PC-5835 exact symbolic/rational verifier (Python 3.13.18, SymPy 1.14.0)
+[PASS] Section 1 (4D GNC Ricci, horizon values, 2D identity): 59 checks
+[PASS] Section 2 (models g_{C,0}, invariants, Killing algebras): 55 checks
+[PASS] Section 3 (Z^1(S) twist action and GNC jets): 110 checks
+[PASS] Section 4 (scaled U-PDE, R_rem, Q/G, Bianchi): 167 checks
+[PASS] Section 5 (Carleman, Bochner, Hardy, rational bounds): 19 checks
+[PASS] Section 6 (Prop. 6 decomposition, resonant modes, Weyl scalars): 90 checks
+[PASS] Section 7 (Teichmuller / Section 7 identities): 51 checks
+ALL CHECKS PASSED: 551 exact checks.
