@@ -1,0 +1,25 @@
+Python 3.13.18, python-flint 0.9.0
+  [OK] MVV (2004) LO/NLO/NNLO g_ns^-(1)=0 (all color structures), P_ns^{(2)s} x-space N=1,3,5
+  [OK] Reciprocity O(a_s^5) (arbitrary b(a_s)), MMV Eqs. (18)/(20), DL, N=2, P_qg(1)
+  [OK] Pauli-Gursey (SU(2), Sp(4), SO(3), SO(4)), SU(3) d^2/Nc=40/9, C*R_pi dipole
+  [OK] Flavor symmetry, correlated antidiquark, and sharp triality lattice bounds
+  [OK] DLCQ massless Schwinger model bosonization (K=1..8), cycle-index, [J_n, J_{-m}]
+  m0 (CF=4/3) = [5.43964835652 +/- 3.88e-12]
+  v0 (CF=4/3) = [6.82194030037 +/- 9.95e-13]
+  c_* (nf=3, beta0=9) = [0.604405372947 +/- 9.72e-14]
+  12*beta0*CF*zeta3 (nf=3) = [173.096194055 +/- 1.85e-11]
+  c_* (nf=4, beta0=25/3) = [0.652757802783 +/- 1.36e-13]
+  12*beta0*CF*zeta3 (nf=4) = [160.274253755 +/- 3.88e-10]
+  c_* (nf=5, beta0=23/3) = [0.709519350851 +/- 5.99e-14]
+  12*beta0*CF*zeta3 (nf=5) = [147.452313454 +/- 2.44e-10]
+  c_* (nf=6, beta0=7) = [0.777092622361 +/- 4.47e-13]
+  12*beta0*CF*zeta3 (nf=6) = [134.630373154 +/- 1.26e-10]
+  Schwinger ||q||_1 = [0.193147180560 +/- 5.48e-14]
+  Schwinger c_0 = [1.46824599010 +/- 1.13e-12]
+  Lund (0,2,c=1): M_q^B=[-0.157707465670 +/- 8.23e-15], M_q_rem^B=[0.1924205257 +/- 5.92e-12]
+  Lund (2,0,c=1): M_q^B=[1.15770746567 +/- 8.5e-15], M_q_rem^B=[0.8075794743 +/- 5.92e-12]
+  Lund (0,1,c=1/100): M_q^B=[-2.99980837873 +/- 8.50e-13], M_q_rem^B=[0.03359852154 +/- 7.80e-13]
+  Lund (1,0,c=1/100): M_q^B=[3.99980837873 +/- 8.50e-13], M_q_rem^B=[0.9664014785 +/- 3.93e-11]
+  Lund (0,10,c=1/5): M_q^B=[-1.26683373515 +/- 4.56e-12], M_q_rem^B=[0.007364082607 +/- 4.01e-13]
+  [OK] Exact Volterra cascades ((3,1), (1,3), popcorn) and arithmetic-kernel oscillation
+ALL 3995 CHECKS PASSED.
