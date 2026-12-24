@@ -1,0 +1,67 @@
+PC-4626 verifier | Python 3.13.18 | SymPy 1.14.0 | python-flint 0.9.0 | Arb prec=100
+=== Section 1: Breit-frame, R^7 Bochner-Schoenberg, and E_7 ===
+  [OK] Breit-frame, S^2/S^4/S^6, Riesz (beta=1,2,3,4,6), h_7, and w_6 identities
+  [OK] x_* in [6.987932000500519, 6.987932000500520]
+  [OK] c_* = -min Omega_7 in [0.041104902481202, 0.041104902481203]
+  [OK] E_7 basis det(G)=32768, theta[0..100] matched, r[0..8]=[1, 126, 756, 2072, 4158, 7560, 11592, 16704, 24948], r[100]=12893958, r[400]=412997382
+  [OK] E_7 126-root code histogram: (0:1, 8:32, 16:60, 24:32, 32:1); N=127 verified
+
+=== Section 2: One-loop QCD D_Q^{(1)} ===
+  [OK] Feynman-rule derivation: V1=V2=0, V3/V4 l^2=0 in d dims, f_Q and f_g exact
+  [OK] Exact symbolic proof: Feynman-parameter D_Q, D_g == closed-form Li_2 for all nu in (0,1)
+  [OK] dQ_hat > 0 on (0, tau_0), < 0 on (tau_0, inf); tau_0 in [6.329004164036, 6.329004164037]
+  [OK] s_Q(rho) < 0 for all rho >= 2: |s_g| bound >= 0.16934 > s_Q_quark(2) <= 0.10689
+
+=== Section 3: HQET/OPE identities and certified thresholds ===
+  [OK] HQET O(m_Q^0), Delta=2 (finite-w + Lbar^2 + mu_G^2), Delta=3 (Darwin), and 2-loop RG ODE
+  alpha_s(2) [0.1180] in [0.29656, 0.29657]
+  alpha_s(3) [0.1180] in [0.25115, 0.25116]
+  alpha_s(4183/1000) [0.1180] in [0.22353, 0.22354]
+  alpha_s(5) [0.1180] in [0.21230, 0.21231]
+  alpha_s(10) [0.1180] in [0.17787, 0.17788]
+  alpha_s(50) [0.1180] in [0.12978, 0.12979]
+  alpha_s(100) [0.1180] in [0.11638, 0.11639]
+  alpha_s(200) [0.1180] in [0.10553, 0.10554]
+  [OK] Lambda_t w(100 GeV) in [1.16665, 1.16666], 1-loop cusp RG(2->100 GeV) in [0.9661, 0.9662]
+  [OK] BLRS zeta(w_100) in [0.6852, 0.7226] > rho^2=3 dipole in [0.6186, 0.6187]
+  --- N_f = 6: Lambda_t^+ (M=173.21, m_t=172.4 GeV) E_7 certified lower bounds on -D(0)/M [GeV^-1] ---
+    LO              [5,50]:11888.03  [5,100]:532185.79  [10,50]:92.82  [10,100]:4157.64  [15,100]:243.30
+    LO+OPE          [5,50]:11854.26  [5,100]:531168.17  [10,50]:92.55  [10,100]:4149.69  [15,100]:242.84
+    cons(eta=0.5)   [5,50]:5078.47  [5,100]:223158.29  [10,50]:39.65  [10,100]:1743.40  [15,100]:102.02
+    extr(eta=0.9)   [5,50]:958.71  [5,100]:42926.13  [10,50]:7.48  [10,100]:335.36  [15,100]:19.62
+    cons(mt=162.5)  [5,50]:4994.91  [5,100]:215051.86  [10,50]:39.00  [10,100]:1680.07  [15,100]:98.31
+    Lambda_t q=  5: F0=[7.208, 7.209], |dD2|/F0<=0.740%, |dD3|/F0<=1.8966%
+    Lambda_t q= 10: F0=[2.876, 2.877], |dD2|/F0<=0.464%, |dD3|/F0<=0.2972%
+    Lambda_t q= 50: F0=[0.300, 0.301], |dD2|/F0<=0.178%, |dD3|/F0<=0.0046%
+    Lambda_t q=100: F0=[0.083, 0.084], |dD2|/F0<=0.160%, |dD3|/F0<=0.0011%
+    B^7 cons(eta=0.5): [10,100]>=49.07  [5,100]>=5571.69
+    T^0 cons(eta=0.5, xi3=0.5): [10,100]>=1814.49  [5,100]>=232258.22
+  --- N_f = 5: Lambda_b^0 (M=5.61960 GeV) E_7 certified lower bounds on -D(0)/M [GeV^-1] ---
+    LO (4.71)              [2,5]:7.11  [2,8]:60.40  [5/2,10]:30.45  [3,12]:16.16  R126(2):5.90
+    1S(0.24,0.031) iw/w    [2,5]:5.08  [2,8]:46.46  [5/2,10]:24.16  [3,12]:13.10  R126(2):4.16
+    kin(0.50,0.031) iw/w   [2,5]:3.13  [2,8]:32.44  [5/2,10]:17.72  [3,12]:9.94  R126(2):2.51
+    kin(0.50,0.185) iw/w   [2,5]:1.95  [2,8]:27.47  [5/2,10]:16.01  [3,12]:9.26  R126(2):1.42
+    kin(0.50,0.185) iw     [2,5]:1.51  [2,8]:20.62  [5/2,10]:11.51  [3,12]:6.35  R126(2):1.10
+    kin(0.50,0.185) e=0.3  [2,5]:-0.18  [2,8]:9.34  [5/2,10]:6.88  [3,12]:4.41  R126(2):-0.35
+    kin(0.50,0.185) cr=1   [2,5]:1.41  [2,8]:17.71  [5/2,10]:8.88  [3,12]:4.15  R126(2):1.03
+    MS(4.183,0.50,0.185)   [2,5]:1.58  [2,8]:23.24  [5/2,10]:13.54  [3,12]:7.79  R126(2):1.13
+    kin(0.50,0.185) const  [2,5]:0.06  [2,8]:-6.65  [5/2,10]:-10.44  [3,12]:-11.47  R126(2):0.02
+    B^0 iw/w (xi3=0   ): [5/2,10]:29.94  [3,12]:18.83
+    B^0 iw/w (xi3=1/10): [5/2,10]:22.18  [3,12]:12.91
+    B^0 iw/w (xi3=1/5 ): [5/2,10]:14.42  [3,12]:6.98
+  Benchmarks: |D_p|/M_p z-exp=[3.57, 3.58], dipole=[4.12, 4.13]
+  Benchmarks: |D_Sigma_c|/M_Sigma_c=[0.61, 0.62], 128*pi^3/105=[37.798, 37.799]
+  LO Coulombic D(0)=M/mu-1: T_b(172.4,4.71)=[37.63, 37.64], B_c(4.71,1.273)=[4.97, 4.98]
+
+=== Section 4: Dispersive tails and anomalous thresholds ===
+  [OK] Watson lemma, free-scalar K_3, anomalous-threshold algebra, and nucleon PV -3/128
+  Sigma+ -> Lambda pi (m_pi0)   : sqrt(t_a)=[233.14, 233.35] MeV, t_a/m_pi0^2=[2.9836, 2.9886]
+  Sigma+ -> Lambda pi+ (m_pi+)  : sqrt(t_a)=[244.35, 244.54] MeV, t_a/m_pi0^2=[3.2773, 3.2823]
+  Sigma0 -> Lambda pi0          : sqrt(t_a)=[228.99, 229.08] MeV, t_a/m_pi0^2=[2.8781, 2.8803]
+  Sigma- -> Lambda pi (m_pi0)   : sqrt(t_a)=[222.22, 222.33] MeV, t_a/m_pi0^2=[2.7105, 2.7132]
+  Sigma- -> Lambda pi- (m_pi+)  : sqrt(t_a)=[234.03, 234.14] MeV, t_a/m_pi0^2=[3.0063, 3.0090]
+  Xi_c'+ -> Xi_c+ pi0           : sqrt(t_a)=[156.34, 160.58] MeV, t_a/m_pi0^2=[1.3416, 1.4152]
+  Xi_c'0 -> Xi_c0 pi0           : sqrt(t_a)=[162.56, 166.82] MeV, t_a/m_pi0^2=[1.4504, 1.5274]
+  [OK] Competing Sigma channels (N Kbar, Lambda 2pi, Lambda Lambda pi) all strictly > 4 m_pi+^2
+
+ALL 384530 CHECKS PASSED.

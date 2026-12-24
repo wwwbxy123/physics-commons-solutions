@@ -122,3 +122,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-4735/` — PC-4735 (Absence of poles at infinity on cuts of full-color 4D N=4 SYM amplitudes, full solution)
 - `pc-3370/` — PC-3370 (AdS flat-space limit with anomalous thresholds, Landau actions, and OPE-blowup obstructions, partial result)
 - `pc-10021/` — PC-10021 (Exact spin-2 KK decay-rate bounds and classical sharpness for warped Minkowski compactifications, partial result)
+- `pc-4626/` — PC-4626 (R^7 Bochner-Schoenberg and E_7 witnesses, conditional singly heavy QCD failure of s(r) > 0, and asymptotic tails, partial result)
