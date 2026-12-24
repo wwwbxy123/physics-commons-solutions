@@ -1,0 +1,6 @@
+Cutoff derivative polynomial identity: OK
+Height integrals: B kernel <= 4/sqrt(rho); J kernel <= 4
+Averaged coefficients: J <= 4Q; B <= 16 lambda sqrt(Q ell)
+X^2 - 8X - 3 at 9: gap 6, slope 10
+X^2 - 16X - 6 at 17: gap 11, slope 18
+Steady coefficient for (log R)^-2: 26244

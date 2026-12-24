@@ -168,3 +168,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90819/` — PC-90819: right-endpoint bound for the infinite mixed-field Ising chain (partial result).
 - `pc-90802/` — PC-90802 (Twisted d-wave bilayer: Claim C at 45 degrees, -7.418 <= (delta rho_s - delta rho_node)/(eta^2 tau) <= 1.382 uniformly on 0 < eta <= 1/2, 0 < tau <= 1/5, partial result)
 - `pc-90775/` — PC-90775 (Keldysh ionization: Milestone 1 exact exponent lim_{F -> 0+} F ln t_{1/2}(F, gamma F) = (2/3) g(gamma) for the 1D zero-range atom, all gamma > 0, partial result)
+- `pc-90762/` — PC-90762 (2D porous-medium convection: Milestone 1 steady Nu/Ra <= 26244 / (log Ra)^2 uniformly in period, unsteady boundary-layer bound, no nonconductive translating waves, partial result)
