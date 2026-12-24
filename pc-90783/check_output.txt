@@ -1,0 +1,8 @@
+Check 1 PASS: M1=15/16, M2=[1.44337567297 +/- 4.07e-12], lap1=[1.75587567297 +/- 4.07e-12]<2, lap2=[1.46290692297 +/- 4.07e-12]<2, wall ratio < 16/3
+Check 2 PASS: 64 Lorentzian Hessians (+,-,...,-) and variance bounds certified for beta<=2; sharp 4-pt counterexample certified for beta>2
+Check 3 PASS: (e-1)e^(1/4)/2=[1.10315877039 +/- 2.96e-12]<6/5, e-2=[0.718281828459 +/- 4.53e-14]<1, uniform c1(beta)=beta/640 certified
+Check 4 PASS: quad_max=[461.127690511 +/- 3.15e-10]<500, min_chord=[50.1422256111 +/- 2.90e-11]*delta>42*delta, 10pi/268=[0.117223606477 +/- 2.32e-13]<1/8, exp(1/8)=[1.13314845307 +/- 3.18e-12]<6/5
+Check 5 PASS: 5*sqrt(2)/8=[0.883883476483 +/- 1.85e-13]<9/10, grid fits in D_{sqrt(N)} for N>=16, tail exp=6, shell exp=-3/2
+Check 6 PASS: 4/pi=[1.27323954474 +/- 4.84e-12], 8/pi=[2.54647908947 +/- 3.26e-13], multipole sum=[32.0465966332 +/- 1.69e-11]<33
+Check 7 PASS: JLM exponent phi(alpha) continuity and all 3-regime scaling inequalities certified
+VERIFIED
