@@ -1,0 +1,23 @@
+PC-3370 verification | Python 3.13.18 | python-flint 0.9.0 | sympy 1.14.0
+PASS Theorem 1: K_2 identities, Euler transform, C_1/C_2 bounds (297 sample tuples)
+PASS Theorems 2 & 3: dispersion, involution, KL bounds, N_tilde_d, Casimir, d=2/4 blocks
+PASS Theorem 4: MEB/KSW, triangle & box saddles, D=4 box, G_BB, threshold chain
+  m_chi_star in [0.53426010549632629236, 0.53426010549632629237]
+  log_27_16 in [0.52324814376454783651, 0.52324814376454783652]
+  a_box_2_052 in [0.17451245008922512623, 0.17451245008922512624]
+  mu_crit_half in [2.16574588001458609565, 2.16574588001458609566]
+  mu_crit_half_sq in [4.69045521680015395313, 4.69045521680015395314]
+  mu_crit_052 in [2.03789249648232436333, 2.03789249648232436334]
+  mu_crit_052_sq in [4.15300582721896041757, 4.15300582721896041758]
+  mu_crit_23 in [1.57188131922371086179, 1.57188131922371086180]
+  mu_crit_23_sq in [2.47081088172447361008, 2.47081088172447361009]
+  s_fail_half in [6.54855323518830638638, 6.54855323518830638639]
+  s_fail_052 in [4.74531870869064615327, 4.74531870869064615328]
+  gamma_box(2x) at x=13/25 in [0.59225624065883405249, 0.59225624065883405250]
+  gamma_box(2x) at x=3/5 in [0.15082128523797966905, 0.15082128523797966906]
+  gamma_box(2x) at x=2/3 in [0.01933602449141919159, 0.01933602449141919160]
+  k=100 (Delta_1=200, b=313/3, tau=1202/3, l=0): log(lam^2/g^4)/Delta_1 in [0.1312353059, 0.1312353060]
+  k=100 (Delta_1=200, b=313/3, tau=1202/3, l=2): log(lam^2/g^4)/Delta_1 in [0.1313584142, 0.1313584143]
+  GFF :chi^2: d=2 (Delta_phi=201, n=101, N=1): log(a^2)/Delta_phi in [0.4974265652, 0.4974265653]
+PASS Theorem 5: DFMMR, s* saddle, d=2 OPE factorization (12 pairs), contour, k=100, GFF
+ALL CHECKS PASSED (2422 require() checks)

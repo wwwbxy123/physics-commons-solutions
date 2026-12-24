@@ -120,3 +120,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90723/` — PC-90723 (strict DLS Gaussian-domination improvement, improved canting susceptibility lower bound, and 2D rotor tower upper bound for 2D spin-1/2 Heisenberg AF, partial result)
 - `pc-6233/` — PC-6233 (Non-planar N=4 SYM Yangian obstructions and surviving symmetries, partial result)
 - `pc-4735/` — PC-4735 (Absence of poles at infinity on cuts of full-color 4D N=4 SYM amplitudes, full solution)
+- `pc-3370/` — PC-3370 (AdS flat-space limit with anomalous thresholds, Landau actions, and OPE-blowup obstructions, partial result)
