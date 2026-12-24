@@ -142,3 +142,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - [`pc-5814/`](pc-5814/) — `PC-5814`: Quantum creation weight of a three-torus relative to a three-sphere (`partial result`)
 - [`pc-2759/`](pc-2759/) — `PC-2759`: Berg-Haack-Pajer conjecture for one-loop string corrections to Calabi-Yau Kahler potentials (`partial result`)
 - `pc-90715/` — PC-90715 (Milestone 1 Onsager relaxation slope bound >= B l_B^{3/2} for all T, eps, q, kappa_pm, a > 0, exact finite-volume mobility concavity, and canonical Debye-Huckel free energy on Lambda_L)
+- [`pc-5843/`](pc-5843/) — `PC-5843`: Classification and uniqueness of supersymmetric black holes in five-dimensional gauged supergravity without toroidal symmetry (`partial result`)
