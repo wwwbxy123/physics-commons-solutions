@@ -152,3 +152,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90807/` — PC-90807 (full proof of Fisher magnetization exponent (3 - sqrt(5))/2 for the random transverse-field Ising chain)
 - [`pc-1040/`](pc-1040/) — `PC-1040`: Four-dimensional gravitational positivity beyond leading soft logarithms (`partial result`)
 - [`pc-10023/`](pc-10023/) — `PC-10023`: Light particle towers in axion monodromy inflation (`partial result`)
+- `pc-90729/` — PC-90729 (2D time-reversal LSM: Milestone 1 no symmetric finite-depth SRE state on Z^2 + uniform finite-torus circuit preparation bound, partial result)

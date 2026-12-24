@@ -1,0 +1,9 @@
+Geometry: 83824 lifted intervals, R=1..12, shortest source rings.
+Time reversal: 2S=1..9; 25377 column basis words; spin-one real basis.
+Spin-1/2 dimers: raw odd-strip ranks 2 and 16 (1 and 4 chains).
+Odd translate of inverse: mixed pair, as required without translation symmetry.
+Spin 1, 1 x 66 -> 1 x 33: exact graph amplitudes restored;
+  naive seam and intermediate gap both break time reversal.
+Spin 1, 4 x 130 -> 4 x 65: exact graph amplitudes restored;
+  naive seam and intermediate gap both break time reversal.
+All finite checks passed. The general argument is analytic.
