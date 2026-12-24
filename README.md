@@ -141,3 +141,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-10019/`: PC-10019 — Sharpened distance bound for scalar fields with a potential (partial result; warped periodic cusps, 4D Type IIB/IIA flux potentials, warped scaling walls, and exact counterexamples to arc-length, potential-weighted, and unwrapped-cover distance variants)
 - [`pc-5814/`](pc-5814/) — `PC-5814`: Quantum creation weight of a three-torus relative to a three-sphere (`partial result`)
 - [`pc-2759/`](pc-2759/) — `PC-2759`: Berg-Haack-Pajer conjecture for one-loop string corrections to Calabi-Yau Kahler potentials (`partial result`)
+- `pc-90715/` — PC-90715 (Milestone 1 Onsager relaxation slope bound >= B l_B^{3/2} for all T, eps, q, kappa_pm, a > 0, exact finite-volume mobility concavity, and canonical Debye-Huckel free energy on Lambda_L)

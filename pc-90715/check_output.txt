@@ -1,0 +1,9 @@
+PC-90715 certified verifier (python-flint 0.9.0, ctx.dps=60)
+[Check 1] OK: B = [0.489449615816989650078398534313 +/- 2.67e-31] (all 3 forms & quadrature certified; IR/UV tails verified)
+[Check 2] OK: xi_SC = [2.83729747948061947666591710461 +/- 2.27e-30], H(0) < 0, inf G_1 >= [-0.0864346193641 +/- 4.81e-14] > -1/10
+[Check 3] OK: DH 1-loop, 2-PV, shell sinc^4=2/3, SL bound <= 4+2u^2, C_univ in [0.4 +/- 0.0295] < [1.05948 +/- 3.97e-6] < 6/5
+[Check 4] OK: cosine two-well bounds (theta_0 in [[0.202642 +/- 3.68e-7], [0.221064 +/- 4.01e-7]] c (1/5,1/4)), log/exp bounds, and auxiliary constants certified
+[Check 5] OK: I0=[20.4 +/- 0.0425], I2=[2.68e+2 +/- 0.580], M2=[13.1 +/- 0.0411] < 12e < 33; h_hat>=19989/20000, V_n>=0, eta/C_q<=155/36<5
+[Check 6] OK: all 29/29 exact rational exponent inequalities strictly positive (min margin = 1/1280)
+[Check 7] OK: exact finite-N involution S, mobility concavity, Fourier & F(t*gamma_*) identities certified
+VERIFIED
