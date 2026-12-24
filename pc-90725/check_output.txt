@@ -1,0 +1,9 @@
+Part A (B-spline/9-point): PASS (g0 >= 17/315; B3 basis det = 1/12; all 16 deg-(3,3) Bernstein coeffs >= 0, min nonzero = 2/3; isotropic k=0 expansion 3/16 - 97/3840 r^2 exact)
+Part B (Algebra, table, Theorem 1 helper bounds): PASS (7/768, 7/384, 7/192 exact; 5-row ST table & asymptotics certified; h(u), Lemma 7(3), and folding bounds certified)
+Part C (Theorem 2 certified constants, M0=1500, A=82): PASS
+  K1 <= [15.63293804 +/- 2.56e-9] < 16
+  K1_tilde <= [13.23459662 +/- 4.52e-9] < 27/2
+  q = e * z_tilde * A * b_inf <= [0.4584154864 +/- 1.53e-11] < 1/2
+  J01 <= [0.6298184738 +/- 4.14e-11] < 7/10; J1inf <= [1.440672940 +/- 3.81e-10] < 3/2; Jjens <= [1.502011934 +/- 4.21e-10] < 8/5
+  C_lo <= [140.1432458 +/- 3.89e-8] < 150; C_up <= [2776.395692 +/- 1.68e-7] < 2800
+VERIFIED

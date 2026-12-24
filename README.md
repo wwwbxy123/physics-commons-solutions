@@ -128,3 +128,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-8801/` — PC-8801 (Operator decomposition, DGLAP evolution, scheme dependence, symmetry dichotomies, and exact models for ordinary-hadron quark fragmentation sum rules, partial result)
 - `pc-90739/` — PC-90739 (Milestone 1 solid phase for all E_c > 0 and vector Fröhlich–Spencer dual-field delocalization in the 2D vector Coulomb gas of dislocations)
 - `pc-12989/` — PC-12989 (Exterior-REC no-go, sharp spin-2 tower bounds, and worldsheet CFT dichotomy, partial result)
+- `pc-90725/` — PC-90725 (Milestone 1 weak-coupling expansion through order beta^3 and collapse-border pole on (0, 2) for the 2D two-component plasma)
