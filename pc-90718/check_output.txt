@@ -1,0 +1,5 @@
+[OK] constants: 182 exact rational and 200-bit arb checks passed
+[OK] symbolic: 54 sympy and algebraic checks passed
+[OK] combinatorics: bijection=62, reversal=171, tp2_Z=947, tp2_W=3011, sweep_TV=12, binom=190, log_lip/indices/dyadic/c_h/peeling passed
+[OK] integrals: green_segments=10, lemma31_telescopes=4, lemma61_sweeps=6, I_0=2 (all rigorous acb enclosures contain 0 with |diff| < 10^-8)
+VERIFIED
