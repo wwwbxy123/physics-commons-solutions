@@ -1,0 +1,5 @@
+[1] PASS particle-hole CAR phases, hopping and two-hop splitting on all 16 states
+[2] PASS 2880 compatible periodic copy histories (1344 negative signs)
+[3] PASS 1024 inclusion-exclusion coefficients, 8 characters, 1024 torus cochains
+[4] PASS exact contour, deletion, distortion and order-parameter inequalities
+VERIFIED
