@@ -1,0 +1,43 @@
+zero.npz
+{
+ "case": {
+  "lx": 6,
+  "ly": 6,
+  "n": 32,
+  "tp": "0",
+  "u": "8",
+  "tier": "PQGT",
+  "bits": 40
+ },
+ "optimum_per_site_at_least": "-0.790309637",
+ "optimum_per_site_at_most": "-0.790303728",
+ "width_per_site": 5.907609140097702e-06,
+ "width_within_tolerance": true,
+ "stored_dual_per_site": -0.7903056322886388,
+ "max_residual": 1.4783644046898143e-06,
+ "lowest_slack_bound": -9.795072308997062e-09,
+ "trace_shift_per_site": 4.003939999410158e-06,
+ "lowest_primal_eigenvalue_bound": 9.957014499877676e-08
+}
+
+negative.npz
+{
+ "case": {
+  "lx": 6,
+  "ly": 6,
+  "n": 32,
+  "tp": "-1/5",
+  "u": "8",
+  "tier": "PQGT",
+  "bits": 40
+ },
+ "optimum_per_site_at_least": "-0.790897580",
+ "optimum_per_site_at_most": "-0.790891789",
+ "width_per_site": 5.790287724511474e-06,
+ "width_within_tolerance": true,
+ "stored_dual_per_site": -0.7908936789180088,
+ "max_residual": 1.4251678131393902e-06,
+ "lowest_slack_bound": -7.522768966446116e-09,
+ "trace_shift_per_site": 3.900597774582861e-06,
+ "lowest_primal_eigenvalue_bound": 9.96374071453394e-08
+}
