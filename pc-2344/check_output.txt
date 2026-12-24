@@ -1,0 +1,96 @@
+PC-2344 exact verifier | Python 3.13.18 | SymPy 1.14.0 | python-flint 0.9.0
+=== [1] Theorem 1: Cubic graphs, color quotients, Sym^2(adj), and dyeing ===
+L=0: total=1, Wick=1, clean=1
+L=1: total=5 (clean=2, tad=1, mbub=1, both=1), Wick=4, clean_Wick=3/2, planar_out=2/2, q_bridge=1
+  S_dist={2: 1, 4: 1}, |C|/N^1={0: 1, 2: 1}
+  ranks: AS_fix=1, AS_swap=1, AS+Jac=1 (proj=1, all=3/5), AS+Slide=1, AS+Jac+Slide=1 (all=4/5), op_quot=0
+  labeled: n=2, qdim(AS,AS+Jac,AS+Jac+Slide)=(1,1,1); rank(Sym2)=1, rank([C_sing,C_dyed])=1
+  quartic: jac(3c,2c,any)=(1,0,1), idx_tri=1; slide(3c,any)=(0,2), idx_tri=0; fibers=2 [1, 1]; masters=(1,1)
+  dyed: clean=6 {0: 2, 1: 2, 2: 2}, total_notad=7, amputated=6, lp_checked=10, cats={('clean', False, False): 3, ('clean', False, True): 2, ('clean', True, False): 1, ('mbub', False, False): 1}
+L=2: total=38 (clean=9, tad=10, mbub=6, both=13), Wick=175/8, clean_Wick=27/4, planar_out=8/9, q_bridge=4
+  S_dist={1: 1, 2: 2, 4: 5, 8: 1}, |C|/N^2={0: 4, 2: 2, 4: 3}
+  ranks: AS_fix=3, AS_swap=4, AS+Jac=7 (proj=7, all=34/38), AS+Slide=7, AS+Jac+Slide=8 (all=37/38), op_quot=1
+  labeled: n=11, qdim(AS,AS+Jac,AS+Jac+Slide)=(8,2,1); rank(Sym2)=2, rank([C_sing,C_dyed])=2
+  quartic: jac(3c,2c,any)=(9,6,15), idx_tri=9; slide(3c,any)=(3,8), idx_tri=3; fibers=5 [3, 2, 2, 1, 1]; masters=(2,3)
+  dyed: clean=68 {0: 9, 1: 12, 2: 16, 3: 18, 4: 13}, total_notad=83, amputated=72, lp_checked=124, cats={('clean', False, False): 41, ('clean', False, True): 17, ('clean', True, False): 8, ('clean', True, True): 2, ('mbub', False, False): 14, ('mbub', True, False): 1}
+L=3: total=324 (clean=58, tad=97, mbub=37, both=132), Wick=150, clean_Wick=177/4, planar_out=47/58, q_bridge=23
+  S_dist={1: 6, 2: 20, 4: 18, 8: 12, 16: 2}, |C|/N^3={0: 25, 2: 8, 4: 14, 8: 11}
+  ranks: AS_fix=16, AS_swap=24, AS+Jac=55 (proj=55, all=319/324), AS+Slide=50, AS+Jac+Slide=57 (all=323/324), op_quot=2
+  labeled: n=81, qdim(AS,AS+Jac,AS+Jac+Slide)=(62,3,1); rank(Sym2)=3, rank([C_sing,C_dyed])=2
+  quartic: jac(3c,2c,any)=(106,56,162), idx_tri=103; slide(3c,any)=(26,50), idx_tri=26; fibers=23 [7, 5, 5, 4, 4, 4, 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1]; masters=(3,82)
+  dyed: clean=1017 {0: 58, 1: 88, 2: 131, 3: 181, 4: 218, 5: 214, 6: 127}, total_notad=1236, amputated=1093, lp_checked=1784, cats={('clean', False, False): 698, ('clean', False, True): 195, ('clean', True, False): 97, ('clean', True, True): 27, ('mbub', False, False): 200, ('mbub', True, False): 19}
+  L=3 joint (C_sing,C_dyed)/N^3={(0, 0): 25, (2, 0): 3, (2, 1): 5, (4, 0): 4, (4, 1): 2, (4, 2): 8, (8, 1): 1, (8, 2): 4, (8, 4): 6}
+  L=3 basis idx=0: cs=-8, cd=-4, 4*(T1,T2,D1,D2)=({2: -8},{2: 16},{},{})
+  L=3 basis idx=1: cs=-4, cd=0, 4*(T1,T2,D1,D2)=({0: -8},{0: 16},{1: -16},{1: 8})
+  L=3 basis idx=6: cs=0, cd=0, 4*(T1,T2,D1,D2)=({0: -4},{2: 4, 0: 8},{},{1: 12})
+  L=3 Sym2 (T1,D1,D2) minor det=24*N**4, SU(N) ranks={2: 2, 3: 3, 4: 3, 5: 3}, 1PI C=0=[6, 16]
+
+=== [2] Proposition 2: Spanning-cut lattice, orbit-stabilizer, F_4 color ===
+L=1: nonscaleless_sectors=3, minimal_cuts=1 (block==LP)
+L=2: nonscaleless_sectors=28, minimal_cuts=3 (block==LP)
+L=3: nonscaleless_sectors=388, minimal_cuts=9 (block==LP)
+  Cut (1): F_2x[4, 4, 4], E=6, S_cut=8, S_fix=4, tops=7(C0=1), secs=19(excl=6), N_diag=27, q_Jac=8, q_sing=8, op_quot=0
+  Cut (2): F_3x[4, 5], E=5, S_cut=4, S_fix=4, tops=24(C0=2), secs=108(excl=20), N_diag=135, q_Jac=36, q_sing=12, op_quot=24
+  Cut (3): F_3x[4, 5], E=5, S_cut=8, S_fix=4, tops=22(C0=7), secs=105(excl=24), N_diag=135, q_Jac=36, q_sing=12, op_quot=24
+  Cut (4): F_2x[4, 4, 4], E=6, S_cut=16, S_fix=8, tops=8(C0=7), secs=27(excl=12), N_diag=27, q_Jac=8, q_sing=8, op_quot=0
+  Cut (5): F_2x[5, 5], E=5, S_cut=12, S_fix=6, tops=21(C0=2), secs=74(excl=10), N_diag=225, q_Jac=36, q_sing=36, op_quot=0
+  Cut (6): F_2x[4, 4, 4], E=6, S_cut=8, S_fix=4, tops=8(C0=4), secs=21(excl=6), N_diag=27, q_Jac=8, q_sing=8, op_quot=0
+  Cut (7): F_2x[5, 5], E=5, S_cut=24, S_fix=12, tops=18(C0=10), secs=74(excl=26), N_diag=225, q_Jac=36, q_sing=36, op_quot=0
+  Cut (8): F_3x[4, 5], E=5, S_cut=24, S_fix=12, tops=12(C0=8), secs=57(excl=24), N_diag=135, q_Jac=36, q_sing=12, op_quot=24
+  Cut (9): F_4x[6], E=4, S_cut=48, S_fix=24, tops=35(C0=11), secs=216(excl=93), N_diag=1575, q_Jac=264, q_sing=48, op_quot=216
+  Coverage: tops(F2_only=12, F2=40[C0=17], F3\F2=12, F2|F3=52, F4_only=6); secs(F2_only=75, F2=170, F3\F2=125, F2|F3=295, F4_only=93); idx6=[1, 2, 5, 9], idx16=[2, 5, 9]
+  F_4 15-diagram color rank: Sym2=11, dyed=11 (matches 15 - 4 = 11)
+
+=== [3] Lemma 3: Symbolic n=4,5 and exact n=6 BCJ/KLT, BG YM & F_n ===
+  Symbolic Theta_n = B_L (-S_n^T) B_R and M_n S_n^T = -I verified for n=4, 5.
+  Exact Q checks: n=4,5,6 R_R in im(R_ddm), rank(Theta)=(1,2,6), A_n Ward/cyc/BCJ, M_n S_n, F_3/F_4 Ward/cyc/refl/U(1): PASS
+
+=== [4] Theorem 4: Five F_2-cuts and idx=6 (K_{3,3}-e) 9-cut ===
+  Cut (1): deg=2, xi_ok=True, ward_ok=True, r0(4)=-4709/120
+  Cut (4): deg=3, xi_ok=True, ward_ok=True, r0(4)=625/592
+  Cut (5): deg=2, xi_ok=True, ward_ok=True, r0(4)=4195901/1225250
+  Cut (6): deg=2, xi_ok=True, ward_ok=True, r0(4)=-20575/1332
+  Cut (7): deg=2, xi_ok=True, ward_ok=True, r0(4)=183847397/37964160
+  idx=6 9-cut (q^2=8): (--)=(18)*d + (92) [d=4: 164, GR: 26896], (++)=(8)*d + (-16), (-+)=(-76)*d + (304), xi_ok=True
+
+=== [5] Proposition 5: 1-loop pure-YM -> NS-NS & massive-H IR cancellation ===
+  N_1 = -(1/2) s tr(f1 f2) + 2(d-4) l1.f1.f2.l1 verified (BG match: (8/5)*d + (18/5))
+  YM IBP = -(d**3 - 16*d**2 + 68*d - 88)/(4*(d - 4)*(d - 2)); C_AA = -s*(d - 3)/(2*d - 8) - s*(d - 4)**2*(d**3 - 16*d**2 + 24*d - 8)/(32*d*(d - 2)*(d - 1)); C_mix = -s*(d - 4)**2/(8*d*(d - 1))
+  hh(4-2e) = s/(4*eps) - s/2 + eps**2*s/2 + 13*eps**3*s/24 + O(eps**4)
+  BB(4-2e) = s/(4*eps) - s/2 + 7*eps**2*s/12 + 23*eps**3*s/36 + O(eps**4)
+  phiphi(4-2e) = s/(4*eps) - s/2 + 5*eps**2*s/12 + 19*eps**3*s/36 + O(eps**4)
+  e^(e*gamma) s^(1+e) (J_3^0 + 2 J_3^m) = 2*pi**2/3 - I*pi/eps + O(eps)
+
+=== [6] Theorem 6: Sigma_3, Sigma_4, and 3-loop non-cancellation ===
+  Sigma_4: deg=6, terms=296, multideg=(3,3,3,3,3,3), coeffs in [1,34], sum=1323, irred_Q=True, lc(s12^3)=3 distinct Q-linear factors (irred_C=True)
+  Sigma_4([-12, 2, 2, -6, -6, 2])=0, grad=[1152, 7488, 7488, 2880, 2880, 9216], d/dtau(l4)=16128
+  Sigma_3=0 Cut (2): deg=4, int_roots=[], Res_hh(d)=(-536824151205334259171641635798755573760/6169069433001720718305235071272955221)*d^4 + (-3882469458188845254300478077553058723956992/934875120316795912296973392257110323125)*d^3 + (-11242094809883889997070989642585121631712702151614281519899859801/19716069217115676836261290704964740851988677722529259765625)*d^2 + (222539540040144639537613743700133639587918977931697422330876969899/19716069217115676836261290704964740851988677722529259765625)*d + (-10857114725987054718732489959845097092019888259720016354047310492179/315457107473850829380180651279435853631818843560468156250000)
+  Sigma_3=0 Cut (3): deg=4, int_roots=[], Res_hh(d)=(2490738849353068784562449393340383232/80635978004562592658203418382265625)*d^4 + (-69472851884801059935935103942228415488/4743292823797799568129612846015625)*d^3 + (22668960490542800800623575845039686579264/6202767538812507127554109106328125)*d^2 + (-8084520749894481522828287085801211639776/304286709451179594936616673140625)*d + (158229719817073628808705148354478673456018/3225439120182503706328136735290625)
+  Sigma_3=0 Cut (8): deg=4, int_roots=[], Res_hh(d)=(65612593993614460347508045214285316174336/175983154372029770850749093545390625)*d^4 + (-1213677774287034064160491680547605389399808/175983154372029770850749093545390625)*d^3 + (6997580760748691632822516657877123171722311/175983154372029770850749093545390625)*d^2 + (-2878217791643552491070882558837723913239169/35196630874405954170149818709078125)*d + (4065309013690715657359119143996038211915949/112629218798099053344479419869050000)
+    Cut (8) brute-force d=5 (243 states) matches Q[d] cycle-partition (nonzero): PASS
+  Sigma_4=0 Cut (9): Theta_6(tau) verified in Q(tau), xi_ok=True, deg=4, int_roots=[], Res_hh(d)=(-3994279440230706365952/1347363627159186065)*d^4 + (72730316116894093718976/1347363627159186065)*d^3 + (21769144074897989906280078/197817477987462317725)*d^2 + (-9688113275188697722498782672/2175992257862085494975)*d + (-34369027010122984490979685728/2175992257862085494975)
+
+=== [7] Theorem 7 & Theorem 8 (tree): G_3^{NS-NS}, contacts, thresholds, dyed A_4 ===
+  G_3^{NS-NS}: 6 residues, S_3, Ward, locality, -tr(f1f2)tr(f2f3)tr(f3f1) = T^2/2 + 2*Gram: PASS
+  Contacts: deg0=(0,1), deg2=(0,6), deg4=(6[hhh=0,S3=1], 27[S3=7,S3+LR=7]), deg6_traceless=42[hhh_S3=2]
+  Basis/thresholds: det(M4)=2(s12 s13 s23)^2, det(M10)=32(s12 s13 s23)^10, D=4 det(P_4) & SH, D=6 det(G_6)=8i: PASS
+  Dyed A_4: f-d rank=3, A_1..A_3, det(Theta_dyed)=-2/prod(s_ij-m^2), G_3^{dyed} & G_3^{sq} defects: PASS
+
+=== [8] Theorem 8 (3-loop) & Theorem 9: Dyed defect, NS-NS cuts, massive pole, LR-mix ===
+  Cut (2) s13=0: overlap_ok=True, dyed_def deg=4, int_roots=[], def_hh(d)=(63667529583603/9011111870685184000)*d^4 + (87579441505865617/12476924128641024000)*d^3 + (28446105294140387882305273/15623005501526115483648000)*d^2 + (-58335343658065945871503063/5077476787995987532185600)*d + (120610827665941242527248742843/8936359146872938056646656000)
+  Cut (3) s13=0: overlap_ok=True, dyed_def deg=4, int_roots=[], def_hh(d)=(-14197051983141/38746141491200)*d^4 + (6105662951067113/581192122368000)*d^3 + (-33124064849524859381/313843746078720000)*d^2 + (618334796831229383/1426562482176000)*d + (-48875158368427106741/78460936519680000)
+  Cut (8) s13=0 (1/s13^2): dyed_def deg=2, int_roots=[], def_hh(d)=(-213707880407/1376989435920384)*d^2 + (72711983351/344247358980096)*d + (-643691632703/8606183974502400)
+  Full NS-NS Cut (2): deg=4, xi_ok=True, all_4_ward_ok=True, C(4)=21656594554252443611198327070173861797708001642112/531329644681284153768688166981267353880265625
+  Full NS-NS Cut (3): deg=4, xi_ok=True, all_4_ward_ok=True, C(4)=-533396191712348577241530746148902016/19346731969503987759509960955625
+  Full NS-NS Cut (8): deg=4, xi_ok=True, all_4_ward_ok=True, C(4)=427098696745009790303652241930752/663468179045691436074945625
+  s12=q^2 Cut (2): deg=4, int_roots=[], Res_hh(d)=(-5669109116928/12018558053125)*d^4 + (-32177519230464/12018558053125)*d^3 + (-2564061064506321664/4434847921603125)*d^2 + (21538302290740713472/4434847921603125)*d + (-43877460423356827648/4434847921603125)
+  s12=q^2 Cut (3): deg=4, int_roots=[], Res_hh(d)=(1574430939648/71115728125)*d^4 + (21160501818624/71115728125)*d^3 + (-62979709363009376/12018558053125)*d^2 + (264621145173986048/12018558053125)*d + (-20455668254762496/706974003125)
+  s12=q^2 Cut (8): deg=4, int_roots=[], Res_hh(d)=(11732926464/1750541)*d^4 + (-1873753860096/22757033)*d^3 + (6903156927996032/19229692885)*d^2 + (-38682974109558784/57689078655)*d + (341472280849307648/749958022515)
+  LR-mix D0=5 Cut (2): detG5=1024/9, int_roots=[], d=6:-1486393/765, poly=(104/51)*d^3 + (-31334/663)*d^2 + (-513493/2210)*d + (7081082/9945)
+  Cut (2) d=6 7-contact matrix (12x8): bf_match=True, rank(C_0..C_6)=7, rank(C_0..C_6,Delta)=8
+  LR-mix D0=5 Cut (3): detG5=64/9, int_roots=[], d=6:-896/85, poly=(-532/85)*d^3 + (13097/85)*d^2 + (-103124/85)*d + (261268/85)
+  Cut (3) d=6 7-contact matrix (12x8): bf_match=True, rank(C_0..C_6)=7, rank(C_0..C_6,Delta)=8
+  LR-mix D0=5 Cut (8): detG5=1024/81, int_roots=[], d=6:23973/85, poly=(6546/425)*d^2 + (-60751/850)*d + (66462/425)
+  Cut (8) d=6 7-contact matrix (12x8): bf_match=True, rank(C_0..C_6)=7, rank(C_0..C_6,Delta)=8
+
+ALL CHECKS PASSED
