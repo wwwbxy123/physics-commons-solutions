@@ -1,0 +1,11 @@
+[PASS] Check 1: SL(m) LDU factorization (m=4,5,6), Lagrange U_0 (n=4..8), Lorentzian (1,3) points.
+[PASS] Check 2: Kasteleyn Plucker (20/20), Berezin + Z_Gamma, dY (18/18), chart-indep (48 pairs, sign +1), 25 Q((t)) valuations (min=0), 3-pt atoms, 4-bridge recovery.
+[PASS] Check 3: Box=-PT4 (3 pts), F_6=7-PT (3 pts, 8x8 Jac), A6 NMHV even=odd (40) + R6 Kasteleyn, neg controls (tri=-1, bub=-2, <13>=0 box=-1 vs gen=0, N=3=-1 vs N=4=0).
+[PASS] Check 4: Omega_24 Kasteleyn & Eq. (2.25) (5 pts), 12/12 poles on K finite ell (6 with alpha->inf, sum Res=0), (135)/(234)/(126)=0: ell~t^-1, ord=0; (456)=0: ell~t^-1, ord=2.
+[PASS] Check 5: Heptacut [2, Eqs. (1),(12)] n=4..8: N=4 SYM ord_t=[1, 1, 1, 1, 1] (all cyclic orderings, dz/z^3), N=8 SUGRA ord_t=[1, 0, -1, -2, -3] (dz/z^(7-n)).
+[PASS] Check 6: 2-loop 6-pt NMHV 3-cut (225 BCFW terms, exact Q((t))): 2line_l1l2:0,3line_white:1,3line_black:1,2line_l1l3:2,multiscale_t2:3; collinear A5xA5: fin_10:-1,fin_11:-1,fin_21:-1,inf_11:0,inf_21:0,inf_22:0.
+[PASS] Check 7: 2-loop 8-pt N^2MHV tardigrade K3 6-cut (70 minors, all 6^5=7776 orderings): meas=0, 4*min_f=4, min_PT=-4, min ord_t=0 (sharp).
+[PASS] Check 8: 4-loop 6-pt MHV nonplanar 15-cut (F_6+[1,6>): 5 finite poles (sum Res=0), w=inf ord_t=1, det(M_I)=0 (ell~t^-1) ord_t=2.
+[PASS] Check 9: Spurious-pole cut (even term vals=[3, 0, inf], odd=[0, 0, 0], match at w=0), SL(6) N_6=50 fwd limit == box single cut (2 dirs, even/odd, exact Q((t))), k-bubble (k=1..5) vals=[-3, -2, 0, 2, 4] (2 primes).
+[PASS] Check 10: Proposition 3 on 2849 minimal admissible graphs (Type I=2922, Type II=76, multi-block=144, min n_v=4, 1897584 subsets P_A^2 != 0).
+ALL 34393 CHECKS PASSED.

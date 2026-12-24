@@ -119,3 +119,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-13005/` — PC-13005 (global Bondi-mass saturation, threshold inclusions, non-C^2 marginal junction regularity, and conditional C^1_b threshold graphs for weakly extremal spherical EMSF black holes, partial result)
 - `pc-90723/` — PC-90723 (strict DLS Gaussian-domination improvement, improved canting susceptibility lower bound, and 2D rotor tower upper bound for 2D spin-1/2 Heisenberg AF, partial result)
 - `pc-6233/` — PC-6233 (Non-planar N=4 SYM Yangian obstructions and surviving symmetries, partial result)
+- `pc-4735/` — PC-4735 (Absence of poles at infinity on cuts of full-color 4D N=4 SYM amplitudes, full solution)
