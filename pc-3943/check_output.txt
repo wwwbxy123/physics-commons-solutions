@@ -1,0 +1,19 @@
+PC-3943 exact verification
+Python 3.13.18, SymPy 1.14.0
+[1] Lemma 1: Sugawara rank, dimension, and embedding-ratio bounds
+  PASS: c<=16 max dim=496 (D_16, E_8^2; next non-E_8=465), c<=20 max dim=780 (D_20), k>=2 max dim/c=16, su(18) max dim/c=18
+[2] Lemma 2: Small-deficit semisimple subalgebras of su(n)
+  PASS: deficit bounds (24,1)->24, (20,1)->20, (21,<=2)->11, (22,<=3)->8; proper su(n) dim bound for n>=5
+[3] Theorem 1: 5D N=1 CY3 bounds, Oguiso-Peternell 5P, and P(1,1,1,6,9)[18] counterexample
+  PASS: H=(9, 102) Noether=-36, H+L=(21, 138) Noether=-24, 5(H+L) Noether=9840
+[4] Theorem 2: Orthogonal long roots, 5D Coulomb-branch bounds, Pell/O+(1,2;Z), and vector limit
+  PASS: 20 root systems (H_theta=24, mu>=ceil(r/2)), Pell/O+(1,2;Z), 169, mod-6 (27/603), Nf=8 (9/615), q^T f^-1 q ~ 1*lam^-4
+[5] Theorem 3: 5D N=1 unbounded-rank EFT obstruction families A, B, C
+  PASS: Families A, B, C quantization, positivity, Schur complements, Noether, Sugawara, and FQS
+[6] Theorem 4: 6D (1,0) sharp r_NA bounds at T=0 (<=25) and T=1 (<=47 / <=46)
+  PASS: T=0 exact 6 vertices >24, r_NA<=25 unique SU(3)xSU(24); T=1 r_NA<=47 (c<=20), <=46 unique SU(16)xSU(32) (c<=16)
+[7] Theorem 5: Exact analytic certification of all 9 semi-classical 6D LST bases
+  PASS: (B.1)-(B.9) + (B.8)-su(9) (r=261); V_ub: F6<=1065349/2460 (<434), F7a<=3427349/7872 (<436), F7b<=16328041/39360 (<415), F7c<=5952723/13120 (<454), F8<=1615211/3600 (<449), F8_emp<=16202761/37680 (<431), F9<=1014369/2200 (<462), F9_emp<=2920187/6280 (<465), F1(d>=2)<=481, F1(d=0)<=489 (r_NA<=480)
+[8] Proposition 6: 4D N=3 fermion shifts, Frey-Polchinski RM(3,6), SKM bounds, and 4D counts
+  PASS: 4D N=3 rank-9 maps, RM(3,6) rank=42, min wt(p1)=16, min wt(p1+p2)=8, FP N<=8, SKM, G_121328, B.1=480
+ALL CHECKS PASSED (77773 exact checks)
