@@ -166,3 +166,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90730/` — PC-90730: Milestone 1, existence of a real-analytic Eggers similarity profile with 0.0304256713 < min phi < 0.0304256714 (partial result).
 - `pc-90731/` — PC-90731: large-S scaling limit of the triangular-lattice Heisenberg 1/3 magnetization plateau (partial result).
 - `pc-90819/` — PC-90819: right-endpoint bound for the infinite mixed-field Ising chain (partial result).
+- `pc-90802/` — PC-90802 (Twisted d-wave bilayer: Claim C at 45 degrees, -7.418 <= (delta rho_s - delta rho_node)/(eta^2 tau) <= 1.382 uniformly on 0 < eta <= 1/2, 0 < tau <= 1/5, partial result)

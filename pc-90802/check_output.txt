@@ -1,0 +1,5 @@
+Analytic strip and interpolation constants: verified
+Grid, second differences and angular hulls: verified
+Positive bound (thousandths): 7418
+Negative bound (thousandths): 1382
+Claim C, 45 degrees: verified
