@@ -1,0 +1,4 @@
+Forward propagation: 84 exact fan coefficients, 18 flux identities
+Adaptive cuts: 4 exact positive-matrix determinant updates
+Geometry and exponents: 12 collar scales, 12 final and 24 initial parameter tests
+PASS: finite consistency checks only; the proof is analytic.

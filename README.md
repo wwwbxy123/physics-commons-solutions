@@ -170,3 +170,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90775/` — PC-90775 (Keldysh ionization: Milestone 1 exact exponent lim_{F -> 0+} F ln t_{1/2}(F, gamma F) = (2/3) g(gamma) for the 1D zero-range atom, all gamma > 0, partial result)
 - `pc-90762/` — PC-90762 (2D porous-medium convection: Milestone 1 steady Nu/Ra <= 26244 / (log Ra)^2 uniformly in period, unsteady boundary-layer bound, no nonconductive translating waves, partial result)
 - `pc-90712/` — PC-90712 (Spherical p-spin CK aging: unconditional non-vacuity, all-p C^{p-1}-weighted stochastic domination, liminf chi >= (p-1)(1-q), single-moment equivalence with Milestone 2, partial result)
+- `pc-90537/` — PC-90537 (Bernoulli–Anderson IDS: almost-Hölder modulus exp(-c T / (log T)^{d-1+eps}) from fixed-energy decay; unconditional at d = 2, p = 1/2, lambda = 1 near edges, partial result)
