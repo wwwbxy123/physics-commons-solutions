@@ -1,0 +1,21 @@
+PC-6693 verifier | Python 3.13.18 | SymPy 1.14.0 | python-flint 0.9.0
+[1] Proposition 1 & Theorem 1: CS counterterm lattice and signs
+  PASS: lattices verified for N_f=2..16; CS polynomial and C-invariance exact.
+[2] Lemma 2.1 & Theorem 2: <J J O_3> CWI, uniqueness, and 3-way flow constants
+  PASS: h4_even/h4_odd CWI, Bose, BMS & Jain match, 9 rejected candidates, K_3 inversion, 3-way C_+=3/(128 pi^3) and C_-=-3/(4 pi^5), Finsler, KL.
+[3] Proposition 2: 1D collinear crossing (K=1 exact, K=7 arb-certified)
+  C_1 = 2/(915 - 1320 ln 2) = [43.7429428819 +/- 4.65e-11]
+  K=7 boxes: compact=203 (leaves=102), tail=1 (leaves=1)
+  C_7 = [11.8801787485 +/- 1.76e-12] (< 11.8802)
+  sqrt(C_7) = [3.44676351793 +/- 4.56e-12] (< 3.4468)
+  w_7(14/5) = [-0.1800858406 +/- 8.03e-12] (< 0)
+  3/(8 pi sqrt(C_7)) = [0.0346313887501 +/- 4.85e-15] (> 0.03463)
+  3/(4 pi^5) = [0.002450822732 +/- 2.91e-13]
+  3/(8 pi^6) = [0.0003900605525 +/- 1.41e-14]
+  6/pi^3     = [0.1935092066 +/- 8.06e-13]
+  PASS: w_7 < 10.05 on [1/2, 14/5], < 6.22 on [3/2, 14/5], < 3.75 on [2, 14/5].
+[4] Theorem 3, Lemma 4.1 & Theorem 4: Wick, O_5, 2-adic lemma, fermions
+  PASS: Wick=120, O_5 exact, 2-adic lemma (h=7 witness xs=(1, 2, 3, 4, 5, 6, 8) has v2=2), FS/twisted & Lem 4.1(4), APS eta/PV signs, all witnesses & N_f=2..30 checks exact.
+[5] Theorem 5, Proposition 4 & Proposition 5: S^3, S^2xR, vortex, PCM
+  PASS: S^3, S^2xR (N_f=2..12), vortex n_B=-(m/2)s^2, PCM, C_-(d), Weyl ABJ, S4.1-S4.3.
+ALL CHECKS PASSED (127904 strict require() checks).

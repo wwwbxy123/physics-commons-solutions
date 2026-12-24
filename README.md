@@ -189,3 +189,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-2344/` — PC-2344 (Gravitational double copy of the three-loop pure Yang–Mills Sudakov form factor: 8 of 9 massless 3-loop NS-NS cuts, color quotients, full D-dim G_3^{NS-NS}, and four double-copy obstructions, partial result)
 - `pc-90812/` — PC-90812 (3D Holstein adiabatic stability, multiscale convergence, and all-orders Migdal–RPA; partial result)
 - `pc-90759/` — PC-90759 (periodic Lorentz gas: d=2 Conjecture 3 / Milestone 5(c), two-term MSD, and d>=3 NSV Conjecture C; partial result)
+- `pc-6693/` — PC-6693 (3D SU(N_f)_{theta_B} conformal manifold: exact <J J O_B> flow equations, conditional 1D crossing bounds, and class-specific UV-completion obstructions, partial result)
