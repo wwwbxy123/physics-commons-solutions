@@ -163,3 +163,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90728/` — PC-90728 (2D random-hopping honeycomb lattice: D(E) <= C |ln E|^{-5/3}(ln|ln E|)^{1/3}, no atom at 0, and radial Wegner absolute continuity, partial result)
 - `pc-90815/` — PC-90815: disproof of finite anyon types for a translation-invariant gapped qubit system on Z^2 (continuum many types in the vacuum representation).
 - `pc-90800/` — PC-90800: certified 6x6 t-t' Hubbard PQGT bounds (Parts A and C solved, Part B narrowed; partial result).
+- `pc-90730/` — PC-90730: Milestone 1, existence of a real-analytic Eggers similarity profile with 0.0304256713 < min phi < 0.0304256714 (partial result).

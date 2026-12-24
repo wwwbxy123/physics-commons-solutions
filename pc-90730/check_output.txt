@@ -1,0 +1,12 @@
+Right:
+  core and tail polynomial bounds passed
+  validated steps: 378
+  validated steps: 656
+Left:
+  core and tail polynomial bounds passed
+  validated steps: 104
+  validated steps: 576
+Linear defect infinity norm < 1e-18
+Brouwer image: every absolute component < 1e-5
+Minimum: 0.0304256713 < min(phi) < 0.0304256714
+PASS: similarity profile, Milestone 1
