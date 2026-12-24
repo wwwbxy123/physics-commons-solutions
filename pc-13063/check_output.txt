@@ -1,0 +1,100 @@
+PC-13063 verify.py | Python 3.13.18 | SymPy 1.14.0 | python-flint 0.9.0
+=== [S1] Theorem 1: HW algebra, d(S), curvature, and kinematics ===
+  n=4 massless SNF d(S) = q^3/gcd(2abc,q) and (Z/q)^2 x Z/(q/gcd(2abc,q)): 2376 triples (1<=q<=20, gcd(a,b,q)=1) PASS
+  Curvature integral int_{A_K^(1) x B_L^(2)} d dbar Phi = -2 pi i s12 delta_{KL} (g=2,3) PASS
+  Planar Mandelstam bijection, positive non-integer cone (n=4,5,6), Gaussian & regulator Gram PASS
+  QTor [U_{i,I}, T_{j,J}] = q_{ij}^{-delta_{IJ}}, star, and check_map PASS
+=== [S2] Theorem 2: Aomoto Betti (exact Q), Gysin, and Pochhammer ===
+  Aomoto g=1, n=2 (dim OS=6): generic=[0, 0, 0], massless+mc=[0, 1, 1] PASS
+  Aomoto g=1, n=3 (dim OS=24): generic=[0, 0, 0, 0], massless+mc=[0, 0, 2, 2] PASS
+  Aomoto g=1, n=4 (dim OS=120): generic=[0, 0, 0, 0, 0], massless+mc=[0, 0, 0, 6, 6] PASS
+  Aomoto g=2, n=2 (dim OS=20): generic=[0, 0, 6], massless+mc=[0, 0, 6] PASS
+  Aomoto g=2, n=3 (dim OS=120): generic=[0, 0, 0, 24], massless+mc=[0, 0, 0, 24] PASS
+  Aomoto g=2, n=4 (dim OS=840): generic=[0, 0, 0, 0, 120], massless+mc=[0, 0, 0, 0, 120] PASS
+  Aomoto g=3, n=2 (dim OS=42): generic=[0, 0, 20], massless+mc=[0, 0, 20] PASS
+  Aomoto g=3, n=3 (dim OS=336): generic=[0, 0, 0, 120], massless+mc=[0, 0, 0, 120] PASS
+  Gysin Delta_!(1) self-intersection (2-2g) and Pochhammer [P|(0,1)] = 1 - q_a q_b PASS
+=== [S3] Lemma 3 & Theorem 4: 3-piece HW-KLT recursion & rose map ===
+  QTor step-1 exact (T*Ti=I, K+K*=R*R, R*T=L3*R, T*KT=K on ker R) for (g,n)=(1,2),(1,3),(2,2),(2,3),(3,2) PASS
+  QTor full 2-step + M_rose in GL_6(Z[H]) + s=0 -> J_2^(2) for (g,n)=(1,2) PASS
+  QTor full 3-step + M_rose in GL_24(Z[H]) + s=0 -> J_2^(3) for (g,n)=(1,3) PASS
+  QTor full 2-step + M_rose in GL_20(Z[H]) + s=0 -> J_4^(2) for (g,n)=(2,2) PASS
+  F_p prime p = 100000081 (360 | p-1), primitive root g = 17
+  F_p g=0,n=5(gen,f=2,m=2) (D0=1, final_dim=6): rk(K|_V)=[2, 2] PASS
+  F_p g=0,n=5(res,f=2,m=2) (D0=1, final_dim=6): rk(K|_V)=[2, 1] PASS
+  F_p g=0,n=6(gen,f=2,m=3) (D0=1, final_dim=24): rk(K|_V)=[3, 6, 6] PASS
+  F_p g=1,n=4(massless,Q=2,m=4) (D0=4, final_dim=480): rk(K|_V)=[8, 12, 8, 16] PASS
+  F_p g=1,n=4(massless,Q=3,f=2,m=2) (D0=27, final_dim=540): rk(K|_V)=[81, 108] PASS
+  F_p g=1,n=3(Q=3,f=0,m=3) (D0=27, final_dim=648): rk(K|_V)=[81, 108, 54] PASS
+  F_p g=2,n=2(s=0,no-mc) (D0=1, final_dim=20): rk(K|_V)=[2, 4] PASS
+  F_p g=2,n=2(s=0,mc) (D0=1, final_dim=20): rk(K|_V)=[2, 3] PASS
+  F_p g=3,n=2(s=0,no-mc) (D0=1, final_dim=42): rk(K|_V)=[4, 16] PASS
+  F_p g=3,n=2(s=0,mc) (D0=1, final_dim=42): rk(K|_V)=[4, 15] PASS
+  F_p g=2,n=3(Q=2,f=1,m=2) (D0=16, final_dim=480): rk(K|_V)=[64, 192] PASS
+  F_p g=2,n=4(massless,Q=2,f=2,m=2) (D0=16, final_dim=672): rk(K|_V)=[64, 208] PASS
+  F_p g=2,n=4(s=0,mc,m=4) (D0=1, final_dim=840): rk(K|_V)=[2, 4, 8, 16] PASS
+  F_p g=2,n=3(s=0,mc,m=3) (D0=1, final_dim=120): rk(K|_V)=[2, 4, 8] PASS
+  F_p g=2,n=2(Q=3,s12=1/3,m=2) (D0=9, final_dim=180): rk(K|_V)=[36, 99] PASS
+=== [S4] Certified flint.acb check of HW-KLT (g=1, tau=1/3+i, s=1/4) ===
+  Case B (g=1, n=3, z3=v0; s11=s22=0, s12=s, s13=s23=-s, s33=2s) all 5 boundary monodromies < 10^-20 PASS
+  Case A 2-puncture HW-KLT (s=1/4, q=i, tau=1/3+i, max|du|=2, max|dt|=2):
+    LHS = [-2.522027294906 +/- 4.36e-13]
+    RHS = [-2.522027294906 +/- 7.42e-13] + [+/- 5.67e-13]j
+    |LHS - RHS| < 10^-11 (enclosure [+/- 1.01e-12]) PASS
+=== [S5] Corollaries 4.1 & 4.3: Y_S integral and 2509.01598 audit ===
+  int_{Sigma_2^4} |Y_S|^2 = 32 (s^2 + t^2 + u^2) (det Y)^2 (and B-period bilinear deg 8 vs 4) PASS
+  2509.01598 audit: H*K=I, det(K)=1, 2x2 block & N^2=0 (g=2,3); (4.28)-(4.31) off-diag & skew diffs 8 (g=2), 24 (g=3); (7.7) diffs=[(3, 2), (4, 4)]; (7.8) diffs=[(2, 2), (4, 1)]; (5.25) vs (7.9) transpose PASS
+=== [S6] Proposition 5: Genus-2, 4-pt tropical monodromy ===
+  Fig15: KN==Feyn, shifts (P3=l1+k1, P2=l1+k1,l2+k1), leftover=0, (n1,n2,n3)=(2*s12, 0, -2*s12) PASS
+  Sym: KN==Feyn, shifts (P3=l1+k1, P2=l1+k1,l2+k1), leftover=0, (n1,n2,n3)=(0, -2*s12 - 2*s13, 2*s12 + 2*s13) PASS
+  NP: KN==Feyn, shifts (P3=l1+k1, P2=l1+k1,l2+k1), leftover=0, (n1,n2,n3)=(-2*s12, 2*s12 + 2*s13, -2*s13) PASS
+  All1: KN==Feyn, shifts (P3=l1+k1, P2=l1+k1,l2+k1), leftover=0, (n1,n2,n3)=(0, 0, 0) PASS
+=== [S7] Theorem 6: Cubic-graph AS/IHX (exact Q), Wick sums, and B_r ===
+  B_r bridge counts (g=2..5), sl(n) B=+2n*Tr, bubble=-2*tri, DDM delta (n=2..4) PASS
+  g=2,n=0: total=2, AS=1, wick=5/24 OK
+    all: dim=1 [S1:1:1] coker(fix)=1 -> full=1 gap=0 CERTIFIED
+  g=2,n=1: total=3, AS=0, wick=5/8 OK
+  g=2,n=2: total=10, AS=3, wick=25/8 OK
+    all: dim=3 [S0:1:1, S1:2:1] coker(fix)=2 -> full=1 gap=1 CERTIFIED
+    no-bub: dim=1 [S1:1:0] coker(fix)=0 -> full=0 gap=0 | ind(ext/fix/full)=1/1/1 CERTIFIED
+  g=2,n=3: total=58, AS=21, wick=175/8 OK
+    all: dim=21 [S0:9:1, S1:12:1] coker(fix)=2 -> full=1 gap=1 CERTIFIED
+    no-bub: dim=6 [S1:6:0] coker(fix)=0 -> full=0 gap=0 | ind(ext/fix/full)=1/1/1 CERTIFIED
+  g=2,n=4: total=465, AS=192, wick=1575/8 OK
+    all: dim=192 [S0:90:6, S1:102:5] coker(fix)=11 -> full=5 gap=6 CERTIFIED
+    no-bub: dim=60 [S0:3:0, S1:57:2] coker(fix)=2 -> full=2 gap=0 | ind(ext/fix/full)=8/8/5 CERTIFIED
+    no-tri: dim=12 [S1:12:2] coker(fix)=2 -> full=2 gap=0 | ind(ext/fix/full)=8/8/8 CERTIFIED
+  g=2,n=5: total=4725, AS=2130, wick=17325/8 OK
+    all: dim=2130 [S0:1050:27, S1:1080:22] coker(fix)=49 -> full=22 gap=27 CERTIFIED
+    no-bub: dim=735 [S0:75:0, S1:660:10] coker(fix)=10 -> full=10 gap=0 | ind(ext/fix/full)=38/38/22 CERTIFIED
+    no-tri: dim=240 [S1:240:10] coker(fix)=10 -> full=10 gap=0 | ind(ext/fix/full)=22/22/22 CERTIFIED
+  g=3,n=0: total=5, AS=2, wick=5/16 OK
+    all: dim=2 [S3:1:1, S4:1:1] coker(fix)=2 -> full=1 gap=1 CERTIFIED
+    no-bub: dim=1 [S4:1:1] coker(fix)=1 -> full=0 gap=1 | ind(ext/fix/full)=1/1/1 CERTIFIED
+  g=3,n=1: total=12, AS=0, wick=15/8 OK
+  g=3,n=2: total=66, AS=14, wick=15 OK
+    all: dim=14 [S0:4:2, S1:1:1, S3:7:2, S4:2:1] coker(fix)=6 -> full=1 gap=5 CERTIFIED
+    no-bub: dim=3 [S3:1:0, S4:2:1] coker(fix)=1 -> full=0 gap=1 | ind(ext/fix/full)=2/2/1 CERTIFIED
+  g=3,n=3: total=535, AS=141, wick=150 OK
+    all: dim=141 [S0:48:1, S1:15:1, S2:1:1, S3:57:2, S4:20:2] coker(fix)=7 -> full=2 gap=5 CERTIFIED
+    no-bub: dim=32 [S0:3:0, S3:9:0, S4:20:2] coker(fix)=2 -> full=1 gap=1 | ind(ext/fix/full)=6/6/2 CERTIFIED
+    no-tri: dim=4 [S4:4:1] coker(fix)=1 -> full=1 gap=0 | ind(ext/fix/full)=4/4/4 CERTIFIED
+  g=3,n=4: total=5625, AS=1728, wick=1800 OK
+    all: dim=1728 [S0:624:22->18, S1:216:12, S2:24:2, S3:624:15, S4:240:8] coker(fix)=59 (fix+same=55) -> full=8 gap=51 CERTIFIED
+    no-bub: dim=444 [S0:60:0, S3:144:3, S4:240:8] coker(fix)=11 -> full=3 gap=8 | ind(ext/fix/full)=26/26/8 CERTIFIED
+    no-tri: dim=105 [S3:15:3, S4:90:3] coker(fix)=6 -> full=3 gap=3 | ind(ext/fix/full)=23/23/14 CERTIFIED
+  g=2,n=6 no-tri: total_g>=4=4710, dim=4290 [S0:90:10, S1:4200:60] coker(fix)=70 -> full=60 gap=10 CERTIFIED
+  deg1 lin(ell) g=2,n=4: graphs=18, dim_AS=36, ext=0, fix=0, full=0, gap=0, fix_by_sp={'S1': 0}, full_supp=[] CERTIFIED
+  deg1 aff(ell,k) g=2,n=4: graphs=18, dim_AS=72, ext=6, fix=6, full=6, gap=0, fix_by_sp={'S1': 6}, full_supp=['S1'] CERTIFIED
+  deg1 lin(ell) g=2,n=5: graphs=285, dim_AS=570, ext=5, fix=5, full=5, gap=0, fix_by_sp={'S1': 5}, full_supp=['S1'] CERTIFIED
+  deg1 aff(ell,k) g=2,n=5: graphs=285, dim_AS=1530, ext=45, fix=45, full=45, gap=0, fix_by_sp={'S1': 45}, full_supp=['S1'] CERTIFIED
+  deg1 lin(ell) g=3,n=3: graphs=10, dim_AS=21, ext=0, fix=0, full=0, gap=0, fix_by_sp={'S4': 0}, full_supp=[] CERTIFIED
+  deg1 aff(ell,k) g=3,n=3: graphs=10, dim_AS=29, ext=2, fix=2, full=2, gap=0, fix_by_sp={'S4': 2}, full_supp=['S4'] CERTIFIED
+  deg1 lin(ell) g=3,n=4: graphs=150, dim_AS=381, ext=3, fix=3, full=3, gap=0, fix_by_sp={'S3': 0, 'S4': 3}, full_supp=['S4'] CERTIFIED
+  deg1 aff(ell,k) g=3,n=4: graphs=150, dim_AS=696, ext=21, fix=21, full=12, gap=9, fix_by_sp={'S3': 9, 'S4': 12}, full_supp=['S3', 'S4'] CERTIFIED
+=== [S8] Theorem 7: Orientation, J^(2), J^(3), Psi_10, heterotic, IBP ===
+  Orientation isomorphism (AS, det E, det U, 70 IHX triples incl. theta<->dumbbell & K_4<->S3) PASS
+  J^(2) Res=(-1,0,1); J^(3) 8-term PT == d log q_12^13^23 (exact fmpz_mpoly); 105 trees (S0:30, S1:6, S2:1, S3:36 all 0; S4: 16x+1, 16x-1, AS-signed 16/16) PASS
+  Psi_10 = 2^12 q1 q2 (x-2+x^-1) + ..., sep -2^14 pi^2 tau^2 eta1^24 eta2^24 (thru q1^2 q2^2); Psi_4(0) & W_HE/(eta1^24 eta2^24) q1^0 q2^0 coeff (504, -8, -240) PASS
+  IBP: x^a(1-x)^b dx/(x-1)^2 = d[x^a(1-x)^{b-1}/(1-b)] - (a/(1-b)) x^a(1-x)^b dx/(x(1-x)); weights (-5) PASS
+ALL 8 SECTIONS PASSED (EXACT / CERTIFIED).
