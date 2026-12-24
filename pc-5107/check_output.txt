@@ -1,0 +1,16 @@
+PC-5107 verify.py | python=3.13.18 sympy=1.14.0 python-flint=0.9.0 arb_prec=128
+[PASS] Section 1a: Bochner-Riccati (1D & multi-field), constraint, Prop. 1, Eqs. (4.12)-(4.13)
+[PASS] Section 1b: Single-modulus KKLT curves, derivatives, d-cancellation, BD grey zone, tail polynomials
+[PASS] Section 1c: Multi-modulus Euler, n=3 SUGRA/Hessian, splitting, P-P' Mobius (30 positive terms)
+[PASS] Section 2a: Thm 3(a) bounds, Thm 3(c) tail (h3a=84987/78125, h2b=6767/200000, h2c=70127/800000), Thm 4(b) constants
+[PASS] Section 2b: Thm 3(c) p=2 x_t in [6/5, 100], boxes=4928 (certified=4695, skipped_C_lt_1=233), max_depth=13, exact_area=494/5
+[PASS] Section 2b: Thm 3(c) p=3 x_t in [21/10, 100], boxes=5513 (certified=5356, skipped_C_lt_1=157), max_depth=13, exact_area=979/10
+[PASS] Section 2c: Thm 3(d) p=2 x_4 in [30, 100], intervals=57, max_depth=9, exact_length=70, min_J_over_Iplus=[1.00064 +/- 4.44e-8]
+[PASS] Section 2c: Thm 3(d) p=3 x_4 in [35, 100], intervals=190, max_depth=11, exact_length=65, min_J_over_Iplus=[1.00177 +/- 1.73e-6]
+[PASS] Section 2d: Thm 3(d) tail p=2 x_4 >= 100, J1/I+ >= [1.87623 +/- 2.13e-6], J2/I+ >= [34.7851 +/- 3.68e-5]
+[PASS] Section 2d: Thm 3(d) tail p=3 x_4 >= 100, J1/I+ >= [1.54362 +/- 1.53e-6], J2/I+ >= [51.4789 +/- 4.29e-5]
+[INFO] KKLT benchmark (W0=-10^-4, A=1, a=1/10): x0=[11.3589124074 +/- 4.42e-11], tau0=[113.589124074 +/- 4.42e-10]
+[PASS] Section 2e: KKLT p=2: x_m0=[11.43960967 +/- 2.06e-9], x_inf=[12.10722030 +/- 1.62e-9], x_4=[12.14756497 +/- 3.47e-9], D_min=[2.59368181624e-11 +/- 4.33e-23], D_4=[9.70632910229e-11 +/- 3.36e-23], D_max=[9.71946707778e-11 +/- 5.81e-24], rel_width=[0.001351717680 +/- 3.24e-13], BD_at_xi_plus_half=[-24.275740 +/- 4.70e-7], D_star=9717/100000000000000, J_over_Iplus_at_Dstar=[2.79016 +/- 7.61e-7]
+[PASS] Section 2e: KKLT p=3: x_m0=[11.48802063 +/- 2.50e-9], x_inf=[12.15831884 +/- 7.19e-10], x_4=[12.18479973 +/- 1.06e-9], D_min=[2.97321228508e-9 +/- 4.66e-21], D_4=[7.85717663352e-9 +/- 3.41e-21], D_max=[7.86124349153e-9 +/- 2.89e-21], rel_width=[0.0005173301171 +/- 3.38e-14], BD_at_xi_plus_half=[-35.546964 +/- 1.63e-7], D_star=15721/2000000000000, J_over_Iplus_at_Dstar=[1.37316 +/- 3.40e-6]
+[PASS] Section 3: Negative and consistency controls (asymptotic J1/I+ = [4.2513771 +/- 3.70e-8])
+ALL CHECKS PASSED
