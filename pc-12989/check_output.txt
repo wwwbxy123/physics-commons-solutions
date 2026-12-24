@@ -1,0 +1,9 @@
+[Section 1] Warped Ricci, REC, Wylie-Yeroshkin, and string-frame checks
+  OK (all Theorem 1 identities verified)
+[Section 2] Cohomogeneity-1 convexity, Darboux, Israel junction, and examples
+  OK (all Theorem 2 identities and certified enclosures verified; J_2 boxes=262)
+[Section 3] Hersch-Yamabe, Mobius map, and BPS-brane reductions
+  OK (all Theorem 3 identities and brane exponents verified)
+[Section 4] Worldsheet CFT central charge, cigar spectrum, and supergravity
+  OK (all Theorem 4 worldsheet and cigar checks verified)
+ALL 247 CHECKS PASSED (0 failures).
