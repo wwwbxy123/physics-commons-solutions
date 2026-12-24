@@ -1,0 +1,6 @@
+1. Reflections, charge, local and global intertwining: 8 systems
+2. Transported moment, erasure, residual norm and covariance: passed
+3. Current, energy conservation and two overlaps: 4 periodic systems
+4. Power and logarithm balances: passed
+5. Reversed sign, omitted boundary and missing site controls: passed
+VERIFIED

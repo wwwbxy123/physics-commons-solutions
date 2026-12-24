@@ -153,3 +153,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - [`pc-1040/`](pc-1040/) — `PC-1040`: Four-dimensional gravitational positivity beyond leading soft logarithms (`partial result`)
 - [`pc-10023/`](pc-10023/) — `PC-10023`: Light particle towers in axion monodromy inflation (`partial result`)
 - `pc-90729/` — PC-90729 (2D time-reversal LSM: Milestone 1 no symmetric finite-depth SRE state on Z^2 + uniform finite-torus circuit preparation bound, partial result)
+- `pc-90766/` — PC-90766 (Easy-axis XXZ spin diffusion: Milestone 1 vanishing spin Drude weight D_w(Delta)=0 for all Delta>1 with O(t^{-1/5}) rate + subballistic upper and energy-current lower bounds, partial result)
