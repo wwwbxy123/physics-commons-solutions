@@ -1,0 +1,16 @@
+PART A (exact proof inequalities): OK
+  mu_0=1, mu_2=1/6, mu_4=5/72, m_0=97/256
+  moments_checked=0..101, triple_sum_crosscheck=0..25
+  S_100 in [0.3721789005, 0.3721789006]
+  T_100 = 7/1188 in [0.0058922558, 0.0058922559]
+  S_100 + T_100 in [0.3780711563, 0.3780711564] < 19/50
+  margin (19/50 - (S_100 + T_100)) in [0.0019288436, 0.0019288437]
+  (3/2)*(19/50)^2 = 1083/5000 < 49/225 = (7/15)^2
+  R_(1/2) = 1/60, R_1 = 8/15, chi_lb(1/2) = 1/540, chi_lb(1) = 1/45
+  Thm2: var_c=883/252<4, w_prod=2945/24576>1/9, mi_lb=1/19845000>1/20000000,
+        ce_raw=250/9<30, A=1200000000, c_raw=1/552960000000000000000000000000000000 > 10^-36
+PART B (supplementary exact Q / Q[i] algebraic checks): OK
+  Trotter O(4) expansion mod s^4, reversal, bond/twisted double commutators,
+  canting & local rotation (S=1/2, S=1); [C,[C,B^2]] (N=4, S=1/2);
+  Lambda_4 W(gamma) & K_R/K_I eigenvalues; ring4 Lemma 5 E''_0 = 4/3.
+VERIFIED

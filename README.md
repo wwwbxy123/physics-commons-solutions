@@ -113,3 +113,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90726/` — PC-90726 (positive-temperature checkerboard CDW order in the 2D Holstein model at strong coupling, Milestone 1, partial analytic result)
 - `pc-90700/` — PC-90700 (Pokrovsky–Talapov law for the 3D Ising crystal: cubic vicinal free energy and 3/2 facet-edge exponent at low temperature, full analytic solution of parts (a) and (b))
 - `pc-90561/` — PC-90561 (fixed-particle-number isotropic King branches through the first strict binding-energy maximum for all A_0 > 0, N_tar > 0, Conjecture 8.3, full solution)
+- `pc-90738/` — PC-90738 (positive twist stiffness, bounded susceptibility, and one-sided T^4/S^3 free-energy bound for 3D spin-S >= 1/2 Heisenberg AF, partial result)
