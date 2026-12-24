@@ -1,0 +1,11 @@
+PC-6432 exact symbolic and rational verification
+Python 3.13.18, SymPy 1.14.0
+[PASS] Check 1: S^3 coframe, stereographic chart, F_c 1-jet; nonzero Gamma^1_{23}(0)=(c - 2)*(c + 2)/(2*c), Gamma^2_{13}(0)=-(c - 1)*(c + 1)/(2*c), Gamma^3_{12}(0)=3/(2*c)
+[PASS] Check 2: triaxial SU(2) R(1,2,c), |Ric|^2=224/9, det(M)=-71680/81
+[PASS] Check 3: conformal 3D Ric/R, all 27 Cotton components = 0, Lemma 3.1(c), Schwarzschild staticity
+[PASS] Check 4: Kelvin inversion, ADM mass, barrier spheres, all radius and weight bounds
+[PASS] Check 5: exact 3D collar scalar curvature R(ds^2 + f(s) gamma_s) and f = 1 - tau s^2
+[PASS] Check 6: DR_{g_E}(h), divergence identity, and exact two-pole Green flux 16 pi mu N(c) / Lambda
+[PASS] Check 7: 2-point Brill-Lindquist exact Ricci eigenvalues and P_1 < P_3 < P_2
+[PASS] Check 8: round Schwarzschild matching, S^3 ball Hess(-q_0), fill-in scaling, Birkhoff ODE and ADM mass
+ALL CHECKS PASSED (585 exact checks)

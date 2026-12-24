@@ -193,3 +193,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-6433/` — PC-6433 (Compact minimal surfaces in static vacuum exteriors: non-enclosing embedded unstable minimal two-spheres via certified quadrupole Weyl blow-up, including m_ADM > 0, 0 < u < 1, H > 0, plus complementary rigidity; negative result)
 - `pc-90713/` — PC-90713 (complex SYK zero-temperature entropy at small charge; full solution)
 - `pc-12662/` — PC-12662 (Harmonic-map mass bound for rotating black holes: G(J_1, ..., J_N) = sqrt(|sum J_i|) for all N >= 2 with nonzero spins, gap-ratio-independent collision bounds, and exact N = 2 formulas for J_2 = +-J_1; full solution)
+- `pc-6432/` — PC-6432 (Zero scalar-flat Bartnik mass without a no-horizon rule does not force local flatness: disproof of Anderson 2019 Conjecture 2.2 and conditional C^7_{-alpha} collapse; negative result)
