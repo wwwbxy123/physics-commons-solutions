@@ -1,0 +1,8 @@
+[PASS] Check 1 (stabilization & Bezout): configs=58180 (strict=57968, equal=212), bezout_pairs=3600
+[PASS] Check 2 (CP^n spectral shift & cluster jump): formula_cases=210, cluster_cases=3000
+[PASS] Check 3 (Theorem B UCT & gradings): profiles=270
+[PASS] Check 4 (window shift sigma_s): short_bars_killed=132, long_bars_surviving=18, inf_bar_cases=19, coupled_cases=12
+[PASS] Check 5 (action windows & energies): cases=324
+[PASS] Check 6 (symbolic symplectic, action, & pi_2 identities): all exact
+[PASS] Check 7 (contradiction, signs, models, & subdivision): grid_cases=45, dichotomy_cases=35, paths=3
+ALL 7 EXACT CHECKS PASSED
