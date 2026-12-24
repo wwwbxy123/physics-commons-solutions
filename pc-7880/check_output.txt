@@ -1,0 +1,26 @@
+PC-7880 exact and certified-ball verification (flint.ctx.prec = 256)
+[Section 2] SU(3) Haar parametrization and L^r Remez-Lagrange bounds
+  PASS: S, V unitary & det=1; all 18 entries of (U, bar U) trig degree <= 1 per angle
+  PASS: exact symbolic Maurer-Cartan Jacobian (3x3 x 5x5) and integral = 2*pi^5
+  PASS: Re Tr U >= -3/2; (17/18)^3 = 4913/5832 > 4/5; 5*pi*e < 43; kappa_1 & c_SU(3) bounds
+[Section 3] Staggered, naive, finite-L_s DWF, and exact overlap quasimodes
+  PASS: 4D SU(3) Nt=2,L=2 det(D_st+m) > 0, real, 17-pt DFT k=+-7,+-8 = 0 (m=1/10, det(0)=[0.040414558 +/- 2.09e-10])
+  PASS: 4D SU(3) Nt=2,L=2 det(D_st+m) > 0, real, 17-pt DFT k=+-7,+-8 = 0 (m=10^-20, det(0)=[0.0083914266 +/- 1.80e-11])
+  PASS: exact 4D SU(3) staggered quasimode residual matches 3*(R-1)/R*sin^2(pi/R)
+  BENCH Thm 3.1 (a*eps=1/2, Nt=8, beta_g=6, r=1/2): R=124, K=59910840, ln(a^4*lb)=[-2.9958518e+10 +/- 10.1]
+  BENCH Thm 3.1 (a*eps=1/4, Nt=8, beta_g=6, r=1/2): R=247, K=477834336, ln(a^4*lb)=[-2.5450872e+11 +/- 4.27e+3]
+  BENCH Thm 3.4(a) (Shamir alpha=1, L_s=2, a*eps=1/2, Nt=8, beta_g=6, r=2): R=1207, K=56164500576, ln(a^4*lb)=[-7.6007363e+14 +/- 3.97e+6]
+  PASS: Clifford algebra, H_W(p)/H_M(p) spectra, s_{L_s}' & Q_{L_s} (L_s=2..16), exact 5D det over QQ(I)
+[Section 4] Exact N_f=2 Luscher-admissible Neuberger overlap (HJL & Thm 4.3)
+  PASS: exact noncommutative HJL identity (1 - 30*eps) and all Thm 4.3 inequalities
+  BENCH Thm 4.3(b) (Nt=4, eps_1=1/40, a*eps=1/2 < pi/4): R=800, beta_g=10^30 gives P_bad <= [0.22756377 +/- 1.27e-9] <= 1/2
+[Section 5] 4D continuum Polyakov-loop island and 1-loop GPY/Weiss potential
+  PASS: f norm/grad, harmonic capacity, B_4 Fourier series, Debye mass 4/3
+  PASS: GPY min = 13/32, max = 1/2 (in pi^2 T^4); 13*pi^6/24 = [520.7524799 +/- 4.68e-8]
+[Section 6] Interacting N_f=2 hard-core caloron-anticaloron ZMZ ensemble
+  BENCH Thm 6.2 (eps=1/100, z=1/(2 K_1)): R_tot=[9.8562941 +/- 1.15e-8], ln(lb)=[-58312.078 +/- 2.91e-4]
+  BENCH Thm 6.2 (eps=1/1000, z=1/(2 K_1)): R_tot=[12.055101 +/- 9.20e-8], ln(lb)=[-106677.72 +/- 7.27e-4]
+  PASS: exact Schur (QQ(I)), 81-config discrete Mecke (P0=[0.98566899 +/- 4.24e-9] >= [0.39813476 +/- 4.58e-9]), C_1=[5.8896414 +/- 2.27e-8], K_1=[4.7739635 +/- 1.54e-8]
+[Section 7] Ginsparg-Wilson identities, counterexample, and Stieltjes criterion
+  PASS: exact GW (Q=1) identities, 2k-point trace (k=1..5), both counterexamples, g_3^{(n)} (n=0..6)
+ALL CHECKS PASSED
