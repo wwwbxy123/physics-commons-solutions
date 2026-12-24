@@ -111,3 +111,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90356/` — PC-90356 (equilateral triangle maximizes the nonlinear kick on the unit disk: pointwise |F(z)| <= 1 on D and sum n^2|c_n|^2 <= 9, full solution)
 - `pc-90701/` — PC-90701 (Baxter-Kelland spontaneous staggered polarization: spectral-parameter independence across the principal regime and exact product on (a+b+d)/c < 1/48 and its full spectral families, partial analytic result)
 - `pc-90726/` — PC-90726 (positive-temperature checkerboard CDW order in the 2D Holstein model at strong coupling, Milestone 1, partial analytic result)
+- `pc-90700/` — PC-90700 (Pokrovsky–Talapov law for the 3D Ising crystal: cubic vicinal free energy and 3/2 facet-edge exponent at low temperature, full analytic solution of parts (a) and (b))

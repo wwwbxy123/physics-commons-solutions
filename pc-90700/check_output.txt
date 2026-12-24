@@ -1,0 +1,8 @@
+Transfer: 10 boundary pairs, each with 256 spin assignments
+Local dressing: 349 columns through order 4, 656 skew entries at q=1/5
+Geometry: 102400 slices; 210 ground words; 142848 oriented corner moves
+Heap inverse: 1635 nonempty trace classes through length 6
+Step series: fugacity 1, time difference of log ratio at q^1..q^4: 2, 0, 2/3, 0
+Step series: fugacity 2, time difference of log ratio at q^1..q^4: 5/2, 9/8, 65/24, 369/64
+Step series: fugacity 2/3, time difference of log ratio at q^1..q^4: 13/6, 25/72, 793/648, 7825/5184
+VERIFIED
