@@ -1,0 +1,4 @@
+OK: radial normalization, self potential, mean estimates and flux
+OK: both signs, both interval edges, pinning and rescaling margins
+OK: 24 exact shell layouts, collars, strip margins and counts
+Ancillary checks passed; the analytical argument is in PROOF.md.
