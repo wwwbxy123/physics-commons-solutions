@@ -1,0 +1,5 @@
+# PC-90815: infinitely many types in one gapped representation
+
+The mathematical argument is in [PROOF.md](PROOF.md). It gives a negative answer to the Task with qubits, interactions within six consecutive sites of a row, and a gap of at least $1/2$. The coupling is selected by avoiding countably many zeros of analytic functions. The states proving separation are in the vacuum representation. No conclusion about countability of inequivalent representations is claimed.
+
+The proof is independent of numerical estimates or external classification results. The auxiliary program [verify.py](verify.py) checks finite identities and bounds with integer or rational arithmetic. It does not check the infinite-volume, analytic, or asymptotic arguments. Run `python3 -I -B -W error verify.py` using Python 3.10 or later with the standard library. Compare standard output with [check_output.txt](check_output.txt). No arguments are needed. [log.md](log.md) records the construction and the scope of the checks.

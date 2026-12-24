@@ -1,0 +1,4 @@
+Contraction bound using e < 3: 4782969/536870912 < 1/2
+Clifford, field, bond, six-site and boundary signs: lengths 6 through 17 passed
+Dispersion and nonzero weighted bracket trace: passed
+Six-column alternating determinant at 1 through 6: 34560
