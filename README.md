@@ -107,3 +107,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90717/` — PC-90717 (Baxter's eight-vertex pressure across the principal regime, all positive weights, and the principal-side critical expansion, full analytic solution)
 - `pc-2858/` — PC-2858 (uniqueness of the maximal-entropy measure for separated, slowly recurrent, and sub-adapted birational surface maps, partial result)
 - `pc-90357/` — PC-90357 (single unimodal real-analytic transverse instability threshold K(l) for the exponential square lattice, full solution)
+- `pc-90397/` — PC-90397 (global optimality of single-turn crack-tip shielding: effective local bound on 0 < d <= 1/64 plus 261-leaf exclusion, full solution)
