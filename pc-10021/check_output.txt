@@ -1,0 +1,7 @@
+PC-10021 exact verification (Python 3.13.18, SymPy 1.14.0)
+CHECK 1 PASSED: Ricci/ADM reduction, TT spin-2, Lemma 1, rigidity, Lemma 2 (Darboux).
+CHECK 2 PASSED: Theorem 1(a)-(b), LOSW, [6] cross-checks, Proposition 1 (2370569/1579014, 14599788627/7761832418 > 3/2).
+CHECK 3 PASSED: Theorem 2 (unified X, beta; R x H^{k+1}; all gamma >= 0; s_m = 0) and Proposition 2 (35/18 > 3/2, 155/162 < 3/2).
+CHECK 4 PASSED: Theorem 3 (EOMs, C_i=0, metric, sliding, M5-M5) and Corollary 1 (Dp/Op p=3..8, 6D/4D HW).
+CHECK 5 PASSED: require() strict-bool contract verified.
+ALL 5 CHECKS PASSED
