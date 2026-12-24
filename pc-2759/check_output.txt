@@ -1,0 +1,20 @@
+=========================================================================
+PC-2759 Exact Symbolic & Certified-Interval Verification Suite
+=========================================================================
+[Block 1] Theorem 1: General-CY3 1-loop Kahler-integrability, Lie-derivative decomposition & GKSW
+  Block 1 passed: all Lie-derivative, Killing-rectification, GKSW, and HK18 reduction checks exact.
+[Block 2] Theorem 2: Worldsheet-to-Einstein scaling table & holomorphic O7-disjointness
+  Block 2 passed: all 9 scaling sectors, Kahler surface identity & exhaustive O7-disjointness verified.
+[Block 3] Theorem 3: Logarithmic ENSS, Translation Identity, Multi-Modulus dV2 & (S,U) Decoupling
+  Block 3 passed: logarithmic ENSS, translation identity, multi-modulus dV2 & full-complex (S,U) expansion exact.
+[Block 4] Intrinsic Curvature Separation: 2D Kahler O(eps^2) & 4D Mixed O(eps^1) Curvatures
+  Block 4 passed: 2D O(eps^2) scalar curvature & 4D O(eps^1) mixed sectional curvatures exact.
+[Block 5] Model A: Smooth Resolved T^6/Z_3 / I_6 (LRSS App. B & HK16 Eq. 84)
+  Block 5 passed: Model A exact geometry + certified Cl_2(pi/3)=[1.014941606409654 +/- 3.75e-16], dE_open=[0.00903823988285 +/- 2.97e-15].
+[Block 6] Model B: Smooth Non-Toroidal K3-Fibred X_3 = P^4_{[1,1,2,2,6]}[12], sigma: z_5 -> -z_5
+  Block 6 passed: Model B GLSM -> B_3 -> X_3 -> Y_4, MPS, GKSW, R_8^2 dV2 & winding genera exact.
+[Block 7] Model C: BHK T^6/(Z_2xZ_2), 6D T-duality on T^6/Z_6', & LRSS App. D.1 toric audit
+  Block 7 passed: BHK Z_2xZ_2, 6D T-duality on T^6/Z_6', certified arb constants & LRSS audit exact.
+=========================================================================
+ALL CHECKS PASSED: 215 exact boolean verifications succeeded (0 warnings, 0 errors).
+=========================================================================
