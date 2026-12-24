@@ -1,0 +1,7 @@
+PC-11983 exact/certified verifier | Python 3.13.18 | SymPy 1.14.0 | python-flint 0.9.0 | dps=50
+[PASS] Section 2: Theorems 1 and 2 (quantization, sharp bounds, CFT window, global g^{tt} < 0)
+[PASS] Section 3: Theorems 3 and 4 (divisor pairs, dipole reconstruction, coexistence, sole-survivor)
+[PASS] Section 4: Theorem 5 and Proposition 6 (covers, lattices, 4D MSW, CRT saddle action)
+[PASS] Section 5: Lemma 7 and Theorem 8 (Cauchy coeff=[0.027512252 +/- 4.04e-10], F2_S_defect=[996.5817124 +/- 1.32e-9], V1V5_L2=0, Re(-I_BL)=[8627.5988 +/- 2.50e-5] > log|E2|_ub=[4234.9397 +/- 2.42e-5])
+[PASS] Section 6: Theorems 9 and 10 (entry dim_H_lens=22011043639158897455160, log=[51.445831 +/- 2.64e-7], S_BH=[62.831853 +/- 7.19e-8])
+ALL CHECKS PASSED: 12442 checks, 0 errors.
