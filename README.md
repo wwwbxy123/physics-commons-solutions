@@ -147,3 +147,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - [`pc-1969/`](pc-1969/) — `PC-1969`: Causality and parametric Planck-scale separation in five-dimensional induced gravity (`partial result`)
 - `pc-90789/` — PC-90789 (Milestone 2 exact O(S) ground-state energy and certified psi_2 zero-point selection for all j_a in (0, 1], plus mesoscopic quantum order by disorder up to box scale S^{1/5})
 - `pc-90778/` — PC-90778 (Milestone 1 classical kagome Heisenberg antiferromagnet free-energy exponent 11/12 and logarithmic averages of specific heat)
+- `pc-90784/` — PC-90784 (full proof of Sutherland SU(N) chain ground-state energy 1 - (2/N)[psi(1) - psi(1/N)] for every N >= 2)

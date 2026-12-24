@@ -1,0 +1,9 @@
+[1] SU(N) chain companion verifier: prec=192 python=3.13.18 sympy=1.14.0 flint=0.9.0
+[2] Lemma 3.1 OK: Hecke r=1..4, 8/13 J-orbit + 27x27 braid, Rcheck/unitarity/h r=3..4, braided/std YBE + intertwining exact
+[3] Lemma 3.2 OK: t(0)=(sinh eta)^L S, sinh(eta) t(0)^(-1) t'(0)=H, [S,H]=0 exact for 5 (N,L) pairs
+[4] Lemma 3.3 OK: Claim (A)/(D) brackets rw=1..3, exact Q RTT/vac/Claim (A)/(D)/S_j on 4 configs, SymPy phase/BAE/energy
+[5] Lemmas 2.2-2.3 OK: sign rule, shift parity, BFS irreducibility, unique N-orbit on 5 pairs (146 states)
+[6] Lemma 3.4 OK: unique max-c_-=C(M,2) config on 7 full-DP [(2,1):1, (2,2):3, (2,3):26, (3,1):3, (3,2):674, (4,1):23, (5,1):433] + 3 max-DP
+[7] Sections 4-6 OK: SymPy ids + 120 rho/Poisson + 12 FT + e_0 3-form [N=2:-0.386294361120, N=3:-0.703212076746, N=4:-0.825118934237, N=5:-0.884729692676, N=6:-0.918303946824]
+[8] elapsed=15.320s
+VERIFIED
