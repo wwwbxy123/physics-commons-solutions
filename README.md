@@ -155,3 +155,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90729/` — PC-90729 (2D time-reversal LSM: Milestone 1 no symmetric finite-depth SRE state on Z^2 + uniform finite-torus circuit preparation bound, partial result)
 - `pc-90766/` — PC-90766 (Easy-axis XXZ spin diffusion: Milestone 1 vanishing spin Drude weight D_w(Delta)=0 for all Delta>1 with O(t^{-1/5}) rate + subballistic upper and energy-current lower bounds, partial result)
 - `pc-90761/` — PC-90761 (Half-filled 1D Hubbard chain: vanishing charge and spin Drude weights D_c(beta, U) = D_s(beta, U) = 0 for all U != 0 and beta > 0, full solution + Milestone 4)
+- `pc-90779/` — PC-90779 (Critical PRBM spectral compressibility: Milestone 2 intermediate compressibility 0 < chi_2^-(b) <= chi_2^+(b) < 1 for small fixed b, beta = 2, and logarithmic deficit exponent 1, partial result)

@@ -1,0 +1,4 @@
+Exponent inequalities: passed (0 < d <= 1/40)
+Wick and diagonal contractions (dimension 4): 13716301583
+Compound determinant moment (dimension 4): 125651404
+Signed interval and covariance identities: passed
