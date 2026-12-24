@@ -196,3 +196,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-6432/` — PC-6432 (Zero scalar-flat Bartnik mass without a no-horizon rule does not force local flatness: disproof of Anderson 2019 Conjecture 2.2 and conditional C^7_{-alpha} collapse; negative result)
 - `pc-90720/` — PC-90720 (Bretherton's law: (E) proved, (L) disproved via 1-collar Delaunay-unduloid branch, plus classical N=0 branch; full solution)
 - `pc-13063/` — PC-13063 (Color–kinematics duality for higher-genus string amplitudes: fixed-moduli higher-genus string KLT factorization, genus-2 tropical monodromy, internal-edge BCJ Jacobi gaps, and conditional Deligne–Mumford residue reduction; partial result)
+- `pc-90736/` — PC-90736 (1D Bose–Hubbard model at unit filling: g_c >= 1000/9387, 2-term Bogoliubov, Delta_c <= C g^{-4/5} sqrt(ln g), eta < 1/2 => Delta_c = 0; partial result)

@@ -1,0 +1,15 @@
+[PASS] sec2_conventions_and_ed: 6 L=6 gaps, 3 G_6 vectors, Sec 2 bounds, RDM identity
+[PASS] thm1_pairing_bijection: worldlines=71, max_occ=5, fibers(fwd=303, hol=177, spec=67), max_ratio=1.0000000000
+[PASS] thm1a_mean_field_lobe: symbolic residue/roots, L=6 open/ring ED, RPA <= Poisson
+[PASS] thm1b_disjoint_triple: S(2/5)=449165/351, S(39/100)<1284, S(21/50)<1283, (250/23)^3>1284
+[PASS] thm1d_strong_coupling: eV, eT_even, eT_odd exact; e in [-4g^2-3456g^4, -4g^2+129g^4]; gap in [1-6g-20g^2, 1-6g+662g^2]
+[PASS] thm1c_cw_mu_37_100: K=48, rho <= 9.386034 <= 9387/1000, v_min/v_max=0.4495
+[PASS] thm1c_cw_mu_39_100: K=48, rho <= 9.379497 <= 9387/1000, v_min/v_max=0.4417
+[PASS] thm1c_cw_mu_30_100: K=48, rho <= 9.850303 <= 986/100, v_min/v_max=0.4231
+[PASS] thm1c_cw_mu_47_100: K=48, rho <= 9.779630 <= 986/100, v_min/v_max=0.4137
+[PASS] thm2_bogoliubov: symbolic integrals, W-U PSD, Lem 4.1 & 4.2 ED, all exponents
+[PASS] thm3_cptp_channel: u_R, g1''/g2''/g3'', CPTP & ||h_i|| for K0=2,4,10, C_0 <= 2e6
+[PASS] thm4_reductions: 4 m2^2 - m4 > 0, displaced Fock |Z| check, R'=4R weight >= 1/5, Rem 6.1
+[PASS] thm5_mcbryan_spencer: exact exponent, integrals, L=4 gauge identity & Gronwall bound
+ALL 13 CHECKS PASSED
+VERIFIED
