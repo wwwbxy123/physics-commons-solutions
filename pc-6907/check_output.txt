@@ -1,0 +1,51 @@
+PC-6907 exact verifier | Python 3.13.18 | python-flint 0.9.0
+=== SECTION 0: Primes, lattices, BHLT combinatorics, and algebraic identities ===
+Primes certified: P1=1000000007, P2=1000000009 (sqrt(-1) mod P2 = 569522298)
+Tardigrade lattices: M8 rk=8 det=-512 sig=(1,7,0); M11 rk=11 det=512 sig=(1,10,0)
+Traintrack/contact/wheel lattices: tt M3 det=512, L222 det=-48, L313 det=3072, wheel M11 det=512 sig=(1,10,0), D~ det=320
+Symbolic disc_11 and 6D Plucker-Gram residue identities verified over Z.
+BHLT N_p = N_p^pl verified for all 5 planar ladders (p=2,3); W(2,2,2) p=2 has 10 minimal scalars.
+
+=== SECTION 1: Two-loop non-planar tardigrade Gamma[2,2,2], Gamma[3,2,2], and I*/I** ===
+Gamma[3,2,2] (5pt-massive, k1'=[2, 3, -1, 1]): smooth hyperelliptic g=3, 8 distinct punctures (4 on C1~+C2~, 4 on E1+E2), D_inf+C SNC.
+Tardigrade 5pt-massive: 6 A1 nodes, C1/C2 smooth quartics (rk 5), U smooth over C certified (4 etale A1 nodes of B on z0=0).
+Tardigrade 5pt-p1p2-null: 6 A1 nodes, C1/C2 smooth quartics (rk 5), U smooth over C certified (4 etale A1 nodes of B on z0=0).
+Tardigrade exact Q KS ranks: 5pt-massive (44, 9) => rho=11, rk T=11 (k1-only=4); 5pt-p1p2-null (44, 7) => rk T>=9.
+  Explicit 19-element H^2_dR(U) basis in [l1][l2][l3]: ['1', 'l3_0', 'l3_1', 'l3_2', 'l2_0', 'l2_0*l3_0', 'l2_0*l3_1', 'l2_0*l3_2', 'l2_1', 'l2_1*l3_0', 'l2_1*l3_1', 'l2_1*l3_2', 'l2_3*l3_0', 'l2_3*l3_1', 'l1_0*l3_0', 'l1_0*l3_1', 'l1_0*l2_0', 'l1_0*l2_0*l3_0', 'l1_0*l2_0*l3_1']
+  Gamma[3,2,2] (mod 1000000007): N3|_X0=16, N4_hat=3, N3_hat=10, N2_hat=22 (= h^0(K_C(D_C+A_C))).
+Tardigrade 5pt-massive (mod 1000000007): N3=6, N2=32, N1=60; rk(J1,J2,J3)=(90,185,294), ker(J3)=36, rk(div)=19, rk(N2+div)=38/38.
+Tardigrade 5pt-massive (mod 1000000009): N3=6, N2=32, N1=60; rk(J1,J2,J3)=(90,185,294), ker(J3)=36, rk(div)=19, rk(N2+div)=38/38.
+Tardigrade 5pt-p1p2-null (mod 1000000007): N3=6, N2=32, N1=60; rk(J1,J2,J3)=(90,185,294), ker(J3)=36, rk(div)=19, rk(N2+div)=38/38.
+Tardigrade 5pt-p1p2-null (mod 1000000009): N3=6, N2=32, N1=60; rk(J1,J2,J3)=(90,185,294), ker(J3)=36, rk(div)=19, rk(N2+div)=38/38.
+Gamma[3,2,2] N3 contact count (exact Q): 55 - 27 = 28 (< 33 = 3 * 11).
+I*_{2,2,2}: smooth g=1, 6 distinct punctures, dim N2|_E = 12 (surjects onto H^1 dim 7); I**_{2,2,2}: 4-cycle of P^1 rulings.
+
+=== SECTION 2 & 3: Gamma[3,1,3], Gamma[3,1,2], Traintrack L(3,2,3), and L(3,3,3) ===
+Traintrack 16-pt (9 pairwise skew lines) and 12-pt massless-rung realizations verified over Z.
+Gamma[3,1,3]: smooth g=1, 8 distinct punctures, N3_hat=8, N2_hat=16 (surjects onto H^1 dim 9).
+Traintrack S smooth K3 and D_inf SNC (4 g=1 + 1 g=5, 24 nodes, 0 triple pts) certified; box-tri (Y,D) SNC.
+L(3,3,3): smooth g=5, 24 distinct punctures, N3_hat=28, N2_hat=52 (surjects onto H^1 dim 33).
+Gamma[3,1,2] (mod P1, P2): p=3 (nb=3, h0=1, h1=5); p=2 (nb=17, 76x130 rk=76, h0=20=chi, h1=0).
+Exact Q KS ranks: d(Q->Delta)=9; traintrack (44, 10) => rho=10; L(2,2,2) (44, 9) => rho=11; single-line (b2=4, QL=8, QLX=6).
+Traintrack k=1 (mod 1000000007): nb=30, mat=222x258, rk=196, h0=2, chi=-24, h1=26
+Traintrack k=2 (mod 1000000007): nb=114, mat=578x894, rk=578, h0=88, chi=88, h1=0
+Traintrack k=2 (mod 1000000009): nb=114, mat=578x894, rk=578, h0=88, chi=88, h1=0
+L(3,2,3) N3 contact count: 216 - 66 = 150 (< 207 = 12 + 6*12 + 2*12 + 9*11).
+
+=== SECTION 4: Traintrack K3 contact terms L(2,2,2), L(3,1,3), L(3,2,2) ===
+L(2,2,2) exact QQ (a=4, nout=81): r_ex=55, rk([l2]^4)=14, rk(p2)=22, rk(p2+[l2]^4)=22
+L(3,2,2) exact QQ (a=4, nout=81): r_ex=55, rk([l2]^4)=16, rk(p2)=16, rk(p2+[l2]^4)=16
+L(3,2,2) (2,3) mod P1: h0T=36=chi, rk(div)=25, rk(div+[1]^2[2]^2)=52/53, rk(div+[1]^2[2]^2+[2]^3)=53/53 => p=2 hits 28/28.
+L(3,1,3) (b2=X): B13 smooth, k=3 ker=34=chi; exact QQ r_ex=89, rk(la)=24, rk(p2)=24, rk(both)=24 => p=2 hits 24/24.
+
+=== SECTION 5: Three-loop planar wheel W(2,2,2) and W(2,1,1) ===
+W(2,1,1): F_W factors over Z into two quadrics, both vanishing on X.
+W(2,2,2): all 6 transversals L_{ij}+- distinct, pairwise skew, and skew to remaining lines and X.
+W(2,2,2): FW smooth quartic (Jac_9 rk=220/220), KS=(16, 9) => rho=11, rk T=11.
+W(2,2,2): C1, C2, C3 smooth g=3; 8 triple points (4 on X, 4 on X*), 0 double pts, pairwise distinct tangents.
+W(2,2,2) k=(1,1,1): h0(L)=32, h0(L+H)=52, M=266x208, rk=176, h0_T=0, chi=-18, h1=18
+W(2,2,2) k=(2,2,1): h0(L)=84, h0(L+H)=116, M=406x464, rk=334, h0_T=46, chi=46, h1=0
+W(2,2,2) k=(2,2,2): h0(L)=122, h0(L+H)=160, M=488x640, rk=416, h0_T=102, chi=102, h1=0
+W(2,2,2): [1][2][3] dims (B_+=42, B_-=42, S_W=32, 42+42-32=52); p=2 dims (221=84, BHLT=114=122-8, 222=122); Res*F_W=1 over Q.
+
+ALL 38104 EXACT CHECKS PASSED.
