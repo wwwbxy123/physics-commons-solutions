@@ -187,3 +187,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-5344/` — PC-5344 (Massless four-flavor QCD chiral LGW theory with quartic Re det Phi: exact 6-loop MS-bar RG, truncated-flow stability bounds, and exhaustive d=3 LPA O(phi^6) FRG, partial result; split license in `pc-5344/README.md`, embedded Kompaniets–Panzer 2017 extracts under ODC-By 1.0)
 - `pc-90748/` — PC-90748 (short-time inelastic Boltzmann–Grad limit, Milestones 1 & 2; full solution)
 - `pc-2344/` — PC-2344 (Gravitational double copy of the three-loop pure Yang–Mills Sudakov form factor: 8 of 9 massless 3-loop NS-NS cuts, color quotients, full D-dim G_3^{NS-NS}, and four double-copy obstructions, partial result)
+- `pc-90812/` — PC-90812 (3D Holstein adiabatic stability, multiscale convergence, and all-orders Migdal–RPA; partial result)

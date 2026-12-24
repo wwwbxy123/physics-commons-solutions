@@ -1,0 +1,9 @@
+OK 1: strict convexity polynomial identities and torus distance
+OK 2: phonon trace IBP (M=1..4), symmetrization, and Uhat_1
+OK 3: Rumin integral, g_beta derivatives, and Theorem A algebraic/certified bounds
+OK 4: exact 1-site Holstein (sector, Lang-Firsov Mori-Schur) and Matsubara phonon sum
+OK 5: Matsubara cancellation, C(s,E) integrals, C_hat geom sum, Grassmann V4, and m=1,2 Wick
+OK 6: Theorem B RG constants, rho_{L,0}'', Rouche closure, and r_1 monotonicity
+OK 7: Theorem C exponents and exhaustive skeletons m0=1..3 (skel={1: 2, 2: 16, 3: 480}, rpa={1: 2, 2: 8, 3: 48}, non_rpa={1: 0, 2: 8, 3: 432})
+OK 8: Corollary D exponent check and scale-tree telescoping identities
+VERIFIED
