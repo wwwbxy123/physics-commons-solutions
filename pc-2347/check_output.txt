@@ -1,0 +1,29 @@
+=== [1] Theorem 1: Orientifold splitting and surviving no-go cases ===
+  [1] PASS: IIA O6 anomalies, T^6/(Z2xZ2) & Minkowski no-gos, IIB Mukai, C^3/Z_3 O3^+-
+=== [2] Theorem 2: Orientifolded conifold (-+--) and exact theta_bar ===
+  N=3: r_A2=19/8-1/8*sqrt(201) in [1507/2500,6029/10000), (32/3)a_UV=74/3, (32/3)a_IR in [11604169/500000,23208339/1000000)
+  N=4: r_A2=2-1*sqrt(2) in [5857/10000,2929/5000), (32/3)a_UV=130/3, (32/3)a_IR in [40509667/1000000,10127417/250000)
+  N=6: r_A2=17/10-1/10*sqrt(129) in [2821/5000,5643/10000), (32/3)a_UV=286/3, (32/3)a_IR in [22143167/250000,88572669/1000000)
+  N=8: r_A2=11/7-1/7*sqrt(51) in [689/1250,5513/10000), (32/3)a_UV=1502/9, (32/3)a_IR in [38652419/250000,154609677/1000000)
+  N=20: r_A2=26/19-1/19*sqrt(258) in [523/1000,5231/10000), (32/3)a_UV=9062/9, (32/3)a_IR in [185737577/200000,464343943/500000)
+  general-N: r_A2 = (5N+4-sqrt(9N^2+24N+48))/(4(N-1)) in (1/2,2/3), (32/3)(a_UV-a_IR) >= 7*N**2/36 - 4*N/9
+=== [2b] C^3/Z_6' + Omega' parent orbifold cross-check ===
+  [2b] PASS: Z6' anomalies, A_mix, Tr(gamma_k T_diag^2)=0, F/D-flat, v1/v2 cancel in theta_bar
+=== [3a] Theorem 3: DDFGK T^6/(Z_2 x Z_2) geometry and flop wall ===
+  [3a] PASS: H_3=2Z^8, E_12=Bl_4(F_2), V_B=37649/6, 191 curves>=1, 24 rulings>=9, rank(neutral)=50
+=== [3b] Theorem 3: DDFGK W_0 = 0 G_3 flux vacua and exact masses ===
+  d=3, K=1: N_flux=12, N_D3=22, SU(44), det(W2)=144, M^2=12*I_4, b0(SO8)=-26
+  d=3, K=2: N_flux=24, N_D3=16, SU(32), det(W2)=576, M^2=24*I_4, b0(SO8)=-14
+  d=3, K=3: N_flux=36, N_D3=10, SU(20), det(W2)=1296, M^2=36*I_4, b0(SO8)=-2
+  d=3, K=4: N_flux=48, N_D3=4, SU(8), det(W2)=2304, M^2=48*I_4, b0(SO8)=10
+  d=3, 2F0/2H0: N_flux=48, N_D3=4, SU(8), det(W2)=2304, M^2=48*I_4, b0(SO8)=10
+  d=1, K=3: N_flux=48, N_D3=4, SU(8), det(W2)=2304, M^2=48*I_4, b0(SO8)=10
+  [3b] PASS: all 6 flux vacua, 8x8 real Hessians, BPS D5 wall & 10D m_{C_0}^2 match
+=== [4] Theorem 4: Type IIA T^6/(Z_4 x Z_2) DGKT AdS_4 ===
+  IIA-1: H_3/L^*=[2, -2, -4, -4], normals a=[-4, -4, -5], c2=[-4, -4, -2], K-probes=[4, 8, 4, 8]
+  IIA-2: H_3/L^*=[4, -4, -4, -4], normals a=[-2, -2, -2]
+  DGKT theta_a squared weights: m^2 L^2 = 88 -> 1/13, m^2 L^2 = 10 -> 12/13, 0 -> 0
+  [4] PASS: Z4xZ2 Hodge, ABa lattice, 8 O6s, IIA-1 & IIA-2, 10x10 DGKT Hessian, N-scaling
+=== [5] Proposition 2: Rigid CY4 X_4 = (T^2)^4 / (Z_2^2 x Z_4) ===
+  [5] PASS: X_4 Hodge (80,0,0,364), chi=528, 16+8 regular smooth tets, g-inv orbit [(3, 1, 1, 1), (3, 2, 2, 2)], V_B=18257/3
+ALL CHECKS PASSED: 5809 exact checks.

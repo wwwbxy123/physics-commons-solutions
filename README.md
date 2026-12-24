@@ -76,3 +76,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-2866/` — PC-2866 (no wandering Fatou components for slowly recurrent multicritical fibers over an attracting base point, partial result)
 - `pc-2448/` — PC-2448 (path-connectedness of the full moduli space E_full of AF static vacuum exterior metrics with H > 0, full solution)
 - `pc-9714/` — PC-9714 (full "if" direction for all n, Morse–Bott dichotomy, and full n = 1 equivalence for spectral recurrence on CP^n, partial result)
+- `pc-2347/` — PC-2347 (orientifold-splitting theorem and explicit 4D N=1 chiral string models with flux-monodromy-fixed theta, partial result)
