@@ -1,0 +1,7 @@
+[1] PASS parametrization, 64 Yang-Baxter entries, two gauges, Hadamard transform
+[2] PASS density, Jacobian, quasi-period correction, pressure, three specializations, critical kernel and distance
+[3] PASS 65536 edge assignments, 512 admissible, direct trace and transforms
+[4] PASS q=1/500, x=2/25, z=13/10: log(Z)/site at c=1 rounds to 0.002543954952379921
+[4] PASS q=1/20, x=2/5, z=1: log(Z)/site at c=1 rounds to 0.03199476959671121
+[4] PASS q=0, x=1/2, z=1: log(Z)/site at c=1 rounds to 0.07155892411104986
+VERIFIED
