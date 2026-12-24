@@ -1,0 +1,33 @@
+PC-10922 standalone verification
+Python 3.13.18, SymPy 1.14.0, python-flint 0.9.0
+[Section 3] Lemma 1, Lemma 2, and Theorem 1
+  Lemma 1: 45 helicities (2J=0..8) exact + shadow products OK
+  Lemma 2 (l=0..8) and Theorem 1 (k=0..12, J=1..6, d=1..8) OK
+[Section 4] Lemma 3 and Theorem 2
+  D=1/100, N=299, Sigma=299/100: GA_norm < [-0.16093475 +/- 5.70e-10]
+  D=1/10, N=29, Sigma=29/10: GA_norm < [-1.6368489 +/- 1.92e-8]
+  D=1/5, N=14, Sigma=14/5: GA_norm < [-3.3455803 +/- 4.83e-8]
+  D=1/4, N=11, Sigma=11/4: GA_norm < [-4.2332394 +/- 1.44e-8]
+  D=1/3, N=8, Sigma=8/3: GA_norm < [-5.7732592 +/- 2.61e-8]
+  D=2/5, N=3, Sigma=6/5: GA_norm < [-28.503321 +/- 2.24e-7]
+  D=1/2, N=3, Sigma=3/2: GA_norm < [-17.613638 +/- 5.13e-9]
+  D=3/5, N=3, Sigma=9/5: GA_norm < [-15.877477 +/- 2.29e-7]
+  D=4/5, N=3, Sigma=12/5: GA_norm < [-15.161697 +/- 3.20e-7]
+  D=99/100, N=3, Sigma=297/100: GA_norm < [-2.0273075 +/- 1.15e-8]
+  eq (4.5) certified D=4/5: I_3=[-14.54333251 +/- 2.57e-9], part2=[-7.3117750 +/- 1.94e-8], enclosed OK
+  eq (4.5) certified D=1/2: I_3=[-12.04520562 +/- 2.96e-9], part2=[-3.4792371 +/- 3.69e-8], enclosed OK
+  Consistency D=6/5: I_3=[14.34798992 +/- 2.47e-9] > 0 OK
+[Section 5] Theorem 3 (Bochner-Hecke Gram matrix and signatures)
+  c_G = 1/(2*pi^5), I_3 residue = 8/3, D=1/2 residue cancel OK
+  (0,J,J) F^{-1}(D2) K_J |e_0> = R |e_0> and -16*pi^3/(2J+1)^2 (J=1..6) OK
+  All 28 Table 2 cases: sym, comm, det (5.1), LDL^T sig OK
+[Section 6] Lemma 5 and Theorem 4
+  Sp(1,1) harmonicity + Poisson integral (2J=1..6), d(U_{2,1})=15/2, GA=2/3 OK
+  Cayley chirality FT (2J=1..8; all m for J=1..3), Ad(a(+-lam)), 2F1(1) OK
+  Moment tensors: T_{a,ij} 3D nullity=0 (18/18), S_{ab,ij} 3D nullity=0 (36/36), 4D nullity=10 OK
+  Sigma=3 boundary: C_{1,0}^2 x V_{1,0} = 4/3, V_{1,0}^3 (1,1,2) = 0 OK
+  eq (6.2) certified for J=1, 3/2, 2 and D=1/5, 1/2, 1, 3/2+i OK
+  Chiral 3-point selection rules (J=1,2: +++/--- rank-1 > 0, all 6 mixed = 0) OK
+[Section 7] Lemma 6 and Theorem 5
+  Lemma 6 (all 9 comps + 2J=0..5) and Theorem 5 (1:3:12, Stueckelberg, Higuchi) OK
+ALL 35199 CHECKS PASSED
