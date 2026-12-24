@@ -1,0 +1,122 @@
+PC-90788 certified verification (flint arb dps=60, exact fmpq/Fraction)
+PASS: unit-distance offsets on triangular lattice [count=6]
+PASS: faces containing origin in T [6]
+PASS: diamonds containing origin in T [12]
+PASS: diamond co-incidence counts around origin [6 nn with n*=5, 6 opp (d_G=2) with n*=1, |N_int|=13]
+PASS: edges e in T with origin in D(e) [12]
+PASS: boundary-diamond multiplicity of edge ((0, 0), (1, 0)) [4]
+PASS: boundary-diamond multiplicity of edge ((0, 0), (0, 1)) [4]
+PASS: boundary-diamond multiplicity of edge ((0, 1), (1, 0)) [4]
+PASS: diamond interaction conflict count for ((0, 0), (1, 0)) [exact=113 <= 624]
+PASS: diamond interaction conflict count for ((0, 0), (0, 1)) [exact=113 <= 624]
+PASS: diamond interaction conflict count for ((0, 1), (1, 0)) [exact=113 <= 624]
+PASS: patch counts L=2 [|V|=9, |E|=16, |F|=8, |E*|=8]
+PASS: vertex degrees L=2 [deg(0)=2, range=[2,6]]
+PASS: patch counts L=3 [|V|=16, |E|=33, |F|=18, |E*|=21]
+PASS: vertex degrees L=3 [deg(0)=2, range=[2,6]]
+PASS: patch counts L=4 [|V|=25, |E|=56, |F|=32, |E*|=40]
+PASS: vertex degrees L=4 [deg(0)=2, range=[2,6]]
+PASS: patch counts L=8 [|V|=81, |E|=208, |F|=128, |E*|=176]
+PASS: vertex degrees L=8 [deg(0)=2, range=[2,6]]
+PASS: BFS graph distance matches d_G formula on L=4
+PASS: dual-graph distance d_* <= 4 d_inf + 5 on L=4
+PASS: triangular-lattice shell counts equal 6d for d=1..10
+PASS: bulk face pair separation for L=8..40
+PASS: lambda = 3s < 1/50 [lam=[0.0006123724357 +/- 4.21e-15]]
+PASS: M_2 < 18/5 [M_2=[3.01474049123 +/- 1.24e-12]]
+PASS: M_4 < 16 [M_4=[15.0829388321 +/- 3.40e-11]]
+PASS: rho_64 weights [384, 24576]
+PASS: rho_0 < 1/9 (at M_2=18/5) [rho_0=[0.00235979000772 +/- 4.46e-15]]
+PASS: rho_2 < 1/4 (at M_2=18/5) [rho_2=[0.00473158001545 +/- 1.10e-15]]
+PASS: rho_64 < 1/5 (at M_2=18/5) [rho_64=[0.175218560494 +/- 3.65e-13]]
+PASS: (16/5)^{1/4} + sqrt(24)/50 < 3/2 [val=[1.43546019966 +/- 4.18e-12]]
+PASS: K_e and K_d domination (9*sqrt(3)/2 < 12, 9/4 < 12/5)
+PASS: exact sqrt(Gamma) lattice series [ser1=128/1323, ser3=4656/2401]
+PASS: skew-symmetric Hessian multiplicity coefficients [E:(4,12,66,10), E*:(10,50,72,180,70)]
+PASS: eta = eta_sym + eta_anti < 4/5 [eta_sym=[0.01146744973 +/- 4.12e-12], eta_anti=[0.5610973739 +/- 2.37e-11], eta=[0.572564823602 +/- 2.34e-13]]
+PASS: exact Q kernel sums and norm bound [S_Q=48, T_Q=64, Q_up=8/5]
+PASS: S_H < 6 (so S_M <= 54) [S_H=[0.0691301957401 +/- 3.98e-14]]
+PASS: T_H < 9 (so T_M <= 73) [T_H=[0.136917339794 +/- 3.36e-13]]
+PASS: m_z < 1/50 (at M_2=18/5) [m_z=[0.000522298523844 +/- 3.38e-16]]
+PASS: t * (18/5) = 3/20 [3/20]
+PASS: T_F < 22 [T_F=[21.4662525840 +/- 2.03e-12]]
+PASS: Tr(L_sq^+)/(n^2 ln L) < 11/6 [tr_up=[1.81463207565 +/- 2.30e-12]]
+PASS: R_G^2 lower constant > 1/50 [val=[0.0205315019091 +/- 3.15e-14]]
+PASS: R_G^2 upper constant < 56 [val=[55.4328085123 +/- 3.34e-11]]
+PASS: R_sq(a,b)/ln(1+d_inf) < 63 [rp_up=[62.6705844781 +/- 4.89e-11]]
+PASS: pairwise lower constant > 1/100 [val=[0.0107125212679 +/- 1.10e-14]]
+PASS: pairwise upper constant < 1900 [val=[1891.73123405 +/- 9.34e-10]]
+PASS: annulus Poincare constant C_P < 138 [C_P=70543/512]
+PASS: annulus volume ratios [1089/16 < 69, 49/40 < 5/4]
+PASS: hole-filling ratio < 2981 [5*C_ims=14904/5]
+PASS: sup_{x>=0} x^3 2^{-x/2} < 33 [val=[32.2919240460 +/- 4.05e-11]]
+PASS: hole-filling tail + RHS coeff < 10^9 [tail_int=191486592, sum=[319144547.215 +/- 2.30e-5]]
+PASS: 10^9 * 2^{-32} < 1/4 [2^32=4294967296]
+PASS: 2 ln 2 > 1 [2*ln2=[1.386294361 +/- 1.20e-10]]
+PASS: (5/6) * mu_0 > 10^{-4} [mu_0=[0.000120970573068 +/- 3.84e-16], (5/6)*mu_0=[0.000100808810890 +/- 3.20e-16]]
+PASS: 6/e < 3 [6/e=[2.207276647 +/- 2.87e-11]]
+PASS: 16 * (257 + 48) = 4880
+PASS: 4880^{mu_0} < 1.01 [val=[1.00102791899 +/- 2.68e-12]]
+PASS: r < 8 R_1 implies r < 10000 [g(10000)=[6765.063633 +/- 2.71e-8]]
+PASS: (6 * 10001)^{10^{-4}} < 2 [val=[1.001100825 +/- 4.48e-10]]
+PASS: correlation prefactor C_0 < 100 (all 5 face distances) [3*per_comp*6^mu=[87.7047980981 +/- 1.18e-11]]
+PASS: L=8 counts [81, 208, 176]
+PASS: chosen L=8 faces in F_8
+PASS: chosen L=8 faces lie in F_8^bulk
+PASS: exact rational residuals A x_a = w_a, A x_d = w_d
+PASS: exact orthogonality Cov(u, v_a) = Cov(u, v_d) = 0
+PASS: exact 0 < rho_ad < 1
+PASS: exact rational rho_ad > 107/1000
+PASS: exact rational rho_ad < 108/1000
+PASS: GFF <n_alpha . n_gamma> < -(pi/4)*(107/1000) < -21/250 [-(pi/4)*(107/1000)=[-0.0840376034835 +/- 2.70e-14], -(pi/4)*rho=[-0.0840948472667326 +/- 3.10e-17]]
+PASS: L=8 perturbation error < 11/250 [err=[0.0416165463609956 +/- 3.71e-17]]
+PASS: f(beta) <= -1/25 for 0 < beta <= 10^{-6} [bound=[-0.0424210571225313 +/- 3.21e-17]]
+PASS: 96/sqrt(2) < 68 [val=[67.88225099 +/- 3.91e-9]]
+PASS: 6 * 68 * exp(3/4) < 1000 [val=[863.7360068 +/- 2.21e-8]]
+PASS: max sigma_0' = 5/8 <= 1
+PASS: Frobenius derivative constant < 6*10^7 [exact=57802752]
+PASS: sum_{k>=1} (32/2000)^k < 1/60 [exact=2/123]
+PASS: sum_{k>=1} k (1/2000)^k < 1/1000 [exact=2000/3996001]
+PASS: pairwise shift loss 0.024 * 3/sqrt(2) < 1/2 [val=[0.05091168825 +/- 4.57e-12]]
+PASS: 2 + 18/30 <= 3 [13/5 <= 3]
+PASS: 9/30 <= 1/2 [3/10 <= 1/2]
+PASS: conflict and threshold arithmetic [624, 200000]
+PASS: virial upper-bound constants [3/4, 3/2]
+PASS: virial lower-bound constant [8/27]
+PASS: exact 2-edge + 1-dihedral shelling L=2 [steps=6, new_edges=15, hinges=7]
+PASS: exact 2-edge + 1-dihedral shelling L=3 [steps=13, new_edges=29, hinges=14]
+PASS: exact 2-edge + 1-dihedral shelling L=4 [steps=22, new_edges=47, hinges=23]
+PASS: exact 2-edge + 1-dihedral shelling L=8 [steps=78, new_edges=159, hinges=79]
+PASS: J_1(beta/4) * sqrt(beta) < 10 [val=[9.201761951 +/- 3.04e-10]]
+PASS: 4*pi*J_2(beta/4) * sqrt(beta) < 223 [val=[222.7331199 +/- 2.68e-8]]
+PASS: dihedral integral coeff pi^{3/2}/sqrt(2) < 4 [val=[3.937402486 +/- 4.31e-10]]
+PASS: I_k coeff < 1313 [223*16/e=[1312.593846 +/- 9.98e-8]]
+PASS: I_2 coeff < 1313 [400*pi=[1256.637061 +/- 4.36e-7], small=[382.5626927 +/- 7.53e-9]]
+PASS: r_0 <= sqrt(2)/20 < 1/10
+PASS: sqrt(3)/2 - 1/20 > 0
+PASS: 8*sqrt(3)*pi^2 > 4*pi/3
+PASS: 4*pi/(3*8000) = pi/6000 < 1
+PASS: normal perturbation coeff < 12
+PASS: beta*H_L / |V_L| <= 87/40 < 3 [87/40]
+PASS: ln(1313) < 8 [val=[7.180069874 +/- 3.03e-10]]
+PASS: ln(6000/pi) + 87/40 < 10 [val=[9.729784862 +/- 3.61e-10]]
+PASS: ln(Z(beta/2)/Z(beta)) / |V_L| < 18 [val=[17.94957551 +/- 2.50e-9]]
+PASS: 36 * (3/2)^2 = 81
+PASS: mean flatness coeff < 284 [567/2]
+PASS: pointwise flatness coeff < 62000 [3/ln2+756=[760.3280851 +/- 2.27e-8], 761*81=61641]
+PASS: averaged persistence coeff < 1300 [1296]
+PASS: Heron |d_x P| < 4 on [1/2, 3/2]^3
+PASS: 1 - 7/2000 > (9/10)^2
+PASS: block vector-area lower coeff > 1/2 [val=[0.5960374252 +/- 6.02e-12]]
+PASS: block R_G^2 denominator 41472 < 42000
+PASS: bad-block fraction 324000/10^6 < 1/2 [81/250]
+PASS: 1/(42000 * 4*10^6) > 10^{-12}
+PASS: 8/(27 * (4*10^6)^2) > 10^{-14}
+PASS: exact integer discrete Stokes identity check [sum=(-846, 756, 930)]
+PASS: Theorem 4 nested sub-rhombi disjointness and sizes for L=8..40
+PASS: 36 * 81 / 64 < 46 [729/16]
+PASS: Theorem 4 Stokes coeff < 600 [val=[546.750546750 +/- 2.74e-10]]
+PASS: Theorem 4 Heron coeff < 2000 [val=[1629.29109533 +/- 1.73e-9]]
+PASS: Theorem 4 trivial regime 0 < beta < 10^6
+PASS: Theorem 4 corollary constants [1440000, 9/4]
+VERIFIED
