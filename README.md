@@ -78,3 +78,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-9714/` — PC-9714 (full "if" direction for all n, Morse–Bott dichotomy, and full n = 1 equivalence for spectral recurrence on CP^n, partial result)
 - `pc-2347/` — PC-2347 (orientifold-splitting theorem and explicit 4D N=1 chiral string models with flux-monodromy-fixed theta, partial result)
 - `pc-5007/` — PC-5007 (exact axion-string co-scaling and cutoff scalings in controlled warped and Type IIA regimes, partial result)
+- `pc-7548/` — PC-7548 (no pole prescription gives both perturbative renormalizability and complete positivity in 4D pure postquantum classical gravity, negative result)

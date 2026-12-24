@@ -1,0 +1,8 @@
+PC-7548 exact symbolic verification
+Python 3.13.18, SymPy 1.14.0
+[PASS] Section 1 (SVT, boundary term, (D_2^-1)_A, Weyl): 61 cumulative checks
+[PASS] Section 2 (Barnes-Rivers, Theorem 1, Feynman): 129 cumulative checks
+[PASS] Section 3 (Theorem 2, Lorentz-covariant & timelike): 202 cumulative checks
+[PASS] Section 4 (Theorem 3, OM vs MSRJD, G_MF 1-loop): 305 cumulative checks
+[PASS] Sections 5 & 6 (Theorems 4 & 5, DR, 2-loop, Bessel): 476 cumulative checks
+ALL 476 EXACT CHECKS PASSED.
