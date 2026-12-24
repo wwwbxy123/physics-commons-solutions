@@ -1,0 +1,7 @@
+[PASS] Section 1: exact STT, eta(R), log y', and M_{beta,alpha} algebra
+[PASS] Section 2: certified constants (C_m=[531.681575409 +/- 1.65e-10], K0=[46000.7683665 +/- 3.77e-8], lam_inf=[80.0252454088 +/- 2.61e-12] < 81, C'(pi/8)=[27.7128129211 +/- 2.04e-12] < 28)
+[PASS] Section 3a: all 11+11 STT medial-loop, duality, F_k, walk, and drag tables
+[PASS] Section 3b: 60 exact-rational zonogons (898 flips, 410 strands, 15 surviving loops, 19 created, 76 destroyed)
+[PASS] Section 4: cube-flip parity, odd-even sort (K<=10, 6!), partial convexification, flip bound
+[PASS] Section 5: exact symbolic and rational exponent hierarchy (incl. 10^-20)
+ALL CHECKS PASSED: 85581 require() checks verified.
