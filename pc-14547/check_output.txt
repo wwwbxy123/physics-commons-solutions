@@ -1,0 +1,14 @@
+PC-14547 verify.py | Python 3.13.18 | SymPy 1.14.0 | python-flint 0.9.0 | arb prec=128
+[1] Theorem 1: Newtonian potential bound, curl, and divergence identities
+    PASS
+[2] Theorem 2: Carleman symbol, defect bound, Killing commutator, and crescent Omega_C
+    PASS
+[3] Theorem 3: Brezis-Gallouet integrals, Lagrangian J'(t), and monotonicity
+    PASS
+[4] Theorem 4: Fermi strip, dumbbell swap, TV bound, W^{s,p}, and siphon/ballast
+    PASS
+[5] Theorem 5: merge-tree telescoping, collar constants, slicing, and exponents
+    PASS
+[6] Theorem 6: Neumann oval torsion function, flat nonlinearity g, and collarless swap
+    PASS
+ALL CHECKS PASSED (3956 checks)
