@@ -1,0 +1,7 @@
+PC-6267 exact/symbolic verification (Python 3.13.18, SymPy 1.14.0)
+[PASS] Sections 1-2 & Theorem 4: ellipsoid, CZ, L(phi), radii, Poincare primitive
+[PASS] Section 3: quaternionic frame, Faa di Bruno, LK, constants, Q_N, Besse/Gray
+[PASS] Section 4: generating fn, R_F, suspension, BNF d=3,4, collars, S^2 cap
+[PASS] Section 5: M_G, SL(2,R), shifted disk, cone, shear, non-Brjuno arithmetic
+[PASS] Sections 6-7: DC, Floquet, Phi_E/F_E, jet, coprimality, lift, toric rigidity
+ALL CHECKS PASSED (5/5 sections)

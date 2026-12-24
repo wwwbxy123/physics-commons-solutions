@@ -87,3 +87,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-12994/` — PC-12994 (smooth 5D supersymmetric black holes with a single nontriholomorphic axial symmetry, full solution)
 - `pc-11993/` — PC-11993 (5-point local constructions and 6-point KLT/BCJ no-gos for 4D uniform-mass spin-1 double copy, partial result)
 - `pc-1595/` — PC-1595 (counterexample with infinite first elementary symplectic capacity c_1 for 4D Liouville domains, full solution)
+- `pc-6267/` — PC-6267 (interior symplectomorphism for global non-Brjuno and local Diophantine n=2, Anosov-Katok limits for all n>=2, and toric domains, partial result)
