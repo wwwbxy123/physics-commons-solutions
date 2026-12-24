@@ -89,3 +89,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-1595/` — PC-1595 (counterexample with infinite first elementary symplectic capacity c_1 for 4D Liouville domains, full solution)
 - `pc-6267/` — PC-6267 (interior symplectomorphism for global non-Brjuno and local Diophantine n=2, Anosov-Katok limits for all n>=2, and toric domains, partial result)
 - `pc-7986/` — PC-7986 (explicit finite-N two-matrix family, global S-curve, all-genus TR limit, and entropy-count analysis for complex Liouville dS, partial result)
+- `pc-4459/` — PC-4459 (large inner-binary eccentricity drift for all positive masses in the planar three-body problem, full solution)

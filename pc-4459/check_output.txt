@@ -1,0 +1,15 @@
+PC-4459 standalone verification (exact symbolic + certified arb/acb)
+Environment: Python 3.13.18, SymPy 1.14.0, python-flint 0.9.0
+PASS [01] require() strict-bool and negative self-tests
+PASS [02] Section 1.1 & 2.1: scaling, Jacobi, eqs. (2.3) and (2.7)
+PASS [03] Lemma 2.1 & eq. (5.14): Delaunay, LC, 5-ODE, E_+^reg
+PASS [04] Lemma 2.2 & Prop 5.3 Step 6: IBP, Laurent, LC->Delaunay
+PASS [05] Sections 3 & 4: Barker, quadrupole, LRL, eqs. (4.12)-(4.13)
+PASS [06] Sections 5-8: IBP primitives, matching, Y_c cancel, Lemma 7.1 & 8.1
+PASS [07] Explicit rational/interval constants and scaling exponents
+  certified 2*a_j*gamma_m*F_j (mu=1/2, m2=1, e=3/5, j=0) = [0.632292604774 +/- 3.30e-13]
+  certified 2*a_j*gamma_m*F_j (mu=1/2, m2=3, e=3/5, j=0) = [1.34129516559 +/- 1.30e-12]
+  certified 2*a_j*gamma_m*F_j (mu=3/10, m2=1, e=3/5, j=0) = [0.829818689319 +/- 2.06e-13]
+  certified 2*a_j*gamma_m*F_j (mu=3/10, m2=1, e=3/5, j=1) = [0.526107628214 +/- 4.76e-13]
+PASS [08] Certified acb integrals: v1+v2=0, eq. (2.27), F_{E_+}(y_j), eq. (5.8)
+ALL 227 CHECKS PASSED
