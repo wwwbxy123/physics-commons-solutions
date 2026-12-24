@@ -1,0 +1,47 @@
+PC-1694 verify.py | Python 3.13.18 | SymPy 1.14.0 | python-flint 0.9.0 | arb prec=200 bits
+=== V1: GS wormhole conventions, curvatures, and cubic seam ===
+V1 PASS: GS curvatures, W^2=0, GB/R^2=-rho_D, S_hw, Einstein trace, cubic seam, EFT threshold.
+=== V2: Lemma 1 (Miao-Tam on AF and Ricci-flat cones, K_ct, Brown-York) ===
+V2 PASS: K_{acbe} (D=3,4,5), 5D S^2xS^2 cone (non-flat, Ric=0, X^a comm=0), K_ct & BY.
+=== V3: Theorem 1 (all-D perturbative stability of GS wormholes) ===
+V3 PASS: ADM scalar (l>=2, l=1, l=0), Newtonian-gauge EL, S-deformation, vector, TT.
+=== V4: Theorem 2 (Bochner, AdS_2) and Proposition 1 (4D wormring) ===
+V4 PASS: Bochner, AdS_2, 256-comp wormring (GB=0, Riem^2=3R^2, W^2=4R^2/3), exact AF & int R^2.
+=== V5: Theorem 3 (4-deriv EFT, EGB+U(X)) and Corollary 1 ===
+V5 PASS: 4-deriv EFT, 2->2 scattering (D=4,5,6), U_dual, EGB bounds/Myers/Maupertuis, I_R2, Cor. 1.
+=== V6: Theorem 4 (massive-saxion Smarr, shooting, Picone, cylinder) ===
+V6 PASS: ODEs, Maupertuis, fixed-Q shooting bounds, 2205.01119 match, Picone, R x S^d cylinder.
+=== V7: Proposition 2 (Poisson-kernel, log-normal, Bernoulli-mixture ensembles) ===
+V7 PASS: Poisson-kernel E[P_u P_v P_w], k2, k3/k2^2 -> 3/sqrt(lam), log-normal, Bernoulli mixture.
+=== V8: 200-bit arb-certified tables (D=4..11) and string/M-theory benchmarks ===
+Table A (all decimals certified rounded to nearest, |err| < 0.5 * 10^{-6}):
+D | z_GS | c_GS | z_AdS | z_S1 | beta_c | rho_D | I_R2_exact | I_R2 | lam_c | B0_neg_l | beta_- | beta_+
+4 | 0.519798 | 1.923825 | 0.779697 | 0.816497 | 1.632993 | 4/3 | 24*pi**2 | 236.870506 | 3 | [] | 1.159592 | 2.759592
+5 | 0.551329 | 1.813799 | 0.735105 | 0.866025 | 1.732051 | 11/6 | 120*pi**(5/2)*gamma(5/6)/gamma(1/3) | 884.514973 | 15/4 | [2] | 1.279632 | 2.679341
+6 | 0.569410 | 1.756204 | 0.711763 | 0.894427 | 1.788854 | 21/10 | 120*pi**(7/2)*gamma(3/4)/gamma(1/4) | 2228.992057 | 4 | [2] | 1.359077 | 2.616155
+7 | 0.581152 | 1.720721 | 0.697382 | 0.912871 | 1.825742 | 34/15 | 280*pi**(7/2)*gamma(7/10)/gamma(1/5) | 4350.941893 | 15/4 | [2, 3] | 1.416759 | 2.566678
+8 | 0.589395 | 1.696654 | 0.687628 | 0.925820 | 1.851640 | 50/21 | 168*pi**(9/2)*gamma(2/3)/gamma(1/6) | 7056.223736 | 3 | [2, 3, 4] | 1.461135 | 2.527013
+9 | 0.595503 | 1.679252 | 0.680575 | 0.935414 | 1.870829 | 69/28 | 1344*pi**(9/2)*gamma(9/14)/(5*gamma(1/7)) | 9912.036662 | 7/4 | [2, 3, 4] | 1.496663 | 2.494438
+10 | 0.600211 | 1.666081 | 0.675237 | 0.942809 | 1.885618 | 91/36 | 120*pi**(11/2)*gamma(5/8)/gamma(1/8) | 12393.373987 | 0 | [2, 3, 4, 5] | 1.525949 | 2.467125
+11 | 0.603951 | 1.655765 | 0.671056 | 0.948683 | 1.897367 | 116/45 | 1056*pi**(11/2)*gamma(11/18)/(7*gamma(1/9)) | 14058.099185 | -9/4 | [2, 3, 4, 5] | 1.550634 | 2.443822
+4D wormring: z_wr=0.450158, c_wr=2.221441, int_R2(mu=1)=705.463705, GS_full_int_R2=473.741011
+D->inf: z_GS=0.636620, c_GS=1.570796, 2*sqrt(2)=2.828427
+Cylinder D=4: m*r_GS,c(beta=2sqrt2)=2.920984, m*r_GS,c(beta=beta_c)=1.686431
+Cylinder D=5: m*r_GS,c(beta=2sqrt2)=3.051168, m*r_GS,c(beta=beta_c)=1.868451
+Table B (tree-level string/M-theory benchmarks, massless moduli present):
+label | D | a_phi^2 | a_rho^2 | a_dr^2 | a_dr | z_GS(D) | z_S1(D) | z_WH(beta=2*a_dr)
+IIB C0 (D(-1)), 10D | 10 | 2 | 0 | 2 | 1.414214 | 0.600211 | 0.942809 | none (beta>=beta_c)
+IIB C0 (D(-1)), K3 | 6 | 2 | 0 | 2 | 1.414214 | 0.569410 | 0.894427 | none (beta>=beta_c)
+IIB C0 (D(-1)), CY3 | 4 | 2 | 0 | 2 | 1.414214 | 0.519798 | 0.816497 | none (beta>=beta_c)
+IIB B2/C2 (F1/D1), K3 | 6 | 1/2 | 1/2 | 1 | 1.000000 | 0.569410 | 0.894427 | none (beta>=beta_c)
+IIB C4 (D3), K3 | 6 | 0 | 2 | 2 | 1.414214 | 0.569410 | 0.894427 | none (beta>=beta_c)
+IIB C4 (D3), CY3 | 4 | 0 | 2/3 | 2/3 | 0.816497 | 0.519798 | 0.816497 | none (beta>=beta_c)
+IIB B2/C2 (F1/D1), CY3 | 4 | 1/2 | 1/6 | 2/3 | 0.816497 | 0.519798 | 0.816497 | none (beta>=beta_c)
+IIA C3 (D2), CY3 | 4 | 1/8 | 3/8 | 1/2 | 0.707107 | 0.519798 | 0.816497 | 0.723059
+M C3 (M2), T3 | 8 | 0 | 2 | 2 | 1.414214 | 0.589395 | 0.925820 | none (beta>=beta_c)
+M C3 (M2), CY3 | 5 | 0 | 1/2 | 1/2 | 0.707107 | 0.551329 | 0.866025 | 0.737535
+M C3 (M2), G2 | 4 | 0 | 2/7 | 2/7 | 0.534522 | 0.519798 | 0.816497 | 0.624124
+M C6 (M5), CY3 | 5 | 0 | 2 | 2 | 1.414214 | 0.551329 | 0.866025 | none (beta>=beta_c)
+M C6 (M5), k=7 (T7) | 4 | 0 | 8/7 | 8/7 | 1.069045 | 0.519798 | 0.816497 | none (beta>=beta_c)
+V8 PASS: all D=4..11 tables, string/M-theory benchmarks, and certified orderings verified.
+ALL CHECKS PASSED (3966 checks verified).
