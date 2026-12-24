@@ -167,3 +167,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90731/` — PC-90731: large-S scaling limit of the triangular-lattice Heisenberg 1/3 magnetization plateau (partial result).
 - `pc-90819/` — PC-90819: right-endpoint bound for the infinite mixed-field Ising chain (partial result).
 - `pc-90802/` — PC-90802 (Twisted d-wave bilayer: Claim C at 45 degrees, -7.418 <= (delta rho_s - delta rho_node)/(eta^2 tau) <= 1.382 uniformly on 0 < eta <= 1/2, 0 < tau <= 1/5, partial result)
+- `pc-90775/` — PC-90775 (Keldysh ionization: Milestone 1 exact exponent lim_{F -> 0+} F ln t_{1/2}(F, gamma F) = (2/3) g(gamma) for the 1D zero-range atom, all gamma > 0, partial result)

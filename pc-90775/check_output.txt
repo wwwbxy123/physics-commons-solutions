@@ -1,0 +1,4 @@
+Frozen pressure: exact bivariate equality for all 17 monomials through degree 33.
+Transport primitive: exact residual cancellation for 48 truncations.
+Vertical action: 6 quadrature checks; exit Gaussian: 18 Taylor checks.
+Pressure data: 15 open, closed and zero-energy checks.
