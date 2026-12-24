@@ -1,0 +1,17 @@
+CHECK 1 PASS: a_min/b_max/v_min/v_max (Lx=4..8), 4x4 n=12870, H_min=-48 (8 single strips), chi_perp(0;4)=16/15, CP and 4-row quotient costs exact (85 fibers).
+CHECK 2 PASS: 1D TASEP explicit pack-shift-unpack verified for Lx=4..8 (17548 ordered fiber pairs), all <= 3cLx - 2c^2 - 2c <= 2Lx^2.
+CHECK 3 PASS: 5-symbol rules {0: 352, 1: 37, 2: 10, 3: 1} (Lx=4..8 independent); full 4x4 cost-0 graph has 6 singleton sink SCCs (4 thick + 2 alt); max fwd dH=12, min bwd dH=-12 (1120 edges at -12); 4 vertical strips have all horizontal dH=12 and 0 vertical edges.
+CHECK 4 PASS: explicit seed-expansion + triple-peeling verified on 9793 exhaustive targets ((4,4),(5,4),(6,4),(6,6)) and 1278 L=8,10,12 and (7,6) targets (max moves/(Lx Ly^2) = 15/64 <= 2).
+  (4,4) n=85: dv0=4, dv2=0 (adj=0, s0_2=0), dv3=18 (s0_1=2, b1_3=16), dv4=63 OK
+  (5,4) n=146: dv0=4, dv2=0 (adj=0, s0_2=0), dv3=18 (s0_1=2, b1_3=16), dv4=124 OK
+  (6,4) n=231: dv0=4, dv2=0 (adj=0, s0_2=0), dv3=18 (s0_1=2, b1_3=16), dv4=209 OK
+  (4,6) n=1751: dv0=6, dv2=12 (adj=12, s0_2=0), dv3=56 (s0_1=20, b1_3=36), dv4=1677 OK
+  (6,6) n=9331: dv0=6, dv2=12 (adj=12, s0_2=0), dv3=68 (s0_1=32, b1_3=36), dv4=9245 OK
+  (4,8) n=38165: dv0=12, dv2=32 (adj=16, s0_2=16), dv3=338 (s0_1=194, b1_3=144), dv4=37783 OK
+CHECK 5 PASS: reduced sink-SCC characterization (fp=0, fn=0), G_seed reachability, and exact Delta V tier counts on 6 tori (incl. odd Lx=5 and extra Lx<Ly checks), plus L=12 (size-9, size-4 m_C=2), L=16 (size-6), and L=18 level-1 trap (|K|=4, |K_hat|=8) verified.
+CHECK 6 PASS: B_1^adj(z) structure, |S_0^adj(z)| formula, B_1^(adj,3) equivalence, and explicit cycle-free rev-BFS arborescences verified on 10 thick patterns (L=4..16).
+CHECK 7 PASS: |T_L| exact for L=4..16 ([(4, 4), (6, 6), (8, 12), (10, 30), (12, 70), (14, 168), (16, 412)]), Fibonacci sums & CS bound (m=2..40), and Q(sqrt(5)) Laplace constants verified.
+CHECK 8 PASS: 4x4 B_1\T_4 (256 states, 8 orbits of 32) exact rational balance verified on all 256 states: adj=688/13, sep=1008/13, total=1696/13.
+CHECK 9 PASS: all Theorem 3 and corollary integer inequalities verified across 1521 pairs (4 <= Ly <= Lx <= 80, Ly even) with C=150.
+CHECK 10 PASS: negative controls verified (Lx=2 partial sink, Lx=3 empty M-class, Ly=6 adj sink (6,6,5,0,0,1) absent at Ly=4).
+VERIFIED
