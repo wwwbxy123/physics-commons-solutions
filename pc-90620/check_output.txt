@@ -1,0 +1,27 @@
+[PASS] S2.1 conjugacy and A_i singular values
+[PASS] S2.2 Plucker identity and SL(2,R) hyperbolicity
+[PASS] S2.3 E[log ||A_0||] - log(K/2) < 6/K < 1/k | coeff=[4.7156073 +/- 1.89e-8]
+[PASS] S2.4 cosine factorization for Euler integral
+[PASS] S3.1 3-piece chord bound J_{1/4} < 1236/1000 | J_chord=[1.2358648 +/- 1.57e-8]
+[PASS] S3.2 short-time clock and e_n <= 4e7 K^{-1/2} + 5n/K | b_m0=[3.8601518e+7 +/- 0.313], log10(mom*M0^{1/2})=[-25.014841 +/- 2.77e-7], exp=1024/125
+[PASS] S3.3 doubling constants (4001, C_dbl=10^5) | rhs=[17390.057 +/- 1.07e-4]
+[PASS] S4.1 prefix growth and |U_p| <= 12 M^{-alpha(p+1)}
+[PASS] S4.2 stable/unstable family contraction and distortion
+[PASS] S4.3 bridge estimate (C_br=4096, gap=1/80) | c_br_exact=10240/3
+[PASS] S5.1 greedy matching and pattern entropy | 1-bad=2461/4000, gamma_raw=[0.029557523 +/- 2.67e-10]
+[PASS] S5.2 rescaled path and quotient E derivatives | max_Cp=51013152000000
+[PASS] S5.3 L_j^2 |D^4 R_j| <= 10^9 M^{-53/20} | comp_sum=8676, pref=[2.2513577e+8 +/- 3.87]
+[PASS] S5.4 symbolic sec^(4), (1/S)^(4), reciprocal, and g'/g
+[PASS] S5.5 Lagrange-Remez constant 4e < 11 and cubic coeffs | 4e=[10.873127 +/- 3.14e-7]
+[PASS] S5.6 ODE-Rolle-Lagrange (opp & gen, N_sub=50) | rho_opp=[0.62471803 +/- 3.58e-9], log10(C_opp)=[64.645877 +/- 1.97e-7], rho_gen=[0.72961648 +/- 2.09e-9], log10(C_gen)=[72.441044 +/- 1.71e-7]
+[PASS] S5.7 symbolic ODE annihilation, finite diffs, and D^4 G
+[PASS] S5.8 slow-slope cover (r <= 10^-16) | band_len=[0.018006326 +/- 3.24e-10], total_sl=[0.045000000 +/- 1e-14]
+[PASS] S5.9 |U_i - cos(2*pi*a_i)| <= 10^4 M^{-9/10} | coeff=[2160.6371 +/- 3.86e-5]
+[PASS] S5.10 opposite-cosine cover (lam=10^-83) | log10(err)=[-67.096910 +/- 1.32e-8], log10(s_opp)=-66
+[PASS] S5.11 generic-case cover (lo & hi) | log10(f_err_lo)=[-156.52288 +/- 1.26e-6], log10(f_err_hi)=[-172.04552 +/- 3.72e-6], cubic_len=[0.016073516 +/- 1.38e-10]
+[PASS] S6.1 chi and rho regularity and bounds
+[PASS] S6.2 all exact rational inequalities of Section 6
+[PASS] S6.3 balance constants (C_bal=5e11, C_quad=1e71, C_rem=1e4) | log10(C_bal)=[11.612900 +/- 6.76e-8], log10(C_quad)=[69.984150 +/- 3.84e-7], c_rem=[1.1892543 +/- 3.86e-9]
+[PASS] S7.1 bootstrap and Theorem 1.1 / Corollary 1.2 bounds | quad_check=[1.9947114e-6 +/- 2.01e-15], err_at_k0=[4.6051702e-78 +/- 1.41e-86], log(pi*k0)=[461.66175 +/- 1.52e-6]
+Summary: 25 passed, 0 failed
+VERIFIED

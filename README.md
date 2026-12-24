@@ -207,3 +207,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90797/` — PC-90797 (open Sinai billiard: Milestone 4(b) F_bar -> 0, Ehrenfest limit p_trans -> 1/2, shrinking-lead bounds; partial result)
 - `pc-7166/` — PC-7166 (Rigidity of a centrally symmetric outer billiard integrable on one side of a four-periodic curve: both inner and outer one-sided foliations force an ellipse via exact bisection I_in = I_out <= 0 in C^2 regularity; full solution)
 - `pc-2470/` — PC-2470 (Microscopic freeness of heavy dust-shell operators in a holographic CFT: conditional CFT2 monodromy, ETH, and CHM freeness theorems and exact idealized-model/window obstructions; partial result)
+- `pc-90620/` — PC-90620 (Chirikov standard map: h_m(f_k) = log(pi k) + O(k^{-1/2} log k) > 460 for k >= 10^{200}; partial result)
