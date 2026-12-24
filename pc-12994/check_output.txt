@@ -1,0 +1,7 @@
+[PASS] 1. Cl(1,4), symplectic-Majorana, bilinears, quaternion algebra, 5D KSE (f>0, f<0, neg controls), MCS
+[PASS] 2. Toda HK forms, BPS Layers 1-3, V=0 cancellation, CMA-Toda duality, L(G) identity
+[PASS] 3. Third-order epsilon-jet hierarchy (Legendre, Toda, CMA, and Green variation)
+[PASS] 4. Seed (-1,3,-1), exact symbolic eps-jet match (all k, l0), bubble eq, -g^{tt} > 1, lattice
+[PASS] 5. Holomorphic charts, axis potentials, B_1 convexity, domain bounds, phi_inf, Kelvin CMA
+[PASS] 6. Plebanski-BM-Penrose, B_1 beta_g, EF horizon, B_0 pole cancel, FS obstruction, SM pair
+ALL CHECKS PASSED: 588 exact checks (Python 3.13.18, SymPy 1.14.0)

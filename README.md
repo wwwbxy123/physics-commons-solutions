@@ -84,3 +84,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-3514/` — PC-3514 (generic unboundedness above H^1 and exact-H^1 escape in dihedral sectors of R^2, partial result)
 - `pc-12229/` — PC-12229 (sharp flux-weighted Milnor-Massey energy bounds and no-go theorems, partial result)
 - `pc-13661/` — PC-13661 (linearized L^p instability, delta^{2/3}(log 1/delta)^{1/3} nonlinear L^infty amplification, and global L^2 / finite-time L^infty bounds, partial result)
+- `pc-12994/` — PC-12994 (smooth 5D supersymmetric black holes with a single nontriholomorphic axial symmetry, full solution)
