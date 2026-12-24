@@ -1,0 +1,23 @@
+PASS [01] Thm 1.1/1.2 threshold & L0 constants: beta_lo=0.173286795140, beta_hi=1.597188747798, 2/pi=0.636619772368, err_hi=1.11e-16, L0_lo=0.019116618022
+PASS [02] Thm 1.2 & (25) elementary inequalities: sinh, floor(x)>x/2, and K^{-1} formula verified
+PASS [03] Explicit scalar bounds & arithmetic (Sec 2,4,5,6): 4*sqrt(192e)=91.381408<100, 3*sqrt(2)/2=2.121320<3
+PASS [04] Lemma 2.1 Gaussian scale mixture (13): max_err_0=2.18e-14, max_err_1=7.28e-14
+PASS [05] Lemma 2.2(b,c,d) on B_2 Laplace-quadratic: bd_mass=1.43e-22, min_phi=0.5847, min_hess_eig=6.22e-03, min_k4=5.94e-02, rep_err=5.12e-15
+PASS [06] Lemma 2.2(a,d) exact 1D threshold-replica (22): prob_err=1.11e-16, ev_err=8.88e-16, varV_err=1.78e-15
+PASS [07] Lemma 2.2(c) tilting (19) & shifted ratio (20): 4 tilt types x 10 tests and 10 shifted ratios verified
+PASS [08] Lemma 2.3(b,c) wrapped-normal (24) & 1-edge (25): err_1e=1.11e-16, E|d|=0.20738<=0.42095, err_gtau=4.44e-16
+PASS [09] Lemma 2.4 bare flow MGF (27), moments (29), det: max(MGF/bound)=0.934159<=1, bridge/non-bridge det exact
+PASS [10] Thm 3.2 diagonal site-reflection fold on B_2: Cov_iso=0.00e+00<=0, Cov_asym=-0.059992<0, Var(X+)=0.643522>=0.5*Var=0.643522
+PASS [11] Lemma 5.7 small-tilt bound (65) on B_2: 20 random tilts verified
+PASS [12] Lemma 2.5 Neumann basis (30), cell (32), face: orth_err=8.88e-16, eig_err=6.66e-16
+PASS [13] Lemma 6.1 Dirichlet sine basis & E_D limit (69): orth=1.11e-15, eig=1.11e-15, E_D=3.627804, err16=1.30e-02, err64=8.12e-04
+PASS [14] Thm 3.2 diagonal-fold integral & Riemann sum: err(N=200)=1.4664e-02, err(N=1600)=3.6176e-03
+PASS [15] Lemma 4.1 Poisson identity, PSD, & bound (40): max_ps_err=1.08e-15, pref=0.2188, K=4 checks ok
+PASS [16] Lemma 4.3 Y_i, |I_0|, torus field, & (44) log: int_r_rad_err=1.96e-13, int_r_fft=-4.003966, bd_err=3.21e-16, D2-logG/(2pi)=[0.12119, 0.12067, 0.1206]
+PASS [17] Prop 4.5 K_W contour (16 states + 50 sets) & LCLT: 16/16 bijections, 50/50 walks, p^{*100}(2)/p^{*100}(0)=0.96869
+PASS [18] Lemma 5.1 Gaussian tilt & HS projection bound: tilt_err=7.77e-16, tr(C^2)=3689.67<=15337.59
+PASS [19] Lemma 5.2 exact bond splitting (50), (51), (52): w_err=1.39e-17, cond_err=1.11e-16, rel_err_51=1.11e-15
+PASS [20] Lemma 5.3 path anchoring & R_d overlap <= 16: E_U(u_4)=0.30460<=40.0, max_overlap=16<=16
+PASS [21] Cor 3.3(a) & Prop 3.1 s_2(beta) bounds: phi_err=3.33e-16, s2(1.2)=0.370005, 4*s2(2.4)=0.130770
+SUMMARY: 21/21 passed, 0 failed
+VERIFIED
