@@ -1,0 +1,25 @@
+ok  diagonal equation for R
+ok  diagonal equation for S
+ok  closed space form
+ok  characteristic determinant
+ok  shifted linear part
+ok  pole scaling, order 0
+ok  pole scaling, order 1
+ok  pole scaling, order 2
+ok  positive speed gap
+ok  background speed
+ok  tail monotonicity margin
+ok  outer root transform
+ok  real deficit kernel
+ok  quadratic inverse
+ok  quadratic inverse derivative
+ok  matched logarithmic norm
+ok  stationarity in the weight
+ok  matched amplitude derivative
+ok  inverse mass equation
+ok  inverse velocity equation
+ok  potential equation
+ok  third derivative sign factor
+ok  reconstructed Schrodinger equation
+ok  reconstructed current
+Algebra checks passed. The analytic estimates are proved in PROOF.md.
