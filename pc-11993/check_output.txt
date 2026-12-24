@@ -1,0 +1,10 @@
+PC-11993 exact verification
+[PASS] Ring Q(i, sqrt(-3)) -> F_1000000009 and symbolic null_pol(p, t)
+[PASS] Theorem 1(a): Petersen/Woodbury, symbolic m_5*S_5=I_6, det(2 G_4) terms=46
+[PASS] Theorem 1(b,c): 31-var u_ij (all 10), 23-var Ward, Lambda_3 scaling, exact 4D decoupling limit
+[PASS] Theorem 2: cubic det=(0,108,0,0), 8 exact 4-pt residues, 17-var 4-pt Jacobi
+[PASS] Theorem 3: 5-pt c.q (dim-4 det != 0), Sym^2 b_7 rank=28/28, unique deg-5 S_4, threshold M_4=-800,-96
+[PASS] Theorem 4: exact K_15 (denom 12), M_10*P_15=0, S_5-equiv, deg(P_15)=5, deg(S_5^sym)=12
+[PASS] Theorem 5: 105-tree cut, det(T)=+-1, Q(i,w) 7-cut Sym^2 b_25 rank=325/325
+[PASS] Theorem 6: m_6 Schur (13/13, 11/11), 15-var Jacobi, H_3, S_27=24, O(tau)=12, O(tau^2)=+2i
+ALL VERIFIED: 71598 exact checks passed (3152 algebraic/structural + 68446 modular-inversion guards).
