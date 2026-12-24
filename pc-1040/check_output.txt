@@ -1,0 +1,49 @@
+=== SECTION 1: SOFT MISMATCH F(y), MASSIVE REG, NON-POSITIVITY ===
+  F(0.035603) = [0.07320517691 +/- 7.02e-13] > 0; zero y_* in (0.15658, 0.15659); F(1/2) = [-0.1384389944 +/- 1.23e-11]
+  Massive-reg vs dim-reg at y=1/10: |F_mass - F_dim| = [+/- 3.72e-15]
+  Massive-reg vs dim-reg at y=1/4 : |F_mass - F_dim| = [+/- 3.72e-15]
+  Massive-reg vs dim-reg at y=1/2 : |F_mass - F_dim| = [+/- 3.73e-15]
+  Legendre projections of F(y): f_0=[-0.048213114 +/- 7.57e-10], f_2=[0.032191197 +/- 4.32e-10], f_4=[-0.004335402 +/- 4.49e-10], f_6=[-0.001802031 +/- 6.21e-10]
+  Certified |F^(0..4)| bounds: B0=[2.2941 +/- 1.42e-5], B1=[4.9610 +/- 3.68e-5], B2=[4.3070 +/- 2.20e-5], B3=[4.2507 +/- 2.92e-5], B4=[16.549 +/- 2.45e-4]; sup_[0,1/2]|F| <= [0.144935 +/- 7.05e-8] < 1/5
+
+=== SECTION 2: 1-LOOP CDR AMPLITUDES & 4D CoM 2-BODY CUTS ===
+  1-loop CDR (GR, G*c2, G*c3, c2^2): 1/d^2=0, UV-only 1/d poles, exact finite residuals = 0.
+  4D CoM 2-body cuts at kappa=1: G*c2 residual = 0, G*c3 residual = 0, GR log(eps) residual = 0.
+
+=== SECTION 3: EXACT n=0 ARCS, UNIFORM 1/(4*pi^2), DISCREPANCIES, E_lam ===
+  Uniform-q R_B(V) proof: (1-z)^{-2} cancels (0), res=+24 -> 12+4=16*log^2(V), log(V) coeff = 0.
+  Discrepancy (D1): G_0(2*e^{-gamma_E}) = [0.151550396 +/- 5.28e-10] > 0 vs G_0(2) = [-0.135296263 +/- 6.20e-10] < 0.
+  All-lambda E_lam(0) first zero lam_0 in (0.9632, 0.9633); E_{1/2}(0.3) = [0.37184810 +/- 5.01e-9].
+    lam=1/10: F_LL(lam) = [2.353451758 +/- 5.01e-10], E_lam(0) = [0.8729586483 +/- 4.81e-11]
+    lam=1/4 : F_LL(lam) = [5.290095140 +/- 8.49e-10], E_lam(0) = [0.686078068 +/- 3.44e-10]
+    lam=1/2 : F_LL(lam) = [8.675287604 +/- 5.06e-10], E_lam(0) = [0.3977048111 +/- 4.31e-12]
+    lam=9/10: F_LL(lam) = [10.75332223 +/- 6.28e-9], E_lam(0) = [0.041367264 +/- 3.03e-10]
+  Discrepancy (D3): a_0^{Gc2}(q=M/2, Ehat=mu=M) / (G c2 M^2/pi) = [19.34170542 +/- 3.58e-9] > 0.
+
+=== SECTION 4: THREE-WAY EIKONAL CANCELLATION & WEBER PHASE ===
+  Weber eikonal identity: 2^{2iu}*b_0^{-2iu}*Gamma(1+iu)/Gamma(1-iu) = (q_*/eps)^{-2iu}*exp(+2i*zeta(3)*u^3/3 + ...);
+  16*x*(pi/2 - Si(2x) + (1-cos(2x))/(2x)) == F_LL(x) identically (zero O(g) constant shift).
+
+=== SECTION 5: 3-REGION + F-PERTURBATION CERTIFICATION & OBSTRUCTIONS ===
+  F1_h60  CERTIFIED: I2=0    , C_psi=84, beta0= 70, Ib=304 (min=[0.53198 +/- 3.00e-7]), Ia(ell<=170, 2108 evals, min=[0.50991 +/- 3.71e-6]), F-pert(eta=1/2000, g0=1/1000000000): err_A=[0.2947 +/- 1.16e-5], err_B=[0.2837 +/- 4.54e-5] < 1/2; ell=0: P_0(x) >= 2 > err_A
+  F2_opt  CERTIFIED: I2=-2   , C_psi=627, beta0=106, Ib=528 (min=[0.59121 +/- 4.43e-6]), Ia(ell<=316, 9032 evals, min=[0.50705 +/- 2.08e-6]), F-pert(eta=1/10000, g0=1/10000000000): err_A=[0.1878 +/- 3.66e-5], err_B=[0.2089 +/- 4.43e-6] < 1/2; ell=0: min_[0.99,1] gamma_F >= [0.428016 +/- 4.77e-7] > 1/3
+  F4_h600 CERTIFIED: I2=11/20, C_psi=2121/5, beta0= 86, Ib=422 (min=[0.96465 +/- 2.40e-6]), Ia(ell<=234, 11664 evals, min=[0.50197 +/- 9.02e-7]), F-pert(eta=1/12000, g0=1/10000000000): err_A=[0.1975 +/- 3.85e-5], err_B=[0.3448 +/- 3.45e-5] < 1/2; ell=0: P_0(x) >= 2 > err_A
+  Obstruction (O3) witness F2_bad (I2=-2, C_psi=6000): tree-certified all ell>=0 (beta0=42, Ib=60 min=[0.59254 +/- 4.42e-6], Ia ell<=102 447 evals min=[1.6963 +/- 1.19e-5]); gamma_F(1)=[-0.514146 +/- 3.81e-7] < -1/2 (P0_tilde(1;g)<0 for all g in (0, 10^-5]).
+  Obstruction (O4) witness F1_h60 (g=10^-9, x=exp(-400000)): P0_tilde <= [-47.149631 +/- 1.12e-7] < -47 < 0 (tail_0=[4.200e-5 +/- 3.35e-9], rem_o4=[3.764e-173717 +/- 9.36e-173722]).
+
+=== SECTION 6: EXACT CLOSED-FORM NLL CONSTANTS & UV BENCHMARKS ===
+  F1_h60 : C_psi=84, c_g=-60787/35280 ([-1.722987528 +/- 3.45e-10]), I_log=[4.525677412 +/- 2.44e-10], gamma_F(1)=[0.1538268 +/- 3.13e-8]
+    GR NLL: g*([-4797.153385 +/- 1.72e-7]) + g*lam*([6035.514554 +/- 4.28e-7])
+    Gc2/(G c2 M^2/pi): L_E*([-8.184959894 +/- 3.23e-10]) + ln(mu^2/M^2)*(0) + ([9.617951719 +/- 2.96e-11])
+    Gc3/(G c3 M^4/pi): L_E*([0.01312004136 +/- 1.29e-12]) + ([-0.3780213956 +/- 1.43e-11]); c22/(c2^2 M^6/pi^2): [-0.08752733342 +/- 5.00e-13]
+  F2_opt : C_psi=627, c_g=-2187971/1108800 ([-1.973278319 +/- 9.68e-11]), I_log=[16.51413501 +/- 1.08e-9], gamma_F(1)=[0.772062 +/- 1.09e-7]
+    GR NLL: g*([-39751.46301 +/- 3.92e-6]) + g*lam*([50348.90851 +/- 2.52e-7])
+    Gc2/(G c2 M^2/pi): L_E*([-3.554772529 +/- 4.03e-10]) + ln(mu^2/M^2)*(-7.0000000) + ([-18.39388261 +/- 1.24e-9])
+    Gc3/(G c3 M^4/pi): L_E*([3.150542037 +/- 4.18e-10]) + ([-6.110692975 +/- 1.28e-10]); c22/(c2^2 M^6/pi^2): [0.08093637076 +/- 4.63e-12]
+    UV benchmark (heavy scalar c3*M^2 = 3*c2): tree=0 (exact), O(lam) shift = +[1.8770268 +/- 6.95e-9]*lam > 0.
+  F4_h600: C_psi=2121/5, c_g=-4452067/1781640 ([-2.498858917 +/- 4.97e-10]), I_log=[5.072531482 +/- 1.58e-10], gamma_F(1)=[-0.2947591 +/- 5.48e-8]
+    GR NLL: g*([-32497.42908 +/- 3.97e-6]) + g*lam*([41295.85130 +/- 1.88e-6])
+    Gc2/(G c2 M^2/pi): L_E*([-8.944633172 +/- 6.17e-11]) + ln(mu^2/M^2)*([1.9250000 +/- 3e-12]) + ([15.96029880 +/- 4.37e-9])
+    Gc3/(G c3 M^4/pi): L_E*([-0.9008995008 +/- 3.35e-11]) + ([1.304028439 +/- 1.64e-10]); c22/(c2^2 M^6/pi^2): [-0.1337481260 +/- 4.00e-11]
+
+ALL VERIFICATION CHECKS PASSED.
