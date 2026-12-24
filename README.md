@@ -90,3 +90,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-6267/` — PC-6267 (interior symplectomorphism for global non-Brjuno and local Diophantine n=2, Anosov-Katok limits for all n>=2, and toric domains, partial result)
 - `pc-7986/` — PC-7986 (explicit finite-N two-matrix family, global S-curve, all-genus TR limit, and entropy-count analysis for complex Liouville dS, partial result)
 - `pc-4459/` — PC-4459 (large inner-binary eccentricity drift for all positive masses in the planar three-body problem, full solution)
+- `pc-7567/` — PC-7567 (exact OSV/Mukai map, flat D1-D5-P exclusions, and elliptic-CY3 k_I match for the flat L(2,1) black lens, partial result)

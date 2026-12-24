@@ -1,0 +1,9 @@
+PC-7567 exact verifier (Python 3.13.18, SymPy 1.14.0)
+[PASS] Section 1: CT cone localization, OSV/Mukai identities, Legendre transform, Hessian, and 1/Phi_10 match
+  Family A (x=7/10, a=1/40, e=1/400): den=64000000*r**5*r1 + 64000000*r**4*r1**2 + 1600000*r**4*r1, 30/30 coeffs > 0, min=5/128, max=1597539/160
+  Family B (x=4/5, a=1/100, e=1/400): den=80000000*r**5*r1 + 80000000*r**4*r1**2 + 800000*r**4*r1, 30/30 coeffs > 0, min=1/2000, max=2453127/2000
+[PASS] Section 2: KL dictionary, Families A & B (g^{tt} < 0, torsion, bounds), and STU split attractor flows
+[PASS] Section 3: psi_m (678 checked, 198 nonzero), Z_5D C_2 (474 checked, 132 nonzero), p_24/d_24 (0..40), phi_{-2,1} (q<=12)
+  Schoen uniform box (0,1/100]^2 x [-1/2,1/2]: g^{tt} 30/30 pos (min factored lb=77384/15625)
+[PASS] Section 4: Weierstrass c_2, FM_E -> MSW, Schoen 19-lattice, and uniform Cardy-regime lens & flow
+ALL CHECKS PASSED (9786 exact require() checks)
