@@ -1,0 +1,33 @@
+PC-12657 standalone verification
+Python 3.13.18, SymPy 1.14.0, python-flint 0.9.0, arb prec=128 bits
+[Part A] PASS: 37 exact symbolic checks verified.
+[Part B] Certified Green's function constants (128-bit arb):
+  2*(cosh(1)-1)  = [1.086161270 +/- 3.70e-10]
+  c_diff         = [0.1766694447 +/- 4.06e-11]
+  c_2d           = [0.8050151450 +/- 3.49e-11]
+  c_short        = [3.241990892 +/- 1.36e-10]
+  c_J_+          = [0.8352352691 +/- 1.34e-11]
+  c_J_-          = [1.918938533 +/- 2.05e-10]
+  K_free_+       = [4.882241306 +/- 1.87e-10]
+  K_free_-       = [2.723953678 +/- 1.70e-10]
+  K_dir_+        = [5.575388487 +/- 2.54e-10]
+  K_dir_-        = [8.992489345 +/- 4.77e-10]
+  c_lo           = [0.3001863322 +/- 4.60e-11]
+  c_hi           = [8.254681955 +/- 3.69e-10]
+  c_dft          = [1.850550825 +/- 2.05e-10]
+  K_tor_+        = [17.32885483 +/- 3.96e-9]
+  K_tor_-        = [5.574504503 +/- 3.75e-10]
+  5*pi/8         = [1.963495408 +/- 4.94e-10]
+  rational K_tor_+ sum = 266/15 < 18
+[Part B] Sample certified values of explicit c(b) (K_+=18, K_-=10):
+  b^2=1/4    q=3/8    log10(delta0)=[-26.278179 +/- 3.97e-7] log10(c(b))=[-9.2400216 +/- 4.54e-8]
+  b^2=1/2    q=1/4    log10(delta0)=[-46.206948 +/- 4.98e-7] log10(c(b))=[-21.558174 +/- 3.42e-7]
+  b^2=3/5    q=1/5    log10(delta0)=[-56.758337 +/- 2.80e-7] log10(c(b))=[-28.308823 +/- 4.10e-7]
+  b^2=3/4    q=1/8    log10(delta0)=[-80.744520 +/- 3.43e-7] log10(c(b))=[-42.932125 +/- 1.78e-8]
+  b^2=4/5    q=1/10   log10(delta0)=[-94.351586 +/- 4.25e-7] log10(c(b))=[-50.695663 +/- 4.79e-7]
+  b^2=9/10   q=1/20   log10(delta0)=[-157.54434 +/- 2.36e-6] log10(c(b))=[-84.256481 +/- 4.63e-7]
+  b^2=19/20  q=1/40   log10(delta0)=[-286.68543 +/- 2.70e-6] log10(c(b))=[-149.73177 +/- 2.04e-6]
+  b^2=99/100 q=1/200  log10(delta0)=[-1480.4465 +/- 4.16e-5] log10(c(b))=[-746.91550 +/- 7.0e-8]
+[Part B] PASS: 145 certified numerical/interval checks verified.
+[Part C] PASS: 72 finite-lattice and partition cross-checks verified.
+ALL CHECKS PASSED: 254 total (A=37, B=145, C=72).
