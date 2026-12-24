@@ -103,3 +103,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90330/` — PC-90330 (unrestricted quantum collision finding with T^2 S = O(N log log N) = o(N log N), negative answer, full solution)
 - `pc-5378/` — PC-5378 (smoothness, resonance, and separable-base no-go theorems for STU AdS5 supersymmetric black rings, partial result)
 - `pc-14547/` — PC-14547 (Killing-unimodal stability, coadjoint-orbit escape, and filamentation barriers under Arnold's positive criterion, partial result)
+- `pc-12770/` — PC-12770 (sharp-turn peak one-loop and exclusion, complete EFT one-loop, tail bounds, and m_{s,eff}^2 = 2 H^2 broad-turn family, partial result)
