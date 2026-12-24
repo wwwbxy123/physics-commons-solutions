@@ -1,0 +1,10 @@
+PC-1595 exact verification (Python 3.13.18, SymPy 1.14.0)
+[PASS] Certified pi bracket: 1979/630 < pi < 22/7
+[PASS] Lemma 1: SD/ASD algebra, J compatibility, alpha_i pullback, J=J0 locus, N_J != 0
+[PASS] Lemma 2: lambda_E, Z_E(u)=u, Stokes=0, u(1/5)-u(1/4)=9/800, u(1/4)-1/(4pi) > 17/352
+[PASS] Lemma 3: geometry, mean-zero, eta_0=pi/100000, samples (L=1:r2=1/524288, L=10:r2=1/2097152, L=1000:r2=1/16777216)
+[PASS] Lemma 4: beta, Fourier mode, Dolbeault, d d^c, Cauchy-Pompeiu, relative Moser
+[PASS] Lemma 5: d(lambda_q)=omega_q, C_J=820/1521<1, area coeff=1224/3125 > 1/4
+[PASS] Lemma 6: d(theta_i), H^2_c, log r, Green identity, chain rule, C_3, shells, contrast
+[PASS] Section 8 & topology: J_+, d(hat_lambda), polar decomp, H (+) H, b_2^+(M) >= 3
+ALL CHECKS PASSED (1119 exact checks)
