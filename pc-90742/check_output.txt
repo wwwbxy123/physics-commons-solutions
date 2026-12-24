@@ -1,0 +1,111 @@
+Issue #5749 verify.py | prec=200 | python=3.13.18 | sympy=1.14.0 | flint=0.9.0
+--- Section 2: Roots, star coordinates, and separation of Box_g ---
+[PASS] L2.1 mu(r) expanded form: value=0
+[PASS] L2.1 mu'''(r) = -24 L3 r: value=0
+[PASS] L2.1 Vieta expansion of mu(r): value=0
+[PASS] L2.1 -mu'(rC) formula: value=0
+[PASS] L2.1 mu'(re) formula: value=0
+[PASS] L2.1 |mu'(rC)| - mu'(re) = 2 L3 (re - rC)^2 (re + rC): value=0
+[PASS] L2.2 det(g) = -rho^4 sin^2(theta) / b^4: value=0
+[PASS] L2.2 (t, phi) inverse metric exact
+[PASS] L2.2 T' - a sin^2(th) Phi' = b J rho^2 / mu: value=0
+[PASS] L2.2 (r^2+a^2) Phi' - a T' = 0: value=0
+[PASS] L2.2 g_{rr}^* = rho^2 (1 - J^2) / mu: value=0
+[PASS] L2.2 cross term coeff = -J / b: value=0
+[PASS] L2.2 (1 - J^2)/mu regular formula: value=0
+[PASS] L2.2 J(re) = -1: value=0
+[PASS] L2.2 J(rc) = +1: value=0
+[PASS] L2.2 det(g^*) = -rho^4 sin^2(theta) / b^4: value=0
+[PASS] L2.2 pole (t_*, r) det = -1/b^2: value=0
+[PASS] L2.2 c(r^2+a^2) - b rho^2 = a^2 (1 - L3 r^2) sin^2(th): value=0
+[PASS] L2.2 g_{phi phi} - (rho^2/c) sin^2(th) = ang_rem * sin^4(th): value=0
+[PASS] L2.2 conjugated radial ODE: value=0
+[PASS] L2.2 sigma*T' - k*Phi' = J*q/mu: value=0
+[PASS] L2.2 radial (t, phi) symbol: value=0
+[PASS] L2.2 angular (t, phi) symbol: value=0
+--- Section 3: Photon orbit and 0 < lambda_+ < kappa_+ < kappa_- ---
+[PASS] P3.1 omega_+(r) - Omega_e formula: value=0
+[PASS] P3.1 1 - a*omega_+(r) formula: value=0
+[PASS] P3.1 xi = (1 - a*omega_+)/omega_+: value=0
+[PASS] P3.1 Q(r; w) factorization: value=0
+[PASS] P3.1 Q(r; Omega_0) = Omega_0^2 * r * P(r): value=0
+[PASS] P3.1 (r - rp)^2 (r + 2 rp) expansion: value=0
+[PASS] P3.1 mu(r) reconstruction identity: value=0
+[PASS] P3.1 d_r Q(r; Omega_0) formula: value=0
+[PASS] P3.1 d_r^2 Q(rp; Omega_0) = 6 Om0^2 m xi^2 / rp: value=0
+[PASS] P3.1 d_w Q(rp; Omega_0) = 2 rp^2 s_p: value=0
+[PASS] P3.1 Omega_0 - Omega_e = (re^2 - a*xi)/((xi+a)(re^2+a^2)): value=0
+[PASS] P3.1 (at + p)/xe^2 - at = st: value=0
+[PASS] P3.1 mu_tilde(xe) = 0: value=0
+[PASS] P3.1 mu_tilde(1) = st^2: value=0
+[PASS] P3.1 mu_tilde'(xe) formula: value=0
+[PASS] P3.1 2(1-x)(x+2) + (2x^2+2x-1) = 3: value=0
+[PASS] P3.1 xe^2*(1 + at^2 + at*st) = xe^2 + at^2 + at*p: value=0
+[PASS] P3.1 three-factor identity (lambda_+/kappa_+)^2: value=0
+[PASS] P3.1 9 - 3*xe*(xe+2) = 3*(1-xe)*(xe+3): value=0
+[PASS] P3.1 factor-2 gap = at*(1 - xe)^2: value=0
+[PASS] P3.1 xe^3 - (1-xe)^2*(xe+2) = 3*xe - 2: value=0
+[PASS] P3.1 2*(2/3)^2 + 2*(2/3) - 1 = 11/9 > 0
+[PASS] P3.1 lambda_+ matches DERS [1] formula: value=0
+[PASS] P3.1 r*mu'(r) - 4*mu(r) identity: value=0
+[PASS] P3.1 certified sample (small-a small-L): lam/kp=[0.77484795 +/- 1.94e-9], beta_WKB=[0.0038730893 +/- 3.83e-11]
+[PASS] P3.1 3-factor match (small-a small-L): 0_in_diff=True, |diff|<[1.00000e-20 +/- 3e-30]
+[PASS] P3.1 certified sample (interior): lam/kp=[0.93842879 +/- 3.38e-9], beta_WKB=[0.19641959 +/- 4.50e-9]
+[PASS] P3.1 3-factor match (interior): 0_in_diff=True, |diff|<[1.00000e-20 +/- 3e-30]
+[PASS] P3.1 certified sample (near-extremal): lam/kp=[0.99987916 +/- 4.37e-9], beta_WKB=[0.49941446 +/- 3.99e-9]
+[PASS] P3.1 3-factor match (near-extremal): 0_in_diff=True, |diff|<[1.00000e-20 +/- 3e-30]
+[PASS] P3.1 certified sample (near-Nariai): lam/kp=[0.99991322 +/- 1.73e-10], beta_WKB=[0.00048008496 +/- 5.07e-13]
+[PASS] P3.1 3-factor match (near-Nariai): 0_in_diff=True, |diff|<[1.00000e-20 +/- 3e-30]
+[PASS] P3.1 certified sample (near-ultracold): lam/kp=[0.99999988 +/- 4.67e-9], beta_WKB=[0.24972107 +/- 4.25e-9]
+[PASS] P3.1 3-factor match (near-ultracold): 0_in_diff=True, |diff|<[1.00000e-20 +/- 3e-30]
+[PASS] P3.1 certified M1 a=1/2 (Lm^2=1/18): beta_WKB=[0.020968390 +/- 3.64e-10], lam/kp=[0.83665990 +/- 3.94e-9]
+[PASS] P3.1 certified M1 a=9/10 (Lm^2=1/18): beta_WKB=[0.13781451 +/- 2.85e-9], lam/kp=[0.90301857 +/- 4.56e-9]
+--- Section 4: Frobenius lemma and 1D Grushin reduction ---
+[PASS] L4.1 (n + rho)^2 - rho^2 = n*(n + 2*rho): value=0
+[PASS] L4.1 d_x^2(e^{kap rho x} H(e^{kap x})) identity: value=0
+[PASS] L4.2 ||e_k||_2^2 = 1: value=0
+[PASS] L4.2 H_0 e_k = beta e_k: value=0
+[PASS] L4.2 int y^4 e_k^2 = 3/(4 beta^2): value=0
+[PASS] L4.2 Chebyshev constants 3/64 and 3/16
+[PASS] L4.2 Grushin scaling exponents
+[PASS] L4.2 IMS pointwise identity: value=0
+[PASS] L4.2 [-d_y^2, eta] commutator: value=0
+--- Sections 5, 6, 7: Angular, contour, Schwarzian, and QNM formulas ---
+[PASS] S5 Delta_z expansion: value=0
+[PASS] S5 -Delta_z'(1) = 2 b: value=0
+[PASS] S5 A(z; w) factorization: value=0
+[PASS] S5 A(z; Om0 + zeta/k) exact quadratic Taylor: value=0
+[PASS] S5 d_w A(0; Om0) = 0: value=0
+[PASS] S5 1/Delta_z - 1/(2b(1-z)) regular at z=1: value=0
+[PASS] S5 angular indicial (k/2)^2 - (b*k/(2b))^2 = 0: value=0
+[PASS] S5 |H_+ - 1| <= 1/8 => |H_+^(-2) - 1| <= 17/49 < 1/2
+[PASS] S6 Schwarzian conjugation identity: value=0
+[PASS] S6 f(0) = 0: value=0
+[PASS] S6 f'(0) = 1: value=0
+[PASS] S6 f''(0) = 0: value=0
+[PASS] S6 -(1+i)^2 * (1+i)^2 = 4: value=0
+[PASS] S6 (1+i)^2 = 2i: value=0
+[PASS] S6 arctan bound 16/17 > 3/4
+[PASS] S6 sqrt(2)/24 < 1/16: lhs=[0.0589255650989 +/- 2.11e-14] < rhs=0.0625000000000
+[PASS] S6 pi/2 + 1 < pi: lhs=[2.57079632679 +/- 4.90e-12] < rhs=[3.14159265359 +/- 2.07e-13]
+[PASS] S6 33/32 < pi: lhs=1.03125000000 < rhs=[3.14159265359 +/- 2.07e-13]
+[PASS] S6 angle arithmetic
+[PASS] S6 4*e^(-8) < 1/4: lhs=[0.00134185051161 +/- 4.75e-17] < rhs=0.250000000000
+[PASS] S6 q^2 - mu*K exact expansion: value=0
+[PASS] S6 c_0 = sc0^2: value=0
+[PASS] S5 1 - alpha + (1+alpha)*a*Om0 = Om0*((1-alpha)*xi + 2*a): value=0
+[PASS] S6 omega_1 = lambda_+ / 2: value=0
+[PASS] S6 omega_* + v_1(zeta_0) = 0: value=0
+[PASS] S6 omega_* + v_1(zeta) linear identity: value=0
+[PASS] S6 rho_0 = omega_* / (8 b^2 rp^2 s_p) = lambda_+ / 4: value=0
+[PASS] S6 SdS mu(3m) = 3 m^2 (1 - 9 Lam m^2): value=0
+[PASS] S6 SdS lambda_+^2 = (1 - 9 Lam m^2)/(27 m^2): value=0
+[PASS] S7 Re(+i q x) = -Re(q) f - Im(q) y: value=0
+[PASS] S7 Re(-i q x) = +Re(q) f + Im(q) y: value=0
+[PASS] S7 asymptotic Wronskian = -2 i q: value=0
+[PASS] S7 r^c log-phase cancellation: value=0
+[PASS] S7 r^e log-phase cancellation: value=0
+[PASS] S7 r^c antiderivative sign: value=0
+[PASS] S7 r^e antiderivative sign: value=0
+Summary: 104 passed, 0 failed | elapsed=43.434 s
+VERIFIED

@@ -92,3 +92,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-4459/` — PC-4459 (large inner-binary eccentricity drift for all positive masses in the planar three-body problem, full solution)
 - `pc-7567/` — PC-7567 (exact OSV/Mukai map, flat D1-D5-P exclusions, and elliptic-CY3 k_I match for the flat L(2,1) black lens, partial result)
 - `pc-90732/` — PC-90732 (the Mel'nikov–Meshkov escape-time formula for the underdamped Langevin equation: single well and symmetric double well)
+- `pc-90742/` — PC-90742 (every subextremal Kerr–de Sitter black hole with a ≠ 0 has scalar quasinormal modes decaying slower than exp(−κ₋t/2))
