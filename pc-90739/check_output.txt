@@ -1,0 +1,7 @@
+CHECK 1 [D6 & discrete-curl exact tensor identities]: PASS
+CHECK 2 [BZ split delta0=1/500]: PASS (Taylor lb=151242983879/1638400000000 > 9/100; arb boxes=1417, max_depth=7, area=3/4, min_lb > 9/10000)
+CHECK 3 [Quintic Hermite & annulus Hessian <= 12/W]: PASS (amp=64, 1D arb boxes=173, sup|a(t)| < 12)
+CHECK 4 [All constants & thresholds]: PASS (M=2^18, alpha=3/2, b=23, k*=10, k0=72, D11=36, D10<=535, q=9/2048, C_biharm<=8650, B*<=16000000, C0<=15500)
+CHECK 5 [Exact L=2 Parseval (175 neutral configs) & L=2,3 mode PSD checks]: PASS
+CHECK 6 [Trigonometric convex-splitting exact rational weights]: PASS
+VERIFIED

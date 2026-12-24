@@ -126,3 +126,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90708/` — PC-90708 (unique global ground state, exact coefficient 1/2 for number entropy & entanglement asymmetry, two-sided S_L bounds, sharp Lee–Yang gap, and pinned-field area law for 2D spin-1/2 XY, partial result)
 - `pc-14124/` — PC-14124 (Sharp falloff q > max((n-2)/2, n-3-alpha) for Minkowski rigidity without spin, partial result)
 - `pc-8801/` — PC-8801 (Operator decomposition, DGLAP evolution, scheme dependence, symmetry dichotomies, and exact models for ordinary-hadron quark fragmentation sum rules, partial result)
+- `pc-90739/` — PC-90739 (Milestone 1 solid phase for all E_c > 0 and vector Fröhlich–Spencer dual-field delocalization in the 2D vector Coulomb gas of dislocations)
