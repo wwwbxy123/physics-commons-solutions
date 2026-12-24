@@ -1,0 +1,6 @@
+PC-11026 exact verification (Python 3.13.18, SymPy 1.14.0)
+[PASS] Section 1: Bakry-Emery, DL eq. (6)-(7), Kerr S^2, KL eq. (3)
+[PASS] Section 2: Berger S^3, KL Case A/B, C^2 form, constant-|K|, L(4k, 2k+1)
+[PASS] Section 3: 3D KK, Einstein frame, action, 2D identities, 4D twist, Fermi, symbols
+[PASS] Section 4: Exact Fraction Kuranishi expansion, Wigner 2n+1, global E_{3a}, D_6
+ALL CHECKS PASSED: 1888 exact checks.

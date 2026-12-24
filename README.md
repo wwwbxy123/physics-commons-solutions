@@ -98,3 +98,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90495/` — PC-90495 (sharp Child-Langmuir bound for rigid charge sheets: Q(t) <= G(t) < t + 22/25 < t + 1, full solution)
 - `pc-5018/` — PC-5018 (warped AdS curvature and spin-2 gap bounds, and controlled FLRW scale separation with a sharp eternal dichotomy, partial result)
 - `pc-90685/` — PC-90685 (hard hexagons non-uniqueness for all z >= 100, a_c(T) <= 100, three mutually singular DLR Gibbs measures, partial result)
+- `pc-11026/` — PC-11026 (partial classification, D=5 topologies and local biaxiality, and D=6 rigidity for rotating vacuum near-horizon geometries, partial result)
