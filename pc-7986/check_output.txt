@@ -1,0 +1,37 @@
+PC-7986 verifier | Python 3.13.18 | sympy 1.14.0 | python-flint 0.9.0
+[1] Exact symbolic and rational identities
+  PASS: all symbolic and rational identities verified.
+[2] Exact finite-N potentials and planar master loop equation
+  PASS: d=3 and d=5 P_0, V_1', V_2' verified; A_5 = 5523/4.
+  d=5 critical a_j (gamma=1): ['-4509/8', '-555/8', '-25/4', '45/8', '-3/8', '1/8']
+  d=5 critical b_j (gamma=1): ['78843/32768', '109233/4096', '174019/256', '16989/32', '783/8', '5']
+[3] Certified ball-arithmetic checks: S-curve, Chebyshev curve, and TR bounds
+  N_0(1)     = [84.9081312877866539 +/- 6.0e-19]
+  kappa_2(1) = [571.344383287339211 +/- 1.61e-16]
+  K= 3: N_K(1) = [247.51776749652 +/- 4.38e-12], K^2*(N_K-N_0) = [1463.486726 +/- 1.22e-7]
+  K= 5: N_K(1) = [114.67209540196 +/- 3.12e-12], K^2*(N_K-N_0) = [744.0991029 +/- 4.58e-8]
+  K= 7: N_K(1) = [98.154829623020 +/- 4.14e-13], K^2*(N_K-N_0) = [649.0882184 +/- 2.65e-8]
+  K=15: N_K(1) = [87.516015316887 +/- 1.69e-13], K^2*(N_K-N_0) = [586.7739065 +/- 4.77e-8]
+  K=31: N_K(1) = [85.506351361902 +/- 3.08e-13], K^2*(N_K-N_0) = [574.8894912 +/- 2.46e-8]
+  PASS: S-curve, Chebyshev nodes, TR bounds, and N_K(1) verified.
+[4] Certified genus-1 B-period N_1(sigma), rho_1(E_0), and omega_{0,3} convergence
+  s=1/5: N_0*N_1 = [-0.00295482949676 +/- 3.25e-15], N_1(s)-N_1(1/s) = [-7.43545282961e-10 +/- 4.43e-22], rho_1(E_0) = [3.56027799282e-16 +/- 4.27e-29]
+  s=1/2: N_0*N_1 = [-0.00288841274704 +/- 4.11e-17], N_1(s)-N_1(1/s) = [-9.00472668533e-7 +/- 4.83e-19], rho_1(E_0) = [8.02470911839e-9 +/- 6.14e-22]
+  s=1/1: N_0*N_1 = [-0.00273971200150 +/- 1.34e-16], N_1(s)-N_1(1/s) = [+/- 2.98e-72], rho_1(E_0) = [8.19708309567e-7 +/- 4.71e-19]
+  s=2/1: N_0*N_1 = [-0.00260583700726 +/- 2.07e-17], N_1(s)-N_1(1/s) = [9.00472668533e-7 +/- 4.83e-19], rho_1(E_0) = [1.69645419000e-6 +/- 2.90e-19]
+  K= 3: |w03_K - w03_CLS| = [2.0542468e-5 +/- 3.99e-13]
+  K= 9: |w03_K - w03_CLS| = [2.7059777e-6 +/- 8.59e-15]
+  K=33: |w03_K - w03_CLS| = [2.0466350e-7 +/- 4.83e-15]
+  K=3, eps=1/100  : gamma = [0.02861787861 +/- 3.61e-12], |w03 - w03_3| = [1.4761194e-6 +/- 4.31e-14]
+  K=3, eps=1/1000 : gamma = [0.02706983719 +/- 6.34e-13], |w03 - w03_3| = [1.4849933e-7 +/- 2.21e-15]
+  K=3, eps=1/10000: gamma = [0.02692746652 +/- 3.19e-12], |w03 - w03_3| = [1.4858508e-8 +/- 3.30e-16]
+  PASS: genus-1 duality, rho_1(E_0) > 0, and omega_{0,3} convergence verified.
+[5] Certified N=1 contour-homology dependence (K=3, d=5, critical V_1, V_2)
+  Z_1(R, R) / gamma^2       = [6.037797094e+11 +/- 48.7]
+  Z_1(Gamma_+, R) / gamma^2 = [-1.711541833e+10 +/- 1.84] + [2.436067496e+10 +/- 1.58]j
+  Z_1(Gamma_0->1, R)/gam^2  = [-6.208951278e+11 +/- 19.6] + [2.436067496e+10 +/- 1.58]j
+  N_1(R; [0, gam])          = [0.03369370096 +/- 3.59e-12]
+  N_1(Gamma_+; [0, gam])    = [-0.3928210817 +/- 7.58e-12] + [-0.5591091321 +/- 7.14e-12]j
+  N_1(Gamma_sym; [0, gam])  = [-1.188610911 +/- 1.46e-10]
+  PASS: certified N=1 contour-homology non-constancy and chirality verified.
+ALL CHECKS PASSED (total require() calls: 4411)
