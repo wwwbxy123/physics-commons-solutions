@@ -1,0 +1,48 @@
+PC-6433 rigorous verification (python-flint arb prec=160 bits, SymPy exact)
+[1] Exact symbolic checks (Weyl equations, mean curvature, ODEs, examples)
+  d_r k_0(6/5, 0) = -2125/1728, d_r k_0(r=6/5, z=-3/5) = 6495125/2654208
+  cubic(-3/5,-1/2,0,1/5,3/5,7/10) = (-751/25, 15/2, 14, -411/25, -313/25, 903/50)
+  sigma_0(-1/2) = -3321/256, sigma_0(0) = 12, sigma_0(13/20) = -18132121161/5120000000
+  U_rod'(13/10) = [0.1878126493 +/- 1.81e-11], U_rod'(7/5) = [-0.07899004638 +/- 1.54e-12]
+  U_rod'(27/20) = [0.02595531547 +/- 8.90e-13], U_rod'(137/100) = [-0.02154886297 +/- 2.66e-12]
+  sup |U_rod'''| on [13/10, 7/5] <= [77.554658 +/- 2.26e-7], sup U_rod'' <= [-1.6716470 +/- 4.07e-8]
+  All symbolic identities verified (including det(DG) = -2 det(J_th) det(J_r)).
+
+[2] Certified axis segment A (Banach contraction on |w| <= 1/4)
+  Exact complex-disk self-map bound M_T = 19433/55296 < 1/2
+  Exact complex-disk contraction constant L = 2105/4096 < 3/5
+  Exact second-derivative majorants M_ZZ = 5/32, M_Zp = 293/384, M_pp = 3829/1536
+  x_0 = (338665240288419/100000000000000, 279216634796417/100000000000000, 15740598346097/50000000000000), r_box = 1/10000000000
+  Axis Taylor order N=20: err_p(x0) <= [3.59805e-26 +/- 2.20e-32], err_p(X) <= [2.70252e-10 +/- 3.80e-17], err_p1(X) <= [1.48181e-9 +/- 2.71e-15]
+  z_a(x0) = [0.355631444467155569 +/- 4.70e-19], th_a(x0) = [0.167538616329183636 +/- 1.58e-19]
+  dz_a/dz1(X) = [1.131553125 +/- 7.22e-10], dth_a/dz1(X) = [0.53842568 +/- 5.68e-9]
+
+[3] Validated Lohner-QR ODE integration (Segments B and F)
+  Segment B (box): 412 steps, s_b = [3.92482112 +/- 3.39e-9]
+  Segment F (box): 415 steps, s_f = [3.155780934 +/- 5.46e-10]
+  rho_eq(X) = [2.02058263 +/- 5.97e-9]
+  F(x0) = [[8.50e-14 +/- 7.40e-17], [-6.51e-14 +/- 8.10e-17], [4.2841e-15 +/- 2.45e-20]]
+
+[4] Krawczyk / Banach-contraction existence and nondegeneracy on X = x0 + [-10^-10, 10^-10]^3
+  ||I - C * J_th(X)||_inf <= [6.4397493e-6 +/- 3.00e-14]
+  ||C * F(x0)||_inf       <= [8.3297471e-14 +/- 6.96e-23]
+  A posteriori ||x_* - x_0||_inf <= [8.3298007e-14 +/- 4.88e-22]
+  det(J_th(X)) = [15.933 +/- 3.31e-4]
+  det(J_r(X))  = [14.3581 +/- 8.15e-5]
+  det(DG(X))   = [-457.54 +/- 6.82e-3]
+  Equatorial e^(k-U) * kappa_2 = [-0.51538456 +/- 1.71e-9] < -1/2 (so A != 0, unstable)
+
+[5] Certified embeddedness and bounding box for all x in X
+  Seg B prefix (th' > 0): 1 (s <= 0.003906250000); Seg F prefix (th' < 0): 1, suffix (th' > 0): 1
+  Seg B initial steps with z_B > z_p strictly: 31 (s <= 0.1210937500; first 13 with sin(th) > 0, s <= 0.05078125000)
+  Remaining B/F rho-overlapping box pairs: 684, min(z_B - z_F) >= [0.15364951 +/- 2.62e-9] > 0
+  Bounding box: rho <= [3.3868796 +/- 4.02e-8] < 7/2, |z| <= [2.8276630 +/- 2.67e-9] < 3 (inside B_5(0))
+
+[6] Certified global geometric integrals on Sigma_* (cross-checks)
+  Area(Sigma_*)    = [22.1683 +/- 3.90e-5]
+  int N(u) dA      = [+/- 8.34e-6] (contains 0)
+  2D GB LHS        = [1.267261 +/- 7.98e-7]
+  2D GB RHS        = [1.26726 +/- 3.16e-6]
+  2D GB LHS - RHS  = [+/- 2.81e-6] (contains 0)
+
+ALL 187443 CHECKS PASSED.
