@@ -1,0 +1,12 @@
+PC-10019 exact symbolic and rational verifier
+[Section 1] Structural lemmas, iterated reduction, and counterexamples
+  Section 1 passed.
+[Section 2] Type IIB (S, U, T) and Type IIA (S, T) flux potentials
+  Section 2 passed.
+[Section 3] Global Lyapunov, Type IIB scaling attractors, and cover bounds
+  (f4,h0) quartic c0=384: (2401*mu_s**4 + 12054*mu_s**2 + 393)/7
+  (f4,h0) quartic c0=1920: (2401*mu_s**4 + 12054*mu_s**2 + 11145)/7
+  Section 3 passed.
+[Section 4] Warped codimension-1 scaling walls (d >= 4)
+  Section 4 passed.
+ALL 35740 EXACT CHECKS PASSED.
