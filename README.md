@@ -81,3 +81,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-7548/` — PC-7548 (no pole prescription gives both perturbative renormalizability and complete positivity in 4D pure postquantum classical gravity, negative result)
 - `pc-3014/` — PC-3014 (certified one-loop untwisted scalar masses, 4D no-gos, runaway instability, and AdS_2 x S^2 analysis, partial result)
 - `pc-1686/` — PC-1686 (planar N=4 sYM cross-loop UV relations (L>=7), symmetry-factor failure at L=7, and 6-loop N=8 SUGRA scalar obstruction, partial result)
+- `pc-3514/` — PC-3514 (generic unboundedness above H^1 and exact-H^1 escape in dihedral sectors of R^2, partial result)

@@ -1,0 +1,22 @@
+PC-3514 exact rational and symbolic verification
+Python 3.13.18, SymPy 1.14.0
+
+=== 0. Exact rational bounds on pi (Dalzell integral) ===
+[PASS] 1979/630 <= pi <= 3959/1260 (in particular 3 < pi < 22/7)
+
+=== 1. Theorem 1: Plancherel, weak-strong H^1, Galilean, T^2 obstruction ===
+[PASS] Fourier div-curl, Biot-Savart sign, weak-strong H^1, and sqrt(2) T^2 bound
+
+=== 2. Theorem 2a: Polar-angle identities, chord bound, and T^2 constants ===
+[PASS] Polar-angle production, coercivity, chord integral, 1-IBP, and T^2 constants
+
+=== 3. Theorem 2b: Polar Biot-Savart, shielded vortex, and weight asymptotics ===
+[PASS] Polar Green ODE, shielding (512/315*sqrt(2) < 3, 272/99*sqrt(2) < 4), c_* = 1 bootstrap, radial 1-IBP, and weight limits (incl. beta=1/2, 1/3 controls)
+
+=== 4. Theorem 3: Half-plane impulse, quintic cutoff, escape, and D_m examples ===
+[PASS] Impulse identity (+odd & 3 non-odd controls), int q^2=181/462, int (q')^2=10/7, K_Phi^2 R^2 <= 8469/256 < 36, C=27, log cutoff, E_+, D_m, beta_1, and (1-r^2)^5 steady vortex (M_+=M_-=1024/625*pi, ||u||^2=10/9*pi, ||om||^2=1600/63*pi)
+
+=== 5. Section 6: Chaplygin vortex with swirl and Galilean L^2 barrier ===
+[PASS] Chaplygin-with-swirl matching/PDE identities and Galilean L^2 lower bound
+
+ALL 221 CHECKS PASSED.
