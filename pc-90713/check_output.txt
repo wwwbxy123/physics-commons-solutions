@@ -1,0 +1,33 @@
+=== 1. Exact finite-N Fock-space checks (Sections 1-2) ===
+[PASS] Lemma 1.2 exact int64 Fock checks N=2 (pairs=1, exact norms 2^(-|A cap B|))
+[PASS] Lemma 1.2 exact int64 Fock checks N=3 (pairs=3, exact norms 2^(-|A cap B|))
+[PASS] Lemma 1.2 exact int64 Fock checks N=4 (pairs=6, exact norms 2^(-|A cap B|))
+[PASS] Lemma 1.2 exact int64 Fock checks N=5 (pairs=10, exact norms 2^(-|A cap B|))
+[PASS] Lemma 2.1 bound (2.2) on N=4 (max=0.154922 <= 96.0)
+[PASS] Lemma 2.1 gradient norm identity N=4 (err=6.34e-12)
+[PASS] Lemma 2.2 endpoints, derivatives, log-convexity N=4 (max_err=1.89e-09)
+[PASS] Lemmas 2.4-2.6 commutators, (2.9)-(2.10), (2.13), pair-ordering sign (comm_err=2.22e-16, id_err=4.16e-17)
+[PASS] Lemma 2.7 inversion counts and time-ordering identities N=4 (inv=(6,8,7), max_err=4.44e-16)
+=== 2. Symbolic (SymPy) and certified ball-arithmetic (flint.arb) checks ===
+[PASS] Lemma 2.5 power-series inequality (1+y^2/3)sinh(y) >= y cosh(y)
+[PASS] Lemmas 3.1 & 3.3 D(Psi), Bregman identity, ||D^2 h||_F^2 <= 16 s^4, rational bounds
+[PASS] Lemma 4.2 kernel and cosh-bound identities
+[PASS] Lemmas 6.2, 8.1 & (6.19) symbolic identities (k_S, k_A, det M, null vector, M^-1 B, R_k)
+[PASS] Certified 200-bit flint.arb inequalities (20/20) (all strict)
+[PASS] Certified S(0) = G_Cat/pi + ln(2)/4 (200-bit arb) (S(0)=0.464847699170805107492692486833)
+=== 3. High-precision analytic and quadrature checks (Sections 5, 6, 8) ===
+[PASS] Lemma 8.2 S(0) = G_0(0) = G_Cat/pi + ln(2)/4 (max_err=0.0)
+[PASS] Lemma 8.2 (8.8)=(8.10), G_0'=-2*pi*Q_conf, and Legendre duality (8.11) (R_err=3.76e-37, leg_err=7.52e-37, der_err=3.95e-26)
+[PASS] Lemma 8.2 midpoint-log limit (8.9) (max_err=5.65e-33)
+[PASS] Lemma 5.1(2) C_hat_E(k) and C_hat_E(k)*Sigma_hat_{c,E}(k) = -1 (C_err=1.81e-46, prod_err=5.32e-46)
+[PASS] Lemma 6.1(3) Mellin symbols vs classical integrals (6.2)-(6.3) at sigma=0.4, 0.6 (max_err=1.08e-17)
+[PASS] Lemma 5.3 L(g_{c,E}; 1) = Q_conf(E) (C^infty cutoff) (max_err=1.33e-15)
+[PASS] Lemma 6.2(3) m_Lut(1/2) = -(1/b_0)*(1/pi + 1/2) (val=-1.540707738947, err=1.69e-11)
+[PASS] Lemma 8.3 Cauchy-shift identity and (8.17) asymptotic sign/constant (cauchy_err=8.35e-22, asymp_err(beta=1e6)=0.000383)
+=== 4. Numerical finite-beta SD consistency checks (Sections 3, 5, 9) ===
+[PASS] Lemma 3.2 asymmetry identity (3.11) and energy bound (3.12) at beta=40 (max_asym_err=2.38e-08)
+[PASS] Lemma 3.3 (3.14)-(3.17) and dL/dalpha, dL/dbeta at beta=40 (err315=2.41e-05, r316=1.16<=20, r317=0.47, da=1.73e-08, db=1.08e-07)
+[PASS] Lemma 5.2(1) finite-beta Luttinger identity (5.13) at beta=40, Q=0.1 (sig_sum=-1.21e-14, q_err=6.67e-13)
+[PASS] Canonical entropy extrapolation vs S(Q) (Q=0.0: 2s(80)-s(40)=0.46523 vs S=0.46485; Q=0.1: 2s(80)-s(40)=0.45293 vs S=0.45253)
+SUMMARY: 27 passed, 0 failed
+VERIFIED
