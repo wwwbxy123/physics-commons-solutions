@@ -1,0 +1,4 @@
+PASS midpoint exclusion, angular gap, log concavity
+PASS six first neighbors and interpolation through squared norm 100 (35 other shells)
+PASS exponent bookkeeping: 2/5 lower, 3/5 upper
+Finite diagnostics only; analytic estimates and cited inputs require review.
