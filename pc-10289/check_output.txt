@@ -1,0 +1,7 @@
+PC-10289 exact-arithmetic verification (Python stdlib, int and Fraction only)
+[PASS] 1. Explicit constants verified (M_0..M_4 = [1, 72, 20736, 10450944, 6557220864], D_0 = 1296)
+[PASS] 2. Weingarten & monotone Hurwitz verified (JM=44, direct=73, GGPN13_g0=66, bound=308, U(2)_phi_odd=['1', '0', '-4/3'])
+[PASS] 3. 25 map-sum models + 5 pinch-slice + 7 fixed-K MLE + Z^2 rect^2 (['-1', '-1', '-1', '-1']) + Aut orbits ({1: 512, 2: 128}, no-Aut h=0 error=2) verified
+[PASS] 4. Hypercube obstructions verified (L=2: +1, L=3: -1 at N=5,7, L=4 4-cube: V=16 E=64 F=48 g=1 eta=-2, +N^-2)
+[PASS] 5. Rooted map T/T*/L encoding (E=1..4: {0: 378, 1: 307, 2: 21}) and red-star surgery verified
+ALL CHECKS PASSED
