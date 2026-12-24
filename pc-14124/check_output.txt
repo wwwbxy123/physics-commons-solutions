@@ -1,0 +1,8 @@
+PASS symbolic_dec_and_null_dust: 47 exact checks
+PASS symbolic_papapetrou: 194 exact checks
+PASS killing_dev_and_papapetrou_2jet: 753 exact checks
+PASS formal_adjoint_and_llu_2jet: 160 exact checks
+PASS step4_and_step5_foliation_ppwave: 2111 exact checks
+PASS step6_sharpness_and_adm_flux: 649 exact checks
+PASS hh25_thm4_counterexample: 190 exact checks
+ALL PASS: 4104 exact checks (Python 3.13.18)
