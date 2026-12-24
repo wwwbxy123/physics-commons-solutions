@@ -1,0 +1,6 @@
+# Work log (UTC)
+
+- **2026-12-23 19:44–19:56** — Problem read (proposal #5815). First ideas for the lower bound: (i) the inequality χ₀ ≥ 2/(Δ⟨σ_x⟩) together with an upper bound on the kink-gas partition function; it gives the right exponent only for α ≤ 1/2, because for α > 1/2 the energy gain is dominated by tight kink–antikink pairs. (ii) Trial vectors built from low-frequency modes; no closed recursion. (iii) Expansion over isolated clusters with a tree estimate; it works on paper but is long. Then the block recursion with B sub-blocks and one kink block: the constant does not depend on B, so the loss per step disappears as B → ∞. This replaces (iii).
+- **2026-12-23 19:44–19:56** — Upper bound: domination by independent percolation, isolated intervals by second moments, independence over scales, finite-volume inequality. The exponent comes out for all α < 1 and for general K ~ 1/t².
+- **2026-12-23 19:56–20:04** — Constants computed; path and cluster representations compared with arXiv:2610.36131 (Sections S6.1, S6.4): same normalisation (flip rate Δ/2, bond intensity αK). Search for earlier proofs: none found. `PROOF.md` written.
+- **2026-12-23 20:04–20:12** — Second pass through all constants (one sentence in the proof of Proposition 2.1 reworded). Simulation started as an illustration of the normalisation and of the exponent.

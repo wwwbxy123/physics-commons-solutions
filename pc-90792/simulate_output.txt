@@ -1,0 +1,18 @@
+alpha 0.25 gamma 0.0800 T/T* 60 chi0 24.68 +- 0.3 chi0*gamma^(1/(1-alpha)) 0.8506 (expected slope 1.333)
+alpha 0.25 gamma 0.0400 T/T* 60 chi0 62.18 +- 1 chi0*gamma^(1/(1-alpha)) 0.8506 (expected slope 1.333) local slope 1.333
+alpha 0.25 gamma 0.0200 T/T* 60 chi0 148.3 +- 1.8 chi0*gamma^(1/(1-alpha)) 0.8048 (expected slope 1.333) local slope 1.254
+alpha 0.25 gamma 0.0100 T/T* 60 chi0 385 +- 5.3 chi0*gamma^(1/(1-alpha)) 0.8295 (expected slope 1.333) local slope 1.377
+alpha 0.25 gamma 0.0050 T/T* 60 chi0 983.7 +- 9.5 chi0*gamma^(1/(1-alpha)) 0.8410 (expected slope 1.333) local slope 1.353
+alpha 0.25 gamma 0.0025 T/T* 60 chi0 2422 +- 31 chi0*gamma^(1/(1-alpha)) 0.8218 (expected slope 1.333) local slope 1.300
+alpha 0.50 gamma 0.1600 T/T* 60 chi0 21 +- 0.31 chi0*gamma^(1/(1-alpha)) 0.5375 (expected slope 2.000)
+alpha 0.50 gamma 0.0800 T/T* 60 chi0 71.98 +- 0.99 chi0*gamma^(1/(1-alpha)) 0.4606 (expected slope 2.000) local slope 1.777
+alpha 0.50 gamma 0.0400 T/T* 60 chi0 264.9 +- 2.7 chi0*gamma^(1/(1-alpha)) 0.4239 (expected slope 2.000) local slope 1.880
+alpha 0.50 gamma 0.0200 T/T* 60 chi0 1021 +- 13 chi0*gamma^(1/(1-alpha)) 0.4083 (expected slope 2.000) local slope 1.946
+alpha 0.50 gamma 0.0100 T/T* 60 chi0 4007 +- 47 chi0*gamma^(1/(1-alpha)) 0.4007 (expected slope 2.000) local slope 1.973
+alpha 0.70 gamma 0.4000 T/T* 60 chi0 7.52 +- 0.095 chi0*gamma^(1/(1-alpha)) 0.3546 (expected slope 3.333)
+alpha 0.70 gamma 0.2800 T/T* 60 chi0 15.23 +- 0.16 chi0*gamma^(1/(1-alpha)) 0.2187 (expected slope 3.333) local slope 1.978
+alpha 0.70 gamma 0.2000 T/T* 60 chi0 31.17 +- 0.24 chi0*gamma^(1/(1-alpha)) 0.1458 (expected slope 3.333) local slope 2.129
+alpha 0.70 gamma 0.1400 T/T* 60 chi0 71.34 +- 0.39 chi0*gamma^(1/(1-alpha)) 0.1017 (expected slope 3.333) local slope 2.322
+alpha 0.70 gamma 0.1000 T/T* 60 chi0 168.4 +- 1.1 chi0*gamma^(1/(1-alpha)) 0.0782 (expected slope 3.333) local slope 2.553
+alpha 0.70 gamma 0.0700 T/T* 60 chi0 444.2 +- 2 chi0*gamma^(1/(1-alpha)) 0.0628 (expected slope 3.333) local slope 2.719
+alpha 0: gamma*chi0 = 1.0038 +- 0.0079 (exact 1)
