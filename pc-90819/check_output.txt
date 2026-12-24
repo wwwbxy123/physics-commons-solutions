@@ -1,0 +1,3 @@
+All 63 leading minors of M - 12000 I positive.
+Norm bound on Q: 28467824
+Lower bound on ||K_q v|| / ||v||: 36000/341613888
