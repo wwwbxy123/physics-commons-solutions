@@ -211,3 +211,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90818/` — PC-90818 (2D toric code self-duality: jump bound, m=0 on [0, h_*), gap on [7/2, infty), 5e-6 <= h_* < 7/2; partial result)
 - `pc-90813/` — PC-90813 (3D SU(4) staggered-fermion SMG: (D,C,R) on [0, 10^{-22}), (S,R) on [6.38, infty), RP & f(U) bounds; partial result)
 - `pc-90718/` — PC-90718 ((1+1)D Gaussian directed polymer: Milestones 1 & 2, c n^{1/2} <= Var(log Z_n) <= C n^{1-kappa}, f C^{1,1/2}_loc; partial result)
+- `pc-12661/` — PC-12661 (Kerr–Newman mass–angular momentum–charge bound with a weakly trapped inner boundary: strict m > Phi_{3/4}(Q, J) >= (3/4)^(3/4) m_KN without outer area minimization, H_S <= 0 bound, doubling identity, conditional reduction, radial sharp bound with rigidity, and extremal RN/slowly rotating KN equality slices; partial result)

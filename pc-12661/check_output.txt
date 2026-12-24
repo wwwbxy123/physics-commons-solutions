@@ -1,0 +1,37 @@
+PC-12661 Standalone Verification
+Python 3.13.18, SymPy 1.14.0, python-flint 0.9.0, arb prec=256 bits
+[Sec 1] Brill metric, H_S, ADM mass, inversion, doubling, CN bound
+  OK: Brill det, H_{S_r}, ADM integrand, inversion, Phi doubling, CN pi*r0/2
+[Sec 2] Potentials, conserved J, duality, cutoff, and 4-var extreme KN
+  OK: DKWY sign, duality, cutoff, J_em = -2*c^2/15, 4-var KN Brill & 4 EL eqs
+[Sec 3] Shift-free twist/Maxwell, Jang, Cha-Khuri (H_0 != 0), tilt-gradient
+  OK: symbolic SOS + 6 generic 256-bit arb 2D Taylor-jet trials
+[Sec 4] AF & 2D harmonic barriers, split-scaling Phi_{3/4}, thresholds
+  (3/4)^(3/4)       = 0.805927448867...  (in [0.805927448867, 0.805927448868])
+  3*sqrt(3)/8       = 0.649519052838...  (in [0.649519052838, 0.649519052839])
+  sqrt(3/4)         = 0.866025403784...  (in [0.866025403784, 0.866025403785])
+  x_*               = 0.842136166232...  (in [0.842136166232, 0.842136166233])
+  u_*               = 0.907870589602...  (in [0.907870589602, 0.907870589603])
+  kappa_1,*         = 0.679353456745...  (in [0.679353456745, 0.679353456746])
+  |J|/Q^2 at x_*    = 0.760392018327...  (in [0.760392018327, 0.760392018328])
+  |J|/Q^2 at c_m    = 0.911465661740...  (in [0.911465661740, 0.911465661741])
+  Table of phi_{3/4}(x) for x = Q / m_KN:
+    x=1/5  |J|/Q^2=24.4948974278... kappa_1=0.7478836453... phi=0.8076042672...
+    x=2/5  |J|/Q^2=5.7282196186... kappa_1=0.7408080221... phi=0.8128211772...
+    x=3/5  |J|/Q^2=20/9 (2.2222222222...) kappa_1=0.7257473793... phi=0.8222595667...
+    x=4/5  |J|/Q^2=15/16 (0.9375) kappa_1=0.6920145087... phi=0.8377175694...
+    x=9/10 |J|/Q^2=0.5381356720... kappa_1=0.6549534314... phi=0.8492143607...
+    x=1    |J|/Q^2=0 kappa_1=0 or 9/16 phi=0.8660254037... (exact sqrt(3)/2)
+[Sec 5] Hardy gap, C_V, a priori bounds, Cor 4.1, (tau_hat, G), Bochner
+  C_V/(4*pi*r0)     = 1.2876110196... < pi/2 = 1.5707963267...
+  OK: Hardy gap, C_V, Prop 6.1, Cor 4.1, (tau_hat, G), flat-2D Bochner
+[Sec 6] Closed-form witnesses (Prop 6.2)
+  W1 (Q=1, J=1/5): m=803/750, m_KN=1.0190762879..., F in (1/5, 1]
+    r_0 in [0.2765, 0.2775], bdy in [0.5530, 0.5550], R_0_bulk in [0.4089, 0.4130]
+    G_lb(R_a) in [0.00716, 0.00722], bdy-(R_0+G_lb) in [0.1329, 0.1389], Thm1_lb in [0.8801, 0.8862]
+  W2 (Q=0, J=1): m=4/3, m_KN=1, F in (1/10, 1]
+    r_0 in [0.9238, 0.9250], bdy in [1.8476, 1.8499], R_0_bulk in [1.2149, 1.2211]
+    G_lb(R_a) in [0.03647, 0.03658], bdy-(R_0+G_lb) in [0.5900, 0.5985], Thm1_lb in [0.4015, 0.4100]
+[Sec 7] Extreme RN & ingoing extreme KN (Prop 7.1)
+  OK: ext RN + 4D ext KN Einstein-Maxwell, H(phi;a), 3D constraints, theta_+=0, xi, BL J=-M*a
+ALL CHECKS PASSED (31280 checks)
