@@ -1,0 +1,5 @@
+# Work log (UTC)
+
+- **2026-12-23 22:10–22:17** — Problem read (proposal #5777). Plan: transfer operators from diagonal to diagonal; the only step that is not a volume count is the condition on the angles of neighbouring up triangles. Its zero set has crossings for coplanar neighbours, so a bound by the measure of the sections fails; the operator norm on L² gives the exponent 1/2 of the quartic modes. First version of the proof written.
+- **2026-12-23 22:15–22:19** — Numerical illustration of Lemma 3 (largest ratio norm/R^(1/2): 6.4, at 120°).
+- **2026-12-23 22:19–22:26** — Second pass. Lemma 1 restated as a bound for an image measure (no suprema of measurable functions), the case |α| > 1 of Lemma 2 simplified, a self-contained proof of the upper bound added, the bounds for e_L(β₁) and g_L(β₁) corrected to 3. Discarded: the statement limsup c_L ≥ 11/12, because the pointwise limits do not see the latent heat of a possible first-order transition. Checks of the bookkeeping and of the formulas run.

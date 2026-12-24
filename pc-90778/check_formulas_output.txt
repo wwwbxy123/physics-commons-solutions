@@ -1,0 +1,10 @@
+1. lattice bookkeeping: ok for L = 2, ..., 8
+2. r = 0.3   mass/r^3 = 0.165, max|a-a_n|/r = 1.219, max|b-b_n|/r = 1.218
+2. r = 0.1   mass/r^3 = 0.166, max|a-a_n|/r = 1.169, max|b-b_n|/r = 1.171
+2. r = 0.03  mass/r^3 = 0.167, max|a-a_n|/r = 1.155, max|b-b_n|/r = 1.159
+2. r = 0.01  mass/r^3 = 0.168, max|a-a_n|/r = 1.152, max|b-b_n|/r = 1.155
+3. constants found: 1-u >= 0.0514 theta^2, |1+2u| >= 0.1804 dist^2 (w <= 120 deg), 1+2u >= 0.2045 (pi-|theta|)^2 (w >= 120 deg)
+   sup over s and w >= 15 deg of |{|D| <= s}| / s^(1/2) = 10.57
+   Remark 1, product form: largest deviation 6.7e-16
+4. largest |S_t|^2/eps^2 on the trial region: 6.82 (bound 37)
+all checks passed
