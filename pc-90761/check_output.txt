@@ -1,0 +1,5 @@
+Local identities: three components, reflection, Shiba, tracial normalization OK
+Cubic differentiation: 1024-dimensional Fock space, endpoint overlaps OK
+Cumulant cancellation: 3 mixed partitions for pairs, 25 for triples OK
+Cutoffs: disjoint gradient supports and both boundary terms OK
+VERIFIED

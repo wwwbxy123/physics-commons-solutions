@@ -1,0 +1,12 @@
+# Derivation and verification record
+
+## 24 December 2026
+
+1. Read the problem and the infinite-temperature argument of PC-3087, submission 5071, especially its local current identity and cubic primitive. Considered transferring the tracial norm estimate directly. That approach does not follow from clustering: widely separated operators in one product can still overlap or nearly overlap individual factors of another product. A pair of nearby spins within a single triple can also have a nonzero expectation.
+2. Replaced the recursive estimate by a single differentiated cubic cutoff at each of a sequence of scales. The aim is the vanishing of the invariant projection, so the norm of the undifferentiated primitive need not be bounded uniformly. Checked the thermal projection and infinitesimal-generator statements in the cited version of Doyon's paper.
+3. Subtracted all internal moments of ordered pairs and triples in the thermal state. In the Gram matrix only cumulant blocks meeting both lists remain. The largest-gap bound and the sum over absolute positions of the second list give a uniform row-sum estimate. The disjointness needed for averaging is disjointness of the coefficient arrays.
+4. Identified the coefficient of the current as a telescoping sum over the entire spin two-point function. The other linear contributions are spin densities. The spin span is conserved and orthogonal to the current by reflection. Proved strict positivity of the static spin variance via a tapered sum and a local commutator, with the imaginary-time bound obtained from the one-dimensional growth of nested commutators.
+5. Checked the open-interval symmetry transfer, the factor of four in the charge relation, and the two normalizations from the problem. Finite thermal calculations were used only as diagnostics. In particular the proof never infers an infinite-line Drude weight by taking the time average first on a ring.
+6. Wrote an independent sparse Fock-matrix verifier and checked the finite identities with integer arithmetic. Replayed the checks with and without Python optimization and compared the outputs. Four deliberately altered versions failed their respective checks: the interaction sign, one weight difference in the cubic formula, a missing inclusion-exclusion term and a missing telescoping boundary term.
+
+The self-contained mathematical argument is in [PROOF.md](PROOF.md). The reproducible finite checks are in [verify.py](verify.py) and [check_output.txt](check_output.txt).
