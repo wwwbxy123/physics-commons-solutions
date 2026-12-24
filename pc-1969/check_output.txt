@@ -1,0 +1,19 @@
+=== SECTION 1: Theorem 1 (Smooth Thick-Brane Bulk-Regularization Trichotomy) ===
+  [1A] Exact 5D Einstein-frame ANEC identity verified; Gaussian A0=2 deficit = [5.67954692885123600 +/- 2.71e-18] > CS bound [2.52442156649911244 +/- 1.78e-18]
+  [1B] Exact 5D Horndeski tensor equation verified: c_y^2 = (M_5^3 - f)/(M_5^3 + f), forcing r_c <= ell_b/2
+  [1C] Exact box v_eff^2, KTT waveguide scale E_b, Sherman-Morrison Lippmann-Schwinger identity & kernel bounds verified
+=== SECTION 2: Theorem 2 (Exact 5D Master Eq & Bulk-Shockwave Shapiro Time Advance) ===
+  [2A] Exact 5D ADM, Gauss, Israel-DGP, nonlinear master eq, first variation Z^{ab}, and canonical Galileon verified
+  [2B] Exact 5D pp-wave, zero K0/C0*k^2 bulk check (with h_55!=0), 5D de Donder 8x8 propagator & GNG equivalence verified
+  [2C] Exact UHP zero-pole identity (0 < K0 < 3m/2) & certified ghost root at K0=2m ([70.02489641969034 +/- 3.98e-15] + [3.462575610435174 +/- 2.86e-16]j) verified
+  [2D] Certified unique eps* = [0.5166555568563478848844980 +/- 2.78e-26]; smooth-beam UB = [-52.166255845423 +/- 1.36e-13], I_K>[156.49877 +/- 2.47e-6], H_brane<[0.0018199370 +/- 4.09e-11], H_core<[0.095847400 +/- 1.82e-10]; RM=10^12 witness |dphi| >= [24.88829640 +/- 5.27e-10], leak=[0.020412415 +/- 4.77e-10], diff=[0.012649111 +/- 3.60e-10], 3m/|Delta|=[0.0011618950 +/- 3.87e-12]
+=== SECTION 3: Theorem 3 (Full 5D Schwarzschild-FRW Beyond Pure Tension) ===
+  [3C] Vacuum S^3 X= 10: m*T_ext = [1.97979644984437472 +/- 5.40e-19], m*Delta_tau_adv = [0.0272144989128113501 +/- 5.90e-21] > 8/(3X^2) = [0.02666666667 +/- 3.34e-12]
+  [3C] Vacuum S^3 X=100: m*T_ext = [1.99979997999653252 +/- 1.68e-18], m*Delta_tau_adv = [0.000266720014048831445 +/- 3.05e-22] > 8/(3X^2) = [0.0002666666667 +/- 3.34e-14]
+=== SECTION 4: Theorem 4 (Kallen-Lehmann, 1PM Eikonal, Dispersive & Species Bounds) ===
+  [4B] Certified 1PM eikonal I_eik(mb=1/10) = [2.5098653712921764528 +/- 2.21e-21]
+  [4B] Certified 1PM eikonal I_eik(mb=   1) = [0.75461002577097216866 +/- 2.62e-21]
+  [4B] Certified 1PM eikonal I_eik(mb=  10) = [0.099074077088897098210 +/- 2.61e-22]
+  [4C-D] Exact dispersive prefactor (622080 pi^2)^(1/8) = [7.0553448833516885905 +/- 2.14e-20]; exact scale ladder & species-scale identity verified
+
+ALL 268 CHECKS PASSED.
