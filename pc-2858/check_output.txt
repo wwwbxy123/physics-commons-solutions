@@ -1,0 +1,13 @@
+PC-2858 exact symbolic and rational verification
+Python 3.13.18, SymPy 1.14.0
+[1] Differential-form and dd^c identities
+  OK (all differential-form, normalization, and kernel identities verified)
+[2] Hermitian sum-of-squares bounds, localized potential, and geometric series
+  OK (all SOS bounds, Hessian, normalization, and series identities verified)
+[3] Rational bounds on e, dyadic bootstrap, and combinatorial/entropy budgets
+  OK (constants, dyadic bootstrap, and 308469 interval-counting cases verified)
+[4] Concrete quadratic birational families on P^2
+  OK (Favre, f_ss, and Diller-Guedj families verified)
+[5] Explicit Liouville parameter theta_* (Proposition 1.4)
+  OK (Liouville sequence M_1=2, M_2=2048, log2(M_3)=23+2^3072, and modular bounds verified)
+ALL 313181 CHECKS PASSED

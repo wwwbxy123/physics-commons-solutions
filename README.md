@@ -105,3 +105,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-14547/` — PC-14547 (Killing-unimodal stability, coadjoint-orbit escape, and filamentation barriers under Arnold's positive criterion, partial result)
 - `pc-12770/` — PC-12770 (sharp-turn peak one-loop and exclusion, complete EFT one-loop, tail bounds, and m_{s,eff}^2 = 2 H^2 broad-turn family, partial result)
 - `pc-90717/` — PC-90717 (Baxter's eight-vertex pressure across the principal regime, all positive weights, and the principal-side critical expansion, full analytic solution)
+- `pc-2858/` — PC-2858 (uniqueness of the maximal-entropy measure for separated, slowly recurrent, and sub-adapted birational surface maps, partial result)
