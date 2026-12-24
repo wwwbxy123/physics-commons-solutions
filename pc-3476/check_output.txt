@@ -1,0 +1,16 @@
+=== CHECK 1: Theorem 1 (Bott periodicity, bounds, and 1D sharpness) ===
+  PASS: k<=17, m=0 => k<=12 (real J_a => k<=10), k=17 => >=768+768 (448 F_aux, 608 CJ / 593 11D B_aux).
+=== CHECK 2: Theorem 2 (Exact kinetic signatures and BV k=2/k=3 obstructions) ===
+  PASS: 4D RS (8,4), 4D FP (5,1), 11D RS (288,32), 11D FP (54,1); M_CJ (31,160,129) & M_11 (31,175,114) k-indep;
+        4D N=1 (2,3/2) r=6 (3,3) full 4-SUSY factorizes; CJ-320 14/15 W_+ pairs + (0,17),(0,24) fail; 11D fails (k=2 & s_3).
+=== CHECK 3: Theorem 3 (Spacelike Clifford-signature selection rule) ===
+  PASS: forbidden s={2,3,6,7,10,11,14,15}; excluded (15,2),(14,3),(11,6),(10,7); misaligned (13,4) s=2 witness verified.
+=== CHECK 4: Theorem 4 (Equivariant Spin(2) x SU(8) obstruction) ===
+  PASS: U(1)_diag order-12 g gives S256=0, sig_F=+63 (c_+=64, s_bos=-64, c_-=-1); order-6 g_6 gives -24;
+        SU(7), SO(6)xU(1)_diag, 11D Spin(7), 4D N=4 SYM all satisfy sig_F == S_spin identically; N=4 SUGRA divides.
+=== CHECK 5: Theorem 5 (Explicit 4D 256+256 (16, 1) off-shell model) ===
+  PASS: 16 real 128x128 Spin(16) Sigma^a verified; all 17 invariance + 153 anticommutator pairs verified exactly
+        (both on full 256+256 matrices at (2,3,5,7) and symbolically in (dp, dm, d1, d2) via Cl_4 block identity).
+=== CHECK 6: Theorem 6 (R^4 17-theta locality dichotomy) ===
+  PASS: Grassmann {D_ann, Omega} == 0 (n=4,8); N=4 9-theta RHS/LHS == 1; N=8 17-theta LHS=256, RHS=256, ratio=1.
+ALL CHECKS PASSED.
