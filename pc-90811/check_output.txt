@@ -1,0 +1,8 @@
+CHECK 1 PASS: curl/div, commutator, Pauli, U_3^2 periodicity, Laughlin annihilation
+CHECK 2 PASS: boundary deformation W_h, magnetic phase omega, covariance, C_*(B), strip algebra
+CHECK 3 PASS: Neumann boson ratio = sqrt(1 - 2/pi) = 0.602810274989087 < 1
+CHECK 4 PASS: explicit kappa_0 = 1/576 from Lundholm-Seiringer Lemmas 4.3, 4.5, 4.8
+CHECK 5 PASS: radial pushout IBP (rel err 1.29e-11), B1-annulus & pinned-mobile phases, explicit C^inf profile lam=1.874499, M1=9.2693, W1=1401.0859, min_dot_ratio=0.0039
+CHECK 6 PASS: H1(0)=-1.31053292591151, M_H=2.0000, C_H=1.2000, I_1=0.6691, K_0=10.4430
+CHECK 7 PASS: Bezout/alpha_n, disk bound, explicit C0~12430.2, golden-ratio CF (exp 2/3), tail bound, free-fermion & MF sanity checks
+VERIFIED: ALL 7 CHECKS PASSED
