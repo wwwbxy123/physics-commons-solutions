@@ -1,0 +1,11 @@
+PASS: curl and divergence product rule
+PASS: six-component potential signs
+PASS: dominant polarization projection
+PASS: normal disk on a null pair
+PASS: null-cone reflection for secondary modes
+PASS: gauged free determinant, including null vectors
+PASS: local elimination and axial corridor margins
+PASS: path exclusions cost less than the endpoint probability
+PASS: fine transport margins and union bound
+PASS: double-tube boundary and translated disk bounds
+Auxiliary checks only; global analytic arguments require review.
