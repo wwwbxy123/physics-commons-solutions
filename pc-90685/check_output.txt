@@ -1,0 +1,20 @@
+iv.hpp sha256: d4b2f5fd71f83c0180506445b687b4b643bd413cfd1e1c6534f7b569af49398d
+verify_hex.cpp sha256: 04c9f9cbcc14b1f4c36dfb7d3a9828ca9cbbd5f6766a377e3123f23ee3ece4ba
+crosscheck.py sha256: 921e72cf93d2ad2382600b1286f3963cbece72b529a08f669a65add51d7bf528
+verify.py sha256: 77caa3c265d098b9ce178faaae65b4fb33075a98a24e81ce2e2a6c9f190cfb3e
+[Elementary] PASS: Shift Lemma (3 base phases, 2 corner pairs, 27 triples), unit-triangle shielding, exact 1.0 cut-edge factorization, automata exact on Lx=9 (144 IS), Lx=12 (610 IS), and Lx=15 (2584 IS).
+[Build] g++ -O3 -std=c++17 -pthread -frounding-math -ffp-contract=off -fno-fast-math -fsigned-zeros -Wall -Wextra -Werror verify_hex.cpp -o <tmp>/verify_hex
+[Audit] PASS: no banned libm/strtod symbols linked.
+[Run] verify_hex --threads 2 --z0 100 1 (3 intervals)
+[Selftest] PASS: Ring(6) N=18, 144-IS automata, h=3 Lx=3 bf (524 IS), transpose rel=0.000e+00, d1_hi=1197.509715
+[Interval 0] PASS h=9 Lx=12 z=[100/1, 130/1] D_lo=1.32049 qL=0.11866 qR=0.11738 max(F/X)=0.9392 Z_root<=0.6255 [300.0s]
+[Interval 1] PASS h=9 Lx=12 z=[130/1, 300/1] D_lo=1.12772 qL=0.10138 qR=0.10057 max(F/X)=0.7589 Z_root<=0.4874 [115.7s]
+[Interval 2] PASS h=6 Lx=12 z=[300/1, inf) D_lo=1.00000 qL=0.10354 qR=0.10269 max(F/X)=0.9797 Z_root<=0.3872 [14.0s]
+VERIFIED: non-uniqueness for all z >= 100/1
+selftest.txt (generated) sha256: ee65142c78529a21d4960242adf9aaf42eccca7dd0d5c86ed8238eda781db9cb
+cert.txt (generated) sha256: f004cf68d8d176ae8ee67d01d15cd40b44055ff04106575a84f24c93c3f16b2d
+[Selftest-Check] PASS: q^6*25 >= 1, D_lo <= D_exact(3,9,26) (gap=1.601e-15), 216 entries, exact dot bounds, Ring(6) 524-IS exact Fraction.
+[Cert-Exact] PASS: 3 intervals cover [100/1, +inf), all D_lo verified by exact-integer DP, 237 SUB rows replayed, max(q)=0.11866, max(F/X)=0.97972.
+[Optional-HP] PASS: flint.arb (128-bit) checked all 3 intervals and all SUB rows; mpmath (50 dps) spot-checked 3 intervals.
+[Total] 539.20s
+VERIFIED

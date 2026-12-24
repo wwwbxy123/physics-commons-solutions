@@ -97,3 +97,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-4627/` — PC-4627 (leading-order QCD+QED factorization and separation of the proton D(t) 1/sqrt(-t) divergence from radiative corrections, partial result)
 - `pc-90495/` — PC-90495 (sharp Child-Langmuir bound for rigid charge sheets: Q(t) <= G(t) < t + 22/25 < t + 1, full solution)
 - `pc-5018/` — PC-5018 (warped AdS curvature and spin-2 gap bounds, and controlled FLRW scale separation with a sharp eternal dichotomy, partial result)
+- `pc-90685/` — PC-90685 (hard hexagons non-uniqueness for all z >= 100, a_c(T) <= 100, three mutually singular DLR Gibbs measures, partial result)
