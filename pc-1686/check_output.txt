@@ -1,0 +1,62 @@
+=== [0] Data file SHA-256 ===
+  data/fgraphs_1_9.txt: 94a10020b6dd96a0c41bf9e6f052046987daf0f4f92681ce4600b6ae10d40b06
+  data/cert_hbp2.txt: 1d7994d1caf41a939b1ad69645951a8885087d7e655173aa75cb7d56e507dabe
+  data/cert_v32.txt: d32759b72394c3f43cbc41740aed28529399b886a1a339d043b456d729055a26
+=== [1] f-graph structure (ell = 1..9) ===
+  ell=1: #f=1 (K5, c=1, |Aut|=120)
+  ell=2: #f=1 #den=1 Euler=2 K4=0 sep_tri=0 sq_diag=0 4-conn
+  ell=3: #f=1 #den=1 Euler=2 K4=0 sep_tri=0 sq_diag=0 4-conn
+  ell=4: #f=3 #den=3 Euler=2 K4=0 sep_tri=0 sq_diag=0 4-conn
+  ell=5: #f=7 #den=7 Euler=2 K4=0 sep_tri=0 sq_diag=0 3-conn
+  ell=6: #f=26 #den=24 Euler=2 K4=0 sep_tri=0 sq_diag=0 3-conn
+  ell=7: #f=127 #den=107 Euler=2 K4=0 sep_tri=0 sq_diag=0 3-conn
+  ell=8: #f=1060 #den=729 Euler=2 K4=0 sep_tri=0 sq_diag=0 3-conn
+  ell=9: #f=10525 #den=5661 Euler=2 K4=0 sep_tri=0 sq_diag=0 planar
+=== [2] E(F^(ell)) == Q(F^(ell-1)) and raw_UV(L) == 24 E(F^(L-2)) ===
+  ell=2: E==Q exact, #terms=1, dt(0,1,2)=(0, 0, 1)
+  ell=3: E==Q exact, #terms=2, dt(0,1,2)=(0, 0, 2)
+  ell=4: E==Q exact, #terms=6, dt(0,1,2)=(0, 1, 5)
+  ell=5: E==Q exact, #terms=24, dt(0,1,2)=(0, 4, 20)
+  ell=6: E==Q exact, #terms=150, dt(0,1,2)=(1, 28, 121)
+  ell=7: E==Q exact, #terms=1149, dt(0,1,2)=(7, 238, 904)
+  ell=8: E==Q exact, #terms=10756, dt(0,1,2)=(84, 2368, 8304)
+  ell=9: E==Q exact, #terms=120712, dt(0,1,2)=(994, 27227, 92491)
+  L=2: raw_UV = 1 * V_{3,3,1} (dual |Aut|=2)
+  L=3: raw_UV == 24*E(F^(1)) exact, #terms=1
+  L=4: raw_UV == 24*E(F^(2)) exact, #terms=1
+  L=5: raw_UV == 24*E(F^(3)) exact, #terms=2
+  L=6: raw_UV == 24*E(F^(4)) exact, #terms=6 c*|Aut|={'-24': 1, '24': 5}
+  L=7: raw_UV == 24*E(F^(5)) exact, #terms=24 c*|Aut|={'-24': 7, '-48': 1, '24': 16}
+  L=8: raw_UV == 24*E(F^(6)) exact, #terms=150 c*|Aut|={'-24': 60, '-48': 4, '-72': 1, '24': 84, '48': 1}
+  L=9: raw_UV == 24*E(F^(7)) exact, #terms=1149
+=== [3] M(F^(1..8)), subset-weight bounds, and cross-loop ratios ===
+  ell=1 (L=4): #M=1 S1_V=6 S1_Vred=27 c*|Aut|={'1': 1}
+    cross-loop r=1..1 exact (alpha, beta match); pc=0
+  ell=2 (L=5): #M=1 S1_V=24 S1_Vred=576/5 c*|Aut|={'1': 1}
+    cross-loop r=1..2 exact (alpha, beta match); pc=0
+  ell=3 (L=6): #M=3 S1_V=90 S1_Vred=420 c*|Aut|={'-1': 1, '1': 2}
+    cross-loop r=1..3 exact (alpha, beta match); pc=0
+  ell=4 (L=7): #M=10 S1_V=288 S1_Vred=8640/7 c*|Aut|={'-1': 3, '-2': 1, '1': 6}
+    cross-loop r=1..4 exact (alpha, beta match); pc=0
+  ell=5 (L=8): #M=45 S1_V=714 S1_Vred=5103/2 c*|Aut|={'-1': 18, '-2': 1, '-3': 1, '1': 25}
+    cross-loop r=1..5 exact (alpha, beta match); pc=0
+  ell=6 (L=9): #M=309 S1_V=1008 S1_Vred=1408 c*|Aut|={'-1': 144, '-2': 5, '-3': 1, '-4': 1, '1': 154, '2': 4}
+    cross-loop r=1..6 exact (alpha, beta match); pc=0
+  ell=7 (L=10): #M=2574 S1_V=-1566 S1_Vred=-81972/5 c*|Aut|={'-1': 1258, '-2': 25, '-3': 5, '-4': 1, '-5': 1, '1': 1256, '2': 26, '3': 2}
+    cross-loop r=1..7 exact (alpha, beta match); pc=0
+  ell=8 (L=11): #M=27983 S1_V=-16560 S1_Vred=-970560/11 c*|Aut|={'-1': 12410, '-1/2': 1357, '-2': 196, '-3': 25, '-3/2': 26, '-4': 7, '-5': 3, '-6': 1, '1': 12275, '1/2': 1401, '2': 260, '3': 16, '3/2': 4, '4': 2}
+    cross-loop r=1..8 exact (alpha, beta match); pc(6,10)=172 (1 marked class, cancels to 0)
+=== [4] Low-loop benchmarks (1804.09311) and L=6 SUGRA scalar obstruction ===
+  SG5, YM5sub, SG4, SG3 -> all L' < L exact (incl. SG4->2 = 5/2 + 5/2, SG3->2 = 1 + 1)
+  V6(Bern) = 60 Vf + 30 Vg - 6 Vh -> L'=5,4,3,2,1 ratios (5, 30, 150, 750; box 480) exact
+  L=6 SUGRA (V=8, E=13, tri-free, delta>=2): 7 bridgeless graphs, 0 contain M8, 2 with delta>=3 (Q3+e |Aut|=12, C5(2,2,2,1,1) |Aut|=16)
+=== [5] Exact Q IBP checks, HBP basis exclusions, and basis-dependence ===
+  c(B_{L-1}) = +1 for L=6..12 and H_spk = ((L-6)/L) H_0 + H_sub for L=6..10 exact
+  Table 2 (10 terms of M(F^(4))) and Q(AP4)/E(AP4) (Thm 3b(1)) exact
+  HBP exact Q: H_tri3=(-13/27, 7/27); class1=(0,0,0); class2=[(0, 0, 38), (0, 0, 26), (0, 0, 47)]; class3=[(0, 0, 7), (0, 0, 6), (0, 0, 12)]
+  cert_v32 exact Q (7880 rows, 4 deg-1 factorized, V7''=20 terms); S76 = -Vh + 3 Vf - 2 Vg (nnz=66)
+=== [6] Baikov identities, Hepp-sector exponents, and arb H1/H2 bounds ===
+  Lemma 4 Gram/DJ, syzygy, H1/H2 Jacobians exact; Hepp exponents = {-6/7, -1/7, -1/14, 5/7, 9/7}
+  H1 (N=16): I1 <= [358.96739 +/- 3.38e-7], Ic >= [57.709108 +/- 1.81e-7], <c> >= [0.16076421 +/- 1.77e-9] > 4/25
+  H2 (N=16): I1 >= [386.81830 +/- 9.60e-7], Ic <= [57.065097 +/- 2.49e-7], <c> <= [0.14752430 +/- 4.73e-9] < 4/27
+ALL CHECKS PASSED

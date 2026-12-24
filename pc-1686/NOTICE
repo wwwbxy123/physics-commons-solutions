@@ -1,0 +1,61 @@
+Third-Party Data and Attribution Notice (PC-1686)
+=================================================
+
+This folder redistributes material derived from the following third-party
+work, licensed under the Creative Commons Attribution 4.0 International
+License (CC BY 4.0):
+
+  Title:     Four-point correlator of planar supersymmetric Yang-Mills theory
+             at twelve loops (ancillary header title: "The Four-Point
+             Correlator of Planar sYM at Twelve Loops")
+  Authors:   Jacob L. Bourjaily, Song He, Canxin Shi, and Yichao Tang
+  Published: Phys. Rev. D 112, 126029 (2025); Published by the American
+             Physical Society (2025); SCOAP3 record 103773
+  Sources:   https://arxiv.org/abs/2503.15593
+             https://doi.org/10.1103/kl4q-mpwp
+             (arXiv:2503.15593v1 ancillary bundle)
+  License:   Creative Commons Attribution 4.0 International (CC BY 4.0)
+             https://creativecommons.org/licenses/by/4.0/
+
+1. data/fgraphs_1_9.txt (CC BY 4.0)
+   Derived from anc/local_data/correlator_contributions_1.txt through
+   anc/local_data/correlator_contributions_9.txt in arXiv:2503.15593v1
+   (upstream SHA-256 digests are recorded in data/fgraphs_1_9.txt lines 9-17).
+   Modifications: each of the nine files was uncompressed from Mathematica
+   Compress format into plain-ASCII graph strings; each of the 6,534
+   denominator-graph lines (encoding 11,751 contributing f-graphs; 20 lines
+   retain a verbatim trailing space after '|' for an empty numerator field)
+   was prefixed with <ell><TAB>; the nine files (ell = 1..9) were
+   concatenated in order into a single file; and a 17-line provenance and
+   SHA-256 comment header was prepended. No graph strings or coefficients
+   were altered. (This NOTICE file is placed alongside data/fgraphs_1_9.txt
+   so that the file and its SHA-256 digest in check_output.txt line 2 remain
+   unchanged.)
+
+2. verify.py lines 69-84 (_CKEYS, _CVALS, CDEC) (CC BY 4.0)
+   The 70-entry coefficient decoding table is transcribed from
+   coefficientDecodingRule in anc/correlator_tools.m (line 91, SHA-256
+   844e187524a46c0d71661b101fae1752058c7d405f50c8d77c510b9cc623c353) in
+   arXiv:2503.15593v1.
+   Modifications: translated from Mathematica rule syntax into Python
+   list/dict literals and fractions.Fraction values; no key-value entries
+   were altered.
+
+The CC BY 4.0 material above is provided on an "as-is" basis without
+warranties, as stated in Section 5 of the CC BY 4.0 license. Nothing in this
+package implies endorsement by the original authors or publisher.
+
+Note on cross-check source (not redistributed):
+  4pt_loop_integrand_data.m from J. L. Bourjaily, P. Heslop, and V.-V. Tran,
+  Phys. Rev. Lett. 116, 191602 (2016), arXiv:1512.07912v1,
+  https://arxiv.org/abs/1512.07912 (arXiv non-exclusive distribution license
+  1.0), is NOT redistributed in this folder. It was used solely as an
+  independent cross-check for ell = 1..8; only its citation and SHA-256
+  digest appear in data/fgraphs_1_9.txt lines 5-8.
+
+Note on remaining files:
+  data/cert_hbp2.txt and data/cert_v32.txt and all other original files in
+  this folder were newly generated for this submission (text and data under
+  CC BY 4.0; original code under Apache License 2.0, per the OpenRSI Physics
+  Commons contributor terms, with the third-party items listed above
+  remaining under CC BY 4.0).
