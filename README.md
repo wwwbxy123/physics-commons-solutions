@@ -101,3 +101,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-11026/` — PC-11026 (partial classification, D=5 topologies and local biaxiality, and D=6 rigidity for rotating vacuum near-horizon geometries, partial result)
 - `pc-7361/` — PC-7361 (conditional partial result on critical FK loop universality for nonperiodic isoradial graphs, partial result)
 - `pc-90330/` — PC-90330 (unrestricted quantum collision finding with T^2 S = O(N log log N) = o(N log N), negative answer, full solution)
+- `pc-5378/` — PC-5378 (smoothness, resonance, and separable-base no-go theorems for STU AdS5 supersymmetric black rings, partial result)

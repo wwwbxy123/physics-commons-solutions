@@ -1,0 +1,19 @@
+PC-5378 exact symbolic verifier (Python 3.13.18, SymPy 1.14.0)
+=== Section 1: 5D Clifford algebra, KSE bilinears, GNC, and KL (32)-(33) ===
+[PASS] 1.1-1.2 Clifford algebra, CC symmetry, and all 5D bilinear identities
+[PASS] 1.3-1.5 GNC spinor (all f in R), r=0 KSE restriction, KL (32)-(33), gauge invariance
+=== Section 2: Theorem 1 (NHG classification without rotational symmetry) ===
+[PASS] 2.1 Kayani (4.2), (4.8)-(4.9), (5.4), and STU Lichnerowicz (coeff 1/8 in (4.16)/(4.18))
+[PASS] 2.2 (3.19), (5.7), K_1, K_4 (general eta_-), and d(sigma Vt.Z_K) = sigma ||eta_+||^2 P
+[PASS] 2.3 Global STU 1-forms, L_i, kappa_i, P=0 curvature/Maxwell, Nil, KL (104) Maxwell
+=== Section 3: Theorem 2 (helicity-Gronwall and consistency checks) ===
+[PASS] 3.1-3.2 3-form identities, A/B IBP, and flat-space/GR-BH/spindle controls
+=== Section 4: Theorem 3 (3D+1 Carleman identity, O(r^k) PDE, dipole map) ===
+[PASS] 4.1 Full 3D+1 Carleman Rellich identity, auxiliary identity, and weight constants
+[PASS] 4.2 O(r^k) PDE, Heron, dipole bijection, ray monotonicity, 3/16 bound, integer examples
+=== Section 5: Theorem 4 (separable toric Kahler base exclusion) ===
+[PASS] 5.1-5.2 Unified Q(p,q)=0, LNO N^2, k=1 Legendre (l=1 control), k=0 CT control
+=== Section 6: Proposition 5 (full 5D linearized resonant mode, g=1, d0=1) ===
+[PASS] 6.1 Full 5D gravitino (20) and dilatino (12) KSEs at O(1) and O(eps)
+[PASS] 6.2 Full 5D Maxwell (15), Einstein (15), scalar EOM, circularity, negative controls
+ALL 796 CHECKS PASSED
