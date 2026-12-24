@@ -151,3 +151,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90792/` — PC-90792 (full proof of Ohmic spin-boson susceptibility exponent alpha/(1-alpha) for every alpha in (0, 1))
 - `pc-90807/` — PC-90807 (full proof of Fisher magnetization exponent (3 - sqrt(5))/2 for the random transverse-field Ising chain)
 - [`pc-1040/`](pc-1040/) — `PC-1040`: Four-dimensional gravitational positivity beyond leading soft logarithms (`partial result`)
+- [`pc-10023/`](pc-10023/) — `PC-10023`: Light particle towers in axion monodromy inflation (`partial result`)
