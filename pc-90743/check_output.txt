@@ -1,0 +1,6 @@
+Finite exact-rational identity checks
+Projective transformations: 225
+Complex height updates: 500
+Three-step constructions: 120
+Telescoping paths: 81
+PASS. These checks do not certify the analytic proof.

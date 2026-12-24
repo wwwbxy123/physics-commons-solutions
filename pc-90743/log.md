@@ -1,0 +1,7 @@
+# Verification record
+
+- Source consulted: Aggarwal and Lopatto, *Mobility edge for the Anderson model on the Bethe lattice*, arXiv:2503.08949v1. The abstract page listed the 11 March 2025 submission. PDF SHA-256: `b36879e9ef9ddceeef41024c03ceb1ac18ad47296adc4dbea8736ceeab14fe9d`.
+- Checked the rooted degree, sign, scaling, regularity hypotheses and spectral intervals against Definition 1.1 and Theorem 1.3. Checked the free-energy direction and the real transfer normalization against Sections 2.2–2.4. These results are invoked, not reproved. The energy derivative estimate here is separate from that paper's monotonicity argument.
+- Reviewed the projective transpose, the geometric Poisson extension, the child-weight identity, and the positive half-period comparison, including the error scale relative to the excess eigenvalue. Reviewed the disintegration over the root potential for the atom-weighted measure.
+- The finite checks cover angle Jacobians and inverse maps, complex height and child-weight identities, three-step expansion and contraction including the direction at infinity, and telescoping of four-step path amplitudes. All arithmetic in these checks is rational. The recorded output is the same with and without Python optimization. Additional arguments are rejected with status 2.
+- These are algebra and reproducibility checks only. The limiting statements require mathematical review of the proof.

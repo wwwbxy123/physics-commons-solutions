@@ -173,3 +173,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90537/` — PC-90537 (Bernoulli–Anderson IDS: almost-Hölder modulus exp(-c T / (log T)^{d-1+eps}) from fixed-energy decay; unconditional at d = 2, p = 1/2, lambda = 1 near edges, partial result)
 - `pc-90745/` — PC-90745 (3D lattice Coulomb glass: Milestone 3 no hard gap, N_under(eps; W) >= exp(-C eps^{-3}) for all W >= 10^6 and small eps, partial result)
 - `pc-90793/` — PC-90793 (Thomson Voronoi defects: c N^{2/5}/(log^{5/2} N L_N) <= D(X) <= C N^{3/5} log^{3/2} N L_N via #4425, plus unconditional mesh and geometric-transform bounds, partial result)
+- `pc-90743/` — PC-90743 (Bethe lattice Anderson transition: full Task Yes + Beyond (a) exact limit 2 pi sqrt(lambda_ss / (-2 lambda_E)) + Beyond (b) IPR jump nu_2 >= c nu_1, using AL v1)
