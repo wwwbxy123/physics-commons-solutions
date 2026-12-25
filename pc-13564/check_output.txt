@@ -1,0 +1,28 @@
+PC-13564 exact verifier (Python 3.13.18, SymPy 1.14.0)
+[Section 1] BPZ form, N=2 & small N=4 SCA, Q_JO, and Q_JY
+  N=2 SCA Gram, mode actions, Q_JT orthogonality, Borcherds zero modes: OK
+  Small N=4 SCA Gram, S_2, non-abelian modes, and c=-9 null vector: OK
+  Q_JO (Jacobi-consistent su(2)), su(3) M^a, Q_JY hook, u(1)^r: OK
+[Section 2] Four-point crossing and free-field checks
+  WWWW, GGWW crossing and 3 free-field checks (P3=234, P4=192/5, P3=80, j0=36): OK
+[Section 3] Master equations, eq_P3, S_2, unitarity bounds, and N=3, 4
+  Master equations, eq_P3, S_2, dR_sug, LL, N=3, and N=4: OK
+[Section 4] BLLPRR Table 3 and exhaustive Cartan-Killing scan
+  hit F4 lam=(1, 0, 0, 0) dim=52 C2=18 k=-3 c=-26 dW_req=832/33
+  hit E6 lam=(0, 1, 0, 0, 0, 0) dim=78 C2=24 k=-4 c=-39 dW_req=312/5
+  hit E7 lam=(1, 0, 0, 0, 0, 0, 0) dim=133 C2=36 k=-6 c=-133/2 dW_req=931/6
+  hit E7 lam=(0, 0, 0, 0, 0, 0, 1) dim=56 C2=57/2 k=-17/2 c=-119 dW_req=56
+  hit E8 lam=(0, 0, 0, 0, 0, 0, 0, 1) dim=248 C2=60 k=-10 c=-124 dW_req=21824/59
+  hit B5 lam=(0, 0, 0, 0, 1) dim=32 C2=55/4 k=-53/12 c=-53 dW_req=523/85
+  hit B6 lam=(0, 0, 0, 0, 0, 1) dim=64 C2=39/2 k=-9/2 c=-54 dW_req=64
+  hit D4 lam=(0, 1, 0, 0) dim=28 C2=12 k=-2 c=-14 dW_req=0
+  hit D6 lam=(0, 0, 0, 0, 1, 0) dim=32 C2=33/2 k=-9/2 c=-54 dW_req=24448/701
+  hit D6 lam=(0, 0, 0, 0, 0, 1) dim=32 C2=33/2 k=-9/2 c=-54 dW_req=24448/701
+  Total dominant-weight hits: 10; positive-integer hits: 2 (E7 56, B6 64): OK
+[Section 5] All 12 VOAs: n=2, N_0 v, singular vectors, unitarity, 2T MLDE
+  2T MLDE N4: m=(-1/12, 1/64, -1/16), h1=-1/2, first 10=[1, 0, 3, -4, 9, -12, 22, -36, 60, -88], all 40 int: OK
+  2T MLDE B6: m=(-5/6, 15/16, -15/4), h1=-7/2, first 10=[1, 0, 78, 64, 3069, 4224, 81302, 142272, 1632918, 3262336], all 40 int: OK
+  2T MLDE E7: m=(-9/4, 357/64, -1309/72), h1=-15/2, first 10=[1, 0, 133, 56, 9044, 7448, 418817, 499984, 14838355, 22591912], all 40 int: OK
+[Section 6] E_8 KRW data, associated varieties, and Witten anomaly
+  E_8 KRW, h_0 <= 2h bounds, Slodowy leaves (17, 9, 5 odd), and anomalies: OK
+ALL CHECKS PASSED: 15036 exact checks.
