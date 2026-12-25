@@ -1,0 +1,8 @@
+[1] Lemma 3.1 strict convexity and torus-distance identities: OK
+[2] Prop. 2.2 phonon trace, OU-adjugate, 1-site Holstein, and Thm. A(a) constants: OK
+[3] Prop. 3.4 (FLLS), Thm. A(b)-(c) ODLRO, and Lemma 3.3(c) exponents: OK
+[4] Sec. 5 packing, Grassmann/Wick signs, 145 SW00 trees, RG/Rouche/Cor. E: OK
+[5] Exhaustive skeletons m0=1,2,3: 2-pt (total,RPA)=[(2, 2), (16, 8), (480, 48)], pp-2PI (total,RPA)=[(2, 2), (32, 8), (1536, 48)]: OK
+[6] Thm. C m=1 positivity, Thm. D identities, (2/pi)e^(gamma-3/2)=[0.252999683716471 +/- 4.87e-16], iso brackets: OK
+Total checks passed: 30892
+VERIFIED
