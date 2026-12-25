@@ -16,7 +16,7 @@ Sources used:
 - [6] Bastian Hilder, Giang To, and Erik Wahlén, "Global bifurcation of doubly periodic gravity-capillary waves on Beltrami flows," arXiv:2607.03282v2 (29 Jul 2026; unrefereed preprint, context only, not used as a premise) — https://arxiv.org/abs/2607.03282
 - [7] Jian Li and Shaojie Yang, "Hydroelastic waves near shear flows," arXiv:2609.21778v1 (18 Sep 2026; unrefereed preprint, context only, not used as a premise) — https://arxiv.org/abs/2609.21778
 Tools used: <PLACEHOLDER: AI agent/model name and version>; Python 3.13.18, SymPy 1.14.0, python-flint 0.9.0 (exact/interval verification in verify.py); Python stdlib urllib.request (literature-check HTTP fetches only); NumPy 2.5.5 and SciPy 1.18.1 (exploratory 3D spectral sanity check only, not used in the proof or verify.py); pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026), pdftotext 26.07.0, pdfinfo 26.07.0, curl 8.23.0, gh 2.46.0.
-AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in the materials>
+AI trajectory: trace/trajectory.jsonl
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | Profile link (optional) | GitHub handle (optional) | solver>
 Notes:
