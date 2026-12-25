@@ -1,5 +1,5 @@
 SECTION 2 PASSED (Multi-Kahler breathing-mode ceilings & Type I + dynamical volume).
-SECTION 3 PASSED (1-modulus F-theory fixed points, turning bound, & GKP 4-flux).
+SECTION 3 PASSED (1-modulus F-theory fixed points, turning bound, & non-inflationary flat-axion GKP 4-flux).
 SECTION 4 PASSED (C1 uplift fold/distances, IIA DGKT RR/NS, O1 bifurcation/Hessian, O2 collapse).
-SECTION 5 PASSED (KKLT unconditional no-go closure & LVS destabilization / warped window).
-ALL 26905 CERTIFIED CHECKS PASSED.
+SECTION 5 PASSED (KKLT x0>=20 p in {2,3} bounds & LVS destabilization / conditional EFT window).
+ALL 30854 CERTIFIED CHECKS PASSED.

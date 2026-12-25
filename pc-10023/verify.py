@@ -22,7 +22,7 @@ CHECKS = 0
 def require(cond: bool, msg: str) -> None:
     global CHECKS
     if type(cond) is not bool or not cond:
-        raise AssertionError(msg)
+        raise RuntimeError(msg)
     CHECKS += 1
 
 
@@ -289,16 +289,15 @@ def verify_section_2() -> None:
     # Metric: G_cs(s) (ds^2 + da^2) + (3/(2 tau^2)) (dtau^2 + dc_T^2), V = V0 * s^{-n} * tau^{-3}
     # Definitions: x_s = sqrt(G_cs/6) s', y_a = sqrt(G_cs/6) a', x_t = (1/2) (log tau)', y_T = (1/2) c_T'/tau
     # Friedmann: x_s^2 + y_a^2 + x_t^2 + y_T^2 + w = 1, eps = 3(1 - w)
-    # Flat-axion momentum conservation:
-    #   d/dN (a^3 H G_cs a') = 0  =>  d/dN log(H G_cs a') = -3  =>  d/dN log(sqrt(G_cs) y_a) = eps - 3 = -3 w
-    #   Wait: tilde_y := sqrt(G_cs) y_a = (G_cs / sqrt(6)) a', so d/dN log(tilde_y) = -3 w? Check!
-    #   H a' = dot(a); a^3 G_cs dot(a) = const => a^3 H G_cs a' = const => a^3 H sqrt(6 G_cs) y_a = const
-    #   Since d/dN log(a^3 H) = 3 - eps = 3 w, we get d/dN log(sqrt(G_cs) y_a) = -3 w! EXACT!
-    #   For c_T: a^3 (3/(2 tau^2)) dot(c_T) = const => a^3 H (3/tau) y_T = const
-    #   => d/dN log(y_T / tau) = -3 w  =>  d/dN log(y_T) = 2 x_t - 3 w!
-    #   And for w = V / (3 H^2) = V0 s^{-n} tau^{-3} / (3 H^2):
+    # Flat-axion momentum conservation (with a_FLRW denoting the scale factor):
+    #   d/dN (a_FLRW^3 H G_cs a') = 0, and tilde_y := sqrt(G_cs) y_a = (G_cs / sqrt(6)) a',
+    #   so a_FLRW^3 H sqrt(6) tilde_y = const; since d/dN log(a_FLRW^3 H) = 3 - eps = 3 w,
+    #   we obtain d/dN log|tilde_y| = -3 w.
+    #   For c_T: a_FLRW^3 (3/(2 tau^2)) dot(c_T) = const => a_FLRW^3 H (3/tau) y_T = const
+    #   => d/dN log(|y_T| / tau) = -3 w => d/dN log|y_T| = 2 x_t - 3 w.
+    #   For w = V / (3 H^2) = V0 s^{-n} tau^{-3} / (3 H^2):
     #   d/dN log(w) = -n s'/s - 3 (log tau)' + 2 eps = -n s'/s - 6 x_t + 6(1 - w)
-    #   => d/dN log(w s^n) = 6(1 - w - x_t)!!
+    #   => d/dN log(w s^n) = 6(1 - w - x_t).
     n_idx, w_v, xt_v, sp_over_s = sp.symbols("n w x_t sp_s", real=True)
     dlog_w = -n_idx * sp_over_s - sp.Integer(6) * xt_v + sp.Integer(6) * (sp.Integer(1) - w_v)
     dlog_wsn = sp.simplify(dlog_w + n_idx * sp_over_s)
@@ -317,26 +316,19 @@ def verify_section_2() -> None:
 def verify_section_3() -> None:
     # 3.1 Exact 1-modulus F-theory proper fixed-point identity in d >= 4
     d_sym, C_sym, lam_sym, wb, S_sym, kp = sp.symbols("d C lam wb S kp", positive=True)
-    # alpha = sqrt((d-1)(d-2)/C) -> Wait: in 2510.12879 convention:
-    # S = x^2 + y^2 = T_lam^2 / (1 + wb^2), where T_lam = lam * sqrt((d-2)/(4 (d-1) C))?
-    # Let's derive directly from d-dim FLRW EOM for ds^2 = (C/s^2)(ds^2 + da^2), V = s^{-lam} P0(a/s)!
-    # Canonical velocity variables: x = sqrt(C/((d-1)(d-2))) * s'/s, y = sqrt(C/((d-1)(d-2))) * a'/s
-    # Friedmann: x^2 + y^2 + w_V = 1 (w_V = V / ((d-1)(d-2) H^2 / 2)), eps = (d-1)(x^2 + y^2) = (d-1) S
-    # Define beta = sqrt((d-1)(d-2)/C). Then s'/s = beta x, a'/s = beta y, w = a/s -> w' = beta (y - w x)
-    # EOMs:
-    #   x' = beta y^2 - (1 - S) [ (d-1) x - (beta / 2) * (d-2)/(d-1) * (-s d_s log V)? ]
-    # Let's check exact coefficient from L = (1/2) (C/s^2) (sdot^2 + adot^2) - V:
-    #   d/dt (C sdot / s^2) + 3 H (C sdot / s^2) = -(C/s^3)(sdot^2 + adot^2) - V_s
-    #   (C/s^2) (sddot - (sdot^2/s) + (adot^2/s) + (d-1) H sdot) = -V_s
-    #   Wait: d_s L = -(C/s^3)(sdot^2 + adot^2) - V_s; d/dt(C sdot/s^2) = C sddot/s^2 - 2 C sdot^2/s^3
-    #   => C sddot/s^2 - C sdot^2/s^3 + C adot^2/s^3 + (d-1) H C sdot/s^2 = -V_s
+    # Direct derivation from d-dim flat FLRW EOM for ds^2 = (C/s^2)(ds^2 + da^2), V = s^{-lam} P0(a/s):
+    # Canonical velocity variables: x = sqrt(C/((d-1)(d-2))) * s'/s, y = sqrt(C/((d-1)(d-2))) * a'/s.
+    # Friedmann: x^2 + y^2 + w_V = 1 (w_V = 2 V / ((d-1)(d-2) H^2)), eps = (d-1)(x^2 + y^2) = (d-1) S.
+    # Define beta = sqrt((d-1)(d-2)/C). Then s'/s = beta x, a'/s = beta y, w = a/s -> w' = beta (y - w x).
+    # From L = (1/2) (C/s^2) (sdot^2 + adot^2) - V:
+    #   d/dt(C sdot/s^2) = C sddot/s^2 - 2 C sdot^2/s^3, d_s L = -(C/s^3)(sdot^2 + adot^2) - V_s
+    #   => C sddot/s^2 - C sdot^2/s^3 + C adot^2/s^3 + (d-1) H C sdot/s^2 = -V_s.
     #   Multiply by s / (C H^2): (s'/s)' + (d-1 - eps)(s'/s) + (a'/s)^2 = -s V_s / (C H^2)
-    #   Since H^2 = 2 V / ((d-1)(d-2)(1 - S)), -s V_s / (C H^2) = ((d-1)(d-2)/(2 C)) (1 - S) (-s d_s log V)
-    #   = (beta^2 / 2) (1 - S) (lam + w P0'/P0)!
-    #   Divide by beta: x' = -beta y^2 - (1 - S) [ (d-1) x - (beta/2)(lam + kp) ]  (where kp = w P0'/P0)
-    #   Similarly for a: d/dt(C adot/s^2) + (d-1) H C adot/s^2 = -V_a
-    #   => (a'/s)' + (d-1 - eps)(a'/s) - (s'/s)(a'/s) = -s V_a / (C H^2) = -(beta^2 / 2)(1 - S) (P0'/P0)
-    #   Divide by beta: y' = +beta x y - (1 - S) [ (d-1) y + (beta/2)(kp / w) ]!
+    #   = (beta^2 / 2) (1 - S) (lam + kp), where kp = w P0'/P0.
+    #   Divide by beta: x' = -beta y^2 - (1 - S) [ (d-1) x - (beta/2)(lam + kp) ].
+    #   For a: d/dt(C adot/s^2) + (d-1) H C adot/s^2 = -V_a
+    #   => (a'/s)' + (d-1 - eps)(a'/s) - (s'/s)(a'/s) = -(beta^2 / 2)(1 - S) (P0'/P0).
+    #   Divide by beta: y' = +beta x y - (1 - S) [ (d-1) y + (beta/2)(kp / w) ].
     beta = sp.sqrt((d_sym - sp.Integer(1)) * (d_sym - sp.Integer(2)) / C_sym)
     # At proper fixed point (w' = 0 => y = wb * x, x' = 0, y' = 0, S = x^2 (1 + wb^2)):
     x_fp = sp.Symbol("x_fp", positive=True)
@@ -472,7 +464,7 @@ def verify_section_3() -> None:
     kg2 = sp.simplify((C_sym / s_h**2) * (DTT_s**2 + DTT_a**2))
     sym_zero(kg2 - wb**2 / (C_sym * (sp.Integer(1) + wb**2)), "hyperbolic ray geodesic curvature")
 
-    # 3.4 Self-contained Type IIB 4-flux GKP (S, U)-stabilized model + global Lyapunov + 10D IIB towers
+    # 3.4 Non-inflationary, flat-c_T Type IIB 4-flux GKP (S, U)-stabilized scaling example (eps_* = 9/5)
     s, u, tau, r_sym = sp.symbols("s u tau r", positive=True)
     a1, a2, cT = sp.symbols("a1 a2 cT", real=True)
     Sc, Sb, Uc, Ub, Tc, Tb = sp.symbols("Sc Sb Uc Ub Tc Tb")
@@ -620,12 +612,12 @@ def verify_section_3() -> None:
     ]:
         lam2_dyn = Fraction(2, 5) * p_f * p_f
         require(lam2_dyn < Fraction(1, 2), f"GKP {name} lam_dyn^2 = {lam2_dyn} < 1/2")
-    # Generalized energy-distance rate (2407.03715): Delta_V = int sqrt(2 eps + ...) -> dDelta_V/dN = sqrt(6) (at fixed w, sqrt(6(1-w) + 6w) = sqrt(6))
-    # Wait: Delta_V^2 = int (|dot phi|^2 + 2 V) dt^2? In 2407.03715, dDelta_V = sqrt(2 eps + 6 w) dN = sqrt(6) dN!
-    # While -d(log m_KK)/dN = d(log tau)/dN = 2 x_* = 6/5 => lam_V = (6/5) / sqrt(6) = sqrt(6)/5 => lam_V^2 = 6/25 < 1/2!
+    # Generalized energy-distance rate (2407.03715 Eqs. (1.2), (2.8)): dDelta_V = sqrt(2 T + 2 V) dt = sqrt(2 eps + 6 w) dN = sqrt(6) dN.
+    # Along the non-inflationary flat-c_T attractor (eps_* = 9/5 > 1), -d(log m_KK)/dN = 2 x_* = 6/5 => lam_V = sqrt(6)/5.
     require(Fraction(6, 25) < Fraction(1, 2), "GKP energy-distance rate lam_V^2 = 6/25 < 1/2")
+    require(Fraction(9, 5) > Fraction(1), "GKP attractor is decelerating (eps_* = 9/5 > 1)")
 
-    print("SECTION 3 PASSED (1-modulus F-theory fixed points, turning bound, & GKP 4-flux).")
+    print("SECTION 3 PASSED (1-modulus F-theory fixed points, turning bound, & non-inflationary flat-axion GKP 4-flux).")
 
 
 # ======================================================================
@@ -663,7 +655,7 @@ def verify_section_4() -> None:
     H_c1_D = sp.simplify(H_c1_val.subs(th, sp.sqrt((D_s**2 - sp.Integer(16)) / sp.Integer(10))))
     Hss_D = sp.factor(H_c1_D[0, 0])
     detH_D = sp.factor(H_c1_D.det())
-    # Verify Hss_D = 1000 / (27 * D_s * (D_s + 4)^3) > 0 and detH_D = 4000000 / (2187 * (D_s + 4)^7) ... check exact!
+    # Verify Hss_D = 4000 / (27 * D_s * (D_s + 4)^3) > 0 and detH_D > 0 for all D_s >= 4.
     sym_zero(Hss_D - sp.Integer(4000) / (sp.Integer(27) * D_s * (D_s + sp.Integer(4))**3), "C1 H_ss(D) > 0")
     # Verify detH_D numerator has strictly positive coefficients in (D_s - 4) >= 0!
     detH_num, detH_den = sp.fraction(sp.together(detH_D))
@@ -734,7 +726,10 @@ def verify_section_4() -> None:
                 require(bool(ft_iv.is_finite()), f"C1 uplift ({a_u},{b_u}) ft finite")
                 require(bool(ft_iv > arb(0) or ft_iv < arb(0)), f"C1 uplift ({a_u},{b_u}) positive s branch has ft != 0")
 
-    # C1 eps/s uplift: exact Minkowski min, exact closed-form (s(tau), th^2(tau)), quintic fold, certified Arb distances
+    # C1 eps/s uplift: unique positive Minkowski min, exact closed-form (s(tau), th^2(tau)), quintic fold, certified Arb distances
+    sV_c1 = sp.simplify(s * Vc1_0)
+    c1_mink_sols = sp.solve([sp.diff(sV_c1, s), sp.diff(sV_c1, tau)], [s, tau])
+    require(c1_mink_sols == [(sp.Rational(7, 2), sp.Rational(3, 2))], "C1 eps/s unique positive Minkowski critical point")
     V_up_c1 = sp.simplify(V_c1.subs({f0: 1, h: 1, q: 1}) + sp.Rational(2, 9) / s)
     sym_zero(V_up_c1.subs({s: sp.Rational(7, 2), tau: sp.Rational(3, 2), th: 0}), "C1 uplift V=0 at Mink min")
     sym_zero(sp.diff(V_up_c1, s).subs({s: sp.Rational(7, 2), tau: sp.Rational(3, 2), th: 0}), "C1 uplift dV/ds=0")
@@ -833,7 +828,7 @@ def verify_section_4() -> None:
     arb_gt(val_int, arb_q(110, 100), "C1 Delta_valley > 1.10")
     arb_lt(val_int, arb_q(114, 100), "C1 Delta_valley < 1.14")
 
-    # 4.2 Type IIA DGKT RR vs NS full-valley dichotomy (1602.06517 Sec 2.1.1 & 2.2)
+    # 4.2 Type IIA DGKT RR vs NS large-field scaling loci and stability (1602.06517 Secs. 2.1.1 & 2.2)
     u_i, t_i, sig_r, nu_r, v_r = sp.symbols("u_i t_i sig_r nu_r v_r", real=True)
     u_p, t_p = sp.symbols("u_p t_p", positive=True)
     Uc, Ub = sp.symbols("Uc Ub")
@@ -891,7 +886,7 @@ def verify_section_4() -> None:
     t3_sym = sp.Symbol("t3_sym", positive=True)
     M_rr_q13 = M_can_rr.applyfunc(
         lambda e: sp.radsimp(sp.simplify(
-            sp.simplify(sp.expand(e).subs({t_p**6: t3_sym**2, t_p**3: t3_sym, u_p: sp.Integer(3) * s}))
+            sp.simplify(sp.expand(e).subs({t_p**6: t3_sym**2, t_p**3: t3_sym, u_p: sp.Integer(3) * s}, simultaneous=True))
             .subs(t3_sym, sp.Integer(3) * (sp.Integer(3) + sq13) * s)
             .subs(s**2, (sq13 - sp.Integer(1)) / sp.Integer(18))
         ))
@@ -991,6 +986,10 @@ def verify_section_4() -> None:
     for k_ns in (1, 2, 3, 4):
         sub_ns = [[M_ns4[i][j] for j in range(k_ns)] for i in range(k_ns)]
         arb_gt(det_arb_small(sub_ns), arb(0), f"IIA NS 4x4 Hessian minor {k_ns} > 0")
+    # Confirm un-uplifted IIA NS Branch 1 valley has V < 0 (AdS_4, not inflationary)
+    V_ns4_n, V_ns4_d = sp.fraction(sp.together(V_ns4))
+    V_ns_val = eval_p4_iia(V_ns4_n, al_ns_ball, arb(3) * al_ns_ball, be_ns_ball, arb_q(1, 6)) / eval_p4_iia(V_ns4_d, al_ns_ball, arb(3) * al_ns_ball, be_ns_ball, arb_q(1, 6))
+    arb_lt(V_ns_val, arb(0), "IIA NS Branch 1 valley has V < 0 (AdS_4)")
 
     # 4.3 Open-string D7 Model O1: exact phi=0, rational valley, saddle-node r_crit, Hessian, max lam_KK,l
     f2, mu, phi_r = sp.symbols("f2 mu phi_r", real=True)
@@ -999,8 +998,8 @@ def verify_section_4() -> None:
     K_o1 = -sp.Integer(3) * sp.log(Tc + Tb) - sp.Integer(2) * sp.log(Uc + Ub) - sp.log((Sc + Sb) * (Uc + Ub) - (Pc + Pb)**2 / sp.Integer(2))
     W_o1 = f0 + sp.Integer(3) * f2_p * Uc**2 - h * Sc * Uc - q * Tc * Uc - mu_p * Pc**2
     Wb_o1 = f0 + sp.Integer(3) * f2_p * Ub**2 - h * Sb * Ub - q * Tb * Ub - mu_p * Pb**2
-    # Evaluate V_O1 and dV_O1/dphi at phi=0 by keeping phi_r to O(phi_r) via direct differentiation of K^{-1}, DW!
-    # At Pc = phi_r + I*th, Pb = phi_r - I*th, K depends on phi_r ONLY through phi_r^2 -> dK/dphi_r|_{0} = 0, d(K^{-1})/dphi_r|_{0} = 0!
+    # Evaluate V_O1 and dV_O1/dphi at phi=0 by keeping phi_r to O(phi_r) via exact differentiation of K^{-1} and DW.
+    # At Pc = phi_r + I*th, Pb = phi_r - I*th, dK/dphi_r|_{0} = 0, while off-diagonal d(K^{-1})/dphi_r|_{0} != 0 is retained below.
     subs_o1_0 = {Sc: s, Sb: s, Tc: tau, Tb: tau, Uc: u_p, Ub: u_p, Pc: sp.I * th, Pb: -sp.I * th}
     Kmat_o1_0 = sp.Matrix([[sp.diff(K_o1, fi, fbj).subs(subs_o1_0) for fbj in (Sb, Tb, Ub, Pb)] for fi in (Sc, Tc, Uc, Pc)])
     Kinv_o1_0 = Kmat_o1_0.inv()
@@ -1184,9 +1183,13 @@ def verify_section_4() -> None:
         .subs({f0: 0, mu_p: r_o1 * h, u_p: u_sub, tau: (f2_p / q) * u_sub * Y, s: (f2_p / h) * u_sub * Z})
         .subs({h: 1, q: 1, f2_p: 1, th: 1})
     )
-    Z16_a, A16_a, r16_a, _ = o1_eval_arb(arb(16))
-    X16_a = A16_a.sqrt()
-    Vpp_16_expr = sp.simplify(Vpp_o1_dim.subs({Y: 16, Z: Z_Y.subs(Y, 16), X: sp.sqrt(sp.sqrt(A2_Y.subs(Y, 16))), r_o1: sp.sqrt(r2_Y.subs(Y, 16))}))
+    # Also confirm O1 cubic denominator > 0 for all Y > 0 (so Y in (15, 18) is the full positive-r domain) and V_r < 0 (AdS_4) on (15, 18)
+    require(sp.Poly(den3_sym, Y).count_roots(0, sp.oo) == 0, "O1 cubic denom > 0 for all Y > 0")
+    Vr_num_Y = sp.cancel(A2_Y * (-sp.Integer(2) * Y**2 - sp.Integer(8) * Y * Z_Y + sp.Integer(12) * Y + sp.Integer(2) * Z_Y**2 + sp.Integer(12) * Z_Y + sp.Integer(18)) + sp.Integer(24) * raz_rat + sp.Integer(6))
+    vr_n, vr_d = sp.fraction(Vr_num_Y)
+    require(sp.Poly(sp.expand(vr_n), Y).count_roots(15, 18) == 0 and sp.Poly(sp.expand(vr_d), Y).count_roots(15, 18) == 0, "O1 V_r has no zeros/poles on [15, 18]")
+    require(bool(Vr_num_Y.subs(Y, 16) < 0), "O1 un-uplifted valley has V_r < 0 (AdS_4) on (15, 18)")
+    Vpp_16_expr = sp.simplify(Vpp_o1_dim.subs({Y: 16, Z: Z_Y.subs(Y, 16), X: sp.sqrt(sp.sqrt(A2_Y.subs(Y, 16))), r_o1: sp.sqrt(r2_Y.subs(Y, 16))}, simultaneous=True))
     require(bool(Vpp_16_expr > sp.Rational(27, 10)), "O1 d^2V/dphi^2|_{phi=0}(Y=16) > 2.7 > 0")
 
     # Also certify Hessian Sylvester minors in Arb at representative points
@@ -1241,7 +1244,7 @@ def verify_section_4() -> None:
 
 
 # ======================================================================
-# SECTION 5: KKLT unconditional closure & LVS obstruction vs warped EFT window
+# SECTION 5: KKLT (x0 >= 20, p in {2, 3}) bounds & LVS destabilization / conditional EFT window
 # ======================================================================
 def verify_section_5() -> None:
     tau, c, phi, th = sp.symbols("tau c phi th", real=True)
@@ -1285,11 +1288,17 @@ def verify_section_5() -> None:
                  f"KKLT sgn={sgn_mu} M_Theta^2")
         sym_zero(M2_phi - (sp.Integer(3) * mu + sp.Integer(sgn_mu) * A * a * tau0 * sp.exp(-a * tau0)) * (sp.Integer(3) * mu - sp.Integer(2) * sp.Integer(sgn_mu) * A * a * tau0 * sp.exp(-a * tau0)) / (sp.Integer(18) * tau0**3),
                  f"KKLT sgn={sgn_mu} M_phi^2")
+        eta_chk = sp.Symbol("eta_chk", positive=True)
+        x0_chk = a * tau0
+        mu_chk = eta_chk * A * x0_chk * sp.exp(-x0_chk)
+        sym_zero(M2_Th.subs(mu, mu_chk) - A**2 * x0_chk**2 * sp.exp(-sp.Integer(2) * x0_chk) * eta_chk * (eta_chk - sp.Integer(sgn_mu)) / (sp.Integer(2) * tau0**3),
+                 f"KKLT sgn={sgn_mu} M_Theta^2 in eta")
+        sym_zero(M2_phi.subs(mu, mu_chk) - A**2 * x0_chk**2 * sp.exp(-sp.Integer(2) * x0_chk) * (sp.Integer(3) * eta_chk + sp.Integer(sgn_mu)) * (sp.Integer(3) * eta_chk - sp.Integer(2) * sp.Integer(sgn_mu)) / (sp.Integer(18) * tau0**3),
+                 f"KKLT sgn={sgn_mu} M_phi^2 in eta")
 
-    # Exact KKLT envelope-theorem hilltop formula for sgn_mu = +1 (inward branch), INCLUDING uplift term D / tau^p!
+    # Exact KKLT envelope-theorem hilltop formula for sgn_mu = +1 (inward branch), including uplift term D / tau^p
     y_s, yh_s, x0_s, eta_s, Th_s, z_s, du_s, p_k = sp.symbols("y yh x0 eta Th z du_s p_k", real=True)
     v_y = (x0_s / (x0_s + y_s)**2) * ((x0_s + y_s + sp.Integer(3)) * sp.exp(-sp.Integer(2) * y_s) - (sp.Integer(2) * x0_s + sp.Integer(3)) * sp.exp(-y_s))
-    u_y_full = v_y + du_s * (x0_s / (x0_s + y_s))**p_k
     # Large-x0 exact quadratic minimization in z = exp(-y)
     V_asym_z = (z_s - sp.Integer(1))**2 + sp.Rational(3, 2) * Th_s**2 * eta_s * (eta_s - z_s)
     z_opt = sp.solve(sp.diff(V_asym_z, z_s), z_s)[0]
@@ -1366,12 +1375,65 @@ def verify_section_5() -> None:
         - sp.Integer(2) * (sp.Integer(2) * x0_p**2 + sp.Integer(4) * x0_p * y_s + sp.Integer(6) * x0_p + sp.Integer(2) * y_s**2 + sp.Integer(6) * y_s + sp.Integer(3)),
         "KKLT P_phi(1/3 - 3/(5x0)) ep^2 exact",
     )
+    # Certify uniqueness of F_3(y) = 0 on x > 1 (d/dx [x - log r(x)] = (r - r')/r > 0) and v(y) > 0 for x in (0, 1], x0 >= 20
+    t_f3 = sp.Symbol("t_f3", positive=True)
+    r_f3 = (sp.Integer(2) * x0_p**2 + sp.Integer(4) * x0_p - sp.Integer(3)) / (x0_p - sp.Integer(1))
+    rf3_num = sp.Poly(sp.expand(sp.fraction(sp.together(r_f3 - sp.diff(r_f3, x0_p)))[0].subs(x0_p, sp.Integer(1) + t_f3)), t_f3)
+    require(all(int(cf) > 0 for cf in rf3_num.coeffs()), "KKLT p=3 F3 unique root on x > 1")
+    arb_lt(arb(-19).exp(), arb_q(3, 43), "KKLT v(y) > 0 for x <= 1, x0 >= 20")
+    # Certify P_phi(0) < 0 and P_phi(1/3 - 3/(5 x0)) < 0 for ALL x0 >= 20 and y in [0, 3/(2 x0)]
+    # via strict convexity in em = e^{-y} (coeff of em^2 > 0) and Arb box covers in (c = x0*y, u = 1/x0) in [0, 3/2] x [0, 1/20].
+    c_box, u_box = sp.symbols("c_box u_box", real=True)
+    P_phi_em2 = sp.Poly(sp.expand(P_phi_expr), em_s).nth(2)
+    sym_zero(P_phi_em2 - sp.Integer(2) * (sp.Integer(2) * (x0_p + y_s)**2 + sp.Integer(6) * (x0_p + y_s) + sp.Integer(3)), "KKLT P_phi convex in e^{-y}")
+    P_phi_eta2 = sp.Poly(sp.expand(P_phi_expr), eta_s).nth(2)
+    sym_zero(P_phi_eta2 - sp.Integer(6) * x0_p**2, "KKLT P_phi convex in eta")
+    for lbl_p, expr_p, nc_b, nu_b in (
+        ("P_phi(0)/x0^2 at em=1", P_phi_expr.subs({eta_s: 0, em_s: 1}) / x0_p**2, 1, 1),
+        ("P_phi(0)/x0^2 at em=1-y", P_phi_expr.subs({eta_s: 0, em_s: sp.Integer(1) - y_s}) / x0_p**2, 1, 1),
+        ("P_phi(lb)/x0 at em=1-y", P_phi_expr.subs({eta_s: sp.Rational(1, 3) - sp.Rational(3, 5) / x0_p, em_s: sp.Integer(1) - y_s}) / x0_p, 10, 5),
+        ("P_phi(lb)/x0 at em=1-y+y^2/2", P_phi_expr.subs({eta_s: sp.Rational(1, 3) - sp.Rational(3, 5) / x0_p, em_s: sp.Integer(1) - y_s + y_s**2 / sp.Integer(2)}) / x0_p, 10, 5),
+    ):
+        poly_p = sp.Poly(sp.expand(expr_p.subs(y_s, c_box / x0_p).subs(x0_p, sp.Integer(1) / u_box)), c_box, u_box)
+        for kc in range(nc_b):
+            c_iv = arb_ball_from_endpoints(arb_q(3 * kc, 2 * nc_b), arb_q(3 * (kc + 1), 2 * nc_b), f"{lbl_p} c")
+            for ku in range(nu_b):
+                u_iv = arb_ball_from_endpoints(arb_q(ku, 20 * nu_b), arb_q(ku + 1, 20 * nu_b), f"{lbl_p} u")
+                acc_p = arb(0)
+                for (dc_i, du_i), cf_i in poly_p.terms():
+                    cf_r = sp.Rational(cf_i)
+                    acc_p += arb_q(int(cf_r.p), int(cf_r.q)) * (c_iv**dc_i) * (u_iv**du_i)
+                arb_lt(acc_p, arb(0), f"KKLT {lbl_p} < 0 ({kc},{ku})")
+
+    # Exact rational & Arb checks of elementary inequalities used for all x0 >= 20, p in {2, 3}:
+    arb_lt(arb(4) * arb(20).log(), arb(20), "KKLT 4 log(20) < 20")
+    arb_gt(arb(20) - arb(20).log(), arb(17), "KKLT 20 - log(20) > 17")
+    arb_gt(arb(1) - arb(20).log() / arb(20), arb_q(17, 20), "KKLT 1 - log(20)/20 > 0.85")
+    require(Fraction(43, 40) ** 3 < Fraction(5, 4), "KKLT d_u < (1 + 3/40)^3 < 5/4")
+    # (1 + 2/x0) e^{-3/(2 x0)} > 1 for x0 >= 20 since e^t < 1/(1-t) and (2 x0 - 3)(x0 + 2) - 2 x0^2 = x0 - 6 > 0
+    sym_zero((sp.Integer(2) * x0_p - sp.Integer(3)) * (x0_p + sp.Integer(2)) - sp.Integer(2) * x0_p**2 - (x0_p - sp.Integer(6)),
+             "KKLT eta_trans > x0/3 for x0 >= 20")
+    # Quantized-mu asymptotic prefactor bounds
+    q_max_all = arb(6).sqrt() / (arb(4) * arb_q(3, 2).exp())
+    arb_gt(q_max_all, arb_q(1366, 10000), "KKLT sqrt(6)/(4 e^{3/2}) lower")
+    arb_lt(q_max_all, arb_q(1367, 10000), "KKLT sqrt(6)/(4 e^{3/2}) upper")
+    arb_lt((arb(20) ** arb_q(3, 2)) * (-arb(20)).exp() / arb(3), arb_q(62, 1000000000), "KKLT 20^{3/2} e^{-20}/3 < 6.2e-8")
     # Exact rational verification of discriminant inequality b_q^2 < 4 a_q c_q for sgn_mu = -1 (Theta_destab < 2 for all x0 >= 20):
     # eta > 1/3 - 3/(5*20) = 91/300 > 3/10, |b_q| < 33/5 => b_q^2 < 1089/25, while 4 a_q c_q > 162 * 400 / (25 * 21) = 2592/21
     require(Fraction(1, 3) - Fraction(3, 100) > Fraction(3, 10), "KKLT eta_min,- > 3/10 for x0 >= 20")
     require(Fraction(33, 5) ** 2 < Fraction(162 * 400, 25 * 21), "KKLT sgn=-1 exact discriminant 4 a_q c_q > b_q^2")
-    # Exact inward hilltop bound for sgn_mu = +1, all x0 >= 20, p in {2, 3}: x_h > 17 => Th_hill^2 < 1406/816 + (5/38) e^{3/20} < 2
-    arb_lt(arb_q(1406, 816) + arb_q(5, 38) * arb_q(3, 20).exp(), arb(2), "KKLT sgn=+1 inward global bound Th_hill^2 < 2")
+    # Exact inward hilltop bound for sgn_mu = +1, all x0 >= 20, p in {2, 3}: x_h > 17 => Th_hill^2 < 1406/816 + (5/38) e^{3/20} < 1.88 < 2
+    arb_lt(arb_q(1406, 816) + arb_q(5, 38) * arb_q(3, 20).exp(), arb_q(188, 100), "KKLT sgn=+1 inward global bound Th_hill^2 < 1.88 < 2")
+    # Exact inward full-interval Cauchy MVT bound: Theta^2(y) = -u'(y)/g'(y) < 4 for ALL y in [y_h, y_m), all x0 >= 20, p in {2, 3}
+    xx_i = sp.Symbol("xx_i", positive=True)
+    g2_in = (sp.Integer(4) * xx_i**2 + sp.Integer(10) * xx_i + sp.Integer(5)) / (xx_i**2 - sp.Integer(2))
+    g3_in = (xx_i + sp.Integer(1)) * (sp.Integer(2) * xx_i**2 + sp.Integer(2) * xx_i - sp.Integer(3)) / (xx_i * (xx_i**2 - sp.Integer(2)))
+    d17 = sp.Symbol("d17", nonnegative=True)
+    for lbl_g, g_expr in (("g2", g2_in), ("g3", g3_in)):
+        dg_n = sp.Poly(sp.expand((-sp.fraction(sp.together(sp.diff(g_expr, xx_i)))[0]).subs(xx_i, sp.Integer(17) + d17)), d17)
+        require(all(int(cf) > 0 for cf in dg_n.coeffs()), f"KKLT inward MVT {lbl_g} strictly decreasing on [17, oo)")
+    require(Fraction(2, 3) * Fraction(803, 680) * Fraction(1331, 287) < Fraction(4), "KKLT inward MVT p=2 Th^2(y) < 4 on [y_h, y_m)")
+    require(Fraction(4, 3) * Fraction(803, 680) * Fraction(1566, 697) < Fraction(4), "KKLT inward MVT p=3 Th^2(y) < 4 on [y_h, y_m)")
 
     # 3) Exact Cauchy MVT algebraic certificates for sgn_mu = +1 outward branch (eta >= eta_trans, all x0 >= 20, p in {2, 3})
     xi_k = sp.Symbol("xi_k", positive=True)
@@ -1427,7 +1489,7 @@ def verify_section_5() -> None:
             arb_gt(c_l2 / x0_a, arb_q(15, 100), f"KKLT c(log2)/x0 > 0.15 p={p_int} x0={x0_int}")
             arb_lt(c_l2 / x0_a, arb_q(18, 100), f"KKLT c(log2)/x0 < 0.18 p={p_int} x0={x0_int}")
 
-            # (b) sgn_mu = +1: uplifted eta_min_+ and eta_trans, inward hilltop across 5 eta samples + outward at eta_trans
+            # (b) sgn_mu = +1: uplifted eta_min_+ and eta_trans, inward hilltop at 2 sampled eta values (frac = 1/2, 99/100)
             xm_b = x0_a + ym_b
             em_b = (-ym_b).exp()
             eta_min_p = (xm_b / x0_a) * em_b
@@ -1461,13 +1523,13 @@ def verify_section_5() -> None:
                 return arb_q(3, 2) * (-arb(3) * eta_min_m**2 * (x0_a**3) / (t**4) - eta_min_m * (x0_a**2) * (t + arb(2)) * (-yv).exp() / (t**3))
 
             for k in range(40):
-                ak = ym_b.upper() + arb(k) * (arb(4) - ym_b.upper()) / arb(40)
-                bk = ym_b.upper() + arb(k + 1) * (arb(4) - ym_b.upper()) / arb(40)
+                ak = ym_b.lower() + arb(k) * (arb(4) - ym_b.lower()) / arb(40)
+                bk = ym_b.lower() + arb(k + 1) * (arb(4) - ym_b.lower()) / arb(40)
                 iv = arb_ball_from_endpoints(ak, bk, f"KKLT sgn=-1 panel {k}")
                 ratio_iv = -up_a(iv) / gp_m(iv)
                 arb_lt(ratio_iv, arb(4), f"KKLT sgn=-1 Th^2 < 4 (Th < 2) p={p_int} x0={x0_int}")
 
-    # 5.2 Exact 2-field LVS derivation & universal saddle-node destabilization constants
+    # 5.2 Leading O(Vol^{-3}) 2-field LVS derivation & asymptotic large-X0 saddle-node destabilization constants
     v_l, u_s, xi_s, y_np = sp.symbols("v_l u_s xi_s y_np", positive=True)
     y_np_r = sp.Symbol("y_np_r", real=True)
     K_lvs = -sp.Integer(2) * sp.log(v_l**3 - u_s**3 + xi_s / sp.Integer(2))
@@ -1496,7 +1558,7 @@ def verify_section_5() -> None:
     sym_zero(y_opt_lvs + sp.Rational(3, 4) * W0 * u_s / a, "LVS y_opt")
     sym_zero(sp.simplify(V3_lvs.subs(y_np_r, y_opt_lvs)) - sp.Rational(3, 4) * W0**2 * (xi_s - sp.Integer(2) * u_s**3), "LVS V3(y_opt)")
 
-    # Universal large-X0 LVS potential f_LVS(e^ell) = -(1 + 3 ell) e^{-3 ell} for arbitrary alpha in (0, 3)
+    # Asymptotic large-X0 LVS potential f_LVS(e^ell) = -(1 + 3 ell) e^{-3 ell} for arbitrary alpha in (0, 3)
     ell_s, al_s = sp.symbols("ell_s al_s", real=True)
     f_lvs = -(sp.Integer(1) + sp.Integer(3) * ell_s) * sp.exp(-sp.Integer(3) * ell_s)
     ell_m = al_s / (sp.Integer(3) * (sp.Integer(3) - al_s))
@@ -1514,6 +1576,9 @@ def verify_section_5() -> None:
     cf_sym = sp.simplify(c_ell_sym.subs(ell_s, ell_f))
     sym_zero(cf_sym - (sp.Integer(9) / (al_s * (sp.Integer(3) - al_s) * sp.E) - sp.Integer(3) / (sp.Integer(3) - al_s) * sp.exp(-al_s / sp.Integer(3))),
              "LVS q=alpha exact c_fold")
+    Vf_sym = (f_lvs + (du_sym + cf_sym) * sp.exp(-al_s * ell_s)).subs(ell_s, ell_f)
+    sym_zero(Vf_sym - ((sp.Integer(3) - al_s) / al_s) * sp.exp(-sp.Integer(3) / (sp.Integer(3) - al_s)), "LVS q=alpha exact V_fold/|V_AdS|")
+    sym_zero((Vf_sym / sp.Integer(3)) / M2_Vol_sym - sp.Integer(2) / (sp.Integer(27) * sp.E * al_s), "LVS q=alpha exact H_fold^2/M_Vol^2 = 2/(27 e alpha)")
 
     # Certified Arb evaluations for (alpha, q) in {(4/3, 4/3), (4/3, 2), (2, 2), (8/3, 2)}
     def lvs_eval_case(al_f: Fraction, q_f: Fraction) -> tuple[arb, arb, arb, arb, arb]:
@@ -1558,7 +1623,7 @@ def verify_section_5() -> None:
     arb_lt(cf_83_2, arb_q(4529, 1000000), "LVS (8/3,2) c_fold upper")
     arb_lt(r_83_2, arb_q(1216, 100000), "LVS (8/3,2) H^2/M_Vol^2 < 0.01216")
 
-    # 5.3 Certified Arb benchmark for warped/suppressed monodromy in LVS (Theorem 5.2(3))
+    # 5.3 Certified Arb phenomenological benchmark for the conditional LVS EFT statement (Theorem 5.2(3))
     # Parameters: Vol_0 = 10^6, W0 = 1, g_s = 1/10, a*tau_s0 = 15, tau_s0 = 2, M = 16, K = 5, p = 1, f = 1/10, Th_* = 12 M_P
     Vol0 = arb(1000000)
     W0_b = arb(1)
@@ -1586,6 +1651,8 @@ def verify_section_5() -> None:
     arb_gt(u_st_b, arb_q(14224, 10000), "LVS u_* lower")
     arb_lt(u_st_b, arb_q(14225, 10000), "LVS u_* upper")
     Veff_st_b = -(arb(1) + arb(3) * u_st_b.log()) / (u_st_b**3) + (du_43 + cf_43 / arb(2)) / (u_st_b**arb_q(4, 3))
+    # Even including kinetic energy up to eps <= 1 (H^2 = V / (3 - eps) <= V / 2), H_*^2 < V_fold / 3 holds strictly:
+    arb_lt(arb_q(3, 2) * Veff_st_b, Vf_43, "LVS (3/2) V_eff(u_*) < V_fold (covers all eps <= 1)")
     dV_dTh_b = (cf_43 / arb(2)) / (Th_st * (u_st_b**arb_q(4, 3)))
     eps_back_b = (dV_dTh_b / Veff_st_b)**2 / arb(2)
     arb_gt(eps_back_b, arb_q(3068, 1000000), "LVS eps_V^back lower")
@@ -1617,7 +1684,7 @@ def verify_section_5() -> None:
     arb_gt(N_wind, arb(19), "LVS benchmark N_wind > 19 windings")
     arb_lt(M_fl * N_wind, arb(320), "LVS benchmark M * N_wind < 320")
 
-    print("SECTION 5 PASSED (KKLT unconditional no-go closure & LVS destabilization / warped window).")
+    print("SECTION 5 PASSED (KKLT x0>=20 p in {2,3} bounds & LVS destabilization / conditional EFT window).")
 
 
 def main() -> None:
