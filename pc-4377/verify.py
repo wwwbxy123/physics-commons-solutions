@@ -1295,7 +1295,7 @@ def check_c10_planar_certificates(
     require(Q(1778270654, 10 ** 10) < wit_iv[0] and wit_iv[1] < Q(1778270655, 10 ** 10), "M_su witness bracket")
     gap_r3 = Q(35571, 200000) - wit_iv[0]
     require(ZERO < gap_r3 < Q(28, 10 ** 6), "q1r3_n6 within 2.8e-5 of M_su witness")
-    require(gap_r3 * Q(10000) < Q(16) * wit_iv[0], "q1r3_n6 within 0.016% of M_su witness")
+    require(gap_r3 * Q(100000) < Q(16) * wit_iv[0], "q1r3_n6 within 0.016% of M_su witness")
     gap_r2 = Q(88961, 500000) - wit_iv[0]
     require(ZERO < gap_r2 < Q(95, 10 ** 6), "q1r2_n6 within 9.5e-5 of M_su witness")
     # Also verify exact-rational brackets on sqrt(24 * kappa):
@@ -1343,7 +1343,7 @@ def _stu_disc_cert(c_val: Fraction, a4: Fraction, b5: Fraction) -> bool:
 
 
 def check_c11_stu_nulls_and_bounds(q_ivs: list[tuple[Fraction, Fraction]]) -> tuple[Fraction, Fraction]:
-    """Full-crossing 2-subtracted STU nulls N_4, N_5, N_6 and exact cubic-discriminant J=2 bound."""
+    """Idealized massless (s+t+u=0) gapped STU nulls N_4, N_5, N_6 and J=2 bounds (not finite-mass G_0 G_0)."""
     jmax = len(q_ivs) - 1
     n_polys = [
         ("N_4,1", [ZERO, Q(8), -ONE]),
@@ -1373,14 +1373,17 @@ def check_c11_stu_nulls_and_bounds(q_ivs: list[tuple[Fraction, Fraction]]) -> tu
     # For even J >= 4: -N_4(u) = u(u-8) >= 240, and 12 w_2 = sum_{J>=4 even} u(u-8) w_J >= 240 w_4
     require(Q(12, 240) == Q(1, 20) and Q(1, 21) == Q(1, 20) / (ONE + Q(1, 20)), "N_4 w_4 bounds")
 
-    # Exact (N_4, N_5) cubic-discriminant certified spin-2 bounds:
-    require(_stu_disc_cert(Q(243, 250), Q(1, 240), Q(1, 10000)), "STU clean cert 243/250 = 0.972")
-    require(_stu_disc_cert(Q(48581, 50000), Q(43, 10000), Q(43, 400000)), "STU tight cert 48581/50000 = 0.97162")
+    # Exact (N_4, N_5) cubic-discriminant spin-2 bounds for the idealized massless (s+t+u=0) gapped STU model only
+    # (massless-limit m_{G0}/M_G -> 0 approximation for G_0 G_0; not a certified finite-mass glueball or full-QCD bound):
+    require(_stu_disc_cert(Q(243, 250), Q(1, 240), Q(1, 10000)), "massless STU cert 243/250 = 0.972")
+    require(_stu_disc_cert(Q(48581, 50000), Q(43, 10000), Q(43, 400000)), "massless STU cert 48581/50000 = 0.97162")
+    require(ONE - Q(243, 250) == Q(7, 250), "massless STU margin 7/250 = 0.028")
+    require(ONE - Q(48581, 50000) == Q(1419, 50000), "massless STU margin 1419/50000 = 0.02838")
 
     # M_stu c_2 = (20/3) Q_2(3)
     c2_stu = iv_scale(q_ivs[2], Q(20, 3))
     require(Q(363778, 10 ** 7) < c2_stu[0] and c2_stu[1] < Q(363779, 10 ** 7), "c2_stu bracket")
-    passed("C11", "STU nulls N_4, N_5, N_6 on M_stu + exact cubic-discriminant J=2 bounds (243/250 and 48581/50000)")
+    passed("C11", "Massless (s+t+u=0) gapped STU nulls N_4, N_5, N_6 on M_stu + massless-limit J=2 bounds (243/250, 48581/50000; not finite-mass G0G0)")
     return c2_stu
 
 
@@ -1534,7 +1537,7 @@ def check_c13_pi_g0_sum_rule() -> None:
 def check_c14_combined_feasibility_witness(
     wit_su: tuple[Fraction, Fraction], c2_stu: tuple[Fraction, Fraction]
 ) -> None:
-    """Explicit nontrivial multi-sector witness satisfying all constraints, F_J(0)=1, and sum r = 0."""
+    """Idealized cut-free multi-sector toy witness satisfying F_J(0)=1, sum r = 0, and Cor 6.5."""
     # Meson sector (M = 1):
     #   M^(1)(s, u) = M_wit(s, u) + (1/4) * (s/(2-s) + u/(2-u))
     #   Adler zero M(0,0) = 0; g_{1,0} = (1 - ln 2) + 1/8.
@@ -1546,16 +1549,18 @@ def check_c14_combined_feasibility_witness(
     require(lhs_j[1] < g10_iv[0], "combined meson witness satisfies w_0 + 5 w_2 < g_{1,0}")
     require(wit_su[1] < Q(35571, 200000), "meson witness strictly obeys planar n=6 J=2 bound")
 
-    # Glueball sector (physical 0++ G_0 at m_{G0}^2 = 4, excited towers at m_{G1}^2 = 25 [beta_1 = 3/5] and m_{G2}^2 = 100):
+    # Idealized massless-pion (s+t+u=0) gapped glueball-pole toy sector (no 2pi cut or NLO meson shifts;
+    # 0++ G_0 at m_{G0}^2 = 4, excited towers at m_{G1}^2 = 25 [beta_1 = 3/5] and m_{G2}^2 = 100):
     #   T_{aaaa}^{(2)} = 4*(1/(4-s)+1/(4-t)+1/(4-u)) + (7/16)*25^2*M_stu(s/25,...) + (7/16)*100^2*M_stu(s/100,...)
     #   g_{2,0}^{(G)} = 4/64 + (7/16)*(1/2) + (7/16)*(1/2) = 1/16 + 7/16 = 1/2 (exact).
     g20_g = Q(4, 64) + Q(7, 32) + Q(7, 32)
     require(g20_g == Q(1, 2), "glueball g_{2,0}^{(G)} = 1/2")
     require(ONE - Q(16, 25) == Q(3, 5) ** 2, "beta_1^2 = (3/5)^2 at m_{G1}^2=25, m_{G0}^2=4")
-    # STU spin-2 bound in units of M_G = 2 (M_G^2 = 4): w_{2,4}^{(G)} = (7/16)*c2_stu*((4/25)^2 + (1/25)^2) = (119/10000)*c2_stu
+    # Massless (s+t+u=0) STU spin-2 check (M_G = 2, M_G^2 = 4):
+    # M_G^4 mu_{2,4}^{(G)} = M_G^{-4} w_{2,4}^{STU} = (7/16)*c2_stu*((4/25)^2 + (1/25)^2) = (119/10000)*c2_stu
     w24_g = iv_scale(c2_stu, Q(7, 16) * (Q(4, 25) ** 2 + Q(1, 25) ** 2))
     require(Q(7, 16) * (Q(16, 625) + Q(1, 625)) == Q(119, 10000), "119/10000 exact")
-    require(w24_g[1] < Q(48581, 50000) * g20_g, "glueball witness strictly obeys STU J=2 bound")
+    require(w24_g[1] < Q(48581, 50000) * g20_g, "idealized massless-pion gapped witness obeys massless STU J=2 bound")
 
     # J=2 form factor: F_2(s) = (2/3)/(1-s) + (34/3)/(25-s) - 12/(100-s)
     r_m2, r_g1_2, r_g2_2 = Q(2, 3), Q(34, 3), Q(-12)
@@ -1607,7 +1612,7 @@ def check_c14_combined_feasibility_witness(
     require(b01_m * b01_m < Q(12) * a01_m * g10_iv[0], "Cor 6.5 b_{0,1}^{(M)} strict")
     require(b01_g * b01_g < Q(3) * da00_g * g20_g, "Cor 6.5 b_{0,1}^{(G)} strict")
 
-    # Verify exact 3x3 saturated and strictly PD (T, pi pi, G_0 G_0) matrix at m_{G1}^2 = 25 with beta_1 = 3/5
+    # Standalone sample 3x3 saturated and strictly PD (T, pi pi, G_0 G_0) matrices at m_{G1}^2 = 25 with beta_1 = 3/5
     beta_g = Q(3, 5)
     f_val, gp_val, gg_val = Q(5), Q(2, 3), Q(1, 2) * beta_g
     b3_sat = [
@@ -1621,7 +1626,7 @@ def check_c14_combined_feasibility_witness(
     b3_in[1][1] += Q(1, 4)
     b3_in[2][2] += Q(1, 9)
     require(is_psd_symmetric(b3_in), "3x3 strictly PD matrix")
-    passed("C14", "Multi-sector witness passes all nulls, PSD, 3x3, Cor 6.5, F_0(0)=F_2(0)=1, and exact sum r=0")
+    passed("C14", "Idealized multi-sector witness passes planar/massless-STU checks, PSD, sample 3x3, Cor 6.5, F_0(0)=F_2(0)=1, sum r=0")
 
 
 def check_c15_negative_controls(
@@ -1635,12 +1640,12 @@ def check_c15_negative_controls(
     # NC3: Claiming planar bound C = 177/1000 < 0.177827 (below M_su witness) rejected by dual check
     bad_ok, _ = certify_planar_dual(polys, Q(177, 1000), {"Y_2,1": Q(-1, 2)}, 1, 2, ONE, 6, False)
     require(not bad_ok, "NC3: invalid below-witness C rejected")
-    # NC4: Un-pinched STU naive J<=40 grid dual (C=963/1000, a4=201/50000, b5=63/1250000) rejected at J=6 (u=42, t=1)!
+    # NC4: Massless (s+t+u=0) STU naive J<=40 grid dual (C=963/1000, a4=201/50000, b5=63/1250000) rejected at J=6 (u=42, t=1)
     c_bad, a4_bad, b5_bad = Q(963, 1000), Q(201, 50000), Q(63, 1250000)
-    require(not _stu_disc_cert(c_bad, a4_bad, b5_bad), "NC4a: spurious STU dual rejected by disc")
+    require(not _stu_disc_cert(c_bad, a4_bad, b5_bad), "NC4a: spurious massless STU dual rejected by disc")
     u6 = Q(42)
     val_j6 = c_bad + a4_bad * (-u6 * u6 + Q(8) * u6) + b5_bad * (TWO * (u6 ** 3) - Q(43) * u6 * u6 + Q(150) * u6)
-    require(val_j6 < ZERO, "NC4b: spurious STU dual actually negative at J=6, t=1")
+    require(val_j6 < ZERO, "NC4b: spurious massless STU dual actually negative at J=6, t=1")
     # NC5: Pure J=1 + J=3 cannot cancel X_{3,1} if both have positive weight with wrong ratio (1:1 gives -2+18=16 != 0)
     require(poly_eval(polys["X_3,1"][2], TWO) + poly_eval(polys["X_3,1"][2], Q(12)) == Q(16) != ZERO, "NC5: fake X_{3,1} rejected")
     # NC6: Un-pinched 2-state near-degenerate F^(0) without W_G has nonzero double-pole coeff -fg gm kap

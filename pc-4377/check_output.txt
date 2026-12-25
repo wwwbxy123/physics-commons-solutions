@@ -9,9 +9,9 @@ PC-4377 exact-arithmetic verification (Python stdlib only)
 [PASS] C08: Pinched FESR exact identity (K_G=0..3) and L1 amplification (1 -> 1996.97)
 [PASS] C09: 15 planar nulls (n=2..6) verified on M_su (exact Q-intervals) + closed-form n=2 (1/4), rho (1/(3+M'^2)), n=3 (1/5)
 [PASS] C10: All 10 planar rational dual certs passed (tightest 35571/200000 = 0.177855 vs M_su witness 0.177827065)
-[PASS] C11: STU nulls N_4, N_5, N_6 on M_stu + exact cubic-discriminant J=2 bounds (243/250 and 48581/50000)
+[PASS] C11: Massless (s+t+u=0) gapped STU nulls N_4, N_5, N_6 on M_stu + massless-limit J=2 bounds (243/250, 48581/50000; not finite-mass G0G0)
 [PASS] C12: Dyadic (K+2)-shell M_stu witness (K=4..100): exact F_2(0)=1, sum r=0, |r_j|<r_max, b21(100)>2.2859
 [PASS] C13: pi G_0 -> pi G_0 sum rule (t=3 > 2 m_G^2; t=1 with light-meson LHS move) + M_bad control
-[PASS] C14: Multi-sector witness passes all nulls, PSD, 3x3, Cor 6.5, F_0(0)=F_2(0)=1, and exact sum r=0
+[PASS] C14: Idealized multi-sector witness passes planar/massless-STU checks, PSD, sample 3x3, Cor 6.5, F_0(0)=F_2(0)=1, sum r=0
 [PASS] C15: All 6 negative controls properly rejected
 SUMMARY: 15/15 checks PASSED (exact Q / Q-interval arithmetic).

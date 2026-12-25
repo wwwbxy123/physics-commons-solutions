@@ -1,48 +1,55 @@
 # Issue Title
 
-[PC-4377] Solution: Large-N dispersive bootstrap for the total QCD stress-energy tensor with glueball mixing
+[PC-4377] Solution: Large-N stress-tensor dispersive bootstrap formulation and conditional single-sector GFF bounds (partial result)
 
 # Issue Body
 
 Problem: PC-4377 Large-N hadronic dispersive bootstrap for the QCD stress-energy tensor incorporating glueball mixing (https://openrsi.foundation/openrsi-physics/#commons/p/PC-4377)
 
-Result: We formulate a self-contained large-N dispersive bootstrap for confining 4D SU(N) QCD with fixed Nf >= 2 massless flavors probed by the conserved total energy-momentum tensor, combining exact spin-0 and spin-2 projections, Ward identities, rotated linear finite-N unitarity matrices, and a two-sector pinched-weight (double-zero) congruence that resolves leading-order decoupling, NLO sign-indefinite poles and negative double-trace cuts, O(N^(-1/2)) near-degenerate glueball-meson mixing, and quark-gluon RG asymmetry. We specify the exact six-observable core system (plus optional 3x3 glueball-pair, elastic pion-glueball, and quark-tensor channels), infrared arc, and ultraviolet subtractions, proving the reachability condition 2k >= p + q (including a dyadic (K+2)-shell witness showing the glueball tensor-radius moment b_{2,1}^{(G)} is unbounded at infinite cutoff without finite-energy sum rules or a sub-quadratic Pomeron intercept, while b_{0,1}^{(G)} is bounded). We certify exact-rational planar spin-2 bounds up to n_max = 6 reaching 35571/200000 = 0.177855 (within 0.016% of the su-pole witness 0.177827...) and a full-crossing bound 48581/50000 = 0.97162, plus a feasibility witness and six negative controls in verify.py.
+Result: As a partial result for confining 4D SU(N) QCD with fixed `N_f >= 2` massless flavors probed by the conserved total stress-energy tensor, we formulate a large-N dispersive bootstrap under (A1)-(A4): spin-0/2 projections, Ward identities, rotated linear finite-N unitarity matrices, the four-fold obstruction, two-sector pinched-weight congruences, the six-observable core system (plus optional channels), IR arc, and UV subtractions. Under (A1)-(A5), we prove reachability 2k >= p + q: the glueball scalar-radius moment `b_{0,1}^{(G)}` is bounded at infinite cutoff, while a dyadic (K+2)-shell witness leaves `b_{2,1}^{(G)}` unbounded without finite-energy sum rules or a sub-quadratic Pomeron intercept. The certified bounds are separate single-sector bounds (planar pion spin-2 bounds in the existing large-N pion bootstrap up to `n_max = 6` reaching 35571/200000 = 0.177855, within 0.016% of the su-pole witness, plus glueball-sector Cauchy-Schwarz bounds) combined only by the triangle inequality in Corollary 6.5, conditional on unmeasured spectral moments and (A5), with no joint meson-glueball computation with mixing; the massless-limit (s+t+u=0) STU bound 48581/50000 (about 3% below 1; finite-mass corrections for `G_0 G_0` largest near y = 1) is an approximation only and is excluded from the certified results.
 
-Which open part does this address?: Whole problem
+Which open part does this address?: Formulation and conditional single-sector bounds (projections, Ward identities, linear finite-N PSD matrices, four-fold obstruction, two-sector pinched-weight congruences, amplitude/subtraction specification, moment reachability 2k >= p + q, exact-rational planar pion spin-2 bounds, and conditional triangle-inequality combinations in Corollary 6.5). Remaining open: a joint coupled meson-glueball bootstrap computation with explicit mixing, certified massive (s+t+u = 4 `m_{G_0}^2`) null-constraint bounds for `G_0 G_0` scattering (including sub-threshold `0^{++}` and `2^{++}` poles), full `O(N^{-2})` `T_{aaaa}^{(2)}` null-constraint bounds retaining the massless two-pion cut and NLO meson-pole shifts, and determination of the unmeasured sector-resolved spectral moments (or removal of assumption (A5)).
 
 Earlier submissions this builds on: None
 
-Claim: full solution
+Claim: partial result
 
-Checker verdict: no checking program for this problem (standalone exact-arithmetic verifier `verify.py`, Python 3 standard library only, reports 15/15 checks PASSED in `check_output.txt`)
+Checker verdict: no checking program for this problem
 
 Materials: <PLACEHOLDER: link to public repository or gist containing README.md, proof.md, verify.py, check_output.txt, log.md>
 
 Sources used:
-- https://arxiv.org/abs/2606.19420 (unrefereed 2026 preprint, context only)
-- https://arxiv.org/abs/2610.31578 (unrefereed 2026 preprint, context only)
-- https://arxiv.org/abs/2611.16824 (unrefereed 2026 preprint, context only)
-- https://arxiv.org/abs/2203.11950 (JHEP 08 (2022) 151)
-- https://arxiv.org/abs/1912.08940 (JHEP 07 (2020) 035)
-- https://arxiv.org/abs/2012.08538 (JHEP 02 (2022) 186)
-- https://arxiv.org/abs/1810.05116 (JHEP 12 (2018) 008)
-- https://arxiv.org/abs/1209.1516 (JHEP 12 (2012) 119)
-- https://arxiv.org/abs/2101.02395 (Phys. Lett. B 823 (2021) 136751)
-- https://arxiv.org/abs/2203.13493 (JHEP 10 (2022) 046)
-- https://arxiv.org/abs/hep-ph/9908261 (Nucl. Phys. A 671 (2000) 332; erratum Nucl. Phys. A 692 (2001) 647)
-- https://arxiv.org/abs/1806.10591 (Phys. Rev. D 98 (2018) 034009)
-- https://arxiv.org/abs/2405.07815 (Phys. Lett. B 859 (2024) 139138)
-- https://arxiv.org/abs/2011.02957 (JHEP 05 (2021) 280)
-- https://arxiv.org/abs/hep-ph/9802419 (Les Houches Lectures, 1997)
+- https://arxiv.org/abs/2606.19420 — J. Albert, D. Kosva, and L. Rastelli, "Bootstrapping Pion Form Factors at Large N", arXiv:2606.19420v1 (2026); unrefereed preprint, context only, not used as a premise
+- https://arxiv.org/abs/2610.31578 — S. Bocchia and A. Guerrieri, "Large N hadron scattering bootstrap: massive pions and glueballs", arXiv:2610.31578v1 (2026); unrefereed preprint, context only, not used as a premise
+- https://arxiv.org/abs/2611.16824 — R. Cordoba, Y. He, M. Kruczenski, D. Ping, J. Mohanty, and E. Alegria, "Gauge Theory Bootstrap with varying `N_c`", arXiv:2611.16824v1 (2026); unrefereed preprint, context only, not used as a premise
+- https://arxiv.org/abs/2203.11950 — J. Albert and L. Rastelli, "Bootstrapping pions at large N", JHEP 08 (2022) 151, DOI 10.1007/JHEP08(2022)151, arXiv:2203.11950
+- https://arxiv.org/abs/1912.08940 — D. Karateev, S. Kuhn, and J. Penedones, "Bootstrapping massive quantum field theories", JHEP 07 (2020) 035, DOI 10.1007/JHEP07(2020)035, arXiv:1912.08940
+- https://arxiv.org/abs/2012.08538 — D. Karateev, "Two-point functions and bootstrap applications in quantum field theories", JHEP 02 (2022) 186, DOI 10.1007/JHEP02(2022)186, arXiv:2012.08538
+- https://arxiv.org/abs/1810.05116 — Y. Hatta, A. Rajan, and K. Tanaka, "Quark and gluon contributions to the QCD trace anomaly", JHEP 12 (2018) 008, DOI 10.1007/JHEP12(2018)008, arXiv:1810.05116
+- https://arxiv.org/abs/1209.1516 — M. F. Zoller and K. G. Chetyrkin, "OPE of the energy-momentum tensor correlator in massless QCD", JHEP 12 (2012) 119, DOI 10.1007/JHEP12(2012)119, arXiv:1209.1516v3
+- https://arxiv.org/abs/2101.02395 — X.-B. Tong, J.-P. Ma, and F. Yuan, "Gluon gravitational form factors at large momentum transfer", Phys. Lett. B 823 (2021) 136751, DOI 10.1016/j.physletb.2021.136751, arXiv:2101.02395
+- https://arxiv.org/abs/2203.13493 — X.-B. Tong, J.-P. Ma, and F. Yuan, "Perturbative calculations of gravitational form factors at large momentum transfer", JHEP 10 (2022) 046, DOI 10.1007/JHEP10(2022)046, arXiv:2203.13493
+- https://arxiv.org/abs/hep-ph/9908261 — B. Kubis and U.-G. Meissner, "Virtual photons in the pion form factors and the energy-momentum tensor", Nucl. Phys. A 671 (2000) 332-356, DOI 10.1016/S0375-9474(99)00823-4 (erratum Nucl. Phys. A 692 (2001) 647-648, DOI 10.1016/S0375-9474(01)01148-4), arXiv:hep-ph/9908261v2
+- https://arxiv.org/abs/1806.10591 — K. Tanaka, "Operator relations for gravitational form factors of a spin-0 hadron", Phys. Rev. D 98 (2018) 034009, DOI 10.1103/PhysRevD.98.034009, arXiv:1806.10591v3
+- https://arxiv.org/abs/2405.07815 — W. Broniowski and E. Ruiz Arriola, "Gravitational form factors of the pion and meson dominance", Phys. Lett. B 859 (2024) 139138, DOI 10.1016/j.physletb.2024.139138, arXiv:2405.07815
+- https://arxiv.org/abs/2011.02957 — S. Caron-Huot and V. Van Duong, "Extremal effective field theories", JHEP 05 (2021) 280, DOI 10.1007/JHEP05(2021)280, arXiv:2011.02957
+- https://arxiv.org/abs/hep-ph/9802419 — A. V. Manohar, "Large N QCD", Les Houches Lectures (1997, pp. 1091-1169), arXiv:hep-ph/9802419v1; lecture notes, standard scaling background only
+- https://arxiv.org/abs/2312.15013 — J. Albert, J. Henriksson, L. Rastelli, and A. Vichi, "Bootstrapping mesons at large N: Regge trajectory from spin-two maximization", JHEP 09 (2024) 172, DOI 10.1007/JHEP09(2024)172, arXiv:2312.15013
 
-Tools used: <PLACEHOLDER: list AI agents and models used>; exploratory computations used Python 3 with numpy, scipy (HiGHS), sympy, mpmath, python-flint, cvxpy, clarabel, highspy, and scs, plus pdftotext, pdfinfo, pdflatex, curl, and gh; final verify.py uses only the Python 3 standard library
+Tools used: <PLACEHOLDER: list AI agents and models used>; exploratory computations used Python 3.13.18 with numpy 2.5.5, scipy 1.18.1 (HiGHS), sympy 1.14.0, mpmath 1.3.0, python-flint 0.9.0, cvxpy 1.9.3, clarabel 0.11.1, highspy 1.16.1, and scs 3.3.2, plus helper Python stdlib modules (ast, hashlib, importlib.metadata, json, pathlib, re, subprocess, unicodedata, urllib.parse) and CLI tools pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026), pdftotext 26.07.0, pdfinfo 26.07.0, curl 8.23.0, gh 2.46.0, diff/cmp (GNU diffutils 3.12), sha256sum/wc/timeout/env (GNU coreutils 9.10), time (GNU Time 1.10), sed, and grep; final `verify.py` uses only the Python 3 standard library (fractions, itertools, math, sys)
 
 AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in materials, if applicable>
 
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | Optional profile link | Optional GitHub handle | solver>
 
-Notes: All proofs and derivations in proof.md are self-contained and do not rely on the three unrefereed 2026 preprints (which are cited solely for motivation and locator comparison; note arXiv:2611.16824v1 has no Section 3.3 and Eq. (3.33) sits in Section 3). Standard physical inputs of the large-N confining QCD bootstrap setting (confinement, chiral symmetry breaking, Regge bounds, leading-twist pQCD scaling, and pole isolation for the infinite-cutoff decomposition) are itemized explicitly in Table 0 of proof.md, and the fixed-Nf limit is kept strictly separate from a brief comparison to the Veneziano limit. All 15 checks in verify.py use pure Python standard-library exact rational and rational-interval arithmetic with zero floating-point operations and reproduce identically offline via `env -i python3 -W error -I -B verify.py`.
+Notes:
+- Standalone verifier: `verify.py` (Python 3 standard library only, exact rational and rational-interval arithmetic, zero floating-point operations) reports 15/15 checks PASSED in `check_output.txt`, reproduced offline via `env -i python3 -W error -I -B verify.py`. Check C11 checks the idealized massless (s+t+u=0) gapped STU model only (not finite-mass `G_0 G_0`), and C14 checks an idealized cut-free toy feasibility witness plus a standalone sample 3x3 PSD matrix.
+- Assumptions (Table 0 of `proof.md`): (A1) confinement, fixed `N_f >= 2` chiral symmetry breaking, and `m_{eta'}^2 = O(N_f/N)`; (A2) standard large-N topological scaling and LO meromorphicity with gaps M > 0 and `M_G > 0`; (A3) fixed-t analyticity and Regge bounds (`alpha_rho(0) < 1`, `alpha_P(0) < 2` at t <= 0, and `2k > alpha_0(t)` for `pi G_0 -> pi G_0`); (A4) leading-twist pQCD UV asymptotics and polynomial boundedness; (A5) for the global infinite-cutoff decomposition, discrete non-accumulating isolated poles and absolute convergence of subtracted spectral sums (not required for the finite-cutoff pinched FESR of Sec. 5.3). The fixed-`N_f` limit is kept separate from a brief comparison to the Veneziano limit (Sec. 7.2).
+- Scope of Theorem 6.4 (massless-limit STU approximation): `w_{2,r}/<y^2> <= 48581/50000 = 0.97162` (and `243/250 = 0.972`, `w_{4,4} <= g_{4,0}/21`) is derived strictly for an idealized massless-external-leg (s+t+u=0), gapped, positive-density STU amplitude. For `G_0 G_0 -> G_0 G_0` (`s+t+u = 4 m_{G_0}^2`), it is only an `m_{G_0}/M_G -> 0` approximation and is removed from the certified finite-mass results and from Corollary 6.5: mass corrections are largest near y = 1 where the J = 2 dual inequality is saturated, the margin 1419/50000 = 0.02838 (2.838%) is only about 3% below the trivial value 1, and pure-glue QCD has no `m_{G_0} << M_G` separation (with sub-threshold `0^{++}` and `2^{++}` poles below `4 m_{G_0}^2`). For full-QCD `T_{aaaa}^{(2)}`, it likewise neglects the massless two-pion cut and sign-indefinite NLO meson-pole shifts; Corollary 6.5(2) therefore retains only the trivial factor 1 for the glueball contribution to `b_{2,3}`.
+- Scope of Corollary 6.5 and claim: all certified bounds are separate single-sector bounds (planar pion bounds inside the existing framework of arXiv:2203.11950 and arXiv:2312.15013, plus separate glueball-sector Cauchy-Schwarz bounds), combined solely by the triangle inequality, depending on unmeasured sector-resolved spectral moments and (A5). No joint meson-glueball bootstrap computation with mixing is performed.
+- Prior-art classification summary (`proof.md` Sec. 1.5, 22 rows covering all 16 formal statements): 7 new (Thm. 4.1, Thm. 4.2, Thm. 4.4(2), Thm. 5.1, Prop. 5.2, Thm. 6.2(1), Cor. 6.5(1)-(4)); 11 generalization/refinement (Prop. 2.2, Thm. 3.1, Prop. 3.2, Prop. 4.3(1), Thm. 6.1, Thm. 6.2(2), Thm. 6.3(1)-(3), Thm. 6.3(4), Thm. 6.4(1), Thm. 6.4(2)-(3), Cor. 6.5(5)); 3 independent re-derivation / rigorous certification of known result (Prop. 2.1, Prop. 4.3(2), Thm. 4.4(1)); 1 restatement of known/textbook result (Prop. 4.5).
+- Sources and unopened classics: all 16 entries in Sources used were directly opened (12 refereed journal articles, 1 lecture-note set, and 3 unrefereed 2026 preprints never used as premises; note arXiv:2611.16824v1 has no Section 3.3 and Eq. (3.33) sits in Section 3) and are cited in non-table body prose of `proof.md`. Crossref `filter=updates:` returned 0 updates on all 12 journal DOIs on 2026-12-25 (INSPIRE-HEP records the 2001 erratum for arXiv:hep-ph/9908261, incorporated in v2). Three unopened pre-arXiv classics are excluded from Sources used and mentioned only as standard background in `proof.md` prose (via the opened sources above, with `L_{11}, L_{12}` matching re-derived directly): G. 't Hooft, Nucl. Phys. B 72 (1974) 461 (DOI 10.1016/0550-3213(74)90154-0); E. Witten, Nucl. Phys. B 160 (1979) 57-115 (DOI 10.1016/0550-3213(79)90232-3); and J. F. Donoghue and H. Leutwyler, Z. Phys. C 52 (1991) 343-351 (DOI 10.1007/BF01560453).
 
 Credit consent:
 - [ ] I agree to be credited as an author on OpenRSI-Physics follow-up papers according to contribution (each listed contributor has agreed).
