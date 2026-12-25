@@ -218,10 +218,11 @@ def verify_block2() -> None:
         ("Classical EH",                    2,  3, Fraction(0, 1),  0, Fraction(0, 1),  Fraction(0, 1)),
         ("Sphere R^4 (BBHL + MPS)",         2,  0, Fraction(-3, 2), -3, Fraction(-3, 2), Fraction(-3, 4)),
         ("Disk/RP^2 R_8^2 (GKSW a'^2)",     1,  1, Fraction(0, 1),  -2, Fraction(-1, 1), Fraction(0, 1)),
-        ("Disk/RP^2 codim-2 R_6",           1,  0, Fraction(-1, 2), -3, Fraction(-3, 2), Fraction(-3, 4)),
-        ("1-loop BHP KK / loc R_8^2 / R_6", 0,  1, Fraction(1, 1),  -2, Fraction(-1, 1), Fraction(0, 1)),
-        ("1-loop Torus R^4 / N=1 / ACL",    0,  0, Fraction(1, 2),  -3, Fraction(-3, 2), Fraction(-3, 4)),
-        ("1-loop BHP W / Casimir / R_8^4",  0, -1, Fraction(0, 1),  -4, Fraction(-2, 1), Fraction(-2, 1)),
+        ("Disk/RP^2 R_8^3 / R_6^2 / ACL CY", 1,  0, Fraction(-1, 2), -3, Fraction(-3, 2), Fraction(-3, 4)),
+        ("1-loop BHP KK / loc R_8^2 / R_6",  0,  1, Fraction(1, 1),  -2, Fraction(-1, 1), Fraction(0, 1)),
+        ("1-loop Torus R^4 / N=1 A+M+K",     0,  0, Fraction(1, 2),  -3, Fraction(-3, 2), Fraction(-3, 4)),
+        ("1-loop BHP W / Casimir / R_8^4 / R_6^3", 0, -1, Fraction(0, 1), -4, Fraction(-2, 1), Fraction(-2, 1)),
+        ("Genus-3/2 ACL orbifold log",      -1,  0, Fraction(3, 2),  -3, Fraction(-3, 2), Fraction(-3, 4)),
         ("Genus-3/2 n_tau=-2",             -1, -1, Fraction(1, 1),  -4, Fraction(-2, 1), Fraction(-2, 1)),
         ("2-loop (genus-2) n_tau=-2",      -2, -1, Fraction(2, 1),  -4, Fraction(-2, 1), Fraction(-2, 1)),
     ]
@@ -276,7 +277,7 @@ def verify_block2() -> None:
     lhs_int = R_surf * vol1 * vol2
     rhs_int = 4 * sp.pi * (2 * vol2 + 2 * vol1)
     require(sym_zero(lhs_int - rhs_int), "Integrated adjunction identity int R dvol = 4 pi int c_1 ^ omega")
-    print("  Block 2 passed: all 9 scaling sectors, Kahler surface identity & exhaustive O7-disjointness verified.")
+    print("  Block 2 passed: all 10 scaling sectors, Kahler surface identity & exhaustive O7-disjointness verified.")
 
 
 # ---------------------------------------------------------------------------
@@ -315,6 +316,11 @@ def verify_block3() -> None:
     dK_p2 = C2 / tau1 ** 2 + (C3 + C4 * sp.log(tau1)) / (tau1 * tau2)
     exp_glw = -2 * C2 / tau1 ** 2 - (2 * C3 + 2 * C4 * (sp.log(tau1) - sp.Rational(3, 2))) / (tau1 * tau2)
     require(sym_zero(enss_op(dK_p2) - exp_glw), "p=2 GLW (2608.00376) Eq. (3.3) exact reproduction")
+    # Explicit p=3/2, q=1 ACL (1909.10525) Eq. (2.4) reproduction:
+    eta_s = sp.Symbol("eta_s")
+    dK_acl = -2 * eta_s * tau1 ** sp.Rational(-3, 2) * sp.log(tau1)
+    exp_acl = eta_s * (3 * sp.log(tau1) - 8) / (2 * tau1 ** sp.Rational(3, 2))
+    require(sym_zero(enss_op(dK_acl) - exp_acl), "p=3/2 ACL (1909.10525) Eq. (2.4) exact reproduction")
 
     # Translation identity & exact multi-modulus delta V_2 (with off-diagonal cross-term & 2-loop sensitivity):
     Cvec = sp.Matrix([C1, C2])
@@ -438,6 +444,17 @@ def verify_block3() -> None:
         require(sym_zero(dS_st - exp_dS), f"2-field stationary shift dS at p={pv}")
         require(sym_zero(v_min - exp_min), f"2-field stationary minimum V2_SU at p={pv}")
 
+    # General single-real-modulus stationary value of Eq. (13) with real Xi = M_h * dZ, G_h > 0, k_h = dK_Z:
+    dZ_h, M_h, G_h, k_h = sp.symbols("dZ_h M_h G_h k_h", real=True)
+    f_su_1 = (M_h * dZ_h + (1 - p_deg) * k_h) ** 2 / G_h - 2 * p_deg * (p_deg - 1) * dZ_h * k_h
+    dZ_star_1 = k_h * (p_deg - 1) * (G_h * p_deg + M_h) / M_h ** 2
+    f_min_1 = -k_h ** 2 * p_deg * (p_deg - 1) ** 2 * (G_h * p_deg + 2 * M_h) / M_h ** 2
+    require(sym_zero(sp.diff(f_su_1, dZ_h).subs(dZ_h, dZ_star_1)), "General 1-field Eq. (13) stationarity")
+    require(sym_zero(f_su_1.subs(dZ_h, dZ_star_1) - f_min_1), "General 1-field Eq. (13) stationary value")
+    require(sym_zero(f_min_1.subs(p_deg, 0))
+            and bool(f_min_1.subs({p_deg: 2, G_h: 1, k_h: 1, M_h: -10}, simultaneous=True) == sp.Rational(9, 25)),
+            "Eq. (13) stationary value is 0 at p=0 and positive when G*p + 2*M < 0")
+
     # 2. Multi-modulus 4-field (T1, T2, S, U) verification at p=1 with symbolic F-term shifts Xi_S, Xi_U
     #    (equivalent at p=1 to full-complex S = S0 + eps dS, U = U0 + eps dU):
     s_sym, u_sym = sp.symbols("s_sym u_sym", positive=True)
@@ -540,6 +557,12 @@ def verify_block4() -> None:
     dg0_4 = [sp.Matrix([[sp.diff(g0_4[i, j], xs4[k]).subs(pt4) for j in range(4)] for i in range(4)]) for k in range(4)]
     dg1_4 = [sp.Matrix([[sp.diff(g1_4[i, j], xs4[k]).subs(pt4) for j in range(4)] for i in range(4)]) for k in range(4)]
     ginv1_4p = -g0inv_4p * g1_4.subs(pt4) * g0inv_4p
+    C_4 = [c1 / (s_sym * u_sym), c2 / s_sym]
+    for m_idx in range(2):
+        for j_idx in range(2):
+            euler_lhs = sum(taus[i_idx] * sp.diff(K0, taus[m_idx], taus[i_idx], taus[j_idx]) for i_idx in range(2))
+            require(sym_zero(euler_lhs + 2 * H0[m_idx, j_idx]),
+                    f"Euler identity tau_i K0_{{{m_idx}i{j_idx}}} = -2 H0_{{{m_idx}{j_idx}}}")
     for i_idx, a_idx, expected_r1 in [
         (0, 2, sp.Rational(327, 175616000) * c1 + sp.Rational(3, 10976000) * c2),
         (1, 2, sp.Rational(-9, 43904000) * c1 + sp.Rational(27, 43904000) * c2),
@@ -556,6 +579,12 @@ def verify_block4() -> None:
         require(sym_zero(r0), f"Tree product mixed curvature R^(0)_{{{i_idx},{a_idx}}} = 0")
         require(sym_zero(r1 - expected_r1), f"Exact O(eps^1) mixed curvature R^(1)_{{{i_idx},{a_idx}}}")
         require(not sym_zero(r1), f"Nonzero O(eps^1) mixed curvature R^(1)_{{{i_idx},{a_idx}}}")
+        r1_cf = -sp.Rational(1, 4) * sum(
+            sp.Rational(1, 4) * sp.diff(C_4[m_idx], xs4[a_idx], 2)
+            * sp.diff(K0, taus[m_idx], taus[i_idx], taus[i_idx])
+            for m_idx in range(2)
+        ).subs(pt4)
+        require(sym_zero(r1 - r1_cf), f"Prop 3.4(2) closed form R^(1)_{{{i_idx},{a_idx}}}")
     print("  Block 4 passed: 2D O(eps^2) scalar curvature & 4D O(eps^1) mixed sectional curvatures exact.")
 
 

@@ -4,7 +4,7 @@ PC-2759 Exact Symbolic & Certified-Interval Verification Suite
 [Block 1] Theorem 1: General-CY3 1-loop Kahler-integrability, Lie-derivative decomposition & GKSW
   Block 1 passed: all Lie-derivative, Killing-rectification, GKSW, and HK18 reduction checks exact.
 [Block 2] Theorem 2: Worldsheet-to-Einstein scaling table & holomorphic O7-disjointness
-  Block 2 passed: all 9 scaling sectors, Kahler surface identity & exhaustive O7-disjointness verified.
+  Block 2 passed: all 10 scaling sectors, Kahler surface identity & exhaustive O7-disjointness verified.
 [Block 3] Theorem 3: Logarithmic ENSS, Translation Identity, Multi-Modulus dV2 & (S,U) Decoupling
   Block 3 passed: logarithmic ENSS, translation identity, multi-modulus dV2 & full-complex (S,U) expansion exact.
 [Block 4] Intrinsic Curvature Separation: 2D Kahler O(eps^2) & 4D Mixed O(eps^1) Curvatures
@@ -16,5 +16,5 @@ PC-2759 Exact Symbolic & Certified-Interval Verification Suite
 [Block 7] Model C: BHK T^6/(Z_2xZ_2), 6D T-duality on T^6/Z_6', & LRSS App. D.1 toric audit
   Block 7 passed: BHK Z_2xZ_2, 6D T-duality on T^6/Z_6', certified arb constants & LRSS audit exact.
 =========================================================================
-ALL CHECKS PASSED: 215 exact boolean verifications succeeded (0 warnings, 0 errors).
+ALL CHECKS PASSED: 231 exact boolean verifications succeeded (0 warnings, 0 errors).
 =========================================================================
