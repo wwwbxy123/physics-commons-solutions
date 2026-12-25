@@ -1,5 +1,5 @@
-[PASS] Section 1 (Theorem 1: SU(2,2) dichotomy, null exclusion, soliton trichotomy) [220 checks]
-[PASS] Sections 2-3 (Theorems 2-3: Non-toric Calabi minimal & STU, Bochner, Liouville, Seifert, CTC) [72 checks]
-[PASS] Sections 4-5 (Theorems 4-5: LeBrun-Toda, NH-GR grav/STU spectra, A^2=1/6 all-order family) [133 checks]
-[PASS] Section 6 (Theorem 6: Global linearized non-toric STU vector rigidity on full GR) [87 checks]
+[PASS] Section 1 (Theorem 1: SU(2,2) orbits, f_infty=0 branch, interior null-locus trichotomy) [220 checks]
+[PASS] Sections 2-3 (Theorems 2-3: Single-U(1) Calabi minimal & STU, Bochner, Liouville, Seifert, CTC) [72 checks]
+[PASS] Sections 4-5 (Theorems 4-5: LeBrun-Toda slice, fixed-J0 NH-GR spectra, A^2=1/6 formal bulk series) [133 checks]
+[PASS] Section 6 (Theorem 6: Linearized trace-free STU vector-multiplet rigidity on full GR) [87 checks]
 ALL 512 EXACT CHECKS PASSED.

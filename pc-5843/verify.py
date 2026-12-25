@@ -26,7 +26,7 @@ def require(cond, msg):
 
 
 def verify_section_1():
-    """Theorem 1: SU(2,2) dichotomy, globally null exclusion, interior null-locus trichotomy."""
+    """Theorem 1: SU(2,2) orbit classes, f_infty=0 branch charge vanishing, interior null-locus trichotomy."""
     I = sp.I
     s1 = sp.Matrix([[0, 1], [1, 0]])
     s2 = sp.Matrix([[0, -I], [I, 0]])
@@ -104,7 +104,7 @@ def verify_section_1():
     # 1.3 Poincare-ESU boundary conformal blow-up at null lightcone gamma
     # Projective null-Poincare map on the R^{2,4} lightcone (-X_{-1}^2 - X_0^2 + X_1^2 + X_2^2 + X_3^2 + X_4^2 = 0):
     #   X^{-1} = cos(t), X^0 = sin(t), X^1..X^4 = x1..x4 (x1^2+x2^2+x3^2+x4^2 = 1)
-    #   Omega = X^1 - X^0 = x1 - sin(t) > 0, u = (x2 - cos(t)) / Omega, v = (x2 + cos(t)) / Omega,
+    #   Omega = X^1 - X^0 = x1 - sin(t) != 0, u = (x2 - cos(t)) / Omega, v = (x2 + cos(t)) / Omega,
     #   y2 = x3 / Omega, y3 = x4 / Omega  =>  ds^2_{ESU} = Omega^2 (du dv + dy2^2 + dy3^2).
     t, x1, x3, x4, ep, Y2, Y3 = sp.symbols("t x1 x3 x4 ep Y2 Y3", real=True)
     ct, st = sp.symbols("ct st", positive=True)  # ct = cos(t0) > 0, st = sin(t0), ct^2 + st^2 = 1
@@ -132,7 +132,7 @@ def verify_section_1():
     dx2_vec = sp.Matrix([0, -x1 / x2, -x3 / x2, -x4 / x2])
     g_ESU = sp.diag(-1, 1, 1, 1) + dx2_vec * dx2_vec.T
     # Verify at a generic rational point (sin t = 3/5, cos t = 4/5, x1 = 4/5, x3 = 1/5, x4 = 2/5 => x2 = sqrt(1 - 21/25) = 2/5):
-    # Wait: verify symbolically at (x3=0, x4=0) and at general numeric rational point!
+    # Verify at a general rational point and symbolically at x4 = 0.
     pt_conf = {sp.sin(t): sp.Rational(3, 5), sp.cos(t): sp.Rational(4, 5),
                x1: sp.Rational(4, 5), x3: sp.Rational(1, 5), x4: sp.Rational(2, 5)}
     lhs_conf = sp.simplify((J_mat.T * g_Mink * J_mat).subs(pt_conf))
@@ -145,10 +145,10 @@ def verify_section_1():
         for b in range(4):
             require(bool(sp.simplify(diff_conf_sym[a, b]) == 0), f"Conformal metric sym ({a},{b})")
 
-    # Approach curve gamma: t = t0, x1 = sin(t0) + ep, x3 = ep*Y2, x4 = ep*Y3, ep -> 0^+
-    # Substitute sin(t) -> st, cos(t) -> ct (with st^2 = 1 - ct^2, ct > 0)!
+    # Approach curve gamma: t = t0, x1 = sin(t0) + ep, x3 = ep*Y2, x4 = ep*Y3, ep -> 0^+-
+    # Substitute sin(t) -> st, cos(t) -> ct (with st^2 = 1 - ct^2, ct > 0).
     # Note x2 = sqrt(1 - (st + ep)^2 - ep^2*(Y2^2 + Y3^2)) = sqrt(ct^2 - 2*st*ep - ep^2*(1 + Y2^2 + Y3^2))
-    # Expand u_map, v_map, y2_map, y3_map and J_mat in powers of ep using exact substitution!
+    # Expand u_map, v_map, y2_map, y3_map and J_mat in powers of ep using exact substitution.
     sub_curve = {
         sp.sin(t): st,
         sp.cos(t): ct,
@@ -226,7 +226,7 @@ def verify_section_1():
     QXX = sp.simplify(sum(Q_mat[i, j] * Xv[i] * Xv[j] for i in range(3) for j in range(3)))
     require(bool(QXX == sp.Rational(3, 2)), "Q_{IJ} X^I X^J == 3/2 identically for STU")
 
-    # Explicit 5D topological soliton of Cassani-Lorenzen-Martelli (1510.01380 eqs (5.11)-(5.20), g=1, q=1/9, alpha=1/27)
+    # Explicit 5D horizonless topological soliton of Cassani-Lorenzen-Martelli (1510.01380 eqs (5.11)-(5.20), g=1, q=1/9, alpha=1/27)
     r, th, psi, phi_a = sp.symbols("r th psi phi_a", real=True)
     q_s = sp.Rational(1, 9)
     al_s = sp.Rational(1, 27)
@@ -272,7 +272,7 @@ def verify_section_1():
 
 
 def verify_section_2_and_3():
-    """Theorems 2 & 3: Non-toric single-U(1) Calabi minimal & STU PDEs, Bochner, Liouville, Seifert, CTC."""
+    """Theorems 2 & 3: Single-U(1) Calabi-type minimal & block-diagonal STU PDEs, Bochner, Liouville, Seifert, CTC."""
     rho, psi, x, y, ell = sp.symbols("rho psi x y ell", positive=True)
     F = sp.Function("F")(rho)
     u = sp.Function("u")(x, y)
@@ -323,12 +323,12 @@ def verify_section_2_and_3():
         sp.diff(A, x, 2): sp.diff(u, x) * eu,
         sp.diff(A, x, y): sp.diff(u, y) * eu,
         sp.diff(A, x): eu,
-    }))
+    }, simultaneous=True))
     Delta_sig = (sp.diff(sig, x, 2) + sp.diff(sig, y, 2)) / eu
     cand_div = -(1 / rho) * sp.diff(F * sp.diff(sig, rho) + 2 * (F / rho) * sig, rho) + (1 / rho) * Delta_sig
     require(bool(sp.simplify(divV_sub - cand_div) == 0), "Exact non-toric Calabi eq (36) divergence identity")
 
-    # 2.2 Full non-toric Calabi STU Maxwell E_I and integrability E_int (contains minimal at w=v=0!)
+    # 2.2 Full single-U(1) Calabi-type block-diagonal STU Maxwell E_I and integrability E_int (contains minimal at w=v=0)
     w1 = sp.Function("w1")(rho)
     w2 = sp.Function("w2")(rho)
     w = [w1, w2, -w1 - w2]
@@ -399,7 +399,7 @@ def verify_section_2_and_3():
         E_max.append(eI)
     require(bool(sp.simplify(sum(E_max)) == 0), "Trace of STU Maxwell equations vanishes identically")
 
-    # Verify exact closed form of 2*rho^2*E_1 (all quadratic m^J m^K cancelled!)
+    # Verify exact closed form of 2*rho^2*E_1 (all quadratic m^J m^K cancelled)
     b_F = sp.Rational(4, 3) * (rho**2 * sp.diff(F, rho, 2) - 4 * rho * sp.diff(F, rho) + 6 * F) / rho**2
     u_w = [rho * sp.diff(w[i] / rho, rho) for i in range(3)]
     # Expected Sigma-dependent part of 2*rho^2*E_1:
@@ -479,8 +479,8 @@ def verify_section_2_and_3():
     rhs_boch_dA = sp.expand((sp.Rational(1, 2) * Lap_f**2 - K_2d * (fx**2 + fy**2) / eu) * eu)
     # Exact divergence vector (P_x, P_y) such that hess0_sq_dA - rhs_boch_dA == d_x(P_x) + d_y(P_y):
     # Recall in 2D: |Hess(f)|^2 - (Delta f)^2 + K |grad f|^2 = div( (Hess f)(grad f) - (Delta f) grad f ) ->
-    # Wait: |Hess_0|^2 = |Hess|^2 - (1/2)(Delta f)^2 => |Hess_0|^2 - (1/2)(Delta f)^2 + K |grad f|^2 = div( (Hess f)(grad f) - (Delta f) grad f )!
-    # In conformal coords, ((Hess f)(grad f) - (Delta f) grad f)^x * e^u = (Hxx*fx + Hxy*fy - (fxx+fyy)*fx)/e^u!
+    # Using |Hess_0|^2 = |Hess|^2 - (1/2)(Delta f)^2 gives |Hess_0|^2 - (1/2)(Delta f)^2 + K |grad f|^2 = div((Hess f)(grad f) - (Delta f) grad f).
+    # In conformal coords, ((Hess f)(grad f) - (Delta f) grad f)^x * e^u = (Hxx*fx + Hxy*fy - (fxx+fyy)*fx)/e^u.
     Px = (Hxx * fx + Hxy * fy - (fxx + fyy) * fx) / eu
     Py = (Hxy * fx + Hyy * fy - (fxx + fyy) * fy) / eu
     boch_diff = sp.simplify(hess0_sq_dA - rhs_boch_dA - (sp.diff(Px, x) + sp.diff(Py, y)))
@@ -577,7 +577,7 @@ def verify_section_2_and_3():
 
 
 def verify_section_4_and_5():
-    """Theorems 4 & 5: LeBrun-Toda, NH-GR grav & STU vector indicial spectra, A^2=1/6 all-order family."""
+    """Theorems 4 & 5: LeBrun-Toda Calabi slice, fixed-J0 NH-GR spectra, A^2=1/6 formal bulk-extension series."""
     # 4.1 LeBrun-Toda to Calabi reduction
     x, y, z = sp.symbols("x y z", real=True)
     Fz = sp.Function("Fz")(z)
@@ -717,7 +717,7 @@ def verify_section_4_and_5():
     D2_j = A2 * j * (j + 1)
     P_g_a2_m0_exp = -sp.Rational(4, 3) * D2_j**2 * (3 * D2_j**2 - 12 * (1 + A2) * D2_j + 12 * A2**2 + 16 * A2 + 8)
     require(bool(sp.expand(P_grav.subs({alpha: 2, m: 0}) - P_g_a2_m0_exp) == 0), "P_grav(2, j, 0, A2) exact formula")
-    require(bool(sp.expand(P_grav.subs({alpha: 1, j: 1, m: 0})) == 0), "CCLP deformation (alpha=1, j=1, m=0) is zero mode")
+    require(bool(sp.expand(P_grav.subs({alpha: 1, j: 1, m: 0})) == 0), "(alpha=1, j=1, m=0) SL(2,C) / CCLP-log double-root zero mode")
     require(bool(sp.expand(P_grav.subs({alpha: 2, j: 2, m: 0, A2: sp.Rational(1, 6)})) == 0), "Exact resonance A^2=1/6 at (2,2,0)")
 
     # Exact closed form of P_grav in (U, D2, M2, A2) matching printed Theorem 4(1)
@@ -749,14 +749,14 @@ def verify_section_4_and_5():
     require(bool(sp.simplify(P_vec.subs({alpha: k_s, j: k_s, m: 0, A2: A2_k})) == 0),
             "Infinite rational STU vector resonance family A^2_k = (3k^2-1)/(3(k+1)^2)")
 
-    # Exact Sturm certification (pure rational arithmetic, ZERO floats!) for alpha=1 and alpha=2 non-resonance windows:
+    # Exact Sturm certification (pure rational arithmetic, zero floats) for alpha=1 and alpha=2 non-resonance windows:
     # (a) At alpha=1, for 2j <= 10, every root in (0, 1) of P_grav(1, j, m, A2) = 0 is a gauge root (m=j, A^2=1/j)
     for two_j in range(1, 11):
         jv = sp.Rational(two_j, 2)
         for two_m in range(two_j % 2, two_j + 1, 2):
             mv = sp.Rational(two_m, 2)
             if jv == 1 and mv == 0:
-                continue  # CCLP mode (identically zero)
+                continue  # (j=1, m_R=0) SL(2,C) / CCLP-log double-root mode (identically zero)
             poly_A = sp.Poly(sp.expand(P_grav.subs({alpha: 1, j: jv, m: mv})), A2)
             # Divide out exact gauge factor (j*A2 - 1) if m == j
             if mv == jv and jv > 1:
@@ -814,7 +814,7 @@ def verify_section_4_and_5():
     for key, val in b_c2.items():
         require(bool(val >= 0), f"Bernstein coeff of (c2_K - 8) at {key} >= 0 (val={val})")
     require(bool(sp.expand((c1_K + 12) - 12 * (1 - t_var * (1 - A2)**2)) == 0), "c1_K >= -12 on [0,1]^2")
-    # Therefore for K >= 11: Q_a2 / K >= 3*K^3 - 32*K^2 + 8*K - 12 = 3*(K-11)^3 + 67*(K-11)^2 + 393*(K-11) + 197 > 0!
+    # Therefore for K >= 11: Q_a2 / K >= 3*K^3 - 32*K^2 + 8*K - 12 = 3*(K-11)^3 + 67*(K-11)^2 + 393*(K-11) + 197 > 0.
     dK = sp.Symbol("dK")
     require(bool(sp.expand((3 * (11 + dK)**3 - 32 * (11 + dK)**2 + 8 * (11 + dK) - 12)
                            - (3 * dK**3 + 67 * dK**2 + 393 * dK + 197)) == 0),
@@ -895,7 +895,7 @@ def verify_section_4_and_5():
                     valid_n_ge3.append(nv)
     require(bool(len(valid_n_ge3) == 0), "Zero integer solutions (n >= 3, j >= 0) of P_grav(n, j, 0, 1/6) == 0")
 
-    # 5.2 Explicit globally smooth REAL non-toric 5D supersymmetric mode at A^2 = 1/6 (j=2, m_R=0, m_L=+-2, alpha=2)
+    # 5.2 Explicit smooth-on-C^2\{0} REAL non-toric linearized bulk-order (alpha=2) mode at A^2 = 1/6 (j=2, m_R=0, m_L=+-2)
     coords4 = [z1, z2, zb1, zb2]
     K0_6 = r2**6
     g0_6 = sp.Matrix(2, 2, lambda a, b: sp.diff(K0_6, zs[a], zbs[b]))
@@ -935,7 +935,7 @@ def verify_section_4_and_5():
     W_r[2, 3] = -sp.I * sp.Rational(400, 3) * (z1**3 * zb2 - zb1 * z2**3) / r2**3
     W_r[3, 2] = -W_r[2, 3]
 
-    # Verify FULL 4D closure d(W_r) == 0 in all 4 components and i_E(W_r) == 0!
+    # Verify full 4D closure d(W_r) == 0 in all 4 components and i_E(W_r) == 0.
     for I_i in range(4):
         for J_i in range(I_i + 1, 4):
             for K_i in range(J_i + 1, 4):
@@ -949,7 +949,7 @@ def verify_section_4_and_5():
         require(bool(sp.simplify(sum(E_vec[I_i] * W_r[I_i, J_i] for I_i in range(4))) == 0),
                 f"Real non-toric i_E(Omega2)[{J_i}] == 0")
 
-    # Explicit globally smooth REAL 1-form delta(omega) on C^2 \ {0} (combining +4i and -4i L3-eigenspaces):
+    # Explicit smooth REAL 1-form delta(omega) on C^2 \ {0} (combining +4i and -4i L3-eigenspaces):
     # Split W_r into m_L = +2 part (from phi_c) and m_L = -2 part (from conj(phi_c)) via om_r = om_c + conj(om_c):
     om_c = [
         -25 * sp.I * z1 * zb2**2 * (8 * z1**2 * zb1**2 - z1 * z2 * zb1 * zb2 + 8 * z2**2 * zb2**2) / (3 * r2**4),
@@ -973,7 +973,7 @@ def verify_section_4_and_5():
                     f"Real smooth d(delta_omega) == Omega2 at ({I_i},{J_i})")
     require(bool(sp.simplify(sum(E_vec[I_i] * om_r[I_i] for I_i in range(4))) == 0),
             "Real smooth i_E(delta_omega) == 0")
-    # Verify reality of om_r: conj(om_r[0]) == om_r[2] and conj(om_r[1]) == om_r[3]!
+    # Verify reality of om_r: conj(om_r[0]) == om_r[2] and conj(om_r[1]) == om_r[3].
     require(bool(sp.simplify(conj_expr(om_r[0]) - om_r[2]) == 0), "delta_omega reality comp 0<->2")
     require(bool(sp.simplify(conj_expr(om_r[1]) - om_r[3]) == 0), "delta_omega reality comp 1<->3")
 
@@ -991,7 +991,7 @@ def verify_section_4_and_5():
 
 
 def verify_section_6():
-    """Theorem 6: Global linearized non-toric/non-U(1) STU vector-multiplet rigidity on full GR (s > 0)."""
+    """Theorem 6: Linearized ddbar-exact trace-free STU vector-multiplet rigidity on fixed full GR (s > 0)."""
     rho, beta, s, j, m, ep, d = sp.symbols("rho beta s j m ep d", positive=True)
     u = sp.Function("u")(rho)
     F = beta * rho**2 + s * rho**3
@@ -1013,7 +1013,7 @@ def verify_section_6():
     # 6.1 Formal self-adjointness in L^2(vol_h = rho drho)
     coeffs = [
         sp.simplify(M_u.coeff(sp.diff(u, rho, k)) if k > 0
-                    else M_u.subs({sp.diff(u, rho, r_k): 0 for r_k in range(1, 5)}).coeff(u))
+                    else M_u.subs({sp.diff(u, rho, r_k): 0 for r_k in range(1, 5)}, simultaneous=True).coeff(u))
         for k in range(5)
     ]
     require(bool(sp.simplify(M_u - sum(coeffs[k] * sp.diff(u, rho, k) for k in range(5))) == 0), "M_u coeff decomposition")
@@ -1080,16 +1080,16 @@ def verify_section_6():
 
 def main():
     verify_section_1()
-    print(f"[PASS] Section 1 (Theorem 1: SU(2,2) dichotomy, null exclusion, soliton trichotomy) [{CHECKS} checks]")
+    print(f"[PASS] Section 1 (Theorem 1: SU(2,2) orbits, f_infty=0 branch, interior null-locus trichotomy) [{CHECKS} checks]")
     c1 = CHECKS
     verify_section_2_and_3()
-    print(f"[PASS] Sections 2-3 (Theorems 2-3: Non-toric Calabi minimal & STU, Bochner, Liouville, Seifert, CTC) [{CHECKS - c1} checks]")
+    print(f"[PASS] Sections 2-3 (Theorems 2-3: Single-U(1) Calabi minimal & STU, Bochner, Liouville, Seifert, CTC) [{CHECKS - c1} checks]")
     c2 = CHECKS
     verify_section_4_and_5()
-    print(f"[PASS] Sections 4-5 (Theorems 4-5: LeBrun-Toda, NH-GR grav/STU spectra, A^2=1/6 all-order family) [{CHECKS - c2} checks]")
+    print(f"[PASS] Sections 4-5 (Theorems 4-5: LeBrun-Toda slice, fixed-J0 NH-GR spectra, A^2=1/6 formal bulk series) [{CHECKS - c2} checks]")
     c3 = CHECKS
     verify_section_6()
-    print(f"[PASS] Section 6 (Theorem 6: Global linearized non-toric STU vector rigidity on full GR) [{CHECKS - c3} checks]")
+    print(f"[PASS] Section 6 (Theorem 6: Linearized trace-free STU vector-multiplet rigidity on full GR) [{CHECKS - c3} checks]")
     print(f"ALL {CHECKS} EXACT CHECKS PASSED.")
 
 
