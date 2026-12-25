@@ -240,3 +240,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90826/` — PC-90826 (3D Holstein small-polaron Milestone 2 random walk and coupled-limit Kubo mobility; partial result)
 - `pc-90817/` — PC-90817 (3D jellium no pair ODLRO above 2.11 E_F + 3 ω_p and quantitative 2-RDM bounds; partial result)
 - `pc-90824/` — PC-90824 (PAL-BAOAB exact corrector, sharp d >= 3 divergence/oscillation, and two-stage reduced high-damping limit; full solution)
+- `pc-90827/` — PC-90827 (bilayer interlayer-exchange ground-state structure, fermionic Lee–Yang gap, XXZ ceiling, and O(L^2/J^3) SW lift; partial result)

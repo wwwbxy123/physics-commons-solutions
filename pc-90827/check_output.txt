@@ -1,0 +1,6 @@
+[1] Theorem 1 & Theorem 2 exact Q(i) checks: 111 passed
+[2] Theorem 3/4 two-rung SW & two-spin XXZ exact checks: 50 passed
+[3] var_cert.json: 7474 bytes, sha256=5b31aa3250d72eb47304a9e147f1dae59b7d239ab9c6404a5c0b91e8106b4d38
+    xxz_3_4: 16/16 LDL^T pivots > 0 (min_pivot >= 0.000647673782), lam_bb=700481/1000000, ||psi||^2=1451147364487, e_* <= -0.62587709 <= -3129/5000 (exact margin = 223760765476553/2902294728974000000)
+    heis_1: 16/16 LDL^T pivots > 0 (min_pivot >= 0.000363841522), lam_bb=737511/1000000, ||psi||^2=1596078361192, e_* <= -0.66215105 <= -6621/10000 (exact margin = 1273154303021/24938724393625000)
+VERIFIED
