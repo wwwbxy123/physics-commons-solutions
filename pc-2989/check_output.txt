@@ -1,0 +1,14 @@
+PC-2989 exact verification (Python 3.13.18, SymPy 1.14.0)
+[1] Torus Z_2-equivariant cellular complexes and Reed-Muller codes
+  T^6 H_*(Y_0, dY_0; Z_w) = [(0, []), (6, [(2, 57)]), (0, []), (20, [(2, 22)]), (0, []), (6, [(2, 1)]), (0, [])]
+  T^6 H_*(T^6/Z_2; Z)     = [(1, []), (0, []), (15, [(2, 42)]), (0, []), (15, [(2, 7)]), (0, []), (1, [])]
+  RM(2,6) dim=22, RM(3,6) dim=42, 160 planes span RM(3,6), diffs span RM(2,6), FP mult=[(0, 41), (1, 16), (2, 6), (4, 1)], N_tilde=16
+[2] D_4 / affine D_4 lattices, PSO(8) congruence, and triality
+  c_2(ad)=-6*sum(x_i^2), q mod 2 verified, unique S_3 form=(1,1,1), affine D_4 & GEU verified
+[3] Holomorphic Lefschetz and integral c_2(Y_2) of resolved I_0^*
+  c_1(Y_2) = 0, c_2(Y_2) = -4*E0*L - 2*F0*L + 4*H*L + 11*L**2 + c2B, all 4 restrictions & K3 (24) exact
+[4] Smoothness certificates, Chern numbers, lattices, and 12 orientifolds
+  Smoothness GBs verified (X_5, X_bd, P^7[2,2,2,2] 11/11), K3/Enriques lattices & all 12 orientifolds exact
+[5] Exhaustive 16-O3 tadpole obstruction (Q_O = 8, W_0 = <(1^8,0^8),(0^8,1^8)>)
+  1-block hist=[(0, 1), (2, 84), (3, 336), (4, 1365), (5, 1680), (6, 630)]; 2-block min(N_tilde)>8: 12065760/16777216 = 377055/524288 (min=12: 396900; even-pairing: 4939200/8390656)
+ALL CHECKS PASSED (24394 exact assertions verified).
