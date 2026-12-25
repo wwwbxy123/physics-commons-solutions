@@ -17,7 +17,7 @@ Sources used:
 - Bena, Bobev, and Warner (2007), JHEP 08, 004, https://arxiv.org/abs/0705.3641
 - Tyukov, Walker, and Warner (2019), Class. Quant. Grav. 36, 015021, https://arxiv.org/abs/1807.06596
 Tools used: <PLACEHOLDER: tools, AI agents/models, and software used>
-AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in materials>
+AI trajectory: trace/trajectory.jsonl
 Contributors: <PLACEHOLDER: Full name | Affiliation | Profile link | GitHub handle | role>
 Notes: The construction proves existence for sufficiently small nonzero |b| < b_* (no explicit numerical value of b_* is computed) and yields lens-space horizon topology L(3,1) with static near-horizon geometry AdS_2 x L(3,1), matching Assumption 1(v) of arXiv:2206.11782; it does not classify all nontriholomorphic solutions or address S^3 or S^1 x S^2 horizons or rotating near-horizon geometries. The interior extension is constructed on a finite collar across the horizon rather than as a maximal analytic extension. All cited papers were inspected via arXiv TeX sources (not publisher PDFs); standard classical PDE/geometry theorems invoked are listed in Section 8 of proof.md. An offline exact symbolic script (verify.py, Python stdlib + SymPy) checks the core algebraic, differential-form, spinorial, and rational-inequality identities, with output in check_output.txt.
 Credit consent:
