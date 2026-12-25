@@ -1,0 +1,6 @@
+[PASS] Elementary scalar constants certified (35 checks, mpmath.iv dps=50 + exact Fraction).
+[PASS] Exact rational scaling exponents verified (59 checks; m0_exp=-102999/1000, m1_exp=-12999/1000, n2=27/20, n3=2021/1000, n300=1881/125).
+[PASS] Symbolic identities verified (29 checks, SymPy exact).
+[PASS] Noncommutative expansion identities verified (20 checks, free algebra).
+Total checks passed: 143
+VERIFIED

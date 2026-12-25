@@ -237,3 +237,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-13564/` — PC-13564 (Twelve-VOA classification of nilpotency index two under (H1)-(H5) without the R-filtration, Gamma^0(2) MLDEs, and conditional 4d Witten-anomaly exclusion under (A1)-(A3); partial result)
 - `pc-90808/` — PC-90808 (corner-sharing triangle spin-1/2 girth >= 5 lower bound E >= -45251/100000 N; partial result)
 - `pc-90831/` — PC-90831 (certified negative result for all 66 mapped Padé approximants on dev.json, partial item 3; partial result)
+- `pc-90826/` — PC-90826 (3D Holstein small-polaron Milestone 2 random walk and coupled-limit Kubo mobility; partial result)
