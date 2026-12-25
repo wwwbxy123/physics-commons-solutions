@@ -26,7 +26,7 @@ Sources used:
 - [16] H. Parra De Freitas and H.-C. Tarazi, "4D N = 4 String Islands and S-duality," arXiv:2611.37764v1 (2026), https://arxiv.org/abs/2611.37764 [unrefereed preprint; context only, not used as a premise]
 - [17] M. Tartaglia, "Modular invariance and Dai-Freed anomalies of Type II asymmetric orbifolds," arXiv:2612.19257v1 (2026), https://arxiv.org/abs/2612.19257 [unrefereed preprint; context only, not used as a premise]
 Tools used: <PLACEHOLDER: AI agent(s), model(s), and human contribution>; standalone verifier software: Python 3.13.18 (stdlib: `__future__`, `collections`, `fractions`) and python-flint 0.9.0; exploratory and auxiliary software: numpy 2.5.5, scipy 1.18.1, mpmath 1.3.0, Python 3.13.18 stdlib (`ast`, `hashlib`, `json`, `pathlib`, `re`, `sys`, `time`, `urllib.parse`, `urllib.request`), pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026), pdfinfo 26.07.0, pdftotext 26.07.0, curl 8.23.0, gh 2.46.0.
-AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in materials, or 'not applicable' for manual work>
+AI trajectory: trace/trajectory.jsonl
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | Profile link (optional: homepage or ORCID) | GitHub handle (optional) | role>
 Notes:
