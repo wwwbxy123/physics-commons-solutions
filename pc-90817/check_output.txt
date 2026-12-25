@@ -1,0 +1,11 @@
+PC-90817 verification (python-flint arb prec=128 bits)
+Constants: alpha0=[0.521061761198 +/- 1.53e-13], c_wp=[0.940522152570 +/- 1.92e-13]
+[OK] Symbolic calculus and algebraic identities verified.
+[OK] First-return bijection and sign identity verified (719 pairs).
+[OK] Theorem 1 certified: lhs0=[1.000514768 +/- 2.89e-10], min_phi'>=[1.244295248 +/- 4.75e-10], min_phi>=[0.1986497172 +/- 5.26e-12], lhs1b=[1.746026272 +/- 4.45e-10], b_min2=[1.328522123 +/- 1.60e-10], lhs2=[1.546026019 +/- 3.08e-10], lhs_ii=[1.000055768 +/- 1.77e-10], max_zc=[4.146324352 +/- 1.57e-10] < 5, wrap=[353.1331325 +/- 1.78e-8] < 354.
+[OK] Theorem 2 constants and exact finite-mode checks verified.
+[OK] Exact finite-lattice Fock-space identities and PSD sanity checks verified.
+[OK] Theorem 3 certified: c_ln_0=[1.298656800 +/- 2.70e-10] < 1.30, c_ln_T=[0.9774192923 +/- 3.74e-11] < 1, c_ec=[214.7070586 +/- 1.01e-8] < 220, c_ec_ln=[63.96212501 +/- 3.50e-9] < 220, c_dk_0=[477.8494318 +/- 9.39e-9] < 478, c_om_0=[57.96611947 +/- 1.58e-9] < 58, c_om_low=[88.80894435 +/- 1.99e-9] < 90, c_om_mid=[1260.440099 +/- 1.23e-7] < 1300.
+[OK] Theorem 4 certified: c_tot=[4.307842992 +/- 3.78e-11] < 4.5, c_ln_fb=[2.715379351 +/- 4.46e-10] < 4.5, c_tail=[2.093476942 +/- 1.36e-10] < 2.2, c1=[9.936846621 +/- 3.86e-10] < 10, c2=[4.898268565 +/- 4.48e-12] < 5.
+Total checks passed: 3068
+VERIFIED

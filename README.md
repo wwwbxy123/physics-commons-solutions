@@ -238,3 +238,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90808/` — PC-90808 (corner-sharing triangle spin-1/2 girth >= 5 lower bound E >= -45251/100000 N; partial result)
 - `pc-90831/` — PC-90831 (certified negative result for all 66 mapped Padé approximants on dev.json, partial item 3; partial result)
 - `pc-90826/` — PC-90826 (3D Holstein small-polaron Milestone 2 random walk and coupled-limit Kubo mobility; partial result)
+- `pc-90817/` — PC-90817 (3D jellium no pair ODLRO above 2.11 E_F + 3 ω_p and quantitative 2-RDM bounds; partial result)
