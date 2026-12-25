@@ -1,0 +1,8 @@
+Check 1 OK: T_c(Z^2) in (2.269185, 2.269186), T_Dob(Z^2) in (3.640956, 3.640957), T_Dob(Z^3) in (5.770780, 5.770781).
+Check 2 OK: Exact commutator, mixed-derivative sign, and Bakry-Emery edge identities verified on 3x3 2D one-way tori (3 orientations, 512 states) and open 2x2x2 3D cube with frozen boundary (256 states).
+Check 3 OK: 2D Weighted Bakry-Emery certified via Sylvester criterion on beta in [0, 513/1000] (all T >= 1000/513 < 1.95 < T_c) with eps = 1/50, gamma_eps >= 3/100, D_x/psi_x > 9/10, and two-way M_2 < 4/5.
+Check 4 OK: 3D Unweighted Bakry-Emery certified via Sylvester criterion on beta in [0, 20/67] (all T >= 3.35) with eps = 1/100, gamma_eps >= 1/100.
+Check 5 OK: Anti-synchronized coupling Lyapunov Phi = |Delta| + (3/25)P certified on beta in [0, 20/59] (all T >= 2.95 < T_Dob) with drift < -7/1000.
+Check 6 OK: Multiscale quenched space-time percolation inequalities certified for d = 1 (R_min = 10^4, beta_1 = 8), d = 2 (R_min = 10^6, beta_2 = 26), and d = 3 (R_min = 10^9, beta_3 = 62), plus 2D SAW p > 2/3.
+Check 7 OK: Exact monotone lower-envelope identity verified across all 256 (J, eta) configurations, plus reversible bond penalty >= 1 and hyperbolic free-energy identity.
+VERIFIED
