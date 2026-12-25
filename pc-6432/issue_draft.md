@@ -23,7 +23,7 @@ Sources used:
 - [MX19] Pengzi Miao and Naqing Xie, "Bartnik mass via vacuum extensions," International Journal of Mathematics 30(13) (2019), 1940006, DOI 10.1142/S0129167X19400068, arXiv:1907.02039v2, https://arxiv.org/abs/1907.02039
 - [ST02] Yuguang Shi and Luen-Fai Tam, "Positive Mass Theorem and the Boundary Behaviors of Compact Manifolds with Nonnegative Scalar Curvature," Journal of Differential Geometry 62(1) (2002), 79-125, DOI 10.4310/jdg/1090425530, arXiv:math/0301047v1, https://arxiv.org/abs/math/0301047
 Tools used: <PLACEHOLDER: AI agent and model disclosure>; software used: Python 3.13.18 (standard library fractions), SymPy 1.14.0 (with mpmath 1.3.0 dependency), pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026), pdftotext 26.07.0, GitHub CLI gh 2.46.0 (read-only issue search).
-AI trajectory: <PLACEHOLDER: link or path to redacted session trajectory, required for grade A inclusion>
+AI trajectory: trace/trajectory.jsonl
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | Profile link (optional: homepage or ORCID) | GitHub handle (optional) | solver>
 Notes:
