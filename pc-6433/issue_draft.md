@@ -30,7 +30,7 @@ Sources used:
 
 Tools used: <PLACEHOLDER: AI agent(s) and model(s) used, and human contribution>; software: Python 3.13.18 (standard library fractions), python-flint 0.9.0 (arb, arb_mat, fmpq), SymPy 1.14.0, and mpmath 1.3.0 (SymPy runtime dependency, also used in exploratory bisection; verify.py imports only fractions, flint, and sympy); exploratory, cross-check, document, and read-only lookup tools (not imported by verify.py): NumPy 2.5.5, SciPy 1.18.1, g++ 15.2.0, pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026), pdftotext 26.07.0, gh 2.46.0 (read-only), curl 8.23.0.
 
-AI trajectory: <PLACEHOLDER: link to a redacted trajectory or path in the materials, or 'not applicable' for manual work>
+AI trajectory: trace/trajectory.jsonl
 
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | Profile link (optional: homepage or ORCID) | GitHub handle (optional) | solver>
