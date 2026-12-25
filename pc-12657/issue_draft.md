@@ -20,7 +20,7 @@ Sources used:
 - Jian Ding, Jian Song, and Rongfeng Sun, "A new correlation inequality for Ising models with external fields", Probability Theory and Related Fields 186(1–2):477–492 (2023), DOI 10.1007/s00440-022-01132-1, arXiv:2107.09243v3, https://arxiv.org/abs/2107.09243 (directly inspected arXiv PDF)
 - Rémi Rhodes and Vincent Vargas, "Gaussian multiplicative chaos and applications: A review", Probability Surveys 11:315–392 (2014), DOI 10.1214/13-ps218, arXiv:1305.6221v1, https://arxiv.org/abs/1305.6221 (directly inspected arXiv PDF)
 Tools used: <PLACEHOLDER: AI agents and models used>; software: Python 3.13.18, SymPy 1.14.0, python-flint 0.9.0, NumPy 2.5.5 (exploratory checks only; not imported by verify.py), pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026), curl 8.23.0, gh 2.46.0, pdftotext 26.07.0, pdfinfo 26.07.0.
-AI trajectory: <PLACEHOLDER: link to a redacted trajectory or its path in the materials>
+AI trajectory: trace/trajectory.jsonl
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | Profile link (optional: homepage or ORCID) | GitHub handle (optional) | role>
 Notes:
