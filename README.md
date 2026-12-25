@@ -245,3 +245,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90239/` — PC-90239 (proof of Krejčiřík Conjecture 1: the square strictly minimizes E(a, B) for all a != 1 and B in R; full solution)
 - `pc-90833/`: PC-90833 partial result — uniform second-order ground-state energy asymptotic and O(U^(9/7)) spontaneous magnetization bound for the 2D power-law Van Hove Hubbard model
 - `pc-90835/`: PC-90835 partial result — unbounded exponential-ergodicity domain (four-state coupling, l^p-hybrid Walsh-Fourier wedge K >= 6J + 0.67, subcritical 3D Ising perturbation) and low-K metastability barrier for the 3D nonreciprocal Ising model
+- `pc-90828/`: PC-90828 partial result (Milestone) — positive-measure set of flux pairs with interval spectrum in the two-flux ("moth") Hofstadter model

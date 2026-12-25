@@ -1,0 +1,10 @@
+Check 1 PASS: clearance min_{1<=j<=120} ||2j*alpha|| >= 0.076120 (j=98) > 2*r_peak=0.0680; mes_2(E) >= 2.539050e-08 (99.182% of Q)
+Check 2 PASS: E_0(ox) >= 3.487272 > 3.486; L_Herman(3.45) >= 0.570607 > 0.5; E_36(inner) >= 3.483065 > 3.483; G_col36 <= 2.962e-16; G_wing36 <= 0.251; log G_col100 <= -96.83
+Check 3 PASS: bulk quadtree at L_bulk=20 certified (gamma_b=0.68, M_bulk=120, M_glued=240); passed=3032, excluded=1046, max_depth=6
+Check 4 PASS: Delta_100 >= 0.0960; -Hess(E_36) >= 24.2*I on [-0.006,0.006]^2 (worst=-24.204); outer annulus E_100 < E_0 - 1e-5 certified (1592 boxes, max_d=16)
+Check 5 PASS: L=36 -> L_0=100 transfer: tail_mass <= 1.826e-32, eta_init <= 1.376e-31, dH <= 0.0001, -Hess(E_100)(ox) >= 24.1999*I > 24*I
+  Step s=0 (L=100->2000): gamma=0.3171, logM=107.4, log_kappa=-37.3, log_eta=-175.8, log_dH=-20.9, log_dnu2=-70.5, nu=24.0000
+  Step s=1 (L=2000->28602): gamma=0.2626, logM=431.7, log_kappa=-332.6, log_eta=-618.5, log_dH=-161.3, log_dnu2=-491.8, nu=24.0000
+  Step s=2 (L=28602->1037852): gamma=0.2474, logM=2714.8, log_kappa=-5894.6, log_eta=-11437.6, log_dH=-3758.2, log_dnu2=-11282.4, nu=24.0000
+Check 6 PASS: Bootstrap + steps s=0,1,2 + J(3) at L_3=1037852 + thresholds (A)-(H) certified (gamma_3=0.2474 >= 0.2375, logM_3=2714.8 <= 6496.6, nu_3=24.0000 >= 23.5000)
+VERIFIED
