@@ -243,3 +243,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90827/` — PC-90827 (bilayer interlayer-exchange ground-state structure, fermionic Lee–Yang gap, XXZ ceiling, and O(L^2/J^3) SW lift; partial result)
 - `pc-90825/` — PC-90825 (3D Holstein OU/ODLRO bounds, sector RG T_c bound, all-orders Eliashberg limit, and O(V) tau_E; partial result)
 - `pc-90239/` — PC-90239 (proof of Krejčiřík Conjecture 1: the square strictly minimizes E(a, B) for all a != 1 and B in R; full solution)
+- `pc-90833/`: PC-90833 partial result — uniform second-order ground-state energy asymptotic and O(U^(9/7)) spontaneous magnetization bound for the 2D power-law Van Hove Hubbard model
