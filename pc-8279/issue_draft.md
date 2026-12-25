@@ -14,7 +14,7 @@ Sources used:
 - D. Titov, PC-966 issue #662 (2026-12-12) — https://github.com/OpenRSI-Foundation/physics-commons/issues/662 (https://github.com/DTitovAI/physics-commons-research/blob/6975bfd05cdc132d0ee9d674b1a854b6b238a338/pc-966-threefold-limit/README.md)
 - X. Yang, "Rotating Euler Patches with Right-Angle Corners at Every Symmetry Order m >= 2", Zenodo record 25014533 (2026-12-22; metadata/abstract checked for prior art only, not used in the proof) — https://zenodo.org/records/25014533
 Tools used: <PLACEHOLDER: list AI agents and models used; standalone verification uses Python 3.13.18 and python-flint 0.9.0; exploratory search used NumPy, SciPy, and SymPy>
-AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in materials (required for grade A autonomous AI runs)>
+AI trajectory: trace/trajectory.jsonl
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | Profile link (optional: homepage or ORCID) | GitHub handle (optional) | solver>
 Notes:
