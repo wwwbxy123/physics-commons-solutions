@@ -1,0 +1,89 @@
+PC-90824 verification script
+Python 3.13.18, numpy 2.5.5, sympy 1.14.0
+=== SECTION A1: Exact free-algebra BAOAB/OABAO and Talay-Tubaro ===
+[PASS] A1.1 BAOAB expansion in Q<A,B,O> to degree 4 -- nonzero_diff_terms=0, deg3_terms=24
+[PASS] A1.2 OABAO^* 1 has zero O-dependence through degree 3 -- aba1=0, aba2=0, oabao3_eq_aba3=True
+[PASS] A1.3 Talay-Tubaro (P_h - I)(u0 - h/2 psi + h^2 u2) = h psi + h^3 c + O(h^5) -- h1={((), 'psi'): Fraction(1, 1)}, h2={}, h3={((), 'c'): Fraction(1, 1)}, h4={}
+=== SECTION A2: Symbolic BCH, corrector source, and quadratic invariance ===
+[PASS] A2.2a 7-commutator grad(Gamma) cancellation (d=2) -- c_OO_AB=0, c_BBO=0, c_AOB_dG=-beta p^T((p.grad)G)gradU, c_AAO_dG=-2*same, sum=0
+[PASS] A2.2b Exact g_Gamma = -S_2^* 1 (d=2, general beta)
+[PASS] A2.2c Shifted source F in W_3 (N_I F = 3 F, independent of Gamma) (d=2)
+[PASS] A2.2d OABAO shift f_2^BAOAB = f_2^OABAO - (1/8)(A+B)g (d=2)
+[PASS] A2.2e Direct P_h^* 1 Taylor series to O(h^3) matches g_Gamma (d=2)
+[PASS] A2.2f Operator S_2 itself contains grad(Gamma) and grad^2(Gamma) on f=p_0
+[PASS] A2.3a 7-commutator grad(Gamma) cancellation (d=3) -- c_OO_AB=0, c_BBO=0, c_AOB_dG=-beta p^T((p.grad)G)gradU, c_AAO_dG=-2*same, sum=0
+[PASS] A2.3b Exact g_Gamma = -S_2^* 1 (d=3, general beta)
+[PASS] A2.3c Shifted source F in W_3 (N_I F = 3 F, independent of Gamma) (d=3)
+[PASS] A2.3d OABAO shift f_2^BAOAB = f_2^OABAO - (1/8)(A+B)g (d=3)
+[PASS] A2.q Quadratic U exact finite-h PAL-BAOAB invariance (2x2 symmetric H) -- Cov(q_mid, p_mid)=0, Cov(p_mid)=beta^{-1} I, C_end=C_0
+=== SECTION A3: Symbolic T_Q, curvature-stress s_P, polar & leaf identities ===
+[PASS] A3.1 Coordinate-free T_Q and P_ij d_i Q_kj = -(Q div P)_k (d=2, r=1, general beta)
+[PASS] A3.1 Coordinate-free T_Q and P_ij d_i Q_kj = -(Q div P)_k (d=3, r=1, general beta)
+[PASS] A3.2 Polar moving-frame T(R), T(phi), T(p_u), T(p_v) exact identity -- omega_rot = p_phi/R - psi'(R) p_R
+[PASS] A3.3a Exact Pi_0(-T(a(R) p_u)) in polar moving frame (general beta)
+[PASS] A3.3b Exact Pi_0(-T(b(R) z1(R,phi) p_v)) in polar moving frame (general beta)
+[PASS] A3.3c Exact radial flux cancellation even when d_R W != 0
+[PASS] A3.4 2D leaf-coordinate Delta x_0 and A'(x_0) = int (beta L_ovd x_0) e^{-beta U} J dy -- exact total y-derivative is d_y(e^{-beta U} tan(theta(X)))
+=== SECTION A4: Counterexample ratchet, scaling integral, and F_m exponents ===
+[PASS] A4.1 Polar nabla^3 U[e_phi, e_phi, e_phi] = (W''' - 2 W') / R^3
+[PASS] A4.2 Exact ratchet Fourier integrals for W_0 = cos(phi) + sin(2 phi) -- I1=3, I2=6
+[PASS] A4.3 1D-circle zeta asymptotic expansion to gamma_tilde^{-3} -- (-Tt + gam N) z_app - xi = -gam^{-3} Tt z3, Pi_0(Tt z3) = 0, exact He_3 coeff
+[PASS] A4.4 Exact scaling integral for k=1..6 and exponent gap 3/(8k) < 1/2 - 1/(4k) for k>=2
+[PASS] A4.5 All F_m(t) eps_0, tau, and total-order weight inequalities (m <= 12) -- A_{j,k}=eps^{8j+4k}, B_j=eps^{8j-1}, tau^{3j+k}/tau^{3j-1}, omega_{j+k}=<z>^{-2(s+j+k)}
+[PASS] A4.6 Alternating-bump intervals [s_n-w_n, s_n+w_n] disjoint in (0, 1/8) (n=1..29)
+=== SECTION A5: Certified interval-arithmetic integrals (flint arb/acb) ===
+[PASS] A5.1 Certified 2D benchmark non-vanishing integral I > 0 -- I = [0.6963149931926463038039390 +/- 4.51e-26]; Riemann_check = [0.70 +/- 5.01e-3]
+[PASS] A5.2 Certified E_mu[x^2] and E_mu[y^2] on 2D benchmark (beta=1) -- E[x^2] = [1.866469179274042135761562719 +/- 2.87e-28]; E[y^2] = [1.3672517143865601480 +/- 1.74e-21]
+[PASS] A5.3 Certified constants: exp(-4/3) > 1/4 and 4/e + 1/4 < 2 -- exp(-4/3)=[0.263597138116 +/- 2.74e-13], 4/e+1/4=[1.72151776469 +/- 4.24e-12]
+=== SECTION B1 (non-rigorous illustration): Curved foliation on T^2 ===
+  beta=1.0: c_red=+9.5016242823e-05, no_sP=+1.2877217647e-04, no_divv=+8.9304875627e-05
+    alpha=  1e+02: c_full=+6.3910927214e-05, |diff|=3.111e-05, alpha*|diff|=3.1105e-03
+    alpha=  1e+03: c_full=+9.0771446645e-05, |diff|=4.245e-06, alpha*|diff|=4.2448e-03
+    alpha=  1e+04: c_full=+9.4574400662e-05, |diff|=4.418e-07, alpha*|diff|=4.4184e-03
+    alpha=  1e+05: c_full=+9.4971809267e-05, |diff|=4.443e-08, alpha*|diff|=4.4434e-03
+[PASS] B1 T^2 full vs reduced O(1/alpha) convergence (beta=1.0, illustrative) -- |diff(1e5)|=4.443e-08, |s_P effect|=3.376e-05, |div v effect|=5.711e-06
+  beta=1.7: c_red=+2.7796968909e-04, no_sP=+3.0280051373e-04, no_divv=+2.6776938213e-04
+    alpha=  1e+02: c_full=+1.6449326853e-04, |diff|=1.135e-04, alpha*|diff|=1.1348e-02
+    alpha=  1e+03: c_full=+2.5945283582e-04, |diff|=1.852e-05, alpha*|diff|=1.8517e-02
+    alpha=  1e+04: c_full=+2.7597606753e-04, |diff|=1.994e-06, alpha*|diff|=1.9936e-02
+    alpha=  1e+05: c_full=+2.7776186310e-04, |diff|=2.078e-07, alpha*|diff|=2.0783e-02
+[PASS] B1 T^2 full vs reduced O(1/alpha) convergence (beta=1.7, illustrative) -- |diff(1e5)|=2.078e-07, |s_P effect|=2.483e-05, |div v effect|=1.020e-05
+=== SECTION B2 (non-rigorous illustration): 1D ratchet & divergence scaling ===
+  1D ratchet gamma= 1.0: c2(p)=+2.67668826e-03, gamma^3*c2(p)=+2.67668826e-03 (limit +4.86953585e-02)
+  1D ratchet gamma= 5.0: c2(p)=+3.04677642e-04, gamma^3*c2(p)=+3.80847053e-02 (limit +4.86953585e-02)
+  1D ratchet gamma=10.0: c2(p)=+4.58112136e-05, gamma^3*c2(p)=+4.58112136e-02 (limit +4.86953585e-02)
+  1D ratchet gamma=20.0: c2(p)=+5.99602205e-06, gamma^3*c2(p)=+4.79681764e-02 (limit +4.86953585e-02)
+[PASS] B2.1 1D ratchet gamma^3 c_2(p) matches analytic limit (illustrative)
+  strip k=1 (alpha^0.250) alpha=  1e+04: c2=+4.908852e-04, c2/alpha^0.250=+4.908852e-05 (pred +7.228894e-05)
+  strip k=1 (alpha^0.250) alpha=  1e+06: c2=+2.050549e-03, c2/alpha^0.250=+6.484406e-05 (pred +7.228894e-05)
+  strip k=1 (alpha^0.250) alpha=  1e+08: c2=+6.990670e-03, c2/alpha^0.250=+6.990670e-05 (pred +7.228894e-05)
+[PASS] B2.2 Strip divergence scaling k=1 (alpha^0.250, illustrative) -- rel_diff=0.033
+  strip k=2 (alpha^0.375) alpha=  1e+04: c2=+4.076553e-04, c2/alpha^0.375=+1.289119e-05 (pred +1.690314e-05)
+  strip k=2 (alpha^0.375) alpha=  1e+06: c2=+2.729924e-03, c2/alpha^0.375=+1.535149e-05 (pred +1.690314e-05)
+  strip k=2 (alpha^0.375) alpha=  1e+08: c2=+1.630420e-02, c2/alpha^0.375=+1.630420e-05 (pred +1.690314e-05)
+[PASS] B2.2 Strip divergence scaling k=2 (alpha^0.375, illustrative) -- rel_diff=0.035
+=== SECTION B3 (non-rigorous illustration): 2D benchmark (beta=1, gamma0=1) ===
+  alpha=0 (1D PDE): Kp=26 -> -2.45029909e-02 (tail 1.38e-04), Kp=32 -> -2.45029663e-02 (tail 2.48e-05)
+[PASS] B3.1 2D benchmark alpha=0 1D PDE convergence (illustrative)
+  alpha=inf (50x301 Kp=20): E[x^2]=1.8664924239, A'_err=5.22e-15, s1=-6.077507e-04, s2r=-1.272431e-03, s2c=-7.730954e-05, tot=-1.957491e-03, primal-dual=-1.64e-07
+  alpha=inf (90x501 Kp=26): E[x^2]=1.8664695674, A'_err=5.16e-15, s1=-6.081263e-04, s2r=-1.271501e-03, s2c=-7.730213e-05, tot=-1.956930e-03, primal-dual=-1.32e-09
+[PASS] B3.2 2D benchmark alpha->inf reduced PDE consistency (illustrative)
+  Full 2D leaf PDE (g0=1, K=4, 31x41 FD2): disc_red=-8.84293675e-04
+    alpha=  1e+02: c_full=-1.97135571e-03, |diff|=1.087e-03, alpha*|diff|=1.0871e-01
+    alpha=  1e+03: c_full=-1.18685883e-03, |diff|=3.026e-04, alpha*|diff|=3.0257e-01
+    alpha=  1e+04: c_full=-9.23148273e-04, |diff|=3.885e-05, alpha*|diff|=3.8855e-01
+    alpha=  1e+05: c_full=-8.88356998e-04, |diff|=4.063e-06, alpha*|diff|=4.0633e-01
+  g0=1 K=4 disc_red 121x201 FD4: s1=-6.538348e-04, s2r=-8.798026e-04, s2c=-5.552062e-05, tot=-1.589158e-03
+  g0=1 K=4 cont_red  60x301 FD4: s1=-6.539301e-04, s2r=-8.816044e-04, s2c=-5.552723e-05, tot=-1.591062e-03
+[PASS] B3.3 2D benchmark full leaf PDE -> disc_red -> cont_red (g0=1, K=4, illustrative)
+  PAL-BAOAB MC (n_walk=2048, burn=400, steps=4000, total=8192000 samples/pt):
+    alpha=  0: h=0.6:-7.2216e-03+/-9.35e-04, h=0.4:-3.8231e-03+/-1.15e-03, h=0.25:+1.0827e-03+/-1.46e-03 | WLS c2=-0.0177+/-0.0119, c4=-0.0070+/-0.0349 | Rich(0.4,0.6)=-0.0270+/-0.0131
+    alpha=  1: h=0.6:-1.7924e-03+/-1.06e-03, h=0.4:-1.4485e-03+/-1.29e-03, h=0.25:-3.2667e-04+/-1.63e-03 | WLS c2=-0.0111+/-0.0133, c4=+0.0168+/-0.0391 | Rich(0.4,0.6)=-0.0123+/-0.0147
+    alpha=  2: h=0.6:-2.2026e-03+/-1.12e-03, h=0.4:-1.5468e-03+/-1.42e-03, h=0.25:+1.8126e-03+/-1.81e-03 | WLS c2=-0.0040+/-0.0147, c4=-0.0065+/-0.0430 | Rich(0.4,0.6)=-0.0125+/-0.0162
+    alpha=  5: h=0.6:-1.5035e-03+/-1.18e-03, h=0.4:+2.7908e-04+/-1.59e-03, h=0.25:-5.7808e-04+/-2.14e-03 | WLS c2=+0.0038+/-0.0166, c4=-0.0220+/-0.0482 | Rich(0.4,0.6)=+0.0065+/-0.0181
+    alpha= 10: h=0.6:+2.3654e-03+/-1.23e-03, h=0.4:-4.6581e-04+/-1.73e-03, h=0.25:+6.9633e-04+/-2.54e-03 | WLS c2=-0.0074+/-0.0183, c4=+0.0386+/-0.0529 | Rich(0.4,0.6)=-0.0105+/-0.0197
+    alpha= 50: h=0.6:+2.1625e-03+/-1.25e-03, h=0.4:-2.2967e-04+/-1.72e-03, h=0.25:+2.6326e-03+/-2.64e-03 | WLS c2=-0.0001+/-0.0183, c4=+0.0167+/-0.0529 | Rich(0.4,0.6)=-0.0074+/-0.0195
+    alpha=inf: h=0.6:+2.5578e-04+/-1.24e-03, h=0.4:+1.6668e-03+/-1.74e-03, h=0.25:+3.1641e-04+/-2.63e-03 | WLS c2=+0.0166+/-0.0184, c4=-0.0440+/-0.0534 | Rich(0.4,0.6)=+0.0182+/-0.0198
+[PASS] B3.4 MC WLS c_2(alpha=0) consistent with 1D PDE within 3.5 SE (illustrative)
+Summary: failures=0
+VERIFIED
