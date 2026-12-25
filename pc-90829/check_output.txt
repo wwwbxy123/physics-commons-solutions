@@ -1,0 +1,27 @@
+CHECK 1 [T_{3,5,3} Coxeter geometry]: PASS
+  det(G) = 3/16 - sqrt(5)/8
+  cosh(ell/2) = (sqrt(3)+sqrt(15))/4, cosh(ell) = (5+3*sqrt(5))/4, cosh(D) = 1+sqrt(5)/2
+  Stabilizer orders: cell=120, vertex=120, edge=12 (orient-pres=6)
+CHECK 2 [Klein-model spectral gap]: PASS
+  cosh^4(R_0) = (21 + 8*sqrt(5))/16 = [2.4305339887498948482 +/- 4.59e-21]
+  ||A||_op^2 = [0.62481181974008413460 +/- 6.60e-22] < 5/8 = 0.625
+  lambda_1^N(T) >= 128*(21-8*sqrt(5))*pi^2/605 = [6.4970772327545205449 +/- 4.88e-20] > 6.497 > 1
+  lambda_1^N(T) >= pi^2/(||A||_op^2 * cosh^4(R_0)) = [6.4990340166112372702 +/- 4.20e-20] > 6.499 > 1
+  lambda_1^D(T) >= 14*lb_58 = [90.959081258563287628 +/- 8.27e-20] > 90.95 > 1
+CHECK 3 [Volume, edge length, density]: PASS
+  ell         = [1.73659607992264932343451988478989992898381903 +/- 3.03e-45]
+  V_T (Lob)   = [0.0390502856150217710892707554135609980874840177 +/- 2.43e-47]
+  V_T (Klein) in [[0.0390489729468 +/- 3.65e-14], [0.0390542253025 +/- 6.92e-15]] (rel width < 2e-4)
+  V_ico       = [4.68603427380261253071249064962731977049808213 +/- 3.10e-45]
+  rho         = [1.85294854716613100077758611327330645034227778 +/- 7.58e-46]
+CHECK 4 [sl(2,C) identities, Kirillov M-action, Bruhat Haar, matrix coeff, K-type sum]: PASS
+CHECK 5 [Exact exponents & multi-scale bootstrap]: PASS
+  k=0: every-Sigma R^(5/3)*(log R)^(2/3), variance R^(8/3)*(log R)^2, a.e. R^(14/9+eps)
+  Smooth twisted: M=1 R^(17/9)*(log R)^(2/9), limit eta_*^sm = (9-sqrt(61))/10 = [0.11897503240933456059 +/- 2.98e-21]
+  Discontinuous P_Sigma:
+    M=1: |A_Sigma| << R^(19/10)*(log R)^(1/5)
+    M=2: |A_Sigma| << R^(142/75)*(log R)^(8/25)
+    M=3: |A_Sigma| << R^(53/28)*(log R)^(27/70)
+    Limit: delta_* = (4-2*sqrt(3))/5 = [0.10717967697244908259 +/- 9.79e-22], log limit p_* = 4*sqrt(3)/15 = [0.461880215351701 +/- 3.89e-16]
+    Intensity limit exponent: 2 - 2*delta_* = [1.7856406460551018348 +/- 2.20e-20]
+VERIFIED
