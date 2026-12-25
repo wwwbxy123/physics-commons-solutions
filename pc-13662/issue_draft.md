@@ -13,7 +13,7 @@ Sources used:
 - [3] Zhiwu Lin and Chongchun Zeng, "Inviscid Dynamical Structures Near Couette Flow", Archive for Rational Mechanics and Analysis 200(3), 1075-1097 (2011; online 2010), DOI 10.1007/s00205-010-0384-9, https://doi.org/10.1007/s00205-010-0384-9 ; opened PDF: arXiv:1004.5149v1 (28 Apr 2010), https://arxiv.org/abs/1004.5149v1 (Crossref updates = 0).
 - [4] A. Avila, S. Crovisier, and A. Wilkinson, "Diffeomorphisms with positive metric entropy", Publications Mathématiques de l'IHÉS 124, 319-347 (2016), DOI 10.1007/s10240-016-0086-4, https://doi.org/10.1007/s10240-016-0086-4 ; opened PDF: arXiv:1408.4252v5 (19 Sep 2017), https://arxiv.org/abs/1408.4252v5 (Crossref updates = 0).
 Tools used: <PLACEHOLDER: AI agent and model disclosure>; software used: Python 3.13.18, sympy 1.14.0, python-flint 0.9.0 (standalone offline verifier verify.py); numpy 2.5.5 and scipy 1.18.1 (exploratory numerical sanity checks only, not imported by verify.py or used in any proof); auxiliary CLI tools: pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026), pdftotext 26.07.0, pdfinfo 26.07.0, curl 8.23.0, gh 2.46.0.
-AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in the materials>
+AI trajectory: trace/trajectory.jsonl
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | Profile link (optional: homepage or ORCID) | GitHub handle (optional) | role>
 Notes:
