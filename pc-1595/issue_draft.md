@@ -15,7 +15,7 @@ Sources used:
 - Gabriel Beiner, Infinite ECH Capacities and Anosov Flows, arXiv:2606.28316v2 (context only) — https://arxiv.org/abs/2606.28316v2
 - Gabriel Beiner, The ECH and alternative ECH capacities of closed symplectic 4-manifolds, arXiv:2608.19042v2 (context and definition of c_k^tame only) — https://arxiv.org/abs/2608.19042v2
 Tools used: <PLACEHOLDER: AI agents/models and software used, e.g., Python 3.13 and SymPy 1.14.0>
-AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in the materials>
+AI trajectory: trace/trajectory.jsonl
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | ORCID or homepage (optional) | GitHub handle (optional) | role>
 Notes: The proof is elementary and self-contained (no Seiberg-Witten theory, ECH, SFT, Gromov-Taubes or Bishop compactness, or geometric measure theory). The sole external theorem used in Theorem 1 is C^infinity-generic nondegeneracy of contact forms (Albers-Bramham-Wendl, Appendix A, Theorem 13 in arXiv:0901.0854v3); no unrefereed preprint theorem is used. For arXiv:2201.03143v3 and arXiv:0901.0854v3, only the arXiv v3 LaTeX sources were inspected (not publisher PDFs), and Crossref returned 0 updates for both DOIs on 2026-12-24. The companion script verify.py checks the algebraic, matrix, differential-form, geometric, and rational inequality steps (exact Python int/Fraction and SymPy, no user-level floating point); it is not a formal proof-assistant verification of the full analytic proof. Note that the proof picks (J, x) depending on the energy bound L, and does not resolve Beiner's Questions 4.15 (all disconnected-boundary Liouville domains) or 4.16 (D* Sigma_g for g >= 2).
