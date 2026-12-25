@@ -236,3 +236,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90638-v1/` — PC-90638 (Milestone 1 stability of the 3+1 fermionic system for all m >= 1/10, issue #5338, with Correggi et al. 2012 citation update and redacted trace)
 - `pc-13564/` — PC-13564 (Twelve-VOA classification of nilpotency index two under (H1)-(H5) without the R-filtration, Gamma^0(2) MLDEs, and conditional 4d Witten-anomaly exclusion under (A1)-(A3); partial result)
 - `pc-90808/` — PC-90808 (corner-sharing triangle spin-1/2 girth >= 5 lower bound E >= -45251/100000 N; partial result)
+- `pc-90831/` — PC-90831 (certified negative result for all 66 mapped Padé approximants on dev.json, partial item 3; partial result)
