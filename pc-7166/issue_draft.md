@@ -25,7 +25,7 @@ Sources used:
 
 Tools used: <PLACEHOLDER: AI agent(s) and model(s) used, plus human contribution>. Software used: Python 3.13.18, SymPy 1.14.0, and python-flint 0.9.0 (standalone offline verification in verify.py); NumPy 2.5.5 and SciPy 1.18.1 (exploratory floating-point calculations only, not used in proof.md or verify.py); pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026) (LaTeX compilation check of proof.md); pdftotext 26.07.0 and pdfinfo 26.07.0 (PDF inspection); curl 8.23.0 and gh 2.46.0 (read-only retrieval of public sources and prior-art/issue checks).
 
-AI trajectory: <PLACEHOLDER: link to redacted session trajectory or relative path in the materials (required if graded A)>
+AI trajectory: trace/trajectory.jsonl
 
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | Profile link (optional: homepage or ORCID) | GitHub handle (optional) | solver>
