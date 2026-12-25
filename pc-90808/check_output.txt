@@ -1,0 +1,22 @@
+verify.py f03ed21a0b4cb8ace9816088cdeb5b8ceda1726d1a39446e1df1c7f9e6f58c3a
+certificate.json 5db26b4b55c748a6733a2cca1ab0ba280475e5bca6dc71dab592c8fe9aca064a
+certificate.npz da37e2112ddfe6b008ad2b074362eead8ba2b7396932cc457ad6fb451cf2479c
+Quotient classification: 15 non-isomorphic girth-5 quotients of S_2(v) verified (exhaustive over 4096 subsets; every T_1(e_i) has 13 distinct edges).
+Counterterm (C0): exact symmetry & Pi Y Pi = -Y verified (bits=40, sym_err=3 LSB at 2^-44, max_inv_nnz=2, max|Y|=0.131, err_Z=825 LSB, RBITS_H=52).
+Graph identity checks passed: Petersen(15s,g=5), Heawood(21s,g=6), Moebius-Kantor(24s,g=6), Dodecahedron(30s,g=5).
+  Q 0 (r=0, spins=21, orbits=10): 273 blocks positive, max_dim=4302, min_margin=6137668108 (sh=28,VB=18), max_err=12113504/67108864
+  Q 1 (r=1, spins=20, orbits= 9): 205 blocks positive, max_dim=3818, min_margin=59007444791 (sh=28,VB=20), max_err=11817711/67108864
+  Q 2 (r=2, spins=19, orbits= 6):  81 blocks positive, max_dim=4729, min_margin=5014153677 (sh=28,VB=18), max_err=10156955/67108864
+  Q 3 (r=2, spins=19, orbits= 3): 157 blocks positive, max_dim=1886, min_margin=63785992244 (sh=28,VB=20), max_err=7128412/67108864
+  Q 4 (r=2, spins=19, orbits= 3):  43 blocks positive, max_dim=6540, min_margin=235866299 (sh=28,VB=18), max_err=21980695/67108864
+  Q 5 (r=3, spins=18, orbits= 2):  19 blocks positive, max_dim=9620, min_margin=6444108347 (sh=28,VB=18), max_err=775469/67108864
+  Q 6 (r=3, spins=18, orbits= 3):  43 blocks positive, max_dim=3500, min_margin=59776997016 (sh=28,VB=20), max_err=5263241/67108864
+  Q 7 (r=3, spins=18, orbits= 2):  36 blocks positive, max_dim=4854, min_margin=4517737838 (sh=28,VB=18), max_err=11334210/67108864
+  Q 8 (r=3, spins=18, orbits= 1):  28 blocks positive, max_dim=4425, min_margin=6551231053 (sh=28,VB=18), max_err=17097476/67108864
+  Q 9 (r=4, spins=17, orbits= 1):  33 blocks positive, max_dim=1782, min_margin=64163897852 (sh=28,VB=20), max_err=3838047/67108864
+  Q10 (r=4, spins=17, orbits= 1):  17 blocks positive, max_dim=3550, min_margin=59709001829 (sh=28,VB=20), max_err=6638595/67108864
+  Q11 (r=4, spins=17, orbits= 2):  32 blocks positive, max_dim=2556, min_margin=62156294022 (sh=28,VB=20), max_err=3083256/67108864
+  Q12 (r=4, spins=17, orbits= 1):  17 blocks positive, max_dim=3536, min_margin=59784348874 (sh=28,VB=20), max_err=6622499/67108864
+  Q13 (r=5, spins=16, orbits= 1):  17 blocks positive, max_dim=1827, min_margin=63992935372 (sh=28,VB=20), max_err=1912758/67108864
+  Q14 (r=6, spins=15, orbits= 1):  29 blocks positive, max_dim= 511, min_margin=67400462607 (sh=28,VB=20), max_err=523077/67108864
+PROVED: E >= -45251/100000 N for all finite simple 3-regular graphs without rings shorter than 5 (1030 blocks across 15 quotients, max_dim=9620, max_err=21980695/67108864).
