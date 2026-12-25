@@ -231,3 +231,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-1647/` — PC-1647 (Quantitative Eulerian compactness of vorticity in the two-dimensional inviscid limit: viscosity-uniform Eulerian logarithmic compactness for 1 <= p < inf; partial result)
 - `pc-4664/` — PC-4664 (Scope of one-loop duality-anomaly cancellation by a fixed supergravity counterterm: all-n, all-Grassmann-degree O(epsilon^0) cancellation in pure 4D N=4 supergravity; full solution)
 - `pc-10339/` — PC-10339 (Dispersive bootstrap bounds on the planar QCD gluon condensate: conditional exact and certified mixed FESR and spacelike bounds, asymptotic unboundedness, and 1-to-5-loop FOPT benchmarks; partial result)
+- `pc-5008/` — PC-5008 (Charge alignment and co-scaling of winding vectors in Type IIB multi-axion strings: classical tree-level C4 geometric criteria, four-regime hierarchical limits, and BBHL stability; partial result)
