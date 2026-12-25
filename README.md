@@ -230,3 +230,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-8125/` — PC-8125 (Global integrability and rotation symmetry of nice wire billiards: Wojtkowski-Hopf bounds, spherical and R^3 C^2-local rigidity, symmetry/Clifford-torus rigidity, and R^4 deformation results; partial result)
 - `pc-1647/` — PC-1647 (Quantitative Eulerian compactness of vorticity in the two-dimensional inviscid limit: viscosity-uniform Eulerian logarithmic compactness for 1 <= p < inf; partial result)
 - `pc-4664/` — PC-4664 (Scope of one-loop duality-anomaly cancellation by a fixed supergravity counterterm: all-n, all-Grassmann-degree O(epsilon^0) cancellation in pure 4D N=4 supergravity; full solution)
+- `pc-10339/` — PC-10339 (Dispersive bootstrap bounds on the planar QCD gluon condensate: conditional exact and certified mixed FESR and spacelike bounds, asymptotic unboundedness, and 1-to-5-loop FOPT benchmarks; partial result)
