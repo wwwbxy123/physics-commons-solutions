@@ -233,3 +233,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-10339/` — PC-10339 (Dispersive bootstrap bounds on the planar QCD gluon condensate: conditional exact and certified mixed FESR and spacelike bounds, asymptotic unboundedness, and 1-to-5-loop FOPT benchmarks; partial result)
 - `pc-5008/` — PC-5008 (Charge alignment and co-scaling of winding vectors in Type IIB multi-axion strings: classical tree-level C4 geometric criteria, four-regime hierarchical limits, and BBHL stability; partial result)
 - `pc-16068/` — PC-16068 (Can capillarity suppress a long-wave instability of a generalized solitary wave?: certified threshold Bo_star(Fr) and Benjamin-Feir essential-spectrum suppression for near-critical 2D Euler GSWs; full solution)
+- `pc-90638-v1/` — PC-90638 (Milestone 1 stability of the 3+1 fermionic system for all m >= 1/10, issue #5338, with Correggi et al. 2012 citation update and redacted trace)

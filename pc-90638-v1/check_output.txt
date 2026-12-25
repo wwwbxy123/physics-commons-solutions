@@ -1,0 +1,12 @@
+PC-90638 exact-integer/rational verifier (m = 1/10, B = C/(1-a^2) = 341/441)
+Target: Phi(r) < 97/100 for all r >= 0
+pi enclosed in [3.141592653589793, 3.141592653589794]
+  2+1 check m=   1/10: 0.80194963 <= lambda_2+1 <= 0.80196868 (lt1 OK)
+  2+1 check m= 0.0735: 0.99991080 <= lambda_2+1 <= 0.99994077 (lt1 OK)
+  2+1 check m=0.07349: 1.00000705 <= lambda_2+1 <= 1.00003702 (gt1 OK)
+Grid: 58 s-nodes x 17 w-nodes (986 corners per r-evaluation)
+Left [0, 11/21]: 40 intervals, max <= 0.96772267 on [0.510714, 0.523810]
+Right [11/21, 100]: 162 intervals (step cap 969/1000), max pointwise <= 0.95514091 at r=0.523809, max interval <= 0.96899997 on [87.303000, 95.026200]
+Tail [100, inf): <= 0.93061066 (b0 <= 0.802031, bt1 <= 0.128104, bt2 <= 0.000477)
+Total intervals on [0, 100]: 202 (contiguous, exact)
+RESULT: PASS -- Phi(r) <= 0.96899997 < 97/100 for all r >= 0.
