@@ -4,7 +4,10 @@
 Verifies all symbolic identities, certified interval bounds (Ewald Casimir
 constants, 5x5 modular Hessians, 4D ETW-brane action integrals, and validated
 Picard-Lindelof / Taylor-model ODE existence and curvature proofs for smooth
-5D Kaluza-Klein D^2 x T^3 vs. D^2 x S^3 vs. S^4 x S^1 creation saddles).
+D^2 x T^3, D^2 x S^3, and S^4 x S^1 saddles in a truncated two-derivative
+phenomenological 5D Kaluza-Klein toy model), certified higher-curvature and
+one-loop diagnostic integrals, exact two-parameter scaling identities, and
+asymptotic 5D Scherk-Schwarz and static R x S^3 Casimir diagnostics.
 
 Uses only Python stdlib (sys), SymPy, and python-flint (arb).
 Contains zero float literals, zero float() conversions, zero assert statements,
@@ -64,7 +67,7 @@ def verify_section1():
     fried_res = sp.simplify(3 * MP**2 * (da / a) ** 2 + 3 * MP**2 * H**2 - C / a**4)
     require(fried_res == 0, "4D Casimir Euclidean Friedmann equation")
 
-    # Ricci scalar R = -6 (a''/a + (a'/a)^2) = +12 H^2 (constant!)
+    # Ricci scalar R = -6 (a''/a + (a'/a)^2) = +12 H^2 (constant)
     R4 = sp.simplify(-6 * (dda / a + (da / a) ** 2))
     require(sp.simplify(R4 - 12 * H**2) == 0, "4D Casimir constant Ricci scalar R = 12 H^2")
 
@@ -81,7 +84,7 @@ def verify_section1():
 
     # Direct Riemann tensor check on ds^2 = dtau^2 + a(tau)^2 (dx^2 + dy^2 + dz^2)
     # Orthonormal sectional curvatures: R_{0i0i} = -a''/a (3 pairs -> 12), R_{ijij} = -(a'/a)^2 (3 pairs -> 12)
-    # Check trace: R = -2*(3*(-a''/a) + 3*(-(a'/a)^2))? Wait: R = sum_{a!=b} R_{abab} = 2*(3*(-a''/a) + 3*(-(a'/a)^2))
+    # Trace: R = sum_{a!=b} R_{abab} = 2*(3*(-a''/a) + 3*(-(a'/a)^2))
     # Sign convention R_{abcd} = g_{ae} (d_c G^e_{bd} - d_d G^e_{bc} + ...):
     # Check Christoffels G^0_{ii} = -a a', G^i_{0i} = a'/a:
     # R^0_{i0i} = d_0(-a a') - (a'/a)(-a a') = -a a'' -> R_{0i0i} = -a''/a in orthonormal frame
@@ -109,6 +112,26 @@ def verify_section1():
     require(
         sp.simplify(dE_dt + 3 * H_t * sp.diff(phi, t) ** 2) == 0,
         "Inflaton energy dissipation dE/dt = -3 H phi_dot^2 <= 0",
+    )
+
+    # Flat-FLRW Raychaudhuri equation for canonical scalar + WEC/NEC matter (rho_m + p_m >= 0):
+    # 3 M_P^2 H(t)^2 = (1/2) phi_dot^2 + V(phi) + rho_m, rho_m_dot = -3 H (rho_m + p_m)
+    # => H_dot = -(phi_dot^2 + rho_m + p_m) / (2 M_P^2) <= 0, so H(0) = 0 forces H(t) <= 0.
+    H_fn = sp.Function("H_fn")(t)
+    rho_m = sp.Function("rho_m")(t)
+    p_m = sp.Symbol("p_m", real=True)
+    fried_L = 3 * MP**2 * H_fn**2 - (sp.Rational(1, 2) * sp.diff(phi, t) ** 2 + V_fn + rho_m)
+    dfried_L = sp.diff(fried_L, t).subs(
+        {
+            sp.diff(phi, t, 2): -3 * H_fn * sp.diff(phi, t) - sp.diff(V_fn, phi),
+            sp.diff(rho_m, t): -3 * H_fn * (rho_m + p_m),
+        },
+        simultaneous=True,
+    )
+    Hdot_sol = sp.solve(dfried_L, sp.diff(H_fn, t))[0]
+    require(
+        sp.simplify(Hdot_sol + (sp.diff(phi, t) ** 2 + rho_m + p_m) / (2 * MP**2)) == 0,
+        "Flat-FLRW Raychaudhuri H_dot = -(phi_dot^2 + rho_m + p_m)/(2 M_P^2)",
     )
 
     print("[Sec 1] 4D WEC no-go & Casimir Kretschmann singularity checks passed.")
@@ -311,7 +334,10 @@ def verify_section2():
                 if (s0, s1, s2) == (0, 0, 0):
                     require(len(admissible) == 0, "Periodic spin structure (0,0,0) admits 0 smooth D^2 x T^2 spin fillings")
                 else:
-                    require(len(admissible) == 4, f"Spin structure {(s0,s1,s2)} admits 4/7 parity classes (index-2 coset)")
+                    require(
+                        len(admissible) == 4,
+                        f"Spin structure {(s0,s1,s2)} admits 4/7 nonzero parity classes (nontrivial coset of index-2 subgroup)",
+                    )
 
     print("[Sec 2] Complex D^2 x T^2 KSW, bolt-GHY, HJ, and spin-structure checks passed.")
 
@@ -374,7 +400,8 @@ def verify_section3():
     )
     I_half_S3 = sp.simplify(
         (I_bulk_S3 - 2 * chi * sp.sin(th_b) ** 3).subs(
-            {sp.cos(th_b): chi / sp.sqrt(1 + chi**2), sp.sin(th_b): 1 / sp.sqrt(1 + chi**2)}
+            {sp.cos(th_b): chi / sp.sqrt(1 + chi**2), sp.sin(th_b): 1 / sp.sqrt(1 + chi**2)},
+            simultaneous=True,
         )
     )
     I_full_S3_over_SdS = sp.simplify(2 * (2 * sp.pi**2) * I_half_S3 / (8 * sp.pi**2))
@@ -445,32 +472,13 @@ def verify_section3():
         "Conformal time integrand 2nd derivative exact",
     )
 
-    # 6. Symbolic check of Dirichlet / Neumann / Robin Bogoliubov coefficients on regular ETW wall
-    # Mode solution on Euclidean conformal time eta in [0, zeta_ETW] (turning surface at eta = 0, ETW wall at eta = zeta):
-    # u_n(eta) = e^{-omega eta} + B_n e^{+omega eta} (normalized to Bunch-Davies + Bogoliubov admixture at turning surface)
-    # Wait: along Euclidean continuation eta_E in [0, zeta_ETW] (where eta_E = 0 is turning surface glued to Lorentzian eta_L = i eta_E):
-    # Standard positive-frequency mode e^{-i omega eta_L} = e^{+omega eta_E} (growing toward wall eta_E = zeta_ETW)
-    # and negative-frequency mode e^{+i omega eta_L} = e^{-omega eta_E} (decaying toward wall).
-    # Wait: check sign! In Euclidean time tau increasing from wall (tau_b) to turning surface (tau_*),
-    # let z = zeta_ETW - eta_E in [0, zeta_ETW] be conformal distance from wall (wall at z=0, turning surface at z=zeta_ETW).
-    # Wait: analytically continuing tau = tau_* + i t => d(eta_L) = dt/a, d(eta_E) = dtau/a, so tau = tau_* + i t => eta_E = i eta_L
-    # with eta_E <= 0 inside the Euclidean cap (wall at eta_E = -zeta_ETW, turning surface at eta_E = 0)!
-    # Then e^{-i omega eta_L} = e^{-omega eta_E} (which equals e^{+omega zeta_ETW} at the wall eta_E = -zeta_ETW!),
-    # while e^{+i omega eta_L} = e^{+omega eta_E} (which equals e^{-omega zeta_ETW} at the wall eta_E = -zeta_ETW!).
-    # Write mode v_n(eta_E) = e^{+omega eta_E} + B_n e^{-omega eta_E}? NO: at turning surface eta_E = 0,
-    # v_n(eta_L) = alpha_n e^{-i omega eta_L} + beta_n e^{+i omega eta_L} -> v_n(eta_E) = alpha_n e^{-omega eta_E} + beta_n e^{+omega eta_E}.
-    # Wait: if v_n is decaying into the Euclidean past (eta_E -> -infty), we want e^{+omega eta_E} to dominate?
-    # Let's check the EXACT Guth-Vilenkin / Hartle-Hawking vs Linde-Vilenkin sign!
-    # In Euclidean path integral exp(-I_E) with I_E = (1/2) int_{-zeta}^0 (v'^2 + omega^2 v^2) d eta_E:
-    # Wavefunction Psi[v_0] = exp(-I_E[v_cl]) where v_cl(0) = v_0 and boundary condition at wall eta_E = -zeta!
-    # Check Gaussian action I_E = (1/2) [v v']_{-zeta}^0 = (1/2) v_0 v'(0) - (1/2) v(-zeta) v'(-zeta)!
-    # For Dirichlet v(-zeta) = 0: v_cl(eta_E) = v_0 sinh(omega(eta_E + zeta)) / sinh(omega zeta).
-    # Then v_cl'(0) / v_0 = omega coth(omega zeta) = omega (1 + e^{-2 omega zeta}) / (1 - e^{-2 omega zeta})!
-    # Compare with squeezed vacuum wavefunction Psi[v_0] = exp(-(omega/2) * (1 + B_n)/(1 - B_n) * v_0^2):
-    # Wait: if B_n = +e^{-2 omega zeta}, then (1 + B_n)/(1 - B_n) = coth(omega zeta) -> EXACT!
-    # For Neumann v'(-zeta) = 0: v_cl(eta_E) = v_0 cosh(omega(eta_E + zeta)) / cosh(omega zeta).
-    # Then v_cl'(0) / v_0 = omega tanh(omega zeta) = omega (1 - e^{-2 omega zeta}) / (1 + e^{-2 omega zeta}) -> B_n = -e^{-2 omega zeta}!
-    # For Robin (d/d eta_E - gamma) v(-zeta) = 0 (outward normal at -zeta is -d/d eta_E, so (n.nabla + gamma) v = 0 => v'(-zeta) = gamma v(-zeta), gamma >= 0):
+    # 6. Symbolic check of Dirichlet / Neumann / Robin Bogoliubov coefficients on regular ETW wall.
+    # In Euclidean conformal time eta_E in [-zeta, 0] (ETW wall at -zeta, nucleation slice at 0),
+    # the conformally rescaled mode v_n = a * chi_n (n != 0) satisfies v'' - omega^2 v = 0 with
+    # v(0) = v_0 and outward-normal Robin condition (-d/d eta_E + gamma) v(-zeta) = 0, i.e.,
+    # v'(-zeta) = gamma v(-zeta) (gamma >= 0). With standard Euclidean matter weighting
+    # exp(-I_E^mode), I_E^mode = (1/2) int_{-zeta}^0 (v'^2 + omega^2 v^2) d eta_E + (gamma/2) v(-zeta)^2
+    # = (1/2) v_0 v'(0) = (omega/2) * (1 + B_n)/(1 - B_n) * v_0^2.
     om, ze, gam = sp.symbols("omega zeta gamma", positive=True)
     # Solve v_cl(eta) = A e^{om eta} + D e^{-om eta} with v_cl(0) = 1 and v_cl'(-ze) = gam * v_cl(-ze)
     A_c, D_c = sp.symbols("A_c D_c")
@@ -482,8 +490,7 @@ def verify_section3():
         ],
         [A_c, D_c],
     )
-    # Effective Gaussian kernel K_eff = v_cl'(0) / om = A_c - D_c = (1 - B_n) / (1 + B_n) or (1 + B_n)/(1 - B_n)?
-    # Check: K_eff = (1 + B)/(1 - B) => B = (K_eff - 1) / (K_eff + 1)!
+    # Effective Gaussian kernel K_eff = v_cl'(0) / om = A_c - D_c = (1 + B_n)/(1 - B_n) => B_n = (K_eff - 1)/(K_eff + 1).
     K_eff = sp.simplify(sol_rob[A_c] - sol_rob[D_c])
     B_rob = sp.simplify((K_eff - 1) / (K_eff + 1))
     B_rob_expected = (gam - om) / (gam + om) * sp.exp(-2 * om * ze)
@@ -525,6 +532,13 @@ def verify_section3():
     require(arb_is_lt(C_crit_0, arb_frac(20269258, 10**7)), "C_crit(0+)/S_dS upper bound")
     require(arb_is_gt(C_crit_inf, arb_frac(5605937, 10**7)), "C_crit(inf)/S_dS lower bound")
     require(arb_is_lt(C_crit_inf, arb_frac(5605938, 10**7)), "C_crit(inf)/S_dS upper bound")
+    # Equivalence of chi -> inf endpoint with Guth-Vilenkin Eq. (85): H_v < (8 pi^2 / A_GV)^(2/3) / sqrt(C)
+    gv85_coeff = (arb(8) * PI * PI / A_GV) ** arb_frac(2, 3)
+    require(arb_is_gt(gv85_coeff, arb_frac(665, 100)) and arb_is_lt(gv85_coeff, arb_frac(666, 100)), "GV25 Eq. (85) coeff ~ 6.65")
+    require(
+        arb_is_lt(abs(gv85_coeff**2 / (arb(8) * PI * PI) - C_crit_inf), arb_frac(1, 10**45)),
+        "C_crit(inf)/S_dS matches GV25 Eq. (85)",
+    )
 
     # Verify monotonicity and bounds on benchmark points chi = 1/10, 1/2, 1, 2, 10
     prev_R = arb_frac(1, 3)
@@ -891,10 +905,11 @@ def verify_section4():
         f"[Sec 4] Casimir Ewald & 5x5 Hessian checks passed: "
         f"c0_FCC={c0_fcc[(0,0,0)].str(12)} < c0_BCC={c0_bcc[(0,0,0)].str(12)} < c0_Cubic={c0_cub[(0,0,0)].str(12)}."
     )
+    return c0_cub[(0, 0, 0)], c0_fcc[(0, 0, 0)]
 
 
 # =============================================================================
-# Section 5: Smooth 5D Kaluza-Klein UV Embedding (D^2 x T^3 vs D^2 x S^3 vs S^4 x S^1)
+# Section 5: Truncated Two-Derivative Phenomenological 5D KK Toy Model
 # =============================================================================
 
 def verify_section5_symbolic():
@@ -914,7 +929,10 @@ def verify_section5_symbolic():
     dB_dx = sp.diff(B_bolt, A) * dA + sp.diff(B_bolt, dA) * ddA + sp.diff(B_bolt, w) * dw + sp.diff(B_bolt, dw) * ddw
     require(sp.simplify(L5_direct - L5_ibp - dB_dx) == 0, "Exact 5D-to-4D bolt boundary identity")
     # At smooth 5D cap w=0, dw=1/R0, dA=0: -B_bolt = -A^3/R0 (= -A^3/(4 G_5) with M_P^2=1)
-    require(sp.simplify(B_bolt.subs({w: 0, dA: 0, dw: 1 / R0}) - A**3 / R0) == 0, "Exact 5D bolt term -A_0^3/R_0")
+    require(
+        sp.simplify(B_bolt.subs({w: 0, dA: 0, dw: 1 / R0}, simultaneous=True) - A**3 / R0) == 0,
+        "Exact 5D bolt term -A_0^3/R_0",
+    )
 
     # 2. Exact 4D Einstein-frame equivalence for even potential V(w) = (3/2) H^2 (1 + w^2) + V0 (1 - w^2)^2
     V_even = sp.Rational(3, 2) * H**2 * (1 + w**2) + V0 * (1 - w**2) ** 2
@@ -926,6 +944,10 @@ def verify_section5_symbolic():
     require(
         sp.simplify(sp.diff(VE_even, w, 2).subs(w, 1) - (8 * V0 + 3 * H**2)) == 0,
         "4D Einstein-frame V_E''(1) = 8 V0 + 3 H^2",
+    )
+    require(
+        sp.simplify(VE_even - 3 * H**2 - (sp.Rational(3, 2) * H**2 * (w - 1) ** 2 + V0 * (1 - w**2) ** 2) / w) == 0,
+        "V_E(w) >= 3 H^2 with unique global minimum at w = 1 on (0, inf)",
     )
     require(sp.simplify(V_even.subs(w, -w) - V_even) == 0, "V(w) strictly even => C^omega smooth at D^2 bolt")
     require(sp.simplify(g_fn.subs(w, -w) + g_fn) == 0, "g(w) strictly odd => g(w)/w C^omega smooth at D^2 bolt")
@@ -956,6 +978,16 @@ def verify_section5_symbolic():
     m_phi_sq = sp.simplify(sp.Rational(2, 3) * sp.diff(V_stab, w, 2).subs(w, 1) / MP**2)
     require(sp.simplify(m_phi_sq - 80 * eta * (1 - eta) / R0**2) == 0, "Radion-wall mass m_phi^2 = 80 eta(1-eta)/R0^2")
     require(y_w.subs(w, 0) == 1 and sp.simplify(y_w.subs(w, 1) - (1 - eta)) == 0, "Tunable T4_eff = -(1-eta) M_P^2/R0")
+    V_stab_exp = 60 * MP**2 * eta / R0**2 * w * (1 - w) ** 2 * (1 + eta * w**4 * (5 - 16 * w + 10 * w**2))
+    require(sp.simplify(V_stab - V_stab_exp) == 0, "Radion-wall V_stab explicit factored form")
+    p_wall = w**4 * (5 - 16 * w + 10 * w**2)
+    require(sp.simplify(sp.diff(p_wall, w) - 20 * w**3 * (1 - w) * (1 - 3 * w)) == 0, "p_wall'(w) factored")
+    require(
+        p_wall.subs(w, 0) == 0
+        and p_wall.subs(w, sp.Rational(1, 3)) == sp.Rational(7, 729)
+        and p_wall.subs(w, 1) == -1,
+        "p_wall(w) >= -1 for all w >= 0",
+    )
 
     # 4. Exact 5D Euler-Lagrange ODEs, Hamiltonian conservation dH_E/dx == 0, and singularity-free K_5
     L = -3 * w * A * dA**2 - 3 * A**2 * dA * dw - 3 * k * w * A + w * A**3 * V_fn - C * g_fn / A
@@ -983,17 +1015,19 @@ def verify_section5_symbolic():
     require(sp.simplify(sol[ddw] - ddw_formula) == 0, "Exact 5D ddw ODE")
 
     H_E = sp.simplify(dA * sp.diff(L, dA) + dw * sp.diff(L, dw) - L)
-    dHE_dx = sp.simplify(d_dx(H_E).subs({ddA: ddA_formula, ddw: ddw_formula}))
+    dHE_dx = sp.simplify(d_dx(H_E).subs({ddA: ddA_formula, ddw: ddw_formula}, simultaneous=True))
     require(dHE_dx == 0, "Exact Hamiltonian conservation dH_E/dx == 0")
 
     # Verify exact S^4 x S^1_{R0} solution (w=1, dw=0, ddw=0, C=0, k=1, A=sin(H x)/H)
     x_s = sp.Symbol("x_s", positive=True)
     A_s4 = sp.sin(H * x_s) / H
-    ddA_s4 = ddA_formula.subs({V_fn: V_even, sp.diff(V_fn, w): Vp_even}).subs(
-        {w: 1, dw: 0, C: 0, k: 1, A: A_s4, dA: sp.diff(A_s4, x_s)}
+    ddA_s4 = ddA_formula.subs({V_fn: V_even, sp.diff(V_fn, w): Vp_even}, simultaneous=True).subs(
+        {w: 1, dw: 0, C: 0, k: 1, A: A_s4, dA: sp.diff(A_s4, x_s)},
+        simultaneous=True,
     )
-    ddw_s4 = ddw_formula.subs({V_fn: V_even, sp.diff(V_fn, w): Vp_even}).subs(
-        {w: 1, dw: 0, C: 0, k: 1, A: A_s4, dA: sp.diff(A_s4, x_s)}
+    ddw_s4 = ddw_formula.subs({V_fn: V_even, sp.diff(V_fn, w): Vp_even}, simultaneous=True).subs(
+        {w: 1, dw: 0, C: 0, k: 1, A: A_s4, dA: sp.diff(A_s4, x_s)},
+        simultaneous=True,
     )
     require(sp.simplify(ddA_s4 - sp.diff(A_s4, x_s, 2)) == 0, "S^4 x S^1 exact ddA solution")
     require(sp.simplify(ddw_s4) == 0, "S^4 x S^1 exact ddw = 0 solution")
@@ -1019,17 +1053,212 @@ def verify_section5_symbolic():
     R5_direct = -2 * (ddw / w + 3 * ddA / A + 3 * (dA * dw) / (A * w) + 3 * (dA**2 - k) / A**2)
     require(sp.simplify(R5_from_sec - R5_direct) == 0, "5D sectional-curvature Ricci sum consistency (off-shell)")
     R5_onshell_formulas = 2 * (K_xy_formula + 3 * K_xi_formula + 3 * K_yi_formula + 3 * K_ij_formula)
-    R5_onshell_direct = R5_direct.subs({ddA: ddA_formula, ddw: ddw_formula}).subs(dw, dw_on)
+    R5_onshell_direct = R5_direct.subs({ddA: ddA_formula, ddw: ddw_formula}, simultaneous=True).subs(dw, dw_on)
     require(
         sp.simplify(R5_onshell_formulas - R5_onshell_direct) == 0,
         "5D sectional-curvature Ricci sum matches on-shell singularity-free formulas",
     )
 
-    print("[Sec 5a] Symbolic 5D reduction, superpotential, C^omega vacuum, and Kretschmann checks passed.")
+    # 5. 5D quadratic curvature invariants, Gauss-Bonnet IBP identity, and S^4 x S^1 ratios
+    s_xy, s_xi, s_yi, s_ij = sp.symbols("Kxy Kxi Kyi Kij", real=True)
+    Rxx_s = s_xy + 3 * s_xi
+    Ryy_s = s_xy + 3 * s_yi
+    Rii_s = s_xi + s_yi + 2 * s_ij
+    R5_s = Rxx_s + Ryy_s + 3 * Rii_s
+    Ric2_s = Rxx_s**2 + Ryy_s**2 + 3 * Rii_s**2
+    K5_s = 4 * s_xy**2 + 12 * s_xi**2 + 12 * s_yi**2 + 12 * s_ij**2
+    GB_s = sp.expand(R5_s**2 - 4 * Ric2_s + K5_s)
+    W2_s = sp.expand(K5_s - sp.Rational(4, 3) * Ric2_s + sp.Rational(1, 6) * R5_s**2)
+    require(
+        sp.expand(GB_s - 24 * (s_ij * s_xi + s_ij * s_xy + s_ij * s_yi + 2 * s_xi * s_yi)) == 0,
+        "5D Gauss-Bonnet invariant in terms of sectional curvatures",
+    )
+    s5_sub = {s_xy: 1, s_xi: 1, s_yi: 1, s_ij: 1}
+    require(
+        R5_s.subs(s5_sub, simultaneous=True) == 20
+        and Ric2_s.subs(s5_sub, simultaneous=True) == 80
+        and K5_s.subs(s5_sub, simultaneous=True) == 40
+        and GB_s.subs(s5_sub, simultaneous=True) == 120
+        and W2_s.subs(s5_sub, simultaneous=True) == 0,
+        "Unit S^5 curvature invariants (20, 80, 40, 120, 0)",
+    )
+    s4s1_sub = {s_xy: 0, s_yi: 0, s_xi: H**2, s_ij: H**2}
+    require(
+        sp.simplify(R5_s.subs(s4s1_sub, simultaneous=True) - 12 * H**2) == 0
+        and sp.simplify(Ric2_s.subs(s4s1_sub, simultaneous=True) - 36 * H**4) == 0
+        and sp.simplify(K5_s.subs(s4s1_sub, simultaneous=True) - 24 * H**4) == 0
+        and sp.simplify(GB_s.subs(s4s1_sub, simultaneous=True) - 24 * H**4) == 0
+        and sp.simplify(W2_s.subs(s4s1_sub, simultaneous=True)) == 0,
+        "S^4 x S^1 curvature invariants (12 H^2, 36 H^4, 24 H^4, 24 H^4, 0)",
+    )
+    M5_s = sp.Symbol("M5", positive=True)
+    vol_s4 = sp.Rational(8, 3) * sp.pi**2 / H**4
+    sds_s = 8 * sp.pi**2 * MP**2 / H**2
+    # Since 2 pi R0 M5^3 = M_P^2, 2 pi R0 M5 = M_P^2 / M5^2
+    for inv_expr, coeff_exp, lbl in (
+        (R5_s**2, 48, "R5^2"),
+        (Ric2_s, 12, "Ric^2"),
+        (K5_s, 8, "K5"),
+        (W2_s, 0, "Weyl^2"),
+        (GB_s, 8, "GB"),
+    ):
+        ratio_s4 = sp.simplify((MP**2 / M5_s**2) * vol_s4 * inv_expr.subs(s4s1_sub, simultaneous=True) / sds_s)
+        require(sp.simplify(ratio_s4 - coeff_exp * H**2 / M5_s**2) == 0, f"S^4 x S^1 {lbl}/S_dS = {coeff_exp} H^2/M5^2")
+
+    # Exact Gauss-Bonnet IBP identity on warped 5D metric
+    gb_dens = sp.expand(
+        w * A**3 * GB_s.subs(
+            {s_xy: -ddw / w, s_xi: -ddA / A, s_yi: -dA * dw / (A * w), s_ij: (k - dA**2) / A**2},
+            simultaneous=True,
+        )
+    )
+    B_gb = 24 * dw * A * (dA**2 - k) + 8 * w * dA**3 - 24 * k * w * dA
+    gb_rem = 8 * (3 * k - dA**2) * dA * dw
+    require(sp.expand(gb_dens - d_dx(B_gb) - gb_rem) == 0, "Exact 5D Gauss-Bonnet IBP identity")
+    require(B_gb.subs({dA: 0, dw: 0}, simultaneous=True) == 0, "GB IBP boundary vanishes at nucleation slice")
+    require(
+        sp.simplify(-B_gb.subs({w: 0, dA: 0, dw: 1 / R0}, simultaneous=True) - 24 * k * A / R0) == 0,
+        "GB IBP bolt boundary equals +24 k A_cap / R0",
+    )
+
+    # 6. Exact two-parameter (lambda, mu) scaling symmetry (Theorem 5(3)) at fixed M_P = 1, eps
+    lam, mu, Ct, gam_s = sp.symbols("lam mu Ct gam", positive=True)
+    n_ord = sp.Symbol("n_ord", integer=True, positive=True)
+    rA_base = (ddA - ddA_formula).subs({V_fn: V_even, sp.diff(V_fn, w): Vp_even}, simultaneous=True)
+    rw_base = (ddw - ddw_formula).subs({V_fn: V_even, sp.diff(V_fn, w): Vp_even}, simultaneous=True)
+    HE_base = H_E.subs({V_fn: V_even, sp.diff(V_fn, w): Vp_even}, simultaneous=True)
+    LE_base = L.subs({V_fn: V_even, sp.diff(V_fn, w): Vp_even}, simultaneous=True)
+
+    sc_k0 = {
+        A: lam * mu * A,
+        dA: mu * dA,
+        ddA: mu * ddA / lam,
+        dw: dw / lam,
+        ddw: ddw / lam**2,
+        H: H / lam,
+        V0: V0 / lam**2,
+        C: lam**2 * mu**4 * C,
+        k: 0,
+    }
+    require(sp.simplify(rA_base.subs(sc_k0, simultaneous=True) - (mu / lam) * rA_base.subs(k, 0)) == 0, "k=0 scaling ddA ODE")
+    require(sp.simplify(rw_base.subs(sc_k0, simultaneous=True) - rw_base.subs(k, 0) / lam**2) == 0, "k=0 scaling ddw ODE")
+    require(sp.simplify(HE_base.subs(sc_k0, simultaneous=True) - lam * mu**3 * HE_base.subs(k, 0)) == 0, "k=0 scaling H_E")
+    require(sp.simplify(lam * LE_base.subs(sc_k0, simultaneous=True) - lam**2 * mu**3 * LE_base.subs(k, 0)) == 0, "k=0 scaling L_E dx")
+    require(sp.simplify((lam * mu * A) ** 3 / (lam * R0) - lam**2 * mu**3 * A**3 / R0) == 0, "k=0 scaling bolt term")
+
+    sc_k1 = {
+        A: lam * A,
+        dA: dA,
+        ddA: ddA / lam,
+        dw: dw / lam,
+        ddw: ddw / lam**2,
+        H: H / lam,
+        V0: V0 / lam**2,
+        C: 0,
+        k: 1,
+    }
+    k1_0 = {C: 0, k: 1}
+    require(sp.simplify(rA_base.subs(sc_k1, simultaneous=True) - rA_base.subs(k1_0, simultaneous=True) / lam) == 0, "k=1 scaling ddA ODE")
+    require(sp.simplify(rw_base.subs(sc_k1, simultaneous=True) - rw_base.subs(k1_0, simultaneous=True) / lam**2) == 0, "k=1 scaling ddw ODE")
+    require(sp.simplify(HE_base.subs(sc_k1, simultaneous=True) - lam * HE_base.subs(k1_0, simultaneous=True)) == 0, "k=1 scaling H_E")
+    require(sp.simplify(lam * LE_base.subs(sc_k1, simultaneous=True) - lam**2 * LE_base.subs(k1_0, simultaneous=True)) == 0, "k=1 scaling L_E dx")
+
+    # Scaling of EFT ratios at fixed M_P = 1: R0 ~ lam, ell5 ~ lam^(1/3), M5 ~ lam^(-1/3)
+    ell5_sc = lam ** sp.Rational(1, 3)
+    M5_sc = lam ** (-sp.Rational(1, 3))
+    require(sp.simplify((lam / ell5_sc) / lam ** sp.Rational(2, 3) - 1) == 0, "R0/ell5 ~ lam^(2/3)")
+    require(sp.simplify(((1 / lam) / M5_sc) / lam ** (-sp.Rational(2, 3)) - 1) == 0, "m_phi/M5 ~ lam^(-2/3)")
+    require(sp.simplify(((1 / lam**3) / M5_sc**5) / lam ** (-sp.Rational(4, 3)) - 1) == 0, "rho_5/M5^5 ~ lam^(-4/3)")
+    require(sp.simplify(((1 / lam**2) / M5_sc**2) / lam ** (-sp.Rational(4, 3)) - 1) == 0, "R5/M5^2 ~ lam^(-4/3)")
+    require(sp.simplify(((1 / lam**4) / M5_sc**4) / lam ** (-sp.Rational(8, 3)) - 1) == 0, "K5/M5^4 ~ lam^(-8/3)")
+    # Check sectional curvatures at k=0 are mu-independent and scale as lam^(-2)
+    for kf, lbl in ((K_ij_formula, "K_ij"), (K_xi_formula, "K_xi"), (K_yi_formula, "K_yi"), (K_xy_formula, "K_xy")):
+        kf_ev = kf.subs({V_fn: V_even, sp.diff(V_fn, w): Vp_even}, simultaneous=True)
+        require(sp.simplify(kf_ev.subs(sc_k0, simultaneous=True) - kf_ev.subs(k, 0) / lam**2) == 0, f"k=0 scaling {lbl} ~ lam^(-2) mu^0")
+    # 2n-derivative curvature integral: M5^(5-2n) * (R0 * x * A^3) * R^n / |I_E|
+    vol5_sc = lam * lam * (lam * mu) ** 3
+    IE_sc = lam**2 * mu**3
+    dI_2n_ratio = sp.simplify(M5_sc ** (5 - 2 * n_ord) * vol5_sc * lam ** (-2 * n_ord) / IE_sc)
+    require(sp.simplify(dI_2n_ratio / lam ** (-sp.Rational(4, 3) * (n_ord - 1)) - 1) == 0, "2n-deriv ratio ~ lam^(-4(n-1)/3)")
+    # Finite 1-loop K5^(5/4) integral ratio
+    loop_ratio = sp.simplify(vol5_sc * lam ** (-5) / IE_sc)
+    require(sp.simplify(loop_ratio - lam ** (-2)) == 0, "Finite 1-loop K5^(5/4) ratio ~ lam^(-2)")
+    # Fixed-C specialization mu = (Ct/C)^(1/4) * lam^(-1/2)
+    mu_fix = (Ct / C) ** sp.Rational(1, 4) * lam ** (-sp.Rational(1, 2))
+    require(sp.simplify(lam**2 * mu_fix**4 * C - Ct) == 0, "Fixed-C scaling holds C = Ct")
+    require(sp.simplify((lam * mu_fix / ell5_sc) / ((Ct / C) ** sp.Rational(1, 4) * lam ** sp.Rational(1, 6)) - 1) == 0, "Fixed-C A_T3/ell5 ~ lam^(1/6)")
+    require(sp.simplify((lam * mu_fix / lam) / ((Ct / C) ** sp.Rational(1, 4) * lam ** (-sp.Rational(1, 2))) - 1) == 0, "Fixed-C A_T3/R0 ~ lam^(-1/2)")
+    require(sp.simplify(IE_sc.subs(mu, mu_fix) / ((Ct / C) ** sp.Rational(3, 4) * lam ** sp.Rational(1, 2)) - 1) == 0, "Fixed-C |I_E[T^3]| ~ lam^(1/2)")
+    require(sp.simplify((IE_sc.subs(mu, mu_fix) / lam**2) / ((Ct / C) ** sp.Rational(3, 4) * lam ** (-sp.Rational(3, 2))) - 1) == 0, "Fixed-C |I_E[T^3]|/|I_E[S^3]| ~ lam^(-3/2)")
+    dI4_abs_fix = sp.simplify((M5_sc * vol5_sc * lam ** (-4)).subs(mu, mu_fix))
+    require(sp.simplify(dI4_abs_fix / ((Ct / C) ** sp.Rational(3, 4) * lam ** (-sp.Rational(5, 6))) - 1) == 0, "Fixed-C abs dI_E^(4)[T^3] ~ lam^(-5/6)")
+    # Species-scale check for mu = lam^gamma with N_sp ~ C ~ lam^(2 + 4 gamma)
+    Lsp_sc = M5_sc * (lam ** (2 + 4 * gam_s)) ** (-sp.Rational(1, 3))
+    require(sp.simplify((lam * Lsp_sc) / lam ** (-sp.Rational(4, 3) * gam_s) - 1) == 0, "Species-scale obstruction R0*Lambda_sp5 ~ lam^(-4 gamma/3)")
+    # Anisotropy check: shortest cycle A * L_min ~ A * C^(-1/4)
+    require(sp.simplify((lam * mu) * (lam**2 * mu**4) ** (-sp.Rational(1, 4)) / lam - lam ** (-sp.Rational(1, 2))) == 0, "Anisotropic A*L_min/R0 ~ lam^(-1/2)")
+
+    # Non-homothetic 4D thin-wall scaling exponents: R0 ~ alpha, 1-eta ~ alpha^(-q), H ~ alpha^(-p), 1 < q < 4/3, p >= 1 + q
+    q_ex, p_ex = sp.Rational(7, 6), sp.Rational(13, 6)
+    require(
+        (q_ex - 1).is_positive is True
+        and (sp.Rational(4, 3) - q_ex).is_positive is True
+        and (p_ex - (1 + q_ex)).is_nonnegative is True,
+        "Thin-wall sample (q, p) = (7/6, 13/6) in window",
+    )
+    q_s, p_s = sp.symbols("q_s p_s", real=True)
+    # chi ~ (1-eta)/(R0 H) ~ alpha^(p - 1 - q) >= 1; a_b^(T3) ~ H^(-1/2) chi^(-1/2) ~ alpha^((1+q)/2)
+    exp_ab_T = sp.simplify(p_s / 2 - (p_s - 1 - q_s) / 2)
+    require(sp.simplify(exp_ab_T - (1 + q_s) / 2) == 0, "Thin-wall a_b^(T3) exponent (1+q)/2")
+    require(sp.simplify((exp_ab_T - 1) - (q_s - 1) / 2) == 0, "Thin-wall a_b^(T3)/R0 exponent (q-1)/2 > 0 for q > 1")
+    require(sp.simplify(-sp.Rational(4, 3) - (-q_s) - (q_s - sp.Rational(4, 3))) == 0, "Thin-wall dT4^(4)/|T4_eff| exponent q - 4/3 < 0")
+    require(sp.simplify(-3 - (-1 - q_s) - (q_s - 2)) == 0, "Thin-wall dT4^(1-loop)/|T4_eff| exponent q - 2 < 0")
+    # dI_4[T^3]/|I_E[T^3]| ~ a_b^3 * (R0^(-1) * R0^(-4/3)) / H^(-1/2) = alpha^((3q - p)/2 - 5/6) <= alpha^(q - 4/3)
+    exp_dI4_T = sp.simplify(3 * exp_ab_T - sp.Rational(7, 3) - p_s / 2)
+    require(sp.simplify(exp_dI4_T - ((3 * q_s - p_s) / 2 - sp.Rational(5, 6))) == 0, "Thin-wall dI4[T3]/|I_E[T3]| exponent")
+    require(sp.simplify(exp_dI4_T.subs(p_s, 1 + q_s) - (q_s - sp.Rational(4, 3))) == 0, "Thin-wall dI4[T3]/|I_E[T3]| at p=1+q")
+    # dI_4[S^3]/|I_E[S^3]| ~ (a_b^(S3))^3 * R0^(-7/3) / H^(-2) with a_b^(S3) ~ alpha^(1+q)
+    exp_dI4_S = sp.simplify(3 * (1 + q_s) - sp.Rational(7, 3) - 2 * p_s)
+    require(sp.simplify(exp_dI4_S.subs(p_s, 1 + q_s) - (q_s - sp.Rational(4, 3))) == 0, "Thin-wall dI4[S3]/|I_E[S3]| at p=1+q")
+    # Sample check at (7/6, 13/6)
+    require((q_ex - 1) / 2 == sp.Rational(1, 12) and q_ex - sp.Rational(4, 3) == -sp.Rational(1, 6) and q_ex - 2 == -sp.Rational(5, 6), "Thin-wall sample exponents")
+
+    # 7. Asymptotic 5D Scherk-Schwarz Casimir energy and static R x S^3 conformal Casimir energies
+    for D_val, exp_c in (
+        (2, -sp.pi / 6),
+        (3, -sp.zeta(3) / (2 * sp.pi)),
+        (4, -sp.pi**2 / 90),
+        (5, -3 * sp.zeta(5) / (4 * sp.pi**2)),
+    ):
+        c_D = -sp.gamma(sp.Rational(D_val, 2)) * sp.zeta(D_val) / sp.pi ** sp.Rational(D_val, 2)
+        require(sp.simplify(c_D - exp_c) == 0, f"D={D_val} S^1 Casimir coefficient")
+    c_ss_4 = sp.simplify((-3 * sp.zeta(5) / (4 * sp.pi**2)) / (2 * sp.pi) ** 4)
+    require(sp.simplify(c_ss_4 + 3 * sp.zeta(5) / (64 * sp.pi**6)) == 0, "5D Scherk-Schwarz rho_4*R^4 = -3 zeta(5)/(64 pi^6)")
+    require(1 - sp.Rational(1, 2) ** 4 == sp.Rational(15, 16), "5D antiperiodic fermion factor 15/16")
+    # 4D Einstein-frame scaling: A^3 dx * rho_4^SS(R0 w) = a4^3 dtau_E * w^(-2) * rho_4^SS(R0 w) ~ w^(-6)
+    require(sp.simplify((w ** (-sp.Rational(3, 2)) * w ** (-sp.Rational(1, 2)) * w ** (-4)) - w ** (-6)) == 0, "V_E^SS ~ w^(-6)")
+    # Static R x S^3_A zeta-regularized Casimir energies
+    require(sp.Rational(1, 2) * sp.zeta(-3) == sp.Rational(1, 240), "R x S^3 conformal scalar E*A = 1/240")
+    require(sp.zeta(-3) - sp.zeta(-1) == sp.Rational(11, 120), "R x S^3 Maxwell vector E*A = 11/120")
+    require(
+        -(sp.zeta(-3, sp.Rational(1, 2)) - sp.Rational(1, 4) * sp.zeta(-1, sp.Rational(1, 2))) == sp.Rational(17, 960),
+        "R x S^3 Weyl fermion E*A = 17/960",
+    )
+    Ns_s, NV_s = sp.symbols("N_s N_V", positive=True)
+    require(
+        sp.simplify((Ns_s / (480 * sp.pi**2) * H**4) / (3 * MP**2 * H**2) - Ns_s / (180 * sds_s)) == 0,
+        "S^3 scalar Casimir ratio N_s / (180 S_dS)",
+    )
+    require(
+        sp.simplify((11 * NV_s / (240 * sp.pi**2) * H**4) / (3 * MP**2 * H**2) - 11 * NV_s / (90 * sds_s)) == 0,
+        "S^3 Maxwell Casimir ratio 11 N_V / (90 S_dS)",
+    )
+
+    print("[Sec 5a] Symbolic 5D reduction, superpotential, C^omega vacuum, GB/scaling, and Casimir checks passed.")
 
 
-# Validated arb Taylor-model ODE certifier for the C^omega 5D benchmark
-def verify_section5_validated_ode():
+# Validated arb Taylor-model ODE certifier for the truncated 2-derivative 5D toy-model benchmark
+def verify_section5_validated_ode(c0_cub_0, c0_fcc_0):
     ctx.dps = 65
     PI = arb.pi()
 
@@ -1176,7 +1405,7 @@ def verify_section5_validated_ode():
         LE = -arb(3) * w * A * dA * dA - arb(3) * A2 * dA * dw - arb(3) * k_curv * w * A + w * A3 * V - C * g / A
         return [dA, ddA, dw, ddw, LE]
 
-    def K5_box(A, dA, w, k_curv, C):
+    def curv_box(A, dA, w, k_curv, C):
         A2 = A * A
         A4 = A2 * A2
         s2 = w * w + EPS2
@@ -1193,7 +1422,18 @@ def verify_section5_validated_ode():
             + (V + arb(2) * w * Vp) / arb(3)
             - C * (arb(3) * gtil + arb(2) * gp) / (arb(3) * A4)
         )
-        return arb(4) * K_xy**2 + arb(12) * K_xi**2 + arb(12) * K_yi**2 + arb(12) * K_ij**2
+        R_xx = K_xy + arb(3) * K_xi
+        R_yy = K_xy + arb(3) * K_yi
+        R_ii = K_xi + K_yi + arb(2) * K_ij
+        R5 = R_xx + R_yy + arb(3) * R_ii
+        Ric2 = R_xx**2 + R_yy**2 + arb(3) * R_ii**2
+        K5 = arb(4) * K_xy**2 + arb(12) * K_xi**2 + arb(12) * K_yi**2 + arb(12) * K_ij**2
+        GB = arb(24) * (K_ij * K_xi + K_ij * K_xy + K_ij * K_yi + arb(2) * K_xi * K_yi)
+        W2 = K5 - arb_frac(4, 3) * Ric2 + arb_frac(1, 6) * R5**2
+        return K_xy, K_xi, K_yi, K_ij, R5, Ric2, K5, GB, W2
+
+    def K5_box(A, dA, w, k_curv, C):
+        return curv_box(A, dA, w, k_curv, C)[6]
 
     def init_state(w_star, k_curv, C):
         V = V_eval(w_star)
@@ -1203,8 +1443,9 @@ def verify_section5_validated_ode():
             A0 = (arb(3) / V).sqrt()
         return [A0, arb(0), w_star, arb(0), arb(0)]
 
-    def validated_integrate(w_star_iv, k_curv, C, label, order=14, h_init_den=4):
+    def validated_integrate(w_star_iv, k_curv, C, label, order=14, h_init_den=4, compute_eft=False):
         y = init_state(w_star_iv, k_curv, C)
+        A0_enc = y[0]
         f_init = rhs_box(y, k_curv, C)
         ddA0 = f_init[1]
         ddw_x0 = f_init[3]
@@ -1216,6 +1457,65 @@ def verify_section5_validated_ode():
         h_base = arb_frac(1, h_init_den)
         min_A_lb = y[0].lower()
         max_K5_ub = arb(0)
+        eft_max = {
+            "Ksec_ub": arb(0),
+            "Ksec_lb": arb(0),
+            "R5_ub": arb(0),
+            "R5_lb": arb(0),
+            "Ric2_ub": arb(0),
+            "Ric2_lb": arb(0),
+            "K5_lb": arb(0),
+            "GB_ub": arb(0),
+            "GB_lb": arb(0),
+            "W2_ub": arb(0),
+            "W2_lb": arb(0),
+        }
+        eft_int = {
+            "R5sq": arb(0),
+            "Ric2": arb(0),
+            "K5": arb(0),
+            "W2": arb(0),
+            "GB_ibp": arb(0),
+            "K5_32": arb(0),
+            "K5_54": arb(0),
+        }
+
+        def accum_eft_sub(Y_pt_l, Y_box_l, tau_iv, width_iv, clamp_w, update_lb=True):
+            tau_pow = tau_iv ** (order + 1)
+            ys = [eval_poly(Y_pt_l[i], tau_iv) + Y_box_l[i][order + 1] * tau_pow for i in range(4)]
+            ws = ys[2]
+            if clamp_w and not arb_is_ge(ws, arb(0)):
+                require(arb_is_ge(ws.upper(), arb(0)), label + " EFT sub-interval w upper >= 0")
+                ws = arb(0).union(ws.upper())
+            K_xy, K_xi, K_yi, K_ij, R5_b, Ric2_b, K5_b, GB_b, W2_b = curv_box(ys[0], ys[1], ws, k_curv, C)
+            require(
+                arb_is_finite(R5_b) and arb_is_finite(Ric2_b) and arb_is_finite(K5_b) and arb_is_finite(GB_b) and arb_is_finite(W2_b),
+                label + " finite EFT sub-interval curvature",
+            )
+            require(arb_is_gt(K5_b, arb(0)), label + " strictly positive K5 on EFT sub-interval")
+            for kv in (abs(K_xy), abs(K_xi), abs(K_yi), abs(K_ij)):
+                if arb_is_gt(kv.upper(), eft_max["Ksec_ub"]):
+                    eft_max["Ksec_ub"] = kv.upper()
+                if update_lb and arb_is_gt(kv.lower(), eft_max["Ksec_lb"]):
+                    eft_max["Ksec_lb"] = kv.lower()
+            for key, val in (("R5", abs(R5_b)), ("Ric2", Ric2_b), ("GB", abs(GB_b)), ("W2", W2_b)):
+                if arb_is_gt(val.upper(), eft_max[key + "_ub"]):
+                    eft_max[key + "_ub"] = val.upper()
+                if update_lb and arb_is_gt(val.lower(), eft_max[key + "_lb"]):
+                    eft_max[key + "_lb"] = val.lower()
+            if update_lb and arb_is_gt(K5_b.lower(), eft_max["K5_lb"]):
+                eft_max["K5_lb"] = K5_b.lower()
+            meas = width_iv * ws * (ys[0] ** 3)
+            eft_int["R5sq"] += meas * (R5_b**2)
+            eft_int["Ric2"] += meas * Ric2_b
+            eft_int["K5"] += meas * K5_b
+            eft_int["W2"] += meas * W2_b
+            # In s = x_* - x, (dA/dx)(dw/dx) = (dA/ds)(dw/ds) and (dA/dx)^2 = (dA/ds)^2
+            eft_int["GB_ibp"] += width_iv * arb(8) * (arb(3) * k_curv - ys[1] ** 2) * ys[1] * ys[3]
+            eft_int["K5_32"] += meas * (K5_b ** arb_frac(3, 2))
+            eft_int["K5_54"] += meas * (K5_b ** arb_frac(5, 4))
+
+        m_sub = 16
         s_tot = arb(0)
         steps = 0
         while True:
@@ -1252,13 +1552,23 @@ def verify_section5_validated_ode():
             h_pow = h ** (order + 1)
             y_next = [eval_poly(Y_pt[i], h) + Y_box[i][order + 1] * h_pow for i in range(5)]
             if arb_is_gt(y_next[2], arb(0)):
-                w_phys = B[2] if arb_is_ge(B[2], arb(0)) else arb(0).union(B[2].upper())
+                if arb_is_ge(B[2], arb(0)):
+                    w_phys = B[2]
+                else:
+                    require(arb_is_lt(B[3], arb(0)), label + " monotone w > 0 on non-final step")
+                    w_phys = arb(0).union(B[2].upper())
                 K5_b = K5_box(B[0], B[1], w_phys, k_curv, C)
                 require(arb_is_finite(K5_b), label + " finite K5 box")
                 if arb_is_gt(K5_b.upper(), max_K5_ub):
                     max_K5_ub = K5_b.upper()
                 if arb_is_lt(B[0].lower(), min_A_lb):
                     min_A_lb = B[0].lower()
+                if compute_eft:
+                    hs = h / arb(m_sub)
+                    for j in range(m_sub):
+                        t0 = hs * arb(j)
+                        t1 = hs * arb(j + 1)
+                        accum_eft_sub(Y_pt, Y_box, t0.union(t1), hs, True, True)
                 y = y_next
                 s_tot += h
             elif arb_is_lt(y_next[2], arb(0)):
@@ -1291,11 +1601,26 @@ def verify_section5_validated_ode():
                 R0_enc = -arb(1) / y_cap[3]
                 bolt_enc = -(y_cap[0] ** 3) / R0_enc
                 vol = arb(1) if k_curv == arb(0) else arb(2) * PI * PI
+                I_bulk_enc = arb(2) * vol * y_cap[4]
+                I_bolt_enc = arb(2) * vol * bolt_enc
                 I_full_enc = arb(2) * vol * (y_cap[4] + bolt_enc)
+                if compute_eft:
+                    if arb_is_gt(dt_lo, arb(0)):
+                        hs = dt_lo / arb(m_sub)
+                        for j in range(m_sub):
+                            t0 = hs * arb(j)
+                            t1 = hs * arb(j + 1)
+                            accum_eft_sub(Y_pt, Y_box, t0.union(t1), hs, True, True)
+                    tail_w = arb(0).union(dt_hi - dt_lo)
+                    accum_eft_sub(Y_pt, Y_box, dt_enc, tail_w, True, False)
+                    eft_int["GB"] = eft_int["GB_ibp"] + arb(24) * k_curv * y_cap[0] / R0_enc
                 return {
                     "steps": steps,
                     "R0": R0_enc,
                     "I_full": I_full_enc,
+                    "I_bulk": I_bulk_enc,
+                    "I_bolt": I_bolt_enc,
+                    "A0": A0_enc,
                     "A_cap": y_cap[0],
                     "min_A_lb": min_A_lb,
                     "max_K5_ub": max_K5_ub,
@@ -1304,6 +1629,8 @@ def verify_section5_validated_ode():
                     "ddw_x0": ddw_x0,
                     "dda4_tau0": dda4_tau0,
                     "ddw_tau0": ddw_tau0,
+                    "eft_max": eft_max,
+                    "eft_int": eft_int,
                 }
             else:
                 h_base = h * arb_frac(3, 2)
@@ -1319,7 +1646,7 @@ def verify_section5_validated_ode():
     # 1. D^2 x T^3 strict IVT + full-interval enclosure
     T_lo = validated_integrate(t_lo, arb(0), C_val, "T3_lo")
     T_hi = validated_integrate(t_hi, arb(0), C_val, "T3_hi")
-    T_iv = validated_integrate(t_lo.union(t_hi), arb(0), C_val, "T3_IV")
+    T_iv = validated_integrate(t_lo.union(t_hi), arb(0), C_val, "T3_IV", compute_eft=True)
     require(arb_is_gt(T_lo["R0"], R0_TARGET), "T3 IVT left endpoint R0(w_lo) > R0*")
     require(arb_is_lt(T_hi["R0"], R0_TARGET), "T3 IVT right endpoint R0(w_hi) < R0*")
     require(bool(T_iv["R0"].contains(R0_TARGET)), "T3 interval R0 contains R0*")
@@ -1327,26 +1654,29 @@ def verify_section5_validated_ode():
     # 2. D^2 x S^3 strict IVT + full-interval enclosure
     S_lo = validated_integrate(s_lo, arb(1), arb(0), "S3_lo")
     S_hi = validated_integrate(s_hi, arb(1), arb(0), "S3_hi")
-    S_iv = validated_integrate(s_lo.union(s_hi), arb(1), arb(0), "S3_IV")
+    S_iv = validated_integrate(s_lo.union(s_hi), arb(1), arb(0), "S3_IV", compute_eft=True)
     require(arb_is_gt(S_lo["R0"], R0_TARGET), "S3 IVT left endpoint R0(w_lo) > R0*")
     require(arb_is_lt(S_hi["R0"], R0_TARGET), "S3 IVT right endpoint R0(w_hi) < R0*")
     require(bool(S_iv["R0"].contains(R0_TARGET)), "S3 interval R0 contains R0*")
 
-    # 3. Sub-5D-Planckian curvature, scale hierarchy, immediate inflation, and radion trapping
+    # 3. Curvature bounds, scale ratios, immediate inflation, and radion trapping (truncated 2-deriv toy model)
     ell_5 = (arb(2) * PI * R0_TARGET) ** arb_frac(1, 3)
+    M5 = arb(1) / ell_5
+    M5_2 = M5 * M5
     M5_4 = (arb(2) * PI * R0_TARGET) ** (-arb_frac(4, 3))
     require(arb_is_gt(ell_5, arb_frac(506, 100)) and arb_is_lt(ell_5, arb_frac(507, 100)), "ell_5 in (5.06, 5.07)")
-    require(arb_is_gt(R0_TARGET, arb(4) * ell_5), "R0* > 4 ell_5 (semiclassical KK radius)")
+    require(arb_is_gt(R0_TARGET, arb(4) * ell_5), "R0* > 4 ell_5")
+    require(arb_is_gt(R0_TARGET / ell_5, arb_frac(4080, 1000)) and arb_is_lt(R0_TARGET / ell_5, arb_frac(4082, 1000)), "R0*/ell_5 in (4.080, 4.082)")
     require(arb_is_gt(T_iv["min_A_lb"], arb_frac(47640, 1000)), "min A(T^3) >= 47.640")
     require(arb_is_gt(T_iv["min_A_lb"], arb(2) * R0_TARGET), "min A(T^3) > 2 R0*")
     require(arb_is_gt(S_iv["min_A_lb"], arb_frac(499411, 1000)), "min A(S^3) >= 499.411")
     require(arb_is_gt(S_iv["min_A_lb"], arb(24) * R0_TARGET), "min A(S^3) > 24 R0*")
 
-    # Conservative upper bound on max K_5 / M_5^4 over the entire root bracket
+    # Conservative upper bound on max K_5 / M_5^4 over the entire root bracket (below 1, not << 1)
     K5_ratio_T = T_iv["max_K5_ub"] / M5_4
     K5_ratio_S = S_iv["max_K5_ub"] / M5_4
-    require(arb_is_lt(K5_ratio_T, arb_frac(2056, 10000)), "T^3 sub-5D-Planckian max K5/M5^4 <= 0.2056")
-    require(arb_is_lt(K5_ratio_S, arb_frac(2062, 10000)), "S^3 sub-5D-Planckian max K5/M5^4 <= 0.2062")
+    require(arb_is_lt(K5_ratio_T, arb_frac(2056, 10000)), "T^3 max K5/M5^4 <= 0.2056")
+    require(arb_is_lt(K5_ratio_S, arb_frac(2062, 10000)), "S^3 max K5/M5^4 <= 0.2062")
 
     # Immediate 4D Einstein-frame inflation and inward radion trapping (both x and 4D Einstein proper time tau_E)
     require(arb_is_gt(-T_iv["dda4_x0"], arb_frac(395, 10**6)), "T^3: -d^2 a4/dx^2|_0 > 3.95e-4")
@@ -1367,6 +1697,7 @@ def verify_section5_validated_ode():
     S_dS = arb(8) * PI * PI / (H * H)
     abs_IT = -T_iv["I_full"]
     abs_IS = -S_iv["I_full"]
+    require(arb_is_gt(abs_IT, arb_frac(114193, 1000)) and arb_is_lt(abs_IT, arb_frac(114195, 1000)), "|I_E[D^2 x T^3]| in (114.193, 114.195)")
     require(arb_is_gt(abs_IT, arb_frac(11419, 100)) and arb_is_lt(abs_IT, arb_frac(11420, 100)), "|I_E[D^2 x T^3]| in (114.19, 114.20)")
     require(arb_is_gt(abs_IS, arb(2420590)) and arb_is_lt(abs_IS, arb(2420610)), "|I_E[D^2 x S^3]| in (2.42059e6, 2.42061e6)")
     require(arb_is_gt(S_dS, arb(19739200)) and arb_is_lt(S_dS, arb(19739220)), "S_dS in (1.973920e7, 1.973922e7)")
@@ -1381,10 +1712,188 @@ def verify_section5_validated_ode():
     require(arb_is_gt(I_T3_etw_pred, arb_frac(10928, 100)) and arb_is_lt(I_T3_etw_pred, arb_frac(10930, 100)), "4D ETW thin-wall prediction in (109.28, 109.30)")
     require(arb_is_lt(rel_err, arb_frac(44, 1000)), "4D ETW thin-wall prediction matches full 5D D^2 x T^3 within 4.4%")
 
+    # 5. Certified EFT, KK-decoupling, Scherk-Schwarz, S^3 Casimir, and higher-curvature diagnostics (Secs. 6.2-6.4)
+    def req_in(val, lo_n, lo_d, hi_n, hi_d, msg):
+        require(arb_is_gt(val, arb_frac(lo_n, lo_d)) and arb_is_lt(val, arb_frac(hi_n, hi_d)), msg)
+
+    L_y = arb(2) * PI * R0_TARGET
+    m_phi = (arb_frac(16, 3) * V0 + arb(2) * H * H).sqrt()
+    req_in(L_y, 12984, 100, 12985, 100, "2 pi R0* in (129.84, 129.85)")
+    req_in(M5, 1974, 10000, 1975, 10000, "M5 in (0.1974, 0.1975)")
+    req_in((ell_5 / R0_TARGET) ** 2, 600, 10000, 601, 10000, "(ell5/R0*)^2 in (0.0600, 0.0601)")
+    req_in((ell_5 / R0_TARGET) ** 3, 147, 10000, 148, 10000, "(M5 R0*)^(-3) in (0.0147, 0.0148)")
+    req_in(m_phi, 2309, 10000, 2310, 10000, "m_phi in (0.2309, 0.2310)")
+    req_in(m_phi / M5, 1169, 1000, 1170, 1000, "m_phi/M5 in (1.169, 1.170)")
+    req_in(m_phi * R0_TARGET, 477, 100, 478, 100, "m_phi*R0* in (4.77, 4.78)")
+    req_in(V_eval(arb(0)) / M5_2, 256, 1000, 257, 1000, "rho_5(0)/M5^5 = V(0)/M5^2 in (0.256, 0.257)")
+    one_m_eta = arb(2) * H * R0_TARGET * chi_eff
+    req_in(one_m_eta, 102, 10000, 103, 10000, "1 - eta = 2 H R0* chi_eff in (0.0102, 0.0103)")
+    req_in(chi_eff, 1235, 10000, 1236, 10000, "chi_eff in (0.1235, 0.1236)")
+    req_in(rho_S, 1226, 10000, 1227, 10000, "rho_S in (0.1226, 0.1227)")
+
+    # KK-decoupling & mode-count diagnostics at benchmark
+    req_in(T_iv["A0"], 4764, 100, 4765, 100, "T3 A0 in (47.64, 47.65)")
+    req_in(T_iv["A_cap"], 7070, 100, 7071, 100, "T3 A_cap in (70.70, 70.71)")
+    req_in(T_iv["s_cap"], 3864, 100, 3865, 100, "T3 s_cap in (38.64, 38.65)")
+    req_in(T_iv["A0"] / L_y, 366, 1000, 367, 1000, "T3 A0/(2 pi R0*) in (0.366, 0.367)")
+    req_in(T_iv["A_cap"] / L_y, 544, 1000, 545, 1000, "T3 A_cap/(2 pi R0*) in (0.544, 0.545)")
+    req_in(T_iv["A0"] / R0_TARGET, 230, 100, 231, 100, "T3 A0/R0* in (2.30, 2.31)")
+    req_in((-T_iv["A0"] / R0_TARGET).exp(), 99, 1000, 100, 1000, "T3 exp(-A0/R0*) in (0.099, 0.100)")
+    req_in((-T_iv["A0"] / (arb(2) * R0_TARGET)).exp(), 315, 1000, 316, 1000, "T3 exp(-A0/(2 R0*)) in (0.315, 0.316)")
+    req_in(S_iv["A0"], 50000, 100, 50001, 100, "S3 A0 in (500.00, 500.01)")
+    req_in(S_iv["A_cap"], 74053, 100, 74054, 100, "S3 A_cap in (740.53, 740.54)")
+    req_in(S_iv["s_cap"], 7008, 100, 7009, 100, "S3 s_cap in (70.08, 70.09)")
+    req_in(S_iv["A0"] / L_y, 385, 100, 386, 100, "S3 A0/(2 pi R0*) in (3.85, 3.86)")
+    req_in((-S_iv["A0"] / (arb(2) * R0_TARGET)).exp(), 55, 10**7, 56, 10**7, "S3 exp(-A0/(2 R0*)) in (5.5e-6, 5.6e-6)")
+
+    req_in(C_val / c0_cub_0, 7641, 100, 7642, 100, "64/c0_cub in (76.41, 76.42)")
+    req_in(C_val / c0_fcc_0, 7914, 100, 7915, 100, "64/c0_fcc in (79.14, 79.15)")
+    req_in(arb(76) * c0_cub_0, 6365, 100, 6366, 100, "76*c0_cub in (63.65, 63.66)")
+    req_in(arb(79) * c0_fcc_0, 6388, 100, 6389, 100, "79*c0_fcc in (63.88, 63.89)")
+    # Species scale Lambda_sp,5 := M5 * N_sp^(-1/3) (without O(1) loop factors)
+    req_in((R0_TARGET / ell_5) / (arb(5) ** arb_frac(1, 3)), 238, 100, 239, 100, "R0* Lambda_sp5 (N=5)")
+    req_in((R0_TARGET / ell_5) / (arb(76) ** arb_frac(1, 3)), 96, 100, 97, 100, "R0* Lambda_sp5 (N=76)")
+    req_in((R0_TARGET / ell_5) / (arb(79) ** arb_frac(1, 3)), 95, 100, 96, 100, "R0* Lambda_sp5 (N=79)")
+    K5_T_enc = (T_iv["eft_max"]["K5_lb"] / M5_4).union(K5_ratio_T)
+    req_in(K5_T_enc * (arb(76) ** arb_frac(4, 3)), 65, 1, 67, 1, "max K5/Lambda_sp5^4 (N=76) in (65, 67)")
+    req_in(K5_T_enc * (arb(79) ** arb_frac(4, 3)), 68, 1, 70, 1, "max K5/Lambda_sp5^4 (N=79) in (68, 70)")
+    req_in(K5_T_enc * (arb(5) ** arb_frac(4, 3)), 17, 10, 18, 10, "max K5/Lambda_sp5^4 (N=5) in (1.7, 1.8)")
+
+    # Scherk-Schwarz and static R x S^3 Casimir diagnostics at w = 1
+    rho_ss_1 = arb(3) * arb(5).zeta() / (arb(64) * (PI**6) * (R0_TARGET**4))
+    req_in(rho_ss_1, 2772, 10**13, 2773, 10**13, "|rho_4^SS(R0*)| per dof in (2.772e-10, 2.773e-10)")
+    req_in(arb(76) * rho_ss_1, 210, 10**10, 211, 10**10, "76*|rho_4^SS(R0*)| in (2.10e-8, 2.11e-8)")
+    req_in(arb(76) * rho_ss_1 / (arb(3) * H * H), 175, 10**5, 176, 10**5, "76*|rho_4^SS|/(3 H^2) in (1.75e-3, 1.76e-3)")
+    req_in(arb(76) * rho_ss_1 / V0, 210, 10**8, 211, 10**8, "76*|rho_4^SS|/V0 in (2.10e-6, 2.11e-6)")
+    rho_s3_sc = arb(1) / (arb(480) * PI * PI * (S_iv["A0"] ** 4))
+    rho_s3_mx = arb(11) / (arb(240) * PI * PI * (S_iv["A0"] ** 4))
+    req_in(rho_s3_sc, 337, 10**17, 338, 10**17, "S^3 scalar rho_Cas per dof")
+    req_in(arb(76) * rho_s3_sc / (arb(3) * H * H), 213, 10**10, 214, 10**10, "76 scalar S^3 rho_Cas/(3 H^2)")
+    req_in(arb(38) * rho_s3_mx / (arb(3) * H * H), 235, 10**9, 236, 10**9, "38 Maxwell S^3 rho_Cas/(3 H^2)")
+    req_in(arb(2) * S_iv["s_cap"] * arb(76) / (arb(240) * S_iv["A0"]), 88, 1000, 89, 1000, "S^3 76-scalar dI_E proxy")
+    req_in(arb(2) * S_iv["s_cap"] * arb(38) * arb(11) / (arb(120) * S_iv["A0"]), 97, 100, 98, 100, "S^3 38-Maxwell dI_E proxy")
+
+    # Bulk-bolt cancellation
+    abs_bolt_T = -T_iv["I_bolt"]
+    abs_bolt_S = -S_iv["I_bolt"]
+    req_in(abs_bolt_T, 34211, 1, 34212, 1, "T3 |I_bolt| in (34211, 34212)")
+    req_in(T_iv["I_bulk"], 34097, 1, 34098, 1, "T3 I_bulk in (34097, 34098)")
+    req_in(abs_IT / abs_bolt_T, 333, 10**5, 334, 10**5, "T3 |I_E|/|I_bolt| in (0.00333, 0.00334)")
+    req_in(abs_bolt_S, 775810000, 1, 775820000, 1, "S3 |I_bolt| in (7.7581e8, 7.7582e8)")
+    req_in(S_iv["I_bulk"], 773390000, 1, 773400000, 1, "S3 I_bulk in (7.7339e8, 7.7340e8)")
+    req_in(abs_IS / abs_bolt_S, 312, 10**5, 313, 10**5, "S3 |I_E|/|I_bolt| in (0.00312, 0.00313)")
+
+    # Pointwise curvature maxima (two-sided enclosures)
+    for tag, res in (("T3", T_iv), ("S3", S_iv)):
+        em = res["eft_max"]
+        require(arb_is_gt(em["Ksec_lb"] / M5_2, arb_frac(12, 100)) and arb_is_lt(em["Ksec_ub"] / M5_2, arb_frac(13, 100)), f"{tag} max |K_sec|/M5^2 in (0.12, 0.13)")
+        require(arb_is_gt(em["R5_lb"] / M5_2, arb_frac(85, 100)) and arb_is_lt(em["R5_ub"] / M5_2, arb_frac(86, 100)), f"{tag} max |R5|/M5^2 in (0.85, 0.86)")
+        require(arb_is_gt((em["R5_lb"] / M5_2) ** 2, arb_frac(72, 100)) and arb_is_lt((em["R5_ub"] / M5_2) ** 2, arb_frac(74, 100)), f"{tag} max R5^2/M5^4 in (0.72, 0.74)")
+        require(arb_is_gt(em["Ric2_lb"] / M5_4, arb_frac(14, 100)) and arb_is_lt(em["Ric2_ub"] / M5_4, arb_frac(15, 100)), f"{tag} max Ric^2/M5^4 in (0.14, 0.15)")
+        require(arb_is_gt(em["K5_lb"] / M5_4, arb_frac(20, 100)), f"{tag} max K5/M5^4 > 0.20")
+        require(arb_is_gt(em["GB_lb"] / M5_4, arb_frac(34, 100)) and arb_is_lt(em["GB_ub"] / M5_4, arb_frac(36, 100)), f"{tag} max |GB|/M5^4 in (0.34, 0.36)")
+        require(arb_is_gt(em["W2_lb"] / M5_4, arb_frac(12, 100)) and arb_is_lt(em["W2_ub"] / M5_4, arb_frac(14, 100)), f"{tag} max W^2/M5^4 in (0.12, 0.14)")
+    req_in(K5_ratio_T.sqrt(), 45, 100, 46, 100, "sqrt(K5_ub_T)/M5^2 in (0.45, 0.46)")
+    req_in(K5_ratio_S.sqrt(), 45, 100, 46, 100, "sqrt(K5_ub_S)/M5^2 in (0.45, 0.46)")
+
+    # Certified 4-derivative, 6-derivative, and finite 1-loop proxy integrals at lambda = 1
+    loop_fac = (arb(4) * PI) ** (-arb_frac(5, 2))
+    req_in(loop_fac, 178, 10**5, 179, 10**5, "(4 pi)^(-5/2) in (1.78e-3, 1.79e-3)")
+    pref4_T = arb(2) * (ell_5**2)
+    pref4_S = arb(4) * PI * PI * (ell_5**2)
+    pref6_T = arb(2) * (ell_5**4)
+    pref6_S = arb(4) * PI * PI * (ell_5**4)
+    prefL_T = arb(2) * L_y * loop_fac
+    prefL_S = arb(4) * PI * PI * L_y * loop_fac
+
+    I4_T = {k: pref4_T * T_iv["eft_int"][k] for k in ("R5sq", "Ric2", "K5", "W2", "GB")}
+    I4_S = {k: pref4_S * S_iv["eft_int"][k] for k in ("R5sq", "Ric2", "K5", "W2", "GB")}
+    I6_T = pref6_T * T_iv["eft_int"]["K5_32"]
+    I6_S = pref6_S * S_iv["eft_int"]["K5_32"]
+    J54_T = prefL_T * T_iv["eft_int"]["K5_54"]
+    J54_S = prefL_S * S_iv["eft_int"]["K5_54"]
+    JR0_T = loop_fac * arb(2) * (T_iv["A_cap"] ** 3) / (R0_TARGET**3)
+    JR0_S = loop_fac * arb(4) * PI * PI * (S_iv["A_cap"] ** 3) / (R0_TARGET**3)
+
+    # Exact S^4 x S^1 4-derivative ratios at lambda = 1
+    h2_m52 = H * H / M5_2
+    req_in(h2_m52, 102, 10**6, 103, 10**6, "H^2/M5^2 in (1.02e-4, 1.03e-4)")
+    req_in(arb(48) * h2_m52, 492, 10**5, 493, 10**5, "S^4xS^1 R5^2/S_dS")
+    req_in(arb(12) * h2_m52, 123, 10**5, 124, 10**5, "S^4xS^1 Ric^2/S_dS")
+    req_in(arb(8) * h2_m52, 820, 10**6, 821, 10**6, "S^4xS^1 K5,GB/S_dS")
+
+    # T^3 certified 4-deriv, 6-deriv, and 1-loop integral enclosures (checked against printed intervals)
+    req_in(I4_T["R5sq"], 23000, 1, 24000, 1, "T3 I4[R5^2] in (2.30e4, 2.40e4)")
+    req_in(I4_T["Ric2"], 9500, 1, 9950, 1, "T3 I4[Ric^2] in (9.50e3, 9.95e3)")
+    req_in(I4_T["K5"], 15600, 1, 16350, 1, "T3 I4[K5] in (1.56e4, 1.635e4)")
+    req_in(I4_T["W2"], 6600, 1, 7250, 1, "T3 I4[W^2] in (6.60e3, 7.25e3)")
+    req_in(I4_T["GB"], 565, 1, 615, 1, "T3 I4[GB] in (565, 615)")
+    req_in(I4_T["R5sq"] / abs_IT, 201, 1, 210, 1, "T3 I4[R5^2]/|I_E| in (201, 210)")
+    req_in(I4_T["Ric2"] / abs_IT, 83, 1, 87, 1, "T3 I4[Ric^2]/|I_E| in (83, 87)")
+    req_in(I4_T["K5"] / abs_IT, 136, 1, 144, 1, "T3 I4[K5]/|I_E| in (136, 144)")
+    req_in(I4_T["W2"] / abs_IT, 57, 1, 64, 1, "T3 I4[W^2]/|I_E| in (57, 64)")
+    req_in(I4_T["GB"] / abs_IT, 49, 10, 54, 10, "T3 I4[GB]/|I_E| in (4.9, 5.4)")
+    req_in(I4_T["R5sq"] / abs_bolt_T, 67, 100, 71, 100, "T3 I4[R5^2]/|I_bolt|")
+    req_in(I4_T["Ric2"] / abs_bolt_T, 27, 100, 30, 100, "T3 I4[Ric^2]/|I_bolt|")
+    req_in(I4_T["K5"] / abs_bolt_T, 45, 100, 48, 100, "T3 I4[K5]/|I_bolt|")
+    req_in(I4_T["W2"] / abs_bolt_T, 19, 100, 22, 100, "T3 I4[W^2]/|I_bolt|")
+    req_in(I4_T["GB"] / abs_bolt_T, 16, 1000, 18, 1000, "T3 I4[GB]/|I_bolt|")
+    req_in(I6_T, 4700, 1, 5100, 1, "T3 I6[K5^(3/2)] in (4.7e3, 5.1e3)")
+    req_in(I6_T / abs_IT, 41, 1, 45, 1, "T3 I6/|I_E| in (41, 45)")
+    req_in(I6_T / abs_bolt_T, 13, 100, 15, 100, "T3 I6/|I_bolt| in (0.13, 0.15)")
+    req_in(J54_T, 15, 1, 165, 10, "T3 J_{5/4} in (15.0, 16.5)")
+    req_in(J54_T / abs_IT, 13, 100, 15, 100, "T3 J_{5/4}/|I_E| in (0.13, 0.15)")
+    req_in(JR0_T, 14, 100, 15, 100, "T3 J_R0 in (0.14, 0.15)")
+
+    # S^3 certified 4-deriv, 6-deriv, and 1-loop integral enclosures
+    req_in(I4_S["R5sq"], 520000000, 1, 545000000, 1, "S3 I4[R5^2] in (5.20e8, 5.45e8)")
+    req_in(I4_S["Ric2"], 215000000, 1, 226000000, 1, "S3 I4[Ric^2] in (2.15e8, 2.26e8)")
+    req_in(I4_S["K5"], 354000000, 1, 371000000, 1, "S3 I4[K5] in (3.54e8, 3.71e8)")
+    req_in(I4_S["W2"], 150000000, 1, 165000000, 1, "S3 I4[W^2] in (1.50e8, 1.65e8)")
+    req_in(I4_S["GB"], 13400000, 1, 14600000, 1, "S3 I4[GB] in (1.34e7, 1.46e7)")
+    req_in(I4_S["R5sq"] / abs_IS, 215, 1, 225, 1, "S3 I4[R5^2]/|I_E| in (215, 225)")
+    req_in(I4_S["Ric2"] / abs_IS, 88, 1, 94, 1, "S3 I4[Ric^2]/|I_E| in (88, 94)")
+    req_in(I4_S["K5"] / abs_IS, 146, 1, 154, 1, "S3 I4[K5]/|I_E| in (146, 154)")
+    req_in(I4_S["W2"] / abs_IS, 62, 1, 69, 1, "S3 I4[W^2]/|I_E| in (62, 69)")
+    req_in(I4_S["GB"] / abs_IS, 55, 10, 61, 10, "S3 I4[GB]/|I_E| in (5.5, 6.1)")
+    req_in(I4_S["R5sq"] / abs_bolt_S, 67, 100, 71, 100, "S3 I4[R5^2]/|I_bolt|")
+    req_in(I4_S["Ric2"] / abs_bolt_S, 27, 100, 30, 100, "S3 I4[Ric^2]/|I_bolt|")
+    req_in(I4_S["K5"] / abs_bolt_S, 45, 100, 48, 100, "S3 I4[K5]/|I_bolt|")
+    req_in(I4_S["W2"] / abs_bolt_S, 19, 100, 22, 100, "S3 I4[W^2]/|I_bolt|")
+    req_in(I4_S["GB"] / abs_bolt_S, 17, 1000, 19, 1000, "S3 I4[GB]/|I_bolt|")
+    req_in(I6_S, 107000000, 1, 116000000, 1, "S3 I6[K5^(3/2)] in (1.07e8, 1.16e8)")
+    req_in(I6_S / abs_IS, 44, 1, 48, 1, "S3 I6/|I_E| in (44, 48)")
+    req_in(I6_S / abs_bolt_S, 13, 100, 15, 100, "S3 I6/|I_bolt| in (0.13, 0.15)")
+    req_in(J54_S, 340000, 1, 375000, 1, "S3 J_{5/4} in (3.40e5, 3.75e5)")
+    req_in(J54_S / abs_IS, 14, 100, 16, 100, "S3 J_{5/4}/|I_E| in (0.14, 0.16)")
+    req_in(JR0_S, 3240, 1, 3250, 1, "S3 J_R0 in (3240, 3250)")
+
+    # Rescaled fixed-C benchmark at lambda = 10^6, mu = 10^(-3) (C = 64 fixed)
+    lam6 = arb(10**6)
+    req_in((R0_TARGET / ell_5) * (lam6 ** arb_frac(2, 3)), 40800, 1, 40820, 1, "lam=1e6 R0/ell5")
+    req_in((m_phi / M5) * (lam6 ** (-arb_frac(2, 3))), 1169, 10**7, 1170, 10**7, "lam=1e6 m_phi/M5")
+    require(arb_is_lt(K5_ratio_S * (lam6 ** (-arb_frac(8, 3))), arb_frac(207, 10**19)), "lam=1e6 max K5/M5^4 < 2.07e-17")
+    require(arb_is_lt((S_iv["eft_max"]["R5_ub"] / M5_2) * (lam6 ** (-arb_frac(4, 3))), arb_frac(86, 10**10)), "lam=1e6 max |R5|/M5^2 < 8.6e-9")
+    require(arb_is_lt((I4_S["R5sq"] / abs_IS) * (lam6 ** (-arb_frac(4, 3))), arb_frac(23, 10**7)), "lam=1e6 S3 I4[R5^2]/|I_E| < 2.3e-6")
+    require(arb_is_lt((I4_T["R5sq"] / abs_IT) * (lam6 ** (-arb_frac(4, 3))), arb_frac(21, 10**7)), "lam=1e6 T3 I4[R5^2]/|I_E| < 2.1e-6")
+    require(arb_is_lt((I4_S["GB"] / abs_IS) * (lam6 ** (-arb_frac(4, 3))), arb_frac(61, 10**9)), "lam=1e6 S3 I4[GB]/|I_E| < 6.1e-8")
+    require(arb_is_lt((I4_T["GB"] / abs_IT) * (lam6 ** (-arb_frac(4, 3))), arb_frac(54, 10**9)), "lam=1e6 T3 I4[GB]/|I_E| < 5.4e-8")
+    require(arb_is_lt((J54_S / abs_IS) * (lam6 ** (-2)), arb_frac(16, 10**14)), "lam=1e6 J_{5/4}/|I_E| < 1.6e-13")
+    req_in((T_iv["A0"] / ell_5) * (lam6 ** arb_frac(1, 6)), 940, 10, 941, 10, "lam=1e6 A0_T3/ell5 in (94.0, 94.1)")
+    req_in(abs_IT * (lam6 ** arb_frac(1, 2)), 114190, 1, 114200, 1, "lam=1e6 |I_E[T3]| in (1.1419e5, 1.1420e5)")
+    req_in(abs_IS * (lam6**2), 242059 * 10**13, 1, 242061 * 10**13, 1, "lam=1e6 |I_E[S3]| in (2.42059e18, 2.42061e18)")
+
     print(
-        f"[Sec 5b] Validated 5D ODE checks passed (R0*=4133/200): "
+        f"[Sec 5b] Validated truncated 2-deriv 5D toy-model ODE checks passed (R0*=4133/200): "
         f"|I_E[D^2xT^3]|={abs_IT.str(8)}, |I_E[D^2xS^3]|={abs_IS.str(9)}, "
         f"S_dS={S_dS.str(10)}, K5/M5^4 <= {K5_ratio_S.str(5)}, ETW rel_err={rel_err.str(4)}."
+    )
+    print(
+        f"[Sec 5c] Certified EFT/scaling diagnostics passed (lambda=1): "
+        f"R0*/ell5={(R0_TARGET / ell_5).str(5)}, m_phi/M5={(m_phi / M5).str(5)}, "
+        f"T3 I4[GB]/|I_E|={(I4_T['GB'] / abs_IT).str(4)}, T3 I4[K5]/|I_E|={(I4_T['K5'] / abs_IT).str(4)}, "
+        f"T3 I4[R5^2]/|I_E|={(I4_T['R5sq'] / abs_IT).str(4)}, "
+        f"S3 I4[GB]/|I_E|={(I4_S['GB'] / abs_IS).str(4)}, S3 I4[R5^2]/|I_E|={(I4_S['R5sq'] / abs_IS).str(4)}."
     )
 
 
@@ -1392,9 +1901,9 @@ def main():
     verify_section1()
     verify_section2()
     verify_section3()
-    verify_section4()
+    c0_cub_0, c0_fcc_0 = verify_section4()
     verify_section5_symbolic()
-    verify_section5_validated_ode()
+    verify_section5_validated_ode(c0_cub_0, c0_fcc_0)
     print(f"ALL {CHECKS_PASSED} CHECKS PASSED.")
     return 0
 

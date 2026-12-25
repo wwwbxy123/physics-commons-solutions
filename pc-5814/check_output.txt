@@ -2,6 +2,7 @@
 [Sec 2] Complex D^2 x T^2 KSW, bolt-GHY, HJ, and spin-structure checks passed.
 [Sec 3] 4D ETW-brane checks passed: J(inf)=[0.87401918476404 +/- 6.34e-17], A_GV=[4.60109574356 +/- 4.97e-13], C_crit/S_dS in ([0.56059371 +/- 4.92e-9], [2.0269258 +/- 3.25e-8]).
 [Sec 4] Casimir Ewald & 5x5 Hessian checks passed: c0_FCC=[0.808651027572 +/- 1.22e-13] < c0_BCC=[0.809144905738 +/- 3.26e-13] < c0_Cubic=[0.837536910696 +/- 8.19e-14].
-[Sec 5a] Symbolic 5D reduction, superpotential, C^omega vacuum, and Kretschmann checks passed.
-[Sec 5b] Validated 5D ODE checks passed (R0*=4133/200): |I_E[D^2xT^3]|=[114.194 +/- 4.94e-4], |I_E[D^2xS^3]|=[2.42060e+6 +/- 2.97], S_dS=[19739208.80 +/- 2.18e-3], K5/M5^4 <= [0.20613 +/- 8.70e-7], ETW rel_err=[0.04295 +/- 3.08e-6].
-ALL 5590 CHECKS PASSED.
+[Sec 5a] Symbolic 5D reduction, superpotential, C^omega vacuum, GB/scaling, and Casimir checks passed.
+[Sec 5b] Validated truncated 2-deriv 5D toy-model ODE checks passed (R0*=4133/200): |I_E[D^2xT^3]|=[114.194 +/- 4.94e-4], |I_E[D^2xS^3]|=[2.42060e+6 +/- 2.97], S_dS=[19739208.80 +/- 2.18e-3], K5/M5^4 <= [0.20613 +/- 8.70e-7], ETW rel_err=[0.04295 +/- 3.08e-6].
+[Sec 5c] Certified EFT/scaling diagnostics passed (lambda=1): R0*/ell5=[4.0810 +/- 2.77e-5], m_phi/M5=[1.1695 +/- 9.34e-6], T3 I4[GB]/|I_E|=[5.2 +/- 0.0485], T3 I4[K5]/|I_E|=[1.4e+2 +/- 1.50], T3 I4[R5^2]/|I_E|=[2.1e+2 +/- 6.97], S3 I4[GB]/|I_E|=[5.8 +/- 0.0343], S3 I4[R5^2]/|I_E|=[2.2e+2 +/- 2.79].
+ALL 19748 CHECKS PASSED.
