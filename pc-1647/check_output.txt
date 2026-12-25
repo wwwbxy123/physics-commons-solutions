@@ -1,0 +1,9 @@
+PASS [1] cutoffs_and_mollifier: lap_psi=[7.64850269190 +/- 3.75e-12] < 8, K_T2_L1_ub=[0.968348488501 +/- 3.34e-13] < 1
+PASS [2] kernels: c0_exact=[0.617735129896 +/- 4.06e-13] > 3/5, alpha=[0.0983155994444 +/- 2.15e-15] < 1/8
+PASS [3] biot_savart_and_sss19: c_11b=[33.9411254970 +/- 4.58e-11] < 34, c_11c=[54.7107823505 +/- 4.24e-11] < 55
+PASS [4] layer_cake_and_even_q: all identities exact
+PASS [5] p1_atomic_commutator: Dv_L1_ub=[11.5449077018 +/- 1.11e-11] < 12, CZ_const=[33.3123404907 +/- 3.25e-11] < 34
+PASS [6] viscous_evolution: symbolic and trigonometric T^2 identities exact
+PASS [7] orlicz_and_main_theorems: orlicz_gap=[1.42715905403 +/- 4.83e-12] > 0, c_qtr=[5.85534697447 +/- 2.94e-12] < 6, 8*e^(1/e)=[11.5573428881 +/- 2.19e-11] < 12
+PASS [8] compactness_dissipation_and_scaling: rho_l1=[0.315592797315 +/- 2.14e-13] > 1/4, 61*log2=[42.2819780142 +/- 4.34e-11] > 40*pi/3=[41.8879020479 +/- 3.61e-11]
+ALL CHECKS PASSED: 6939 checks (ctx.prec=256)
