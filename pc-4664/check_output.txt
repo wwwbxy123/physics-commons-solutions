@@ -1,0 +1,14 @@
+[1a] s=3 abelian lemma (exact ZZ): rk(M)=60, rk(R_Bianchi)=18, rk(P.B_closed)=12, rk(P.J_closed)=30, sum=60 PASS
+[1b] SL(2,R) factorization, non-root-of-unity z=(4+3i)/5, Borel, and Cayley identities PASS
+[1c] Lorentzian H_2(tau; a_0) (3-site torus, exact QQ) and SO(6,1) O(V^2) GZ duality PASS
+[1d] L^(2)(h,h), RS propagator/factorization/pol-sum, chiral prop, and 5D-KK GF PASS
+[1e] R^{2,2} n-gon S_d > 0 (n=4..12, certified arb) and multiplet/index arithmetic PASS
+[1f] eps(1,2,3,4), R^+- norm/duality, I_m[mu^{2r}], M_4^tree, t-sign, and S[M] residues PASS
+[1g] 10D Clifford & exhaustive Fierz (13056 tuples, ZZ), b_K Cl_8, Str (m=1..8), 6D (1,0) Z_2, Ward (K=0..7), 2f2g/4f BCJ PASS
+[2a] Exact-QQ F^3 KLT seeds (0,n) and (n,0) = (n-2)! for n=3..7; n=7 S[M] and m=0=0 PASS
+[2b] Exact-QQ n=4 OPP (4 sectors, s/g6/f, 12 ch, unisolvent deg 4/3/2): 2s=YM=-F3/|m|, N5=N6=N8=0, nz4=0, 3 boxes d4=<12>^4 & [34]^4, BPR Eq.(4) PASS
+[2c] Exact-QQ n=5 OPP (k=0 full s/g6/f + k=1 s, 20 ch): 2s=YM=-F3/|m|, N5=N6=N8=0, nz4=0, all 5 BPR Eq.(5) & S[M] PASS
+[2d] Exact-QQ n=6 OPP (k=0, 5x k=1 [Sym^4 rk=5], k=2, + 7 full s/g6/f, 56 ch): 2s=YM=-F3/|m|, N5=N6=N8=0, nz4=0, m=0 F3=0, S[M] PASS
+[3a] 10D SYM x 2s OPP (F_1000000009): n=4 pure 5D-KK (11 cases) + n=5 6D-KK (11 cases), all M1/M_F3=-1/|m|, nz4=0 PASS
+[3b] F_(2^61-1) n=7 OPP (k=0 MHV 7 sectors + k=1 NMHV 7 sectors, 14 ch): all 2s/F3=-1/|m|, nz4=0 PASS
+ALL CHECKS PASS
