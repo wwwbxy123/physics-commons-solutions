@@ -30,7 +30,7 @@ Sources used:
 - [20] J. Sakamoto and S. Tomizawa, "Monodromy-matrix description of extremal multi-centered black holes," JHEP 07 (2026) 133, DOI: 10.1007/JHEP07(2026)133, arXiv:2604.05696v1, https://arxiv.org/abs/2604.05696
 - [21] J. Armas, "A non-extremal Black Lens in Minimal Supergravity," preprint (2026), arXiv:2612.22142v1, https://arxiv.org/abs/2612.22142 (unrefereed preprint; not used as a premise)
 Tools used: <PLACEHOLDER: AI agent and model identifier>; Python 3.13.18 (standard library: fractions, itertools, sys), SymPy 1.14.0, python-flint 0.9.0 (exact offline verification in verify.py); NumPy 2.5.5, SciPy 1.18.1, mpmath 1.3.0 (exploratory searches only, not used in verify.py or proofs); pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026, LaTeX compilation check); pdftotext 26.07.0, curl 8.23.0, and gh 2.46.0 (read-only literature and registry checks).
-AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in materials>
+AI trajectory: trace/trajectory.jsonl
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | Profile link (optional) | GitHub handle (optional) | role>
 Notes:
