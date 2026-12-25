@@ -1,0 +1,7 @@
+PASS grp1_wojtkowski_hopf: 49 checks
+PASS grp2_unweighted_hopf: 92 checks
+PASS grp3_spherical_identity: 22 checks
+PASS grp4_local_rigidity_r3: 114 checks
+PASS grp5_symmetry_and_clifford: 424 checks
+PASS grp6_r4_deformations: 124 checks
+ALL PASS: 826 exact checks verified (825 group checks + 1 consistency check)
