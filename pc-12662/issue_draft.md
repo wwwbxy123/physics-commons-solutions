@@ -27,7 +27,7 @@ Sources used:
 - [HKWX26c] Qing Han, Marcus Khuri, Gilbert Weinstein, and Jingang Xiong, "First law of thermodynamics for interacting charged black holes and applications", https://arxiv.org/abs/2611.02663v1, https://doi.org/10.1103/b2w2-pcs2 (listed by Crossref as accepted in Phys. Rev. D on 2026-11-30 with no volume/article number yet; only arXiv v1 PDF inspected; context/attribution only, NEVER used as a premise).
 - [HLZ26] Yishen Huang, Junbin Li, and Xi-Ping Zhu, "Nonexistence of Multiple Black Holes in Stationary Analytic Vacuum Spacetimes", https://arxiv.org/abs/2611.03766v1 (unrefereed preprint, PDF inspected; context/attribution only, NEVER used as a premise).
 Tools used: <PLACEHOLDER: AI agent/model disclosure>; software: Python 3.13.18, SymPy 1.14.0, mpmath 1.3.0 (SymPy dependency), python-flint 0.9.0, NumPy 2.5.5 and SciPy 1.18.1 (exploratory only, not used in `verify.py`), pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026), pdftotext 26.07.0, curl 8.23.0, gh 2.46.0 (read-only), and standard POSIX shell utilities.
-AI trajectory: <PLACEHOLDER: link to redacted trajectory or path in the materials>
+AI trajectory: trace/trajectory.jsonl
 Contributors:
   <PLACEHOLDER: Full name | Affiliation | Profile link (optional) | GitHub handle (optional) | role>
 Notes:
