@@ -1,0 +1,83 @@
+PASS: LR check: graded 2-site CAR matrix-unit products are HS orthonormal (Tr(E_a^* E_b) = delta_{ab})
+PASS: CPU check: A is odd under fermion parity
+PASS: CPU check: X is even under fermion parity
+PASS: CPU check: odd A commutes with disjoint even X
+PASS: CPU check: h_term is self-adjoint
+PASS: CPU check: h_term is even
+PASS: CPU check: [h_term, N_tot] = 0
+PASS: CPU check: B_eps is even
+PASS: CPU check: Phi_eps(I) = I exactly
+PASS: CPU check: Phi_eps(X) = X for disjoint even X
+PASS: CPU check: O(eps^2) term equals A^* h A - (1/2){A^* A, h}
+PASS: CPU check: equals (1/2)(A^*[h,A] + [A^*,h]A)
+PASS: Model A: local h_A is self-adjoint
+PASS: Model A: local h_A is even in fermions
+PASS: Model A: on-site charge n is even in fermions
+PASS: Model A: [h_A, N_cluster] = 0
+PASS: Model A: eigenvalues of n_0 are {0, 1, 2}
+PASS: Model A: exact Bloch matrix H_A(k)
+PASS: Model A: E_A(k)^2 = 2u + 2v + 2uv
+PASS: Model A: trig equivalence of E_A(k)^2 = 2u + 2v + 2uv
+PASS: Model A: E_A(k)^2 = 4 sin^2(k1/2) + 4 sin^2(k2/2) + 2uv
+PASS: Model A: E_A(pi, 0) = 2 (matches (2/pi)*pi)
+PASS: Model A: E_A(pi, pi) = 4
+PASS: Model A: E_A(pi, pi)/|(pi, pi)| = 2*sqrt(2)/pi > 2/pi
+PASS: Model A: (1/2) k1^2 k2^2 <= (1/8) |k|^4 (exact SOS)
+PASS: Model A: k1^4 + k2^4 <= |k|^4 (exact SOS)
+PASS: Model A: exact O(r^4) polar expansion E_A^2 = r^2 + ((1/2)c^2 s^2 - (1/12)(c^4+s^4)) r^4 + O(r^6)
+PASS: Model A: exact quartic angular coefficient -1/12 + (1/6) sin^2(2 th) in [-1/12, 1/12]
+PASS: Model A: Fermi projector P(k) is self-adjoint
+PASS: Model A: Tr P(k) = 1 identically (hence rho = 1)
+PASS: Model A: P(k)^2 = P(k) identically
+PASS: Model A: Tr(P(k)(I - P(k'))) = (1/2)(1 - d_hat(k) . d_hat(k'))
+PASS: Model A: exact radial integral (1/(2pi)) int_0^{mu/a} (mu - a r) r dr = mu^3 / (12 pi a^2)
+PASS: Model A: arb certified E_A(k)^2 > (2/pi)^2 |k|^2 at all 620 non-extremal 24x24 grid points
+PASS: Model B: local h_B is self-adjoint
+PASS: Model B: local h_B is even in fermions
+PASS: Model B: on-site charge n_B is even
+PASS: Model B: [h_B, N_cluster] = 0
+PASS: Model B: eigenvalues of n_B are {-1, 0, +1}
+PASS: Model B: n_0 |0> = 0 identically (hence S(p)=0, chi_Kubo=0)
+PASS: Model B: h_B |0> = 0 identically
+PASS: Model B: E_B(k) = 2 sin^2(k1/2) + 2 sin^2(k2/2)
+PASS: Model B: exact radial integral = mu^2 / (4 pi beta), giving chi_thermo(0) = 1/(2 pi)
+PASS: Model B: pair energy identity (1-cos(q/2+d)) + (1-cos(q/2-d)) = 2 - 2 cos(q/2) cos(d)
+PASS: Model B: neutral pair dispersion eps_B(q) = 4 sin^2(q1/4) + 4 sin^2(q2/4) <= |q|^2/4
+PASS: f-sum check: chiral interacting h is self-adjoint
+PASS: f-sum check: [h, sum n_y] = 0
+PASS: f-sum check: Jacobi symmetry M_{y',y} = M_{y,y'} for all 16 pairs
+PASS: f-sum check: self-adjointness M_{y',y}^* = M_{y',y} for all 16 pairs
+PASS: Continuity check: sum_{y in Lambda_0} i[h, n_y] = 0
+PASS: Continuity check: all b_y = i[h, n_y] are self-adjoint
+PASS: Continuity check: exact signed-offset discrete divergence telescoping for all y in [-2,2]^2
+PASS: f-sum check: D_11 matches Peierls Hessian
+PASS: f-sum check: D_12 matches Peierls Hessian
+PASS: f-sum check: D_22 matches Peierls Hessian
+PASS: f-sum check: 1D free fermion saturates c^2 <= D/chi with exact equality D/chi = v_F^2
+PASS: Sharp-box check: (1/(2pi)) int |D_L(p)|^2 dp = L for L = 1..6
+PASS: Gluing check: reference state rho_ref has trace 1
+PASS: Gluing check: rho_ref is U(1)-invariant
+PASS: Gluing check: rho_ref is parity-even
+PASS: Gluing check: sum_{alpha,k} lam_alpha W_{a,k}^* W_{a,k} = I
+PASS: Gluing check: all W_{a,k} carry exact global charge q_a - q_k
+PASS: Gluing check: rho_glue(X Y) = omega_+(X) omega(Y) identically for arbitrary X and even Y
+PASS: Gluing check: Tr(rho_glue Q_tot) = omega_+(Q_Gamma) - omega(Q_Gamma)
+PASS: 2D coupled-wire n=1: exact isotropy a(u^-1)b(u) + b(u^-1)a(u) = 0
+PASS: 2D n=1: a(1)=b(1)=0
+PASS: 2D n=1 saturated: a_sat(u) = 1 (carries charge a_sat(1) = 1 != 0)
+PASS: 2D n=1 saturated: remains isotropic
+PASS: 2D coupled-wire n=2: exact isotropy A(u^-1)B(u)^T + B(u^-1)A(u)^T = 0
+PASS: 2D n=2 bare: charge conservation A(1) q = 0
+PASS: 2D n=2 bare: translation invariance B(1) = 0
+PASS: 2D n=2 saturated: remains isotropic
+PASS: 2D n=2 saturated: L(1) has full Lagrangian dimension n = 2
+PASS: 2D n=2 saturated: all rows are charge-neutral
+PASS: 2D n=2 saturated: (0, q) in L(1) carries momentum 2 pi rho_tot
+PASS: 3D SDC coupled-wire: exact isotropy a(u^-1,v^-1)b(u,v) + b(u^-1,v^-1)a(u,v) = 0
+PASS: 3D SDC coupled-wire: a(1,1) = b(1,1) = 0
+PASS: 3D SDC coupled-wire: gcd(u-1, (1+u)(v-1)^2) = 1 in Q[u, v]
+PASS: 3D SDC dispersion: bracket simplifies to 2n cos(ky/2)(cos(kz) - 1)
+PASS: 3D SDC dispersion: f_phi = ky^2 + O(ky^4)
+PASS: 3D SDC dispersion: f_theta(0, kz) = 4 n^2 kz^4 + O(kz^6)
+ALL CHECKS PASSED
+VERIFIED
