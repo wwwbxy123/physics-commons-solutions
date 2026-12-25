@@ -29,7 +29,7 @@ Sources used:
 
 Tools used: <PLACEHOLDER: specify runtime environment, AI assistant(s), and Python / python-flint versions>
 
-AI trajectory: <PLACEHOLDER: link to or attach full AI trajectory>
+AI trajectory: trace/trajectory.jsonl
 
 Contributors: <PLACEHOLDER: list contributor names, affiliations, and roles>
 
