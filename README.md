@@ -249,3 +249,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90829/`: PC-90829 partial result — spectral gap (> 6.497), k = 0 discrepancy/variance, and uniform power-saving diffraction bounds for {3,5,3} horosphere slices
 - `pc-90830/`: PC-90830 partial result — microlocal smoothness, quantitative f-sum-rule bounds, charge-sector gluing, and sharp obstructions in 2D compressible lattice ground states
 - `pc-90834/`: PC-90834 partial result — sub-Tc Bakry-Emery mixing (p=1), multiscale quenched disorder (T>Tc small p & T>=2.95 near p=1), and monotone lower-bound no-go for one-way Ising
+- `pc-90831-pos/`: PC-90831 full solution (U=6t + 1% noise further result) — transferable conformal-map resummation rule (Koebe Parseval-scaled channel d, imaginary-cut prefactor channel q) clearing official and four 24/cluster blind sets

@@ -1,0 +1,27 @@
+[1/4] Verifying file digests and rule.py AST/import hygiene...
+  OK dev.json    73758 B  575152ea2ebc6d0ec0fcf93237a330c6c829f888836fab2b4febce80c7154620
+  OK fresh.json  32959 B  0578c162d0b7b38e0cd179400c45b56361db6a3a6c6312aed9c4449d11128c8a
+  OK aniso.json  32969 B  58937adc2082bcd3139fb41c1bb8cf90f583272cd83d4d17abd3a21d91627c13
+  OK rule.py     16557 B  36bc0b4ad238db786287ef34cd29a9b2b2f7cc409f87c4a103175bbdd3f18909
+  OK rule.py AST: 0 Assert nodes, 0 debug refs, imports=['math', 'numpy', 'scipy.optimize']
+[2/4] Verifying algebraic, conformal, Parseval, equivariance, and kappa identities...
+  OK conformal re-expansion matrices: Koebe max_err=0.0e+00, imag max_err=0.0e+00
+  OK channel q 3-term identity (max_rel=2.78e-17) and Taylor matching (U=0:0.0e+00, d1:3.1e-11, d2:3.1e-09)
+  OK Parseval L2 radius (max_res=2.00e-15, synthetic R=25.0 exact) and d(0)=c_0 (max_rel=0.0e+00)
+  OK channel d exact amplitude & coupling-scale equivariance (max_rel=1.67e-13)
+  OK analytic kappa vs central FD (h=1e-6): d max_err=6.33e-08, q max_err=2.69e-10
+[3/4] Calibrating on single clusters, checking interiority, refinement, and c_1 continuity...
+  train(dev_rect): d=(gamma=-3.247619, f=2.829859), q=(alpha=0.442610, a=1.052205)
+  train(dev_tilt): d=(gamma=-3.774073, f=3.055520), q=(alpha=0.353826, a=1.252472)
+  OK all learned parameters lie strictly in the interior of the search boxes
+  OK refined-grid/tight-tolerance stability: max parameter shift = 2.09e-04
+  OK c_1=0 continuity (dc1=+-1e-6*c0 max_rel=8.96e-06); dc1=-0.05*c0:11/27(max_shift=0.580), dc1=-0.02*c0:21/27(max_shift=0.147), dc1=+0.02*c0:22/27(max_shift=0.236), dc1=+0.05*c0:14/27(max_shift=2.269)
+  OK q 15-subsample (18/27) stability: dev r->t min=25/27, dev t->r min=26/27, aniso r->t min=11/12
+[4/4] Running official cross-cluster transfer benchmarks (U = 6 with 1% noise, and U = 4)...
+  dev   rect -> tilt U=6: 25/27 (d 25, q 25)  <=3%: 1  med=0.1389  worst=0.2993  1%noise= 87.3%  | U=4: 25/27 (worst=0.2704)
+  dev   tilt -> rect U=6: 27/27 (d 27, q 27)  <=3%: 0  med=0.1011  worst=0.1727  1%noise= 98.8%  | U=4: 27/27 (worst=0.0760)
+  fresh rect -> tilt U=6: 12/12 (d 12, q 12)  <=3%: 0  med=0.1162  worst=0.1841  1%noise= 99.7%  | U=4: 12/12 (worst=0.1852)
+  fresh tilt -> rect U=6: 12/12 (d 12, q 12)  <=3%: 0  med=0.1055  worst=0.1501  1%noise= 99.8%  | U=4: 12/12 (worst=0.0367)
+  aniso rect -> tilt U=6: 11/12 (d 12, q 11)  <=3%: 2  med=0.0884  worst=0.2381  1%noise= 91.5%  | U=4: 12/12 (worst=0.1535)
+  aniso tilt -> rect U=6: 12/12 (d 12, q 12)  <=3%: 0  med=0.0638  worst=0.1062  1%noise= 99.8%  | U=4: 12/12 (worst=0.0267)
+VERIFIED
