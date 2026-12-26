@@ -259,3 +259,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90688/` — PC-90688 (3D Ising block B3: partial rotational invariance for energy up to sharp `gamma < 9` on near-record scales and 1–2 energy `n`-point correlations on angle/cone domains; partial result)
 - `pc-4354-h18/` — PC-4354 (2D Hubbard block H18: Fermi-liquid control at density 7/8 down to `T = exp(-a/|U|)` and exponential `T = 0` `d`-wave pair-density ceiling; partial result)
 - `pc-90831-pos-v2/` — PC-90831 (issue #7395 revision 1: unified hyperbolic conformal-map resummation rule for U=6t pair responses, 102/102 official, 331/336 bundled 7 sets, 96/96 independent-review blind, 1% noise; full solution)
+- `pc-627/` — PC-627 (3D Ising block B6: global and sharpened directional-coupling comparisons for spin correlations and `q=2` FK observables; partial result)
