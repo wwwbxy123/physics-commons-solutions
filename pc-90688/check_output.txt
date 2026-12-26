@@ -1,0 +1,9 @@
+PC-90688 exact-arithmetic verification
+[1/6] finite_ising: ag_pairs=136 (tight=20, min_gap=0), four_spin=100, wick_haf=30, lieb=32, rp_site=3x3_PSD, rp_bond=3x3_PSD, rp_diag=7x7_PSD, slab_sym=OK, mms=OK, pred=OK
+[2/6] sharpness_p8: gcd=124740, Q_340=23693/78125, min_coeff_lb=29/27, ratio=6048/78125
+[3/6] algebraic_identities: central_diff=OK, chebyshev_dd=OK, consec_nodes=OK, unimodular_48=OK
+[4/6] b3_geometry: weyl_min_cos2=1/3, weyl_const<11, pairs_tested=456, cone_18_4=OK
+[5/6] bernstein_2d: 4_subinterval_ubs=[930/1000, 918/1000, 917/1000, 929/1000] (all < 19/20)
+[6/6] exponents_and_densities: d_env=23*eps/(500*(8+eps)), d2=eps/(22*(8+eps)), seam_margin=17/3300, samples=6/6, thm1b=3/3, qiu_2_24=OK, thm16_3_20=OK
+[NC]  negative_controls: 10/10 rejected: undelayed_hankel(det=-46), gamma9_isotropy, p8_sign_change(Q=-16/65), ag_missing_diag, b3_weyl_boundary, b3_3normal_sharp, thm1a_overlarge_kappa, thm1b_endpoint, qm_undersized_N, psd_rejects_indef_and_nonsym
+STATUS: ALL CHECKS PASSED
