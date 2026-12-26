@@ -266,3 +266,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-10886-n5/` — PC-10886 (3D Ising block N5 M1: certified island `(0.5179, 0.5186) x (1.409, 1.4155)` with `Delta_sigma` width `0.0007 < 10^-3` on `[1/2, 1081/2000]` without spin-2 gap or stress tensor; partial result)
 - `pc-10886-p4/` — PC-10886 (3D Ising block P4: explicit anomalous-decay exponent `10^-11` and lattice scaling/critical-isotherm/large-deviation bounds; partial result)
 - `pc-4354-h18-v5/` — PC-4354 (2D Hubbard, H18): Kohn-Luttinger-scale Fermi-liquid control down to T = exp(-c/U^2) at density 7/8 and T = 0 d-wave pair-density ceiling
+- `pc-10886-n6-v2/` — PC-10886 (3D Ising, N6 v2): certified signed bounds on lambda_sse, r, and lambda_eee on [1/2, 1081/2000] without spin-2 gap, stress tensor, or parity
