@@ -1,0 +1,19 @@
+PC-10886 Block P4 verifier | python-flint 0.9.0 | prec=128 | threads=1
+[PASS] Part 1a: F_2^2 256-state identities, O orthogonality, 3876 deg-4 monomials, 6 4-odd multigraphs
+[PASS] Part 1b: finite-graph J, 1-bubble (incl. coincidences), Lieb-Simon, Newman 6-pt, FSS C_4 & 4x4 torus, K_3 (N_2, N_{2,2}, I_H)
+[PASS] Part 1c: C^4 splines verified; int psi_3^2 = 521/1287, w_factor = 10016/9009, int S_1^2 = [0.75379495 +/- 3.99e-9], int (S_1')^2 = [0.15624342 +/- 4.11e-10], int S_2^2 = [5.8684673 +/- 1.87e-8], int (S_2')^2 = [0.20752547 +/- 8.72e-10], C_Phi[4] <= [26903.8 +/- 0.0142], C_Phis[4] <= [62355.9 +/- 0.0292]
+[PASS] Part 2: Sec. 2 & 4 bounds verified; err_non_ir = [0.000822134 +/- 4.71e-10] < 10^-3, d_*(s=1) = [9.4406907e-10 +/- 4.47e-18], d_*(s=2) = [8.0726907e-10 +/- 4.22e-18]
+  [Part 3] h_rim table built (57x115, 80 t-intervals)
+  [Part 3a] num_lo = [1.808241830 +/- 2.43e-10]
+  [Part 3b] majorization verified: fallback=381, subboxes=1103, hr_cache=88
+[PASS] Part 3: Coulomb integrals certified (cert sha256=5be542074a44a3383724d58fbc0b0a0184cd4f84783466cf9311dcaf40cc49a8, 127 basis, grid=890x115, 614100 checks, fallback=381, subboxes=1103, I_aniso_unique=2481); num_lo = [1.808241830 +/- 2.43e-10], den_hi = [239.5875862 +/- 3.48e-8]
+  [Part 4] g4_add_total=[0.000401462 +/- 4.46e-10], g4_lo_rel_loss=[0.00126012 +/- 1.56e-9], den_short=[0.000358486 +/- 3.06e-10], J_disc=[1.1421e-61 +/- 2.16e-66]
+  [Part 4] J_lb=[0.025413651 +/- 2.56e-11], I_rim_200=[0.35663949 +/- 1.86e-9], J_rim_hi=[0.018408953 +/- 4.59e-11], J_shell_hi=[8.33087e-5 +/- 4.88e-11], J_net_lo=[0.0069213893 +/- 2.27e-11]
+  [Part 4] dw1=[4.9146024 +/- 6.59e-9], dw2=[39.980687 +/- 2.39e-7], ir_tail=[3.8197e-14 +/- 1.87e-19], muv1=[1.9675e-12 +/- 4.18e-17], muv2=[1.9675e-12 +/- 4.18e-17], fuv1=[1.8781e-148 +/- 2.68e-153], fuv2=[6.6347e-172 +/- 2.42e-177]
+  [Part 4] Q1=[4.6417298e-9 +/- 2.81e-17], Q2=[3.2277178e-8 +/- 2.25e-16], V1=[5222.8992 +/- 3.83e-5], V2=[1061.6578 +/- 1.72e-5]
+  [Part 4] LHS = [0.01384277865 +/- 4.67e-12] vs RHS = [0.01216119283 +/- 2.32e-12] (ratio LHS/RHS = [1.1382747 +/- 4.34e-8], (LHS/RHS)^2 = [1.2956694 +/- 8.55e-9])
+[PASS] Part 4: final contradiction LHS > RHS rigorously certified
+[PASS] Part 5: Theorem 2 constants verified; nu_lo = 100000000000/199999999999, delta_hi = 499999999999/100000000001, Cm_raw = [828441.83 +/- 4.03e-3] < 10^6, c_LD_raw = [1.56250e-32 +/- 1.5e-41] > 10^-32
+[PASS] Part 6: 10/10 negative controls failed closed as expected
+cert_sha256=5be542074a44a3383724d58fbc0b0a0184cd4f84783466cf9311dcaf40cc49a8
+ALL CHECKS PASSED
