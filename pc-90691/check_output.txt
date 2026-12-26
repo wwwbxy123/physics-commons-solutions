@@ -1,0 +1,9 @@
+PC-90691 (3D Ising block B5) exact verification
+PASS [1] H4 algebra: 5 tau-types, 1280 interior + 1792 stabilizer-restricted monomials, 7 probes, 6 symmetries, 4-copy P_G, 18 T2g mirrors, 48 O_h
+PASS [2] Folding & HT: site 75 spins (54 q-edges), bond 48 spins (24 cross-edges), 2-copy+1-plane & 4-copy, 10240 exact 3x3 tau-HT checks, 256 2x2x4 factor-8 checks
+PASS [3] 4-color surgery: Q_2^+ (|V|=45, |V^o|=20, |E|=96, |dE|=48, 350 cases), Q_3^+ (|V|=112, |V^o|=63, |E|=264, |dE|=88, 350 cases)
+PASS [4] Lattice constants: D_{2e1}, u3/u0u1 diffs, C1=180 (R>=32), C2=291600 (R>=160), IR=66/m, C3=558122400, L=4 IR (5/17<=9/20), 24 cones, Leibniz, Stieltjes
+PASS [5] CFT algebra: O(3) branching l=0..4, so(3,2) on 20 monomials + adjoint, STT div l=1..4, 12D(2D-1), 4D(D+1), Mobius, E^2(2D-E)
+PASS [6] Obstructions & sharpness: H8 0/256 valid (triple=-4096), H4 MMS (000: 1/2 < 41/50; 111 diff=-19/85), GFF T12 (3, -12, 57/4)
+PASS [7] Negative controls: 6/6 rejected with expected RuntimeError
+ALL CHECKS PASSED
