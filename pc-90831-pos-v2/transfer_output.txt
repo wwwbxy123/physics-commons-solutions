@@ -1,0 +1,64 @@
+# Verbatim stdout of untouched upstream transfer.py (commit fba8c37811a07e0bbe3f1b5dad46887f76405451,
+# transfer.py SHA-256 6bfceeff3fa0aef6c4e7b4a0aef3aeabd5852b124fe92827e950cb44a78c696c,
+# score.py SHA-256 210d08a36a8238ce8c068f6153622ee25407265e7f9e86945068a24f0eb995f4)
+# rule.py: 531 lines, 21565 bytes, SHA-256 a0eb8507ee291f61c105c246a764b0bcd75c34b7a5d77125e75fc841777864cf
+# Environment: Python 3.13.18, NumPy 2.5.5, SciPy 1.18.1, OMP/OPENBLAS/MKL/NUMEXPR_NUM_THREADS=1
+# Note: score.py uses fixed default_rng(6), shares one 11-element factor vector per channel across
+# instances within each of the 100 draws, and prints 1% noise rounded via 4.0% (see check_output.txt
+# and PROOF.md Tables 3-4 for exact unrounded hits/N counts).
+
+$ python3 -B transfer.py dev.json dev.json rule.py noise
+rule.py
+  rect -> tilt                     within 20%: 27 of 27 (d 27, q 27)   within 3%:  0   median error   0.0928   worst    0.174   with 1% noise:  99%
+  tilt -> rect                     within 20%: 27 of 27 (d 27, q 27)   within 3%: 12   median error   0.0385   worst   0.0876   with 1% noise:  99%
+
+$ python3 -B transfer.py dev.json fresh.json rule.py noise
+rule.py
+  rect -> tilt                     within 20%: 12 of 12 (d 12, q 12)   within 3%:  1   median error   0.0858   worst    0.144   with 1% noise: 100%
+  tilt -> rect                     within 20%: 12 of 12 (d 12, q 12)   within 3%:  4   median error   0.0374   worst   0.0668   with 1% noise: 100%
+
+$ python3 -B transfer.py dev.json aniso.json rule.py noise
+rule.py
+  rect -> tilt                     within 20%: 12 of 12 (d 12, q 12)   within 3%:  1   median error   0.0818   worst    0.139   with 1% noise:  99%
+  tilt -> rect                     within 20%: 12 of 12 (d 12, q 12)   within 3%: 11   median error   0.0198   worst   0.0389   with 1% noise: 100%
+
+$ python3 -B transfer.py dev.json blind_rand24.json rule.py noise
+rule.py
+  rect -> tilt                     within 20%: 24 of 24 (d 24, q 24)   within 3%:  2   median error   0.0807   worst    0.157   with 1% noise: 100%
+  tilt -> rect                     within 20%: 24 of 24 (d 24, q 24)   within 3%:  5   median error   0.0411   worst   0.0765   with 1% noise: 100%
+
+$ python3 -B transfer.py dev.json blind_aniso24.json rule.py noise
+rule.py
+  rect -> tilt                     within 20%: 22 of 24 (d 22, q 24)   within 3%:  3   median error   0.0859   worst     0.27   with 1% noise:  93%
+  tilt -> rect                     within 20%: 24 of 24 (d 24, q 24)   within 3%: 19   median error   0.0211   worst   0.0619   with 1% noise: 100%
+
+$ python3 -B transfer.py dev.json ref_rand24.json rule.py noise
+rule.py
+  rect -> tilt                     within 20%: 24 of 24 (d 24, q 24)   within 3%:  1   median error   0.0933   worst     0.15   with 1% noise: 100%
+  tilt -> rect                     within 20%: 24 of 24 (d 24, q 24)   within 3%: 10   median error   0.0322   worst   0.0692   with 1% noise: 100%
+
+$ python3 -B transfer.py dev.json ref_aniso24.json rule.py noise
+rule.py
+  rect -> tilt                     within 20%: 22 of 24 (d 22, q 24)   within 3%:  1   median error   0.0912   worst    0.338   with 1% noise:  89%
+  tilt -> rect                     within 20%: 24 of 24 (d 24, q 24)   within 3%: 20   median error   0.0206   worst   0.0475   with 1% noise: 100%
+
+$ python3 -B transfer.py dev.json rand_81223150.json rule.py noise
+rule.py
+  rect -> tilt                     within 20%: 24 of 24 (d 24, q 24)   within 3%:  2   median error   0.0804   worst    0.137   with 1% noise: 100%
+  tilt -> rect                     within 20%: 24 of 24 (d 24, q 24)   within 3%:  8   median error   0.0358   worst   0.0669   with 1% noise: 100%
+
+$ python3 -B transfer.py dev.json rand_104729.json rule.py noise
+rule.py
+  rect -> tilt                     within 20%: 24 of 24 (d 24, q 24)   within 3%:  3   median error   0.0754   worst    0.167   with 1% noise: 100%
+  tilt -> rect                     within 20%: 24 of 24 (d 24, q 24)   within 3%:  9   median error   0.0342   worst   0.0744   with 1% noise: 100%
+
+$ python3 -B transfer.py dev.json aniso_104730.json rule.py noise
+rule.py
+  rect -> tilt                     within 20%: 23 of 24 (d 23, q 24)   within 3%:  1   median error   0.0766   worst     0.22   with 1% noise:  97%
+  tilt -> rect                     within 20%: 24 of 24 (d 24, q 24)   within 3%: 22   median error   0.0174   worst   0.0444   with 1% noise: 100%
+
+# Prior submission commit 3e19fc871007633135e42c07fa78d63c35a6aad6 (rule.py SHA-256 36bc0b4ad238db786287ef34cd29a9b2b2f7cc409f87c4a103175bbdd3f18909) reproduction on seed 81223150:
+$ python3 -B transfer.py dev.json rand_81223150.json rule_3e19fc8.py noise
+rule_3e19fc8.py
+  rect -> tilt                     within 20%: 19 of 24 (d 19, q 24)   within 3%:  1   median error    0.116   worst    0.243   with 1% noise:  86%
+  tilt -> rect                     within 20%: 24 of 24 (d 24, q 24)   within 3%:  0   median error   0.0889   worst    0.151   with 1% noise:  99%

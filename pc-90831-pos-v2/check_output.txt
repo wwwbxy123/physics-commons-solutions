@@ -1,0 +1,54 @@
+[1/5] Verifying file digests and rule.py AST/literal hygiene...
+  OK rule.py               21565 B  a0eb8507ee291f61c105c246a764b0bcd75c34b7a5d77125e75fc841777864cf
+  OK dev.json              73758 B  575152ea2ebc6d0ec0fcf93237a330c6c829f888836fab2b4febce80c7154620
+  OK fresh.json            32959 B  0578c162d0b7b38e0cd179400c45b56361db6a3a6c6312aed9c4449d11128c8a
+  OK aniso.json            32969 B  58937adc2082bcd3139fb41c1bb8cf90f583272cd83d4d17abd3a21d91627c13
+  OK u8_fresh_aniso.json   11584 B  b8ac84e774b6587015286f4174320482e5206f6a7fb078362e86cac1ac246422
+  OK blind_rand24.json     71012 B  f98ac58d5aa1115b51f006cc04c2cdb2080a5745c1ec2cee69834b26c33d5817
+  OK blind_aniso24.json    71202 B  6af3ced34d5a6fdae5f3eef97425149001ab970705f1297f1d02ff6505e21281
+  OK ref_rand24.json       65688 B  7de2a17e2c5fb4ef3b845313a6a7dd65c15271fcf3e255f33cafc6eff922caf3
+  OK ref_aniso24.json      65849 B  fe7eb9f4890f40196a3a6fb915be0365200e24436780026a40696d97fb954606
+  OK rand_81223150.json    65762 B  a79cc09629f99b6ab32b37d9602b25eacb0b6743867f30bd7032219f20079f29
+  OK rand_104729.json      65802 B  75a67e4e2f9516fe02ddccc9e775c3463866ad565a5768250caa4cc270b0f983
+  OK aniso_104730.json     66020 B  48a6c92ebf0b81520ee03fd944dd5ba1ac21ea089089a41efd3a97669d4483fa
+  OK rule.py AST: 531 lines, 0 Assert, 0 debug refs, imports=['math', 'numpy', 'scipy.optimize'], 26 distinct numeric literals (170 occurrences), 0 forbidden key literals
+[2/5] Verifying Lemmas 1-6 (exact Fraction, 60-digit Decimal, and numerical hygiene)...
+  OK Lemma 1: T_D (10x10) and M_Q (11x11) exact dyadic binary64; psi o phi = id mod U^12
+  OK Lemma 2: exact all-c Koebe identity; branch.txt Koebe (3.7952, 2.4230) & c_max (2.8513, 1.4437)
+  OK Lemma 3: R_10 max_res=5.55e-15, rho_2*R_2-1 max=4.44e-16, rho_2(u) rect=[0.1333,0.3880] in tilt=[0.0960,0.6861]
+  OK Lemma 4: exact log1p(z)/z remainder < 2.0003e-17 < 2^-53; p=0 and |z|=1e-4 seamless
+  OK Lemma 5: exact Fraction Taylor d (mod U^10, 5/5) & q (mod U^11, 4/4); 60-digit Decimal max_rel d=1.90e-15, q=1.15e-15
+  OK Lemma 6: equivariance max_rel d=7.65e-14, q=4.45e-14, isolation=0.0e+00, 26 degenerate + 21,600 noise draws clean
+[3/5] Checking calibration, interiority, global optimality, c_1=0 continuity, and subsamples...
+  train(dev_rect): d=(p0=0.057041253275, f=0.752986110476), q=(alpha=0.230235326984, f=0.852725739169)
+  train(dev_tilt): d=(p0=0.069297970064, f=0.671813949319), q=(alpha=0.128204575616, f=0.865496159717)
+  OK perm_diff=0.0e+00, 128x128+tight_tol shift=5.02e-09, barrier(5,1e6) shift=0.0e+00
+  OK wide rect: d opt=0.02552441 (grid_min=0.036314, 2nd_basin=90.177146@(54.795,20.000)) | q opt=0.01726771 (grid_min=0.022126, 2nd_basin=0.328773@(1.000,0.005))
+  OK wide tilt: d opt=0.18195881 (grid_min=0.182931, 2nd_basin=none) | q opt=0.08304235 (grid_min=0.085257, 2nd_basin=27.722434@(2.174,0.023))
+  OK c_1=0 continuity (dc1=+-1e-6*c0: d=6.02e-06, rho2=1.09e-10); dc1=-0.05*c0:21/27(max=0.205), dc1=-0.02*c0:27/27(max=0.098), dc1=+0.02*c0:24/27(max=0.156), dc1=+0.05*c0:13/27(max=0.792)
+  OK 15-subsample (18/27) joint pass: dt=26-27(mean 26.93), ft=12-12(mean 12.00), at=11-12(mean 11.93), dr=27-27(mean 27.00), fr=12-12(mean 12.00), ar=12-12(mean 12.00)
+[4/5] Running official benchmarks (U=6 clean + 100% direct rule() 1% noise, U=4, U=8)...
+  dev   rect -> tilt U=6: 27/27 (d 27, q 27) <=3%: 0 med=0.0928 worst=0.1742 noise=2675/2700(99.07%,d2695,q2680) | U=4:27/27(w=0.1848)
+  dev   tilt -> rect U=6: 27/27 (d 27, q 27) <=3%:12 med=0.0385 worst=0.0876 noise=2685/2700(99.44%,d2685,q2700) | U=4:27/27(w=0.0356)
+  fresh rect -> tilt U=6: 12/12 (d 12, q 12) <=3%: 1 med=0.0858 worst=0.1436 noise=1196/1200(99.67%,d1196,q1200) | U=4:12/12(w=0.1935) | U=8: 6/12(d6,q12)
+  fresh tilt -> rect U=6: 12/12 (d 12, q 12) <=3%: 4 med=0.0374 worst=0.0668 noise=1200/1200(100.00%,d1200,q1200) | U=4:12/12(w=0.0158) | U=8:12/12(d12,q12)
+  aniso rect -> tilt U=6: 12/12 (d 12, q 12) <=3%: 1 med=0.0818 worst=0.1390 noise=1193/1200(99.42%,d1193,q1200) | U=4:12/12(w=0.0916) | U=8: 3/12(d3,q10)
+  aniso tilt -> rect U=6: 12/12 (d 12, q 12) <=3%:11 med=0.0198 worst=0.0389 noise=1200/1200(100.00%,d1200,q1200) | U=4:12/12(w=0.0168) | U=8:12/12(d12,q12)
+  OK all 20,400 official noisy evaluations matched batch path (max_diff=1.15e-14)
+[5/5] Running bundled held-out and blind 24-per-cluster benchmarks (RNG parity, U=6, U=4, U=8)...
+  blind_rand24.json  rect -> tilt U=6: 24/24 (d 24, q 24) <=3%: 2 med=0.0807 worst=0.1567 noise=2400/2400(100.00%,24.00/24,d2400,q2400) | U=4:24/24(w=0.1942) | U=8:17/24(d17,q24)
+  blind_rand24.json  tilt -> rect U=6: 24/24 (d 24, q 24) <=3%: 5 med=0.0411 worst=0.0765 noise=2400/2400(100.00%,24.00/24,d2400,q2400) | U=4:24/24(w=0.0169) | U=8:24/24(d24,q24)
+  blind_aniso24.json rect -> tilt U=6: 22/24 (d 22, q 24) <=3%: 3 med=0.0859 worst=0.2702 noise=2226/2400(92.75%,22.26/24,d2226,q2400) | U=4:24/24(w=0.1333) | U=8:14/24(d14,q20)
+  blind_aniso24.json tilt -> rect U=6: 24/24 (d 24, q 24) <=3%:19 med=0.0211 worst=0.0619 noise=2400/2400(100.00%,24.00/24,d2400,q2400) | U=4:24/24(w=0.0198) | U=8:24/24(d24,q24)
+  ref_rand24.json    rect -> tilt U=6: 24/24 (d 24, q 24) <=3%: 1 med=0.0933 worst=0.1498 noise=2399/2400(99.96%,23.99/24,d2399,q2400) | U=4:24/24(w=0.1997)
+  ref_rand24.json    tilt -> rect U=6: 24/24 (d 24, q 24) <=3%:10 med=0.0322 worst=0.0692 noise=2400/2400(100.00%,24.00/24,d2400,q2400) | U=4:24/24(w=0.0148)
+  ref_aniso24.json   rect -> tilt U=6: 22/24 (d 22, q 24) <=3%: 1 med=0.0912 worst=0.3379 noise=2131/2400(88.79%,21.31/24,d2131,q2400) | U=4:24/24(w=0.1521)
+  ref_aniso24.json   tilt -> rect U=6: 24/24 (d 24, q 24) <=3%:20 med=0.0206 worst=0.0475 noise=2400/2400(100.00%,24.00/24,d2400,q2400) | U=4:24/24(w=0.0187)
+  rand_81223150.json rect -> tilt U=6: 24/24 (d 24, q 24) <=3%: 2 med=0.0804 worst=0.1365 noise=2399/2400(99.96%,23.99/24,d2399,q2400) | U=4:23/24(w=0.2045)
+  rand_81223150.json tilt -> rect U=6: 24/24 (d 24, q 24) <=3%: 8 med=0.0358 worst=0.0669 noise=2400/2400(100.00%,24.00/24,d2400,q2400) | U=4:24/24(w=0.0144)
+  rand_104729.json   rect -> tilt U=6: 24/24 (d 24, q 24) <=3%: 3 med=0.0754 worst=0.1670 noise=2388/2400(99.50%,23.88/24,d2396,q2392) | U=4:24/24(w=0.1893)
+  rand_104729.json   tilt -> rect U=6: 24/24 (d 24, q 24) <=3%: 9 med=0.0342 worst=0.0744 noise=2397/2400(99.88%,23.97/24,d2397,q2400) | U=4:24/24(w=0.0170)
+  aniso_104730.json  rect -> tilt U=6: 23/24 (d 23, q 24) <=3%: 1 med=0.0766 worst=0.2205 noise=2328/2400(97.00%,23.28/24,d2332,q2396) | U=4:24/24(w=0.1161)
+  aniso_104730.json  tilt -> rect U=6: 24/24 (d 24, q 24) <=3%:22 med=0.0174 worst=0.0444 noise=2400/2400(100.00%,24.00/24,d2400,q2400) | U=4:24/24(w=0.0160)
+  OK all 7 held-out/blind sets passed RNG parity and bars (recheck max_diff=3.77e-15)
+VERIFIED
