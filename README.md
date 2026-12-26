@@ -257,3 +257,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-646/` — PC-646 (3D Ising block C1: translation-symmetry breaking for all `beta >= 2183/5000 = 0.4366`, 3.64x issue 4695's gain below `beta_c(2)`; partial result)
 - `pc-10886-n6/` — PC-10886 (3D Ising block N6: conditional certified signed two-sided bounds on `lambda_eee` and tighter `lambda_sse` on `R_Reeh`, `R_6652`, `R_bench`, and `[0.5005, 1.1]`; partial result)
 - `pc-90688/` — PC-90688 (3D Ising block B3: partial rotational invariance for energy up to sharp `gamma < 9` on near-record scales and 1–2 energy `n`-point correlations on angle/cone domains; partial result)
+- `pc-4354-h18/` — PC-4354 (2D Hubbard block H18: Fermi-liquid control at density 7/8 down to `T = exp(-a/|U|)` and exponential `T = 0` `d`-wave pair-density ceiling; partial result)
