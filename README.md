@@ -255,3 +255,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-90693/` — PC-90693 (3D Ising block P3: explicit critical separation of both magnetic ratios with `eps_* = 10^(-3 * 10^8)` and zero unrefereed preprint premises; full solution)
 - `pc-10886-n2/` — PC-10886 (3D Ising block N2: certified single-correlator enclosure `(1/2, 5/4] -> (0.513, 0.521) x (1.33, 1.45)` under N1 assumptions `Delta_{T'} >= 11/2`; partial result)
 - `pc-646/` — PC-646 (3D Ising block C1: translation-symmetry breaking for all `beta >= 2183/5000 = 0.4366`, 3.64x issue 4695's gain below `beta_c(2)`; partial result)
+- `pc-10886-n6/` — PC-10886 (3D Ising block N6: conditional certified signed two-sided bounds on `lambda_eee` and tighter `lambda_sse` on `R_Reeh`, `R_6652`, `R_bench`, and `[0.5005, 1.1]`; partial result)
