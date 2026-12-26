@@ -1,0 +1,7 @@
+[PASS] Suite 1: Kraft BFS (4095 subsets, 1944 connected/co-connected, 818 with deg-4 dual edges, max_root_wt<1), e^(4/3)>911/243>100/27, tilt=135000/135739<200/201, Poincare OK
+[PASS] Suite 2: FK/ES exact (6v + 2x2x2 + Gamma_0), Bell(4)=15 (60 refining pairs), m=2 hair surgery (|G|=441), Voronoi greedy (2196 pts) OK
+[PASS] Suite 3: block coords k in {16,24,32}, Thm 1 constants, U_2-hull (3 configs, |I_t|=217,125,97, hollow-shell hole (5,0,0) verified) OK
+[PASS] Suite 4: Lem 6.1 constants, tile-gluing (|F|=31), 4 sawtooth cases (incl. 2 overhanging), Caratheodory 6->3, all scale exponents OK
+[PASS] Suite 5: 6 Kuhn simplices, Lem 7.1 hull-fill (12^3), Lem 7.2 D_S^in (a/b/c) & step bound, (6,-8,3) C^2 reflection, calibration, Riccati (m=1..20), AM-GM (50625/529<100) OK
+[PASS] Suite 6: 12 of 12 negative controls REJECTED as expected
+ALL CHECKS PASSED

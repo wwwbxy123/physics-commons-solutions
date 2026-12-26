@@ -262,3 +262,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-627/` — PC-627 (3D Ising block B6: global and sharpened directional-coupling comparisons for spin correlations and `q=2` FK observables; partial result)
 - `pc-10886-n4/` — PC-10886 (3D Ising block N4 + N3: certified mixed-correlator island `(0.517, 0.522) x (1.395, 1.435)` on `Delta_sigma in [1/2, 1081/2000]` without spin-2 gap or stress tensor; partial result)
 - `pc-90691/` — PC-90691 (3D Ising block B5: pure-lattice decay bounds for doubly reflection-odd probes and conditional parity-odd scalar exclusion; partial result)
+- `pc-13165/` — PC-13165 (3D Ising block C4: all-beta > beta_c localization, quantitative surface-tension rate, and conditional shrinking-scale bounds; partial result)
