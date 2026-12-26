@@ -1,0 +1,29 @@
+=== Exact Verification Suite for PC-13161 (3D Ising block C3) ===
+Check 0: Exact arithmetic helper identities
+  e < 876809/322560 < 3 < 4 (so e^(1/2) < 2, log 2 > 1/2): OK
+Check 1: 3D cubic-lattice plaquette/cube incidence & 2D boundary connectivity
+  Delta=32, 4*Delta=128=2^7, at_vertex=12, at_edge=4, cubes_per_face=18, faces_per_cube=54; s=1,2,3 -> 1,32,1072; all 388 *-connected subsets of 3x3 have *-connected partial_ext U: OK
+Check 2: Exhaustive [0,2]^3 minimum closed contour size & rank-2 sublattice checks
+  min closed contour on [0,2]^3 = 6; 7 rank-2 sublattice checks: OK
+Check 3: Theorem 1 exact constants (b >= 10, beta >= 5 log 2)
+  geom_pref=9/16 < 1, height_sum <= 5/4 < 2, ptail(b=10)=43/205520896 < 1/10000: OK
+Check 4: All-m / all-s combinatorial majorants (exact ratio induction)
+  All 6 all-m/all-s inductions and exponent budgets (17, 16, 16): OK
+Check 5: Bubble log-weight series (b >= 12 and b = 48)
+  b=12: total/M < 21/100 < 1/2; b=48: total/M < 2^-200: OK
+Check 6: Theorem 2 & Theorem 3 exact gap and infinite-series bounds (b >= 48)
+  b=48 (t=12): A(D) < 2^-21, E_b(4) < 2^-47 < 1/2, gap1 > 1/33, gap2 > 6/25, mu(q_0 not in G_inf) < 1/1000, Thm2 sum_d < 1/1000 < 1/33: OK
+  Comparison to b=160 (80 log 2), 1/48, 1/6: 48 < 160, 1/33 > 1/48, 6/25 > 1/6: OK
+Check 7: Finite-box reflected-spin & log-supermodularity (4-cycle B^+)
+  4-cycle reflected-spin identity (256 cfgs), log-supermod (256 pairs), Cov>=0 (fields=(0, 1, 2, 0)): OK
+  4-cycle reflected-spin identity (256 cfgs), log-supermod (256 pairs), Cov>=0 (fields=(0, 0, 0, 3)): OK
+Check 8: Negative controls (each must be rejected)
+  [neg-ctrl] wrong Delta = 31: OK (rejected as expected: axis 0 adj_incl=33)
+  [neg-ctrl] wrong min bubble size = 5: OK (rejected as expected: min closed contour size = 6 != 5)
+  [neg-ctrl] too-tight Sec4.3 wall exp 2^(11m): OK (rejected as expected: Sec4.3 per-wall (2^(11m)) violated at m=5: 656100 > 524288)
+  [neg-ctrl] bubble log-weight at b = 10: OK (rejected as expected: bubble log-weight/M >= 1/2 at b=10)
+  [neg-ctrl] insufficient b = 44 for Thm2/Thm3: OK (rejected as expected: gap1 <= 1/33 at b=44)
+  [neg-ctrl] false gap1 > 1/31 at b = 48: OK (rejected as expected: gap1 <= 1/31 at b=48)
+  [neg-ctrl] false gap2 > 1/4 at b = 48: OK (rejected as expected: gap2 <= 1/4 at b=48)
+  [neg-ctrl] negative field violating monomial positivity: OK (rejected as expected: monomial mean < 0)
+ALL CHECKS PASSED
