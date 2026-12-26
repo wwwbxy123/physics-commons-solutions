@@ -1,0 +1,13 @@
+[PASS] 1. Exact rational enclosures of pi, e^k, cosh, ln 2, fractional powers
+[PASS] 2. Exact symbolic kernel identities (W_0, W_4, W_6, G_0, G_4, G_6, deficits)
+[PASS] 3. Four-colour sign algebra (4096 entries, uniformity, 3 multigraphs, exact 1/4)
+[PASS] 4. Exact-rational finite-graph identities (RC, Prop 5.2, CJN, cube, l1-ball, tent, IR)
+[PASS] 5. Full explicit constant chain verified in exact arithmetic:
+       D = 2^48, L_0 = 2^47, M = 2^174, alpha = 25/16
+       eta_0 = 10^-405, L = 10^864, zeta = 10^-4290, eta = 10^-4340, t = 10^30380
+       K_t <= 10^151981, E_10 <= 10^-4326, Omega_* = 10^-338670, xi_* = 10^-3386904
+       delta_* = 10^-13547760, r_0 = 2^11300000
+       c_D4 = 10^-54200000, c_box = 10^-36200000
+       10^-23 * c_box^7 = 10^-253400023 >= 10^-260000000 > 10^-300000000
+[PASS] 6. All 5 negative controls triggered as expected
+ALL CHECKS PASSED (1626 exact checks).
