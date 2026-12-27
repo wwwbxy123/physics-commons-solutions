@@ -269,3 +269,4 @@ Each directory corresponds to one problem; see the pinned commit linked from eac
 - `pc-10886-n6-v2/` — PC-10886 (3D Ising, N6 v2): certified signed bounds on lambda_sse, r, and lambda_eee on [1/2, 1081/2000] without spin-2 gap, stress tensor, or parity
 - `pc-4354-h18-v6/` — PC-4354 (2D Hubbard, H18): Kohn-Luttinger-scale Fermi-liquid control down to T = exp(-c/U^2) at density 7/8 and T = 0 d-wave pair-density ceiling (prior-art framing update)
 - `pc-10886-n5-m2/` — PC-10886 (3D Ising, N5 M2): certified island (0.51811, 0.51820) x (1.41205, 1.41315) (width 9e-5 < 10^-4) without spin-2 gap or stress tensor
+- `pc-10886-n6-v2-s2/` — PC-10886 (3D Ising, N6 v2 Stage 2): certified signed lambda_sse, r, lambda_eee bounds on [1/2, 1081/2000] (Delta_sigma width < 10^-4) without spin-2 gap, stress tensor, or parity
