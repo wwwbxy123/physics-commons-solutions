@@ -1,0 +1,651 @@
+{
+  "version": 1,
+  "U": "8/1",
+  "n": "7/8",
+  "certs": [
+    {
+      "channel": "j2_10",
+      "file": "certs/j2_10_hi.h19p.xz",
+      "sha256": "1ea1adae8e12f5b31e1585087d214cadb3b52b55fc23fc6f9f5e45a151a98f96",
+      "raw_sha256": "5c12154f165a9ec016c55bc6f4132b05aec5ea4e2964e8521725ae852cd68415",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 3,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 4,
+          "e2": 2
+        }
+      ]
+    },
+    {
+      "channel": "j2_10",
+      "file": "certs/j2_10_lo.h19p.xz",
+      "sha256": "8991db5520a8fb822704ee0abef0470eea9d398a4e34b1852444610703406de2",
+      "raw_sha256": "b4ddf873a9df9a5bd0ca29b2354a592ced3632477480168660ddfbb43e837a74",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 3,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 4,
+          "e2": 2
+        }
+      ]
+    },
+    {
+      "channel": "j2_10",
+      "file": "certs/j2_10_pk.h19p.xz",
+      "sha256": "0a53cb1da5cac71828e7e6ce720106028c95705dc1e1ca011d4766c999a47170",
+      "raw_sha256": "be8542b0c6c1a18590d24869669871d537329450ff2905f6ad8e33377ed229e2",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 4,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 5,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 6,
+          "e2": 3
+        }
+      ]
+    },
+    {
+      "channel": "j2_11",
+      "file": "certs/j2_11_hi.h19p.xz",
+      "sha256": "9d2511d8f987465678afa5605948b5555629eb63b82525fa029f19e87e489701",
+      "raw_sha256": "7a6ff5e8b06aefd624d3d1ca82893a457cc9f74d885a4e889a1630586cf3bfd0",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 3,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 4,
+          "e2": 2
+        }
+      ]
+    },
+    {
+      "channel": "j2_11",
+      "file": "certs/j2_11_lo.h19p.xz",
+      "sha256": "c061f50e6af836fad10c860d549adb3569b7399784c245444ee6cda490c57352",
+      "raw_sha256": "28c6627cad5d368b54e0022505b792eddb6c662a94aa3239b00ce4d8b014b251",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 3,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 4,
+          "e2": 2
+        }
+      ]
+    },
+    {
+      "channel": "j2_11",
+      "file": "certs/j2_11_pk.h19p.xz",
+      "sha256": "af74d83e1caa7f159b1dad23d9a277219c6eae99e9043895e02715ab2c72f5dd",
+      "raw_sha256": "6f7cbe37f17afac344572a5bb34695d60bbc6c7d5c94fecf186ed03547875750",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 4,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 5,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 6,
+          "e2": 3
+        }
+      ]
+    },
+    {
+      "channel": "j3_10_d",
+      "file": "certs/j3_10_d.h19p.xz",
+      "sha256": "39fcac5028cf46a51205f1d7bf40bdc02eae6a180437504b7e80128d2bb6e326",
+      "raw_sha256": "e91e408d0c65bb01cf6197ee01948af282393551189be5123763d85745ec30f3",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 7,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 8,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 9,
+          "e2": 3
+        },
+        {
+          "kind": "bernstein",
+          "e1": 3,
+          "em": 10,
+          "e2": 4
+        },
+        {
+          "kind": "bernstein",
+          "e1": 4,
+          "em": 11,
+          "e2": 5
+        },
+        {
+          "kind": "bernstein",
+          "e1": 5,
+          "em": 12,
+          "e2": 6
+        }
+      ]
+    },
+    {
+      "channel": "j3_10_u",
+      "file": "certs/j3_10_u.h19p.xz",
+      "sha256": "c84af664a522e4e2b9de904753e17cc11c2c2e353a86d22b931a16de509128f2",
+      "raw_sha256": "122aef64b44d1897627d7988174288d48e775f3777f64addeaf5e31f2e1ce523",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 7,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 8,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 9,
+          "e2": 3
+        },
+        {
+          "kind": "bernstein",
+          "e1": 3,
+          "em": 10,
+          "e2": 4
+        },
+        {
+          "kind": "bernstein",
+          "e1": 4,
+          "em": 11,
+          "e2": 5
+        },
+        {
+          "kind": "bernstein",
+          "e1": 5,
+          "em": 12,
+          "e2": 6
+        }
+      ]
+    },
+    {
+      "channel": "j3_11_d",
+      "file": "certs/j3_11_d.h19p.xz",
+      "sha256": "dd1417359519cde477bdeab11eefab07bbee9dd5c3dcd9c63adcd9bedee86fcd",
+      "raw_sha256": "b3bf58ab39a5d2cfd2078c72ca4b4ba1ad94c27116a82ef1f9e86212b0296a48",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 7,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 8,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 9,
+          "e2": 3
+        },
+        {
+          "kind": "bernstein",
+          "e1": 3,
+          "em": 10,
+          "e2": 4
+        },
+        {
+          "kind": "bernstein",
+          "e1": 4,
+          "em": 11,
+          "e2": 5
+        },
+        {
+          "kind": "bernstein",
+          "e1": 5,
+          "em": 12,
+          "e2": 6
+        }
+      ]
+    },
+    {
+      "channel": "j3_11_u",
+      "file": "certs/j3_11_u.h19p.xz",
+      "sha256": "ce36e039fc6d13bc5ebfcb8b2a5fd99d7505d13cb418a779977bcfdb85a6aba9",
+      "raw_sha256": "e0db16c39507a4eee6f9da699f1a0f6be9f30f852a07a42c77b1e772a4d95509",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 7,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 8,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 9,
+          "e2": 3
+        },
+        {
+          "kind": "bernstein",
+          "e1": 3,
+          "em": 10,
+          "e2": 4
+        },
+        {
+          "kind": "bernstein",
+          "e1": 4,
+          "em": 11,
+          "e2": 5
+        },
+        {
+          "kind": "bernstein",
+          "e1": 5,
+          "em": 12,
+          "e2": 6
+        }
+      ]
+    },
+    {
+      "channel": "j4_10_c0",
+      "file": "certs/j4_10_c0.h19p.xz",
+      "sha256": "69dc8a4a9dac02fc3bf86087740a384398430eb144111e932009cbde54e2d759",
+      "raw_sha256": "36ceb9fabc4894fda3c585a13588b8f188a28622565b0e03705d72c490d2236a",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 7,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 8,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 9,
+          "e2": 3
+        },
+        {
+          "kind": "bernstein",
+          "e1": 3,
+          "em": 10,
+          "e2": 4
+        },
+        {
+          "kind": "bernstein",
+          "e1": 4,
+          "em": 11,
+          "e2": 5
+        },
+        {
+          "kind": "bernstein",
+          "e1": 5,
+          "em": 12,
+          "e2": 6
+        }
+      ]
+    },
+    {
+      "channel": "j4_10_s",
+      "file": "certs/j4_10_s.h19p.xz",
+      "sha256": "0b23b041f0b1cb731781c17a708f15aeb5b3f3ab6e3f9e661d2646c502bfb12b",
+      "raw_sha256": "47c8e2e66ff4ae619c1c816f657317ba3160bfb7a5a4c013bfff8fe3f8401d54",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 7,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 8,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 9,
+          "e2": 3
+        },
+        {
+          "kind": "bernstein",
+          "e1": 3,
+          "em": 10,
+          "e2": 4
+        },
+        {
+          "kind": "bernstein",
+          "e1": 4,
+          "em": 11,
+          "e2": 5
+        },
+        {
+          "kind": "bernstein",
+          "e1": 5,
+          "em": 12,
+          "e2": 6
+        }
+      ]
+    },
+    {
+      "channel": "j4_11_c0",
+      "file": "certs/j4_11_c0.h19p.xz",
+      "sha256": "8062d8dba9e104b0041fff2f5c9e9c089fbaadeaf889ca344cb816f9e9c8fa12",
+      "raw_sha256": "08cdfc4fcd9ffbeb1caa20c2a8881d3a2858a200f9a544ed01ed38433956ac7d",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 7,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 8,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 9,
+          "e2": 3
+        },
+        {
+          "kind": "bernstein",
+          "e1": 3,
+          "em": 10,
+          "e2": 4
+        },
+        {
+          "kind": "bernstein",
+          "e1": 4,
+          "em": 11,
+          "e2": 5
+        },
+        {
+          "kind": "bernstein",
+          "e1": 5,
+          "em": 12,
+          "e2": 6
+        }
+      ]
+    },
+    {
+      "channel": "j4_11_s",
+      "file": "certs/j4_11_s.h19p.xz",
+      "sha256": "5fa01bf959ee333fbbcd53de883228304f0fff6fbdc646339f5c59930e7b6a7f",
+      "raw_sha256": "21708dca4a1ae5b1495ea83351efb1ba79b57860f9ad3e98eff1d3d575af0036",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 7,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 8,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 9,
+          "e2": 3
+        },
+        {
+          "kind": "bernstein",
+          "e1": 3,
+          "em": 10,
+          "e2": 4
+        },
+        {
+          "kind": "bernstein",
+          "e1": 4,
+          "em": 11,
+          "e2": 5
+        },
+        {
+          "kind": "bernstein",
+          "e1": 5,
+          "em": 12,
+          "e2": 6
+        }
+      ]
+    },
+    {
+      "channel": "j4_21_c0",
+      "file": "certs/j4_21_c0.h19p.xz",
+      "sha256": "e479e1213675cc2523030c9308778066e3ad13ef4e6a0a5b356ead095bb978aa",
+      "raw_sha256": "d136478d448f3464fb4a0ad6fa4de8f6f33b40ae29c1c7192f84aa29284318d1",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 7,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 8,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 9,
+          "e2": 3
+        },
+        {
+          "kind": "bernstein",
+          "e1": 3,
+          "em": 10,
+          "e2": 4
+        },
+        {
+          "kind": "bernstein",
+          "e1": 4,
+          "em": 11,
+          "e2": 5
+        },
+        {
+          "kind": "bernstein",
+          "e1": 5,
+          "em": 12,
+          "e2": 6
+        }
+      ]
+    },
+    {
+      "channel": "j4_21_s",
+      "file": "certs/j4_21_s.h19p.xz",
+      "sha256": "3bccee197c0e6d47755da46c07f1cfc3869a431d4bd96a5f6a9012cfd0aaded7",
+      "raw_sha256": "e406d43cf20afb9e85d321e251fa52270d7c88a3912149c85137695dc3bfc035",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 7,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 8,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 9,
+          "e2": 3
+        },
+        {
+          "kind": "bernstein",
+          "e1": 3,
+          "em": 10,
+          "e2": 4
+        },
+        {
+          "kind": "bernstein",
+          "e1": 4,
+          "em": 11,
+          "e2": 5
+        },
+        {
+          "kind": "bernstein",
+          "e1": 5,
+          "em": 12,
+          "e2": 6
+        }
+      ]
+    },
+    {
+      "channel": "loc_j5",
+      "file": "certs/loc_hi.h19l.xz",
+      "sha256": "95e741a7a7be779131ecb4b43d76041dab23d18f64bd2a08be2576efefdf9404",
+      "raw_sha256": "3f5490405f107a9f3497a00767754202bb4447408128f8268fd6e9b198cd81d4",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 3,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 4,
+          "e2": 2
+        }
+      ]
+    },
+    {
+      "channel": "loc_j5",
+      "file": "certs/loc_lo.h19l.xz",
+      "sha256": "c3029e75504e0c082ed41bdc1cdb99697e9bb53cfc18a9d78841af84500c796e",
+      "raw_sha256": "f109ff5e3dad6f66d13d5c7d58a9a2f283b4400e012464ee26b5e24fd71c0e3f",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 3,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 4,
+          "e2": 2
+        }
+      ]
+    },
+    {
+      "channel": "loc_j5",
+      "file": "certs/loc_pk.h19l.xz",
+      "sha256": "150fe528d382e86885d10d3211831dc54fffce4dde79bfb64dcba553a3f8f4ea",
+      "raw_sha256": "b75b8350376b829fd2dc86e9e9471b6f47e0f9b9b7dfafdceb9592d1d7154b91",
+      "segments": [
+        {
+          "kind": "bernstein",
+          "e1": 0,
+          "em": 5,
+          "e2": 1
+        },
+        {
+          "kind": "bernstein",
+          "e1": 1,
+          "em": 6,
+          "e2": 2
+        },
+        {
+          "kind": "bernstein",
+          "e1": 2,
+          "em": 7,
+          "e2": 3
+        },
+        {
+          "kind": "bernstein",
+          "e1": 3,
+          "em": 8,
+          "e2": 4
+        }
+      ]
+    }
+  ]
+}
