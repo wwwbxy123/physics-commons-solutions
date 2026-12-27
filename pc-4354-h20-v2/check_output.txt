@@ -1,0 +1,240 @@
+--- weak_0_2o5 ---
+block 0: kind=0 role=0 N=38 s_max=1 rho_D=3 max_A_r=2 M_fine=128u w=125 nA=387 nD=736 M_E=16u M_E2=0
+MODE=2 U1=2/5 lam=0/1 R0=0 ncap=7/8 L0=132 L0_sd=127 basis=335 max_eta=1.997259e-13 max_tr_eta=2.446903e-12
+c0_lo=-1.6087465314072533 mu_eff_lo=-0.042388895035020628 r0_hi=8.101304e-05 r1_hi=3.832052e-04 d_coef_lo=3.619144e-03
+lhs_lo=-1.8208368145628966 rhs_hi=-1.8209858926698086 margin_lo=1.490781069120e-04
+CERT_OK
+--- weak_2o5_3o5 ---
+block 0: kind=0 role=0 N=110 s_max=1 rho_D=5 max_A_r=2 M_fine=128u w=123 nA=3138 nD=12990 M_E=20u M_E2=0
+block 1: kind=0 role=1 N=110 s_max=1 rho_D=5 max_A_r=2 M_fine=128u w=123 nA=3138 nD=12990 M_E=20u M_E2=0
+block 2: kind=10 role=2 N=38 s_max=1 rho_D=5 max_A_r=3 M_fine=128u w=123 nA=1258 nD=1441 M_E=0 M_E2=0
+MODE=1 Ua=2/5 Ub=3/5 nlo=0/1 ncap=7/8 L0=128 nE=752 max_eta=3.557862e-11 max_tr_eta=7.699299e-10 max_eta_c=4.873944e-14
+end_a: basis=9343 c0_hi=-0.871997446149 c1e_hi=0.976061799291 r0_hi=1.133099e-02 r1_hi=4.425865e-02 dc_hi=4.078813e-03 sup_hi=-6.612377480339e-03
+end_b: basis=9343 c0_hi=-0.855215609851 c1e_hi=0.963789652646 r0_hi=5.553828e-03 r1_hi=2.876391e-02 dc_hi=-2.267136e-02 sup_hi=-6.345835877916e-03
+CERT_OK
+--- weak_3o5_3o4 ---
+block 0: kind=0 role=0 N=74 s_max=1 rho_D=8 max_A_r=2 M_fine=129s w=121 nA=1282 nD=4920 M_E=25s M_E2=6
+block 1: kind=0 role=1 N=74 s_max=1 rho_D=8 max_A_r=2 M_fine=129s w=121 nA=1282 nD=4920 M_E=25s M_E2=6
+block 2: kind=10 role=2 N=2 s_max=0 rho_D=8 max_A_r=1 M_fine=129s w=121 nA=6 nD=108 M_E=0 M_E2=0
+MODE=1 Ua=3/5 Ub=3/4 nlo=0/1 ncap=7/8 L0=124 nE=35 max_eta=4.879290e-12 max_tr_eta=9.669130e-11 max_eta_c=6.594725e-14
+end_a: basis=2826 c0_hi=-0.784243608737 c1e_hi=0.894368226766 r0_hi=9.588432e-11 r1_hi=4.207760e-10 dc_hi=-1.999956e-05 sup_hi=-1.671410221157e-03
+end_b: basis=2826 c0_hi=-0.851479293473 c1e_hi=0.971976991385 r0_hi=9.562723e-11 r1_hi=4.181055e-10 dc_hi=-1.999957e-05 sup_hi=-9.994259159033e-04
+CERT_OK
+--- weak_3o4_1 ---
+block 0: kind=0 role=0 N=362 s_max=1 rho_D=3 max_A_r=2 M_fine=97s w=94 nA=37374 nD=95316 M_E=25s M_E2=6
+block 1: kind=0 role=1 N=362 s_max=1 rho_D=3 max_A_r=2 M_fine=97s w=94 nA=37374 nD=95316 M_E=25s M_E2=6
+block 2: kind=10 role=2 N=74 s_max=1 rho_D=3 max_A_r=3 M_fine=97s w=94 nA=5063 nD=4261 M_E=0 M_E2=0
+MODE=1 Ua=3/4 Ub=1/1 nlo=0/1 ncap=7/8 L0=100 nE=4667 max_eta=5.495679e-11 max_tr_eta=2.666881e-09 max_eta_c=4.407013e-14
+end_a: basis=42556 c0_hi=-0.807903480896 c1e_hi=0.921038213003 r0_hi=1.870125e-04 r1_hi=1.824352e-03 dc_hi=-4.748085e-04 sup_hi=-1.808031985248e-03
+end_b: basis=42556 c0_hi=-0.945631961008 c1e_hi=1.07714821629 r0_hi=1.896180e-04 r1_hi=2.040998e-03 dc_hi=-5.908216e-04 sup_hi=-2.937653712386e-03
+CERT_OK
+--- mid_1_13o10 ---
+block 0: kind=0 role=0 N=954 s_max=2 rho_D=5 max_A_r=4 M_fine=97s w=92 nA=294099 nD=1172081 M_E=21s M_E2=10
+block 1: kind=0 role=1 N=954 s_max=2 rho_D=5 max_A_r=4 M_fine=97s w=92 nA=294099 nD=1172081 M_E=21s M_E2=10
+block 2: kind=10 role=2 N=90 s_max=1 rho_D=4 max_A_r=3 M_fine=97s w=93 nA=7417 nD=42327 M_E=0 M_E2=0
+MODE=1 Ua=1/1 Ub=13/10 nlo=0/1 ncap=7/8 L0=100 nE=41384 max_eta=8.680624e-11 max_tr_eta=1.195829e-08 max_eta_c=1.092268e-13
+end_a: basis=724006 c0_hi=-0.809810885677 c1e_hi=0.92487057723 r0_hi=5.253889e-08 r1_hi=1.093230e-06 dc_hi=-3.890672e-05 sup_hi=-5.490780620109e-04
+end_b: basis=724006 c0_hi=-0.963333622791 c1e_hi=1.09789942691 r0_hi=4.997779e-08 r1_hi=1.098544e-06 dc_hi=-3.890140e-05 sup_hi=-2.671574263412e-03
+VERIFIED
+--- mid_13o10_8o5 ---
+block 0: kind=0 role=0 N=1470 s_max=2 rho_D=5 max_A_r=4 M_fine=97s w=92 nA=746018 nD=2042087 M_E=23s M_E2=10
+block 1: kind=0 role=1 N=1470 s_max=2 rho_D=5 max_A_r=4 M_fine=97s w=92 nA=746018 nD=2042087 M_E=23s M_E2=10
+block 2: kind=10 role=2 N=246 s_max=1 rho_D=4 max_A_r=3 M_fine=97s w=93 nA=60440 nD=57096 M_E=0 M_E2=0
+MODE=1 Ua=13/10 Ub=8/5 nlo=0/1 ncap=7/8 L0=100 nE=68649 max_eta=1.901687e-10 max_tr_eta=4.261498e-08 max_eta_c=1.692037e-13
+end_a: basis=947321 c0_hi=-0.79036625022 c1e_hi=0.901425760992 r0_hi=5.512191e-05 r1_hi=1.377559e-03 dc_hi=1.775595e-04 sup_hi=-1.563587439206e-03
+end_b: basis=947323 c0_hi=-0.936955335502 c1e_hi=1.06888060423 r0_hi=5.325499e-05 r1_hi=1.392957e-03 dc_hi=1.929569e-04 sup_hi=-1.631551811350e-03
+VERIFIED
+--- mid_8o5_19o10 ---
+block 0: kind=0 role=0 N=1470 s_max=2 rho_D=8 max_A_r=4 M_fine=97s w=89 nA=746018 nD=3192419 M_E=23s M_E2=10
+block 1: kind=0 role=1 N=1470 s_max=2 rho_D=8 max_A_r=4 M_fine=97s w=89 nA=746018 nD=3192419 M_E=23s M_E2=10
+block 2: kind=10 role=2 N=246 s_max=1 rho_D=7 max_A_r=3 M_fine=97s w=90 nA=60440 nD=136896 M_E=0 M_E2=0
+MODE=1 Ua=8/5 Ub=19/10 nlo=0/1 ncap=7/8 L0=96 nE=145761 max_eta=4.535766e-11 max_tr_eta=1.053550e-08 max_eta_c=1.794815e-13
+end_a: basis=2116012 c0_hi=-0.800390213828 c1e_hi=0.913291618036 r0_hi=1.452830e-04 r1_hi=3.406160e-03 dc_hi=2.606161e-03 sup_hi=-1.114765037132e-03
+end_b: basis=2116011 c0_hi=-0.923022757303 c1e_hi=1.0538907528 r0_hi=3.614728e-05 r1_hi=8.765657e-04 dc_hi=7.656566e-05 sup_hi=-8.322013202506e-04
+VERIFIED
+--- mid_19o10_11o5 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=5698127 M_E=21s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=5698127 M_E=21s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=226431 M_E=0 M_E2=0
+MODE=1 Ua=19/10 Ub=11/5 nlo=0/1 ncap=7/8 L0=68 nE=243278 max_eta=1.729043e-11 max_tr_eta=6.402202e-09 max_eta_c=1.181228e-13
+end_a: basis=3420801 c0_hi=-0.771624621524 c1e_hi=0.881167602668 r0_hi=1.167985e-04 r1_hi=2.589832e-03 dc_hi=1.789833e-03 sup_hi=-4.861707191292e-04
+end_b: basis=3420820 c0_hi=-0.906442711519 c1e_hi=1.03549437406 r0_hi=5.643614e-05 r1_hi=1.305267e-03 dc_hi=8.052676e-04 sup_hi=-3.286980715149e-04
+VERIFIED
+--- mid_11o5_12o5 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=10127612 M_E=21s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=10127612 M_E=21s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=596574 M_E=0 M_E2=0
+MODE=1 Ua=11/5 Ub=12/5 nlo=0/1 ncap=7/8 L0=68 nE=613090 max_eta=9.763501e-12 max_tr_eta=5.288589e-09 max_eta_c=1.204944e-13
+end_a: basis=7271425 c0_hi=-0.81689323172 c1e_hi=0.932852127904 r0_hi=6.898819e-05 r1_hi=1.365915e-03 dc_hi=5.659148e-04 sup_hi=-5.786316104627e-04
+end_b: basis=7271425 c0_hi=-0.907661569184 c1e_hi=1.03627091651 r0_hi=1.193655e-04 r1_hi=2.005727e-03 dc_hi=1.292887e-03 sup_hi=-8.051517041330e-04
+VERIFIED
+--- mid_12o5_13o5 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=10127612 M_E=17s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=10127612 M_E=17s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=596574 M_E=0 M_E2=0
+MODE=1 Ua=12/5 Ub=13/5 nlo=0/1 ncap=7/8 L0=68 nE=613090 max_eta=1.804350e-10 max_tr_eta=4.735497e-08 max_eta_c=1.223716e-13
+end_a: basis=7271424 c0_hi=-0.81682644286 c1e_hi=0.933047776905 r0_hi=3.407322e-05 r1_hi=6.878450e-04 dc_hi=3.878455e-04 sup_hi=-3.755648453480e-04
+end_b: basis=7271426 c0_hi=-0.898828016709 c1e_hi=1.02682566909 r0_hi=1.710817e-05 r1_hi=3.513466e-04 dc_hi=1.513466e-04 sup_hi=-3.384480788266e-04
+VERIFIED
+--- mid_13o5_14o5 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=10127612 M_E=17s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=10127612 M_E=17s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=596574 M_E=0 M_E2=0
+MODE=1 Ua=13/5 Ub=14/5 nlo=0/1 ncap=7/8 L0=68 nE=613090 max_eta=1.001458e-10 max_tr_eta=2.201069e-08 max_eta_c=1.399321e-13
+end_a: basis=7271424 c0_hi=-0.827203364274 c1e_hi=0.944895907455 r0_hi=3.332564e-05 r1_hi=6.904340e-04 dc_hi=3.904337e-04 sup_hi=-3.861196068706e-04
+end_b: basis=7271425 c0_hi=-0.900432490752 c1e_hi=1.02863685978 r0_hi=3.267514e-05 r1_hi=4.967252e-04 dc_hi=3.024581e-04 sup_hi=-3.425632986538e-04
+VERIFIED
+--- mid_14o5_3 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=129s w=123 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=129s w=123 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=596574 M_E=0 M_E2=0
+MODE=1 Ua=14/5 Ub=3/1 nlo=0/1 ncap=7/8 L0=128 nE=613090 max_eta=9.231460e-11 max_tr_eta=2.602321e-08 max_eta_c=1.431243e-13
+end_a: basis=7271424 c0_hi=-0.848305258021 c1e_hi=0.969038880767 r0_hi=3.347228e-05 r1_hi=7.105008e-04 dc_hi=2.105014e-04 sup_hi=-3.627650728670e-04
+end_b: basis=7271423 c0_hi=-0.915039683665 c1e_hi=1.04538458572 r0_hi=3.299654e-05 r1_hi=7.144765e-04 dc_hi=2.144768e-04 sup_hi=-2.951746160769e-04
+VERIFIED
+--- mid_3_16o5 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=129s w=123 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=129s w=123 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=596574 M_E=0 M_E2=0
+MODE=1 Ua=3/1 Ub=16/5 nlo=0/1 ncap=7/8 L0=128 nE=613090 max_eta=1.128437e-10 max_tr_eta=2.835610e-08 max_eta_c=1.265908e-13
+end_a: basis=7271421 c0_hi=-0.846829558582 c1e_hi=0.967362792082 r0_hi=3.327805e-05 r1_hi=7.219727e-04 dc_hi=4.219727e-04 sup_hi=-3.538374557233e-04
+end_b: basis=7271425 c0_hi=-0.911976855926 c1e_hi=1.04199497078 r0_hi=3.292581e-05 r1_hi=7.291607e-04 dc_hi=4.291616e-04 sup_hi=-1.983306842977e-04
+VERIFIED
+--- mid_16o5_17o5 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=129s w=123 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=129s w=123 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=596574 M_E=0 M_E2=0
+MODE=1 Ua=16/5 Ub=17/5 nlo=0/1 ncap=7/8 L0=128 nE=613090 max_eta=6.942544e-11 max_tr_eta=2.165625e-08 max_eta_c=1.260582e-13
+end_a: basis=7271425 c0_hi=-0.849963131092 c1e_hi=0.971051667892 r0_hi=3.291549e-05 r1_hi=7.287422e-04 dc_hi=4.287425e-04 sup_hi=-2.600061942594e-04
+end_b: basis=7271422 c0_hi=-0.912857783929 c1e_hi=1.04260738959 r0_hi=3.254510e-05 r1_hi=7.341204e-04 dc_hi=4.341215e-04 sup_hi=-5.437729330924e-04
+VERIFIED
+--- mid_17o5_18o5 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=129s w=123 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=129s w=123 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=596574 M_E=0 M_E2=0
+MODE=1 Ua=17/5 Ub=18/5 nlo=0/1 ncap=7/8 L0=128 nE=613090 max_eta=8.915175e-11 max_tr_eta=2.320804e-08 max_eta_c=1.145840e-13
+end_a: basis=7271426 c0_hi=-0.855667319293 c1e_hi=0.977590323945 r0_hi=3.277330e-05 r1_hi=7.429777e-04 dc_hi=4.429783e-04 sup_hi=-2.430125394520e-04
+end_b: basis=7271423 c0_hi=-0.918259945892 c1e_hi=1.0490079542 r0_hi=3.240696e-05 r1_hi=7.472970e-04 dc_hi=4.472972e-04 sup_hi=-3.455790035043e-04
+VERIFIED
+--- mid_18o5_19o5 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=129s w=123 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=129s w=123 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=596574 M_E=0 M_E2=0
+MODE=1 Ua=18/5 Ub=19/5 nlo=0/1 ncap=7/8 L0=128 nE=613090 max_eta=1.143266e-10 max_tr_eta=2.743687e-08 max_eta_c=1.111269e-13
+end_a: basis=7271422 c0_hi=-0.861734337139 c1e_hi=0.984363897607 r0_hi=3.257762e-05 r1_hi=7.527352e-04 dc_hi=4.527352e-04 sup_hi=-3.833491124166e-04
+end_b: basis=7271423 c0_hi=-0.923869110636 c1e_hi=1.05554168391 r0_hi=6.376472e-05 r1_hi=1.503674e-03 dc_hi=7.036742e-04 sup_hi=-2.063724902588e-04
+VERIFIED
+--- mid_19o5_4 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=10127612 M_E=13s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=596574 M_E=0 M_E2=0
+MODE=1 Ua=19/5 Ub=4/1 nlo=0/1 ncap=7/8 L0=68 nE=613090 max_eta=7.011396e-11 max_tr_eta=1.503456e-08 max_eta_c=1.150615e-13
+end_a: basis=7271422 c0_hi=-0.872347832215 c1e_hi=0.996414478137 r0_hi=6.452845e-05 r1_hi=1.514403e-03 dc_hi=1.074404e-03 sup_hi=-4.206353925254e-04
+end_b: basis=7271424 c0_hi=-0.93143090604 c1e_hi=1.06401454731 r0_hi=6.393742e-05 r1_hi=1.523450e-03 dc_hi=1.083451e-03 sup_hi=-3.542397276115e-04
+VERIFIED
+--- strong_4_21o5 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=5698127 M_E=17s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=5698127 M_E=17s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=226431 M_E=0 M_E2=0
+MODE=1 Ua=4/1 Ub=21/5 nlo=0/1 ncap=7/8 L0=68 nE=243278 max_eta=2.169617e-11 max_tr_eta=6.303479e-09 max_eta_c=9.193726e-14
+end_a: basis=3420818 c0_hi=-0.867975921297 c1e_hi=0.991582642942 r0_hi=1.347168e-05 r1_hi=3.808635e-04 dc_hi=-1.913603e-05 sup_hi=-3.276370453827e-04
+end_b: basis=3420797 c0_hi=-0.926171846034 c1e_hi=1.05757984815 r0_hi=1.288588e-04 r1_hi=3.549479e-03 dc_hi=2.764919e-03 sup_hi=-6.606200754307e-04
+VERIFIED
+--- strong_21o5_22o5 ---
+block 0: kind=0 role=0 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=5698127 M_E=13s M_E2=10
+block 1: kind=0 role=1 N=1958 s_max=2 rho_D=6 max_A_r=4 M_fine=65s w=59 nA=1279719 nD=5698127 M_E=13s M_E2=10
+block 2: kind=10 role=2 N=318 s_max=2 rho_D=5 max_A_r=5 M_fine=65s w=60 nA=104333 nD=226431 M_E=0 M_E2=0
+MODE=1 Ua=21/5 Ub=22/5 nlo=0/1 ncap=7/8 L0=68 nE=243278 max_eta=3.488302e-11 max_tr_eta=1.119145e-08 max_eta_c=9.185458e-14
+end_a: basis=3420818 c0_hi=-0.881025537395 c1e_hi=1.00646931262 r0_hi=5.388317e-05 r1_hi=1.565777e-03 dc_hi=7.657753e-04 sup_hi=-3.110056819123e-04
+end_b: basis=3420812 c0_hi=-0.937405992795 c1e_hi=1.0692364248 r0_hi=5.380900e-05 r1_hi=1.590807e-03 dc_hi=7.908089e-04 sup_hi=-1.770312095162e-03
+VERIFIED
+--- strong_22o5_23o5 ---
+block 0: kind=0 role=0 N=1470 s_max=2 rho_D=5 max_A_r=4 M_fine=65s w=60 nA=746018 nD=2042087 M_E=17s M_E2=10
+block 1: kind=0 role=1 N=1470 s_max=2 rho_D=5 max_A_r=4 M_fine=65s w=60 nA=746018 nD=2042087 M_E=17s M_E2=10
+block 2: kind=10 role=2 N=246 s_max=1 rho_D=4 max_A_r=3 M_fine=65s w=61 nA=60440 nD=57096 M_E=0 M_E2=0
+MODE=1 Ua=22/5 Ub=23/5 nlo=0/1 ncap=7/8 L0=68 nE=68649 max_eta=2.744909e-12 max_tr_eta=8.179404e-10 max_eta_c=7.959890e-14
+end_a: basis=947323 c0_hi=-0.869793763644 c1e_hi=0.993693291069 r0_hi=2.354156e-05 r1_hi=8.321588e-04 dc_hi=6.321589e-04 sup_hi=-2.885923989315e-04
+end_b: basis=947321 c0_hi=-0.923759580468 c1e_hi=1.05358530285 r0_hi=4.650232e-05 r1_hi=1.677333e-03 dc_hi=8.773335e-04 sup_hi=-1.825938151906e-03
+VERIFIED
+--- strong_23o5_49o10 ---
+block 0: kind=0 role=0 N=1470 s_max=2 rho_D=5 max_A_r=4 M_fine=65s w=60 nA=746018 nD=2042087 M_E=13s M_E2=10
+block 1: kind=0 role=1 N=1470 s_max=2 rho_D=5 max_A_r=4 M_fine=65s w=60 nA=746018 nD=2042087 M_E=13s M_E2=10
+block 2: kind=10 role=2 N=246 s_max=1 rho_D=4 max_A_r=3 M_fine=65s w=61 nA=60440 nD=57096 M_E=0 M_E2=0
+MODE=1 Ua=23/5 Ub=49/10 nlo=0/1 ncap=7/8 L0=68 nE=68649 max_eta=1.372164e-11 max_tr_eta=3.829812e-09 max_eta_c=6.821620e-14
+end_a: basis=947308 c0_hi=-0.882756612581 c1e_hi=1.00776664485 r0_hi=6.410705e-05 r1_hi=1.871186e-03 dc_hi=6.711855e-04 sup_hi=-8.966912851721e-04
+end_b: basis=947307 c0_hi=-0.964550950961 c1e_hi=1.09750230474 r0_hi=1.841750e-04 r1_hi=6.828388e-03 dc_hi=5.628387e-03 sup_hi=-4.052259347824e-03
+VERIFIED
+--- strong_49o10_26o5 ---
+block 0: kind=0 role=0 N=954 s_max=2 rho_D=5 max_A_r=4 M_fine=65s w=60 nA=294099 nD=1172081 M_E=13s M_E2=10
+block 1: kind=0 role=1 N=954 s_max=2 rho_D=5 max_A_r=4 M_fine=65s w=60 nA=294099 nD=1172081 M_E=13s M_E2=10
+block 2: kind=10 role=2 N=90 s_max=1 rho_D=4 max_A_r=3 M_fine=65s w=61 nA=7417 nD=42327 M_E=0 M_E2=0
+MODE=1 Ua=49/10 Ub=26/5 nlo=0/1 ncap=7/8 L0=68 nE=41384 max_eta=3.299833e-11 max_tr_eta=4.054869e-09 max_eta_c=4.314640e-14
+end_a: basis=724006 c0_hi=-0.867098968832 c1e_hi=0.989570079011 r0_hi=2.582867e-07 r1_hi=6.916301e-06 dc_hi=-1.308240e-05 sup_hi=-1.224891410380e-03
+end_b: basis=724006 c0_hi=-0.948374172933 c1e_hi=1.08035335386 r0_hi=4.262610e-08 r1_hi=1.521294e-06 dc_hi=-1.847850e-05 sup_hi=-3.064945676823e-03
+VERIFIED
+--- strong_26o5_11o2 ---
+block 0: kind=0 role=0 N=678 s_max=2 rho_D=4 max_A_r=4 M_fine=65s w=61 nA=170475 nD=344273 M_E=11s M_E2=10
+block 1: kind=0 role=1 N=678 s_max=2 rho_D=4 max_A_r=4 M_fine=65s w=61 nA=170475 nD=344273 M_E=11s M_E2=10
+block 2: kind=10 role=2 N=54 s_max=1 rho_D=3 max_A_r=3 M_fine=65s w=62 nA=2562 nD=9608 M_E=0 M_E2=0
+MODE=1 Ua=26/5 Ub=11/2 nlo=0/1 ncap=7/8 L0=68 nE=9139 max_eta=4.502066e-11 max_tr_eta=5.207796e-09 max_eta_c=3.952784e-14
+end_a: basis=184299 c0_hi=-0.871421610011 c1e_hi=0.994473418839 r0_hi=7.340903e-09 r1_hi=4.421591e-07 dc_hi=-1.955778e-05 sup_hi=-1.257361185977e-03
+end_b: basis=184299 c0_hi=-0.955086787439 c1e_hi=1.09040203574 r0_hi=7.296676e-09 r1_hi=4.514889e-07 dc_hi=-1.954838e-05 sup_hi=-9.849988702364e-04
+VERIFIED
+--- strong_11o2_57o10 ---
+block 0: kind=0 role=0 N=522 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=100117 nD=175859 M_E=12u M_E2=6
+block 1: kind=0 role=1 N=522 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=100117 nD=175859 M_E=12u M_E2=6
+block 2: kind=10 role=2 N=54 s_max=1 rho_D=3 max_A_r=3 M_fine=64u w=61 nA=2562 nD=6219 M_E=0 M_E2=0
+MODE=1 Ua=11/2 Ub=57/10 nlo=0/1 ncap=7/8 L0=68 nE=2896 max_eta=2.582269e-11 max_tr_eta=1.560582e-09 max_eta_c=5.132491e-14
+end_a: basis=92080 c0_hi=-0.873744104072 c1e_hi=0.99782457746 r0_hi=5.690400e-06 r1_hi=2.067262e-05 dc_hi=-2.143823e-06 sup_hi=-6.419083945471e-04
+end_b: basis=92080 c0_hi=-0.93073969037 c1e_hi=1.06253931007 r0_hi=5.690430e-06 r1_hi=2.067601e-05 dc_hi=-2.145384e-06 sup_hi=-1.012103630434e-03
+CERT_OK
+--- strong_57o10_61o10 ---
+block 0: kind=0 role=0 N=326 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=34626 nD=98034 M_E=12u M_E2=6
+block 1: kind=0 role=1 N=326 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=34626 nD=98034 M_E=12u M_E2=6
+block 2: kind=10 role=2 N=54 s_max=1 rho_D=3 max_A_r=3 M_fine=64u w=61 nA=2562 nD=5162 M_E=0 M_E2=0
+MODE=1 Ua=57/10 Ub=61/10 nlo=0/1 ncap=7/8 L0=68 nE=2375 max_eta=1.547410e-11 max_tr_eta=9.430473e-10 max_eta_c=3.678308e-14
+end_a: basis=60003 c0_hi=-0.88380889189 c1e_hi=1.00920694146 r0_hi=2.679451e-05 r1_hi=1.684227e-04 dc_hi=-2.156653e-05 sup_hi=-7.260236004514e-04
+end_b: basis=60003 c0_hi=-0.996039249035 c1e_hi=1.12921140227 r0_hi=2.679449e-05 r1_hi=1.684227e-04 dc_hi=-2.156661e-05 sup_hi=-7.952477553018e-03
+CERT_OK
+--- strong_61o10_13o2 ---
+block 0: kind=0 role=0 N=242 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=20566 nD=59710 M_E=12u M_E2=6
+block 1: kind=0 role=1 N=242 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=20566 nD=59710 M_E=12u M_E2=6
+block 2: kind=10 role=2 N=42 s_max=1 rho_D=3 max_A_r=3 M_fine=64u w=61 nA=1442 nD=3493 M_E=0 M_E2=0
+MODE=1 Ua=61/10 Ub=13/2 nlo=0/1 ncap=7/8 L0=68 nE=1534 max_eta=1.016788e-11 max_tr_eta=4.803584e-10 max_eta_c=4.592391e-14
+end_a: basis=41679 c0_hi=-0.906219427537 c1e_hi=1.03528553554 r0_hi=9.869476e-06 r1_hi=1.125563e-04 dc_hi=-2.346715e-05 sup_hi=-3.347144598219e-04
+end_b: basis=41679 c0_hi=-1.01907519993 c1e_hi=1.14948250164 r0_hi=9.869477e-06 r1_hi=1.125563e-04 dc_hi=-2.346712e-05 sup_hi=-1.326814152024e-02
+CERT_OK
+--- strong_13o2_15o2 ---
+block 0: kind=0 role=0 N=242 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=20566 nD=59710 M_E=12u M_E2=6
+block 1: kind=0 role=1 N=242 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=20566 nD=59710 M_E=12u M_E2=6
+block 2: kind=10 role=2 N=42 s_max=1 rho_D=3 max_A_r=3 M_fine=64u w=61 nA=1442 nD=3493 M_E=0 M_E2=0
+MODE=1 Ua=13/2 Ub=15/2 nlo=0/1 ncap=7/8 L0=68 nE=1534 max_eta=6.527137e-12 max_tr_eta=2.844857e-10 max_eta_c=4.074616e-14
+end_a: basis=41679 c0_hi=-0.983248349016 c1e_hi=1.10805243033 r0_hi=7.562552e-06 r1_hi=7.605971e-05 dc_hi=-1.243721e-05 sup_hi=-1.369490992303e-02
+end_b: basis=41679 c0_hi=-1.27901157667 c1e_hi=1.41310247425 r0_hi=7.562556e-06 r1_hi=7.605979e-05 dc_hi=-1.243713e-05 sup_hi=-4.253934914457e-02
+CERT_OK
+--- strong_15o2_9 ---
+block 0: kind=0 role=0 N=54 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=890 nD=2219 M_E=12u M_E2=6
+block 1: kind=0 role=1 N=54 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=890 nD=2219 M_E=12u M_E2=6
+block 2: kind=10 role=2 N=30 s_max=1 rho_D=3 max_A_r=3 M_fine=64u w=61 nA=797 nD=466 M_E=0 M_E2=0
+MODE=1 Ua=15/2 Ub=9/1 nlo=0/1 ncap=7/8 L0=68 nE=373 max_eta=1.217429e-13 max_tr_eta=2.317405e-12 max_eta_c=1.449687e-14
+end_a: basis=2058 c0_hi=-0.925167078274 c1e_hi=1.04389250773 r0_hi=3.090221e-04 r1_hi=1.843416e-02 dc_hi=-5.257350e-03 sup_hi=-1.145211190872e-02
+end_b: basis=2058 c0_hi=-1.30094212809 c1e_hi=1.42293595382 r0_hi=3.090217e-04 r1_hi=1.848116e-02 dc_hi=-5.313233e-03 sup_hi=-5.556414681197e-02
+CERT_OK
+--- strong_9_10 ---
+block 0: kind=0 role=0 N=38 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=390 nD=1136 M_E=12u M_E2=0
+block 1: kind=0 role=1 N=38 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=390 nD=1136 M_E=12u M_E2=0
+block 2: kind=10 role=2 N=14 s_max=1 rho_D=2 max_A_r=3 M_fine=64u w=62 nA=173 nD=159 M_E=0 M_E2=0
+MODE=1 Ua=9/1 Ub=10/1 nlo=0/1 ncap=7/8 L0=68 nE=85 max_eta=4.118028e-11 max_tr_eta=3.075104e-10 max_eta_c=2.340456e-14
+end_a: basis=868 c0_hi=-3.69484573693 c1e_hi=4.155984822 r0_hi=1.806126e-02 r1_hi=9.144491e-02 dc_hi=7.452514e-02 sup_hi=-4.029775334642e-02
+end_b: basis=868 c0_hi=-3.00022558024 c1e_hi=3.37473436966 r0_hi=2.478334e-02 r1_hi=1.292138e-01 dc_hi=1.074528e-01 sup_hi=-2.254967111956e-02
+CERT_OK
+--- strong_10_inf ---
+block 0: kind=0 role=0 N=14 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=62 nD=165 M_E=12u M_E2=6
+block 1: kind=0 role=1 N=14 s_max=1 rho_D=3 max_A_r=2 M_fine=64u w=61 nA=62 nD=165 M_E=12u M_E2=6
+block 2: kind=10 role=2 N=2 s_max=0 rho_D=2 max_A_r=1 M_fine=64u w=62 nA=6 nD=18 M_E=0 M_E2=0
+MODE=1 Ua=10/1 Ub=0/0 nlo=0/1 ncap=7/8 L0=64 nE=5 max_eta=5.843936e-14 max_tr_eta=2.644210e-13 max_eta_c=6.460110e-15
+end_a: basis=124 c0_hi=-6.19254974993 c1e_hi=6.82296059448 r0_hi=4.288381e-12 r1_hi=1.867764e-11 dc_hi=-1.999998e-05 sup_hi=-2.224592297594e-01
+end_b: basis=61 c0_hi=-0.732402122615 c1e_hi=0.751304646973 r0_hi=4.420434e-13 r1_hi=2.251855e-12 dc_hi=-2.000000e-05 sup_hi=-7.501055651302e-02
+CERT_OK
+COVERED: (0, 4] for L >= 132; [4, +inf) for L >= 68; (0, +inf) for L >= 132
+VERIFIED
